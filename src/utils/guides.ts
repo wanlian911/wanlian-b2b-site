@@ -689,4 +689,14 @@ export const guides: Guide[] = [
     readTime: '11 min read',
     tags: ['fire-protection', 'sprinkler-systems', 'procurement']
   },
+  {
+    title: 'Underground Fire Hydrant Installation: Spindle & Chamber',
+    description: 'Underground fire hydrants: installed height and spindle adjustment, chamber cover and drainage, freeze protection, outlet couplings and the RFQ lines.',
+    href: '/guides/underground-fire-hydrant-installation-guide/',
+    tocPreview: ['1. What Below-Grade Installation Actually Buys You', '2. Dry Barrel, Wet Barrel and Where the Shut-Off Sits', '3. Getting the Level Right: Elbow, Installed Height and Adjustment'],
+    date: '2026-11',
+    category: 'Fire Protection',
+    readTime: '10 min read',
+    tags: ['fire-hydrant', 'fire-protection', 'procurement']
+  },
 ];

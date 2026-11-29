@@ -1,0 +1,222 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and as FAQPage JSON-LD
+const faq = [
+	{
+		question: 'How deep is an underground fire hydrant installed?',
+		answer: 'The depth is set by three things you control on site, not by the catalogue: frost depth, finished road or verge level, and the height of the barrel and elbow you order. Our SA series is offered with an installed height including the elbow of about 0.71 m on the smaller SA100/65 body up to about 0.92 m on the SA150 models, so the model is matched to the pit rather than the pit being excavated to suit whatever arrives. Put the measured depth from finished grade to the operating nut on the enquiry, together with the frost line for the location, and ask for the bonnet and spindle combination that reaches it without packing pieces at the joint.'
+	},
+	{
+		question: 'Can the spindle or bonnet be adjusted on site if the level is wrong?',
+		answer: 'Only within whatever adjustment the design provides, and that range has to be confirmed for the model before the order, not discovered in the trench. A below-grade hydrant normally reaches the surface through a bonnet extension and spindle, and both have a limited usable length. If the site level falls outside it, the correct answer is the right elbow height or extension, not a cut spindle, a packed joint or a valve operating against a fouled thread. Ask for the adjustment range and the maximum and minimum installed dimension as stated numbers on the data sheet.'
+	},
+	{
+		question: 'Does a below-grade hydrant still freeze?',
+		answer: 'It can, and usually for a drainage reason rather than an insulation reason. Burying the body keeps the waterway below the frost line, but any section of barrel or bonnet that stays full after use will freeze where it is cold enough. The failure modes are familiar: the drain cannot discharge because the surrounding backfill is impermeable, the sump silts up and stands water in the barrel, or an ice plug forms at the outlet and blocks the path. The SA range is offered with an anti-freeze drainage variant for very cold regions for exactly this reason; a standard unit in a freezing location, surrounded by clay backfill, is a seasonal problem.'
+	},
+	{
+		question: 'Who supplies the chamber cover and the marker?',
+		answer: 'Decide it on the purchase order, because the hydrant and the cover are usually two different supply decisions. The cover load class is set by where it sits - carriageway, verge, pedestrian area or yard - and has to satisfy the cover standard your project applies, which is not the same document as the hydrant standard. Add location marking so the unit can be found through snow, grass or parked vehicles, and confirm the access clearances needed to remove the bonnet and work the spindle. If these lines are silent, the site installs whatever cover was cheap and the hydrant becomes difficult to find and awkward to maintain.'
+	},
+	{
+		question: 'Which outlet coupling should be ordered?',
+		answer: 'The one the local fire service can connect to. The SA underground hydrant is supplied with two KWS65 outlets as standard, with a 65 plus 80 mm combination on the larger models, and the outlet coupling can be made to KWS or BS 336 practice depending on the destination market. Confirm the inlet pattern actually used by the neighbouring fire stations in writing before you order, and check the thread or lug geometry against a physical coupling rather than a catalogue photograph. A perfectly good hydrant with the wrong coupling is an asset nobody can use, and changing it after installation means removing the bonnet.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-below-grade-actually-buys-you', label: '1. What Below-Grade Installation Actually Buys You' },
+	{ id: 'dry-barrel-wet-barrel-and-where-the-shutoff-sits', label: '2. Dry Barrel, Wet Barrel and Where the Shut-Off Sits' },
+	{ id: 'getting-the-level-right-elbow-installed-height-and-adjustment', label: '3. Getting the Level Right: Elbow, Installed Height and Adjustment' },
+	{ id: 'the-chamber-cover-drainage-and-backfill', label: '4. The Chamber: Cover, Drainage and Backfill' },
+	{ id: 'freeze-protection-is-a-drain-detail', label: '5. Freeze Protection Is a Drain Detail' },
+	{ id: 'outlets-and-coupling-standards-by-market', label: '6. Outlets and Coupling Standards by Market' },
+	{ id: 'isolation-metering-and-what-not-to-assume', label: '7. Isolation, Metering and What Not to Assume' },
+	{ id: 'specification-lines-and-failure-modes', label: '8. Specification Lines and Failure Modes' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'underground-fire-hydrant-sa', name: 'SA Underground Fire Hydrant', img: '/assets/products/underground-fire-hydrant-sa.webp', desc: 'DN100 / DN150 inlet, two KWS65 outlets, PN16, ductile iron, anti-freeze drainage variant' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Resilient Seat Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 - DN700, PN10 / PN16, EPDM encapsulated wedge, flat-bottom body' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'Telescopic Gate Valve Z41X-T', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50 - DN600 with ±25 mm expansion sleeve, for pits where the valve must come out intact' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'SS100 Overground Hydrant', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'The above-grade alternative, with its own antifreeze barrel design' }
+];
+---
+
+<Layout
+	title="Underground Fire Hydrant Installation: Spindle & Chamber"
+	description="Underground fire hydrants: installed height and spindle adjustment, chamber cover and drainage, freeze protection, outlet couplings and the RFQ lines."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Underground Fire Hydrant Installation' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Underground Fire Hydrant Installation</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Fire Hydrant Specification Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Underground Fire Hydrants: How to Specify the Below-Grade Installation Before It Is Buried</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">An underground hydrant is easy to order and easy to get wrong, because the valve itself is the part that rarely fails. What fails is everything around it: the level that leaves the bonnet two hundred millimetres below the finished road, the backfill that will not drain, the ice plug in an outlet that should have emptied, the cover rated for a footpath in a lorry yard, and the coupling the local fire service cannot thread. Selection questions - which hydrant type, which standard, which pressure - are covered in the <a href="/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">fire hydrant selection guide</a> and the <a href="/guides/awwa-c502-c503-vs-en-14461-fire-hydrants/" class="text-brand-blue font-semibold hover:underline">AWWA C502/C503 versus EN 14461 comparison</a>. This guide is about the installation interface: the measurements, materials and purchase-order lines that decide whether a below-grade unit is usable in year one and maintainable in year ten.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-below-grade-actually-buys-you" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. What Below-Grade Installation Actually Buys You</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Three problems are solved at once when the body goes below the surface, and they are usually the reason the specification asks for it. First, frost: the waterway sits below the working line instead of standing in cold air, so the unit is available after a winter night without an above-grade drain arrangement. Second, impact: a hydrant at ground level in a yard, a loading area or a narrow pavement gets hit, and the collision case is serious enough that a dedicated shear-and-reclose design exists - the <a href="/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/">SSFT100 anti-collision hydrant</a> covers the situations where an above-grade unit must stay. Third, obstruction and appearance: roads, airport aprons, container yards and landscaped areas cannot have a metre of brass and iron standing in them.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The price is access and information. Every one of the following has to be known before the hydrant is ordered, because after backfilling they become excavation jobs: the finished grade at the bonnet, the frost line, the drain path from the barrel to the surrounding soil, the load class of the cover, the coupling the fire service uses, and whether anyone can find the unit in snow or long grass. Our <a href="/products/underground-fire-hydrant-sa/">SA series underground hydrant</a> is supplied with two KWS65 outlets and chain-retained caps, a ductile iron QT450 body with red anti-corrosive powder coating, a brass-seated lower valve and an installed height including the elbow of about 0.71 to 0.92 m depending on model - it is built for exactly this installation, and it is the surrounding decisions that determine whether it works.</p>
+			<p class="text-gray-700 leading-relaxed">The honest summary: below-grade is a civil-engineering specification with a hydrant in the middle of it. Write it that way and the procurement becomes straightforward.</p>
+
+			<h2 id="dry-barrel-wet-barrel-and-where-the-shutoff-sits" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Dry Barrel, Wet Barrel and Where the Shut-Off Sits</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The distinction that matters below ground is not the shape of the casting but the position of the shut-off relative to the ground and to the frost line, and whether the section above that shut-off can empty.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">In a dry-barrel arrangement the main valve sits below the frost line and the barrel above it drains after each use, so the water is only present where the ground is warm. This is the classical logic for cold-climate municipal work, and the terminology, testing and material requirements attached to it belong to the standard being invoked - the differences between the AWWA and European approaches are worked through in the <a href="/guides/awwa-c502-c503-vs-en-14461-fire-hydrants/" class="text-brand-blue font-semibold hover:underline">AWWA versus EN 14461 comparison</a>, and the freeze-and-collision design question in the <a href="/guides/antifreeze-anti-collision-fire-hydrant-guide/" class="text-brand-blue font-semibold hover:underline">antifreeze and anti-collision hydrant guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">In a wet-barrel arrangement the barrel stays charged. That is acceptable where freezing is not a design condition, and it is much cheaper to install because there is no drain to prove. Where both a wet charged barrel and a below-grade installation are specified in a freezing location, somebody has to say how the barrel empties; if no answer exists on the drawing, that is a live design conflict, not a supplier detail.</p>
+			<p class="text-gray-700 leading-relaxed">The SA series keeps the valve body below grade with a brass-seated lower valve and an EPDM seal, and offers an anti-freeze drainage variant for very cold regions. Treat that variant as a specification line rather than a default: state the frost depth, state that the barrel must drain after use, and ask which configuration is being quoted.</p>
+
+			<h2 id="getting-the-level-right-elbow-installed-height-and-adjustment" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Getting the Level Right: Elbow, Installed Height and Adjustment</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Below-grade hydrants are ordered against a depth, and the depth is a measurement, not a nominal size. Three numbers have to be reconciled:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>The finished grade at the bonnet</strong>, after the road, verge, kerb or paving is complete - not the excavation level at the day the hydrant is set.</li>
+				<li><strong>The installed height of the barrel and elbow</strong>. The SA range spans roughly 0.71 m to 0.92 m including the elbow across models, which is what allows the unit to be matched to local road camber and frost depth.</li>
+				<li><strong>The adjustment available in the bonnet extension and spindle</strong>, which absorbs the difference between the first two numbers.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">The failure is almost always arithmetic. The hydrant is set to the formation level, the paving contractor then adds 150 mm of concrete and kerb, and the operating nut ends up below the surface, unreachable without a hook and a kneeling position, with the caps sitting in a pocket that fills with water and silt. Alternatively the extension is run to its limit and the spindle is left with no thread engagement to speak of. Both are avoidable with one survey line on the enquiry.</p>
+			<p class="text-gray-700 leading-relaxed">Ask for the stated minimum and maximum installed dimension and the adjustment range of the bonnet and spindle as numbers, and give the site measurement in return. Where the required depth exceeds the range, the fix is the correct barrel and elbow for that depth - the same reasoning that puts a <a href="/products/telescopic-resilient-seat-gate-valve-z41x-t/">telescopic gate valve</a> in a buried isolation pit, where the extra travel exists so the device can be removed without cutting the line.</p>
+
+			<h2 id="the-chamber-cover-drainage-and-backfill" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. The Chamber: Cover, Drainage and Backfill</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Around the hydrant there is a small civil structure, and it has four jobs. It carries the traffic that passes over the unit. It lets the barrel drain away. It gives a person enough room to remove the bonnet and work the spindle. And it keeps soil and debris out of the working parts. A chamber that fails any one of these produces a hydrant that exists on the asset register and cannot be used.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cover load class.</strong> Set by the location - carriageway, verge, pedestrian area, yard or apron - and it must satisfy the cover and frame standard your project applies. That standard is not the hydrant standard, and the supplier of the hydrant is not automatically the supplier of the cover. State the class and the clear opening size required to lift the bonnet through.</li>
+				<li><strong>Structural support.</strong> A hydrant on a thrust block and granular surround is held by the ground; a chamber wall is not a substitute for bedding, and the pipe side of the elbow needs the same thought as the main it tees into. On a municipal network this ties directly into the <a href="/guides/municipal-fire-water-main-upgrade-guide/" class="text-brand-blue font-semibold hover:underline">fire water main upgrade guide</a>.</li>
+				<li><strong>Free drainage.</strong> Water that enters the chamber - rain ingress, a weeping joint, a barrel that drains after use - has to leave. Either it percolates into permeable backfill below the lowest point, or it goes to a sump that can be emptied. A chamber with clay surround and no sump is a reservoir with a cover on it.</li>
+				<li><strong>Backfill material.</strong> The name that goes in the specification matters more than it sounds: selected granular material around and under the barrel, compacted in layers, with no rubble or frozen lumps touching the body, and the bedding supporting the full length of the barrel rather than two points.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Marking belongs here too. A below-grade unit is invisible by design, so unless it is marked, mapped or both, the first person who needs it in the dark will not find it. Confirm what the local fire authority expects for identification and record the position with the as-built drawing rather than with a sketch on site.</p>
+			<p class="text-gray-700 leading-relaxed">Maintenance access is almost free to add on the drawing and expensive to retrofit: the combination of cover load class, clear opening and chamber size that lets one technician stand in the pit and turn the spindle. A chamber that only allows the bonnet to be seen will not get exercised, and an unexercised valve is the same failure mode discussed in the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">fire valve maintenance and spares guide</a>.</p>
+
+			<h2 id="freeze-protection-is-a-drain-detail" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Freeze Protection Is a Drain Detail</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Specifiers often treat "underground" as a synonym for "frost protected". It is one third of the answer. The other two are whether the water is actually below the frost line, and whether anything left above that line can get out.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Work through the sequence as the site will experience it. Water is drawn, the outlet is closed, and the volume trapped between the main valve and the outlet must drain - through the drain path, into the surround, away. Now add the real conditions. The drain is silted after two years of unfiltered ingress. The surrounding backfill is the site clay rather than the specified granular material. The ground is saturated from a wet season and cannot accept more water. The barrel drains, but not fully, because the installation is slightly out of level and a shallow pool sits against the seat. Any one of these leaves water where ice can form, and the first hard frost finds it.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ice does not have to burst the barrel to disable the hydrant. An ice plug in an outlet or in the drain path is enough, and it is a nuisance failure that is invisible from the surface: the cover looks fine, the marker is in place, and the unit simply does not deliver in January. The inspection that catches it is a seasonal one - open it, work it, confirm it drains, and record it - which is the same discipline applied to the alarm and control valves above ground.</p>
+			<p class="text-gray-700 leading-relaxed">Practical specification consequences: state the frost depth for the site and ask for the configuration that drains at that depth; ask explicitly whether the standard or the anti-freeze drainage variant is quoted; require the surround material and drainage arrangement on the drawing rather than in a general note; and put the seasonal exercise and drain check in the handover documentation so it survives the first change of facilities staff.</p>
+
+			<h2 id="outlets-and-coupling-standards-by-market" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Outlets and Coupling Standards by Market</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The outlet is the interface at which an otherwise correct order becomes useless hardware, because it is the one part of the specification controlled by a third party with an opinion: the local fire service. The SA series is supplied with two 65 mm KWS-pattern outlets, with a 65 plus 80 mm combination available on the larger models, and the coupling can be made to KWS or BS 336 practice according to the destination market.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Confirming that means a physical check, not a catalogue comparison. Coupling families that look interchangeable differ in thread form, in lug spacing and in whether the connection is instantaneous or screwed, and a hybrid that half-fits leaks at the pressure that matters. The <a href="/guides/fire-hose-coupling-standards-guide/" class="text-brand-blue font-semibold hover:underline">fire hose coupling standards guide</a> sets out how the families differ and what to ask for; for the building-side interface, the <a href="/products/fire-hydrant-hose-coupling-adapter-hs/">HS series adapter</a> is what the hose end arrives with.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Then check the count and size against the duty. Two 65 mm outlets serve two lines; the 65 plus 80 mm arrangement gives one larger delivery where the flow demand requires it. The number of outlets is a hydraulic decision made by whoever sized the network, and it should not be silently changed at order stage because one pattern is more available.</p>
+			<p class="text-gray-700 leading-relaxed">Chain-retained caps, gaskets in place and a spare set in the store are small items with disproportionate effect: caps get lost at the moment they are needed most, and a bare thread with no gasket is a leak and a delay.</p>
+
+			<h2 id="isolation-metering-and-what-not-to-assume" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Isolation, Metering and What Not to Assume</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Every below-grade hydrant should be isolatable without draining the main it sits on. That means a gate valve in the supply line, positioned so it can actually be operated from an accessible chamber or valve pit, and identified so nobody closes the wrong one during works. The duty is normally filled by a resilient-seat gate valve: the <a href="/products/resilient-seat-flanged-gate-valve-z41x/">Z41X</a> covers DN50 to DN700 at PN10 or PN16 with a fully EPDM-encapsulated wedge, a flat-bottom body that does not collect sediment at the seat, and non-toxic epoxy coating inside and out - the same construction logic that makes it the default isolation valve on municipal and fire networks, and whose material background is in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">valve body material guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Where the pit is tight or the valve will have to come out someday, the telescopic version exists precisely so that removal does not become a cutting job, with a stated ±25 mm of expansion compensation across DN50 to DN600. Sizing questions - bore, velocity and the pressure budget the network can afford to lose - are worked through in the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing and pressure drop guide</a>, and are worth settling before the tee is buried, because a hydrant fed through an undersized branch cannot be fixed from the surface.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">On monitoring, be precise about what is and is not on the purchase order. Our instrumented hydrant, the <a href="/products/iot-smart-ground-fire-hydrant-ss100zn/">SS100/65-1.6ZN IoT smart ground hydrant</a>, is a ground-mounted unit; a below-grade hydrant does not acquire telemetry by being buried near a cable. If a project wants use-of-hydrant detection, flow verification or leak signalling on a below-grade installation, that is a separate device-and-power conversation with its own answer, and the network-side picture is in the <a href="/guides/smart-fire-hydrant-iot-monitoring-guide/" class="text-brand-blue font-semibold hover:underline">smart hydrant monitoring guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">The general rule for below-grade equipment: anything assumed is supplied by whoever is least able to refuse - usually the excavation crew - so put the isolation valve, the cover class, the drainage, the marking and the monitoring on the order or accept that they will not exist.</p>
+
+			<h2 id="specification-lines-and-failure-modes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Specification Lines and Failure Modes</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The table below is low-cost insurance on this category: each line costs one sentence in the enquiry and removes a defect that is otherwise corrected by opening the road.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-sm border border-gray-100 rounded-xl overflow-hidden">
+					<thead class="bg-gray-50 text-left">
+						<tr>
+							<th class="px-4 py-3 font-bold text-gray-800">Line on the enquiry</th>
+							<th class="px-4 py-3 font-bold text-gray-800">What to state</th>
+							<th class="px-4 py-3 font-bold text-gray-800">Failure mode if omitted</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Installed depth</td>
+							<td class="px-4 py-3 text-gray-700">Finished grade to operating nut, plus frost line; request the model within its 0.71 - 0.92 m installed height band</td>
+							<td class="px-4 py-3 text-gray-700">Bonnet below paving; spindle unreachable or run past its adjustment limit</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Drain arrangement</td>
+							<td class="px-4 py-3 text-gray-700">Standard or anti-freeze drainage variant, and how the barrel empties after use</td>
+							<td class="px-4 py-3 text-gray-700">Trapped water freezes; outlet blocked by an ice plug in the first hard frost</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Surround and backfill</td>
+							<td class="px-4 py-3 text-gray-700">Permeable granular material, layered compaction, support along the barrel</td>
+							<td class="px-4 py-3 text-gray-700">Standing water in the chamber, silting, point loading on the body</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Cover and frame</td>
+							<td class="px-4 py-3 text-gray-700">Load class for the location to the applicable cover standard, plus clear opening size</td>
+							<td class="px-4 py-3 text-gray-700">Cover fails under traffic, or bonnet cannot be lifted through it</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Outlet coupling</td>
+							<td class="px-4 py-3 text-gray-700">KWS or BS 336 pattern, quantity and size, verified against the local fire service equipment</td>
+							<td class="px-4 py-3 text-gray-700">Hydrant cannot be connected; rework below ground</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Isolation valve</td>
+							<td class="px-4 py-3 text-gray-700">Resilient seat gate valve per hydrant, in an accessible pit, with identification</td>
+							<td class="px-4 py-3 text-gray-700">Whole main drained for one hydrant; wrong valve closed during works</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Marking and record</td>
+							<td class="px-4 py-3 text-gray-700">Surface identification, position on the as-built drawing, seasonal exercise and drain check</td>
+							<td class="px-4 py-3 text-gray-700">Unit cannot be located in low visibility; never exercised until it is needed</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Documentation</td>
+							<td class="px-4 py-3 text-gray-700">Dimensioned general arrangement, test records for the delivered model, spares list by part designation</td>
+							<td class="px-4 py-3 text-gray-700">A third party cannot maintain it; spares ordered against a photograph</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Two points of honesty about what this category does not do. A below-grade hydrant is not a maintenance-free device: it is a maintenance-invisible one, and invisible equipment relies entirely on the record and the seasonal check. And a hydrant cannot be made frost-proof by materials alone in a location where the ground heaves, the water table is high, or the drain path cannot be kept clear - in those cases the design answer may be an above-grade antifreeze unit such as the <a href="/products/overground-fire-hydrant-ss100/">SS100</a>, whose drain logic is visible and inspectable.</p>
+			<p class="text-gray-700 leading-relaxed">Related reading on this site: the <a href="/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">fire hydrant selection guide</a> for type and duty, the <a href="/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">fire hydrant valve standards guide</a> for the standard set, the <a href="/guides/antifreeze-anti-collision-fire-hydrant-guide/" class="text-brand-blue font-semibold hover:underline">antifreeze and anti-collision guide</a> for the above-grade cold-climate options, the <a href="/guides/fire-hose-coupling-standards-guide/" class="text-brand-blue font-semibold hover:underline">coupling standards guide</a> for the outlet interface, the <a href="/guides/municipal-fire-water-main-upgrade-guide/" class="text-brand-blue font-semibold hover:underline">municipal main upgrade guide</a> for the network they sit on, and the <a href="/fire-hydrant-systems/" class="text-brand-blue font-semibold hover:underline">fire hydrant systems page</a> for the full range.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Specifying a Below-Grade Hydrant Package?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Send the installed depth from finished grade to operating nut, the frost line for the site, the inlet DN, the outlet pattern used by your fire service, and the cover load class - our engineers confirm the model, bonnet and spindle combination and quote within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Underground%20Fire%20Hydrant%20SA" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20underground%20fire%20hydrants%20with%20chamber%20and%20spindle%20details" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
