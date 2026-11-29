@@ -699,4 +699,14 @@ export const guides: Guide[] = [
     readTime: '10 min read',
     tags: ['fire-hydrant', 'fire-protection', 'procurement']
   },
+  {
+    title: 'Sluice Valve Guide: Resilient Wedge & Brass Gates (2026)',
+    description: 'Sluice valve selection for water supply networks: resilient wedge vs brass gates, PN10 / PN16 classes, stem and access choices and the RFQ checklist.',
+    href: '/guides/sluice-valve-selection-guide/',
+    tocPreview: ['1. What a Sluice Valve Is - and Why the Word Matters', '2. Resilient Wedge vs Brass Wedge', '3. Stem Choices Above and Below Ground'],
+    date: '2026-11',
+    category: 'Valves',
+    readTime: '9 min read',
+    tags: ['industrial-valves', 'procurement']
+  },
 ];

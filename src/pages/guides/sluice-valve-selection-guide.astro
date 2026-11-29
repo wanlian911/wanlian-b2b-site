@@ -1,0 +1,239 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and as FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Is a sluice valve the same thing as a gate valve?',
+		answer: 'Yes. "Sluice valve" is the name water utilities and procurement teams in much of the British-English world use for a gate valve: a wedge that slides at right angles to the bore to open or close the line. A catalogue page titled "gate valve" and one titled "sluice valve" can describe the same product, so the word alone does not tell a supplier what you need. Specify the wedge pattern (resilient or brass), the stem type, the DN, the pressure rating and the end connection standard, and check those lines - not the trade name - against the datasheet before ordering.'
+	},
+	{
+		question: 'Can a sluice valve be used to throttle or regulate flow?',
+		answer: 'No. A sluice valve is an isolation device and should sit fully open or fully closed. Left partly open, the flow impinges on the downstream face of the wedge, the seat and body wash out over time, and the valve can vibrate without ever giving a stable, repeatable flow. If the duty needs regulation - pressure, level or flow balance - that is control-valve work, and the sizing differences between isolation and regulation duties are worked through in the valve sizing guide on this site.'
+	},
+	{
+		question: 'Which rating is right for my network - PN10 or PN16?',
+		answer: 'Order to the design pressure of the system and to the rating of the pipework and flanges the valve mates with, not to whichever line is cheaper on the quotation. Our Z41X resilient seat gate valve is offered at 1.0 MPa (PN10) and 1.6 MPa (PN16) across DN50 - DN700, so the same body and seat logic covers both classes. State the rating, the flange standard and the shell and seat test pressures you require as numbers on the enquiry, and hold the quotation to them.'
+	},
+	{
+		question: 'How do you operate a sluice valve that is buried?',
+		answer: 'Through a valve box and key, or through a stem extension to an operating nut at grade. The valve itself should then be a pattern that tolerates being underground - in our range that means the ductile iron Z41X with a fully EPDM-encapsulated wedge and epoxy coating, and where pit depth is uncertain or the valve has to come out of a tight chamber intact, the telescopic Z41X-T with ±25 mm of travel. Give the depth from finished grade to operating nut on the enquiry and order the extension to suit, rather than packing or cutting on site.'
+	},
+	{
+		question: 'Are resilient seat sluice valves suitable for drinking water?',
+		answer: 'The Z41X is built for water service: ductile iron body, a wedge fully encapsulated in EPDM so sealing does not depend on metal-to-metal contact, and a non-toxic epoxy resin coating inside and out, rated for water, non-corrosive liquids and air from 0°C to 80°C. Drinking-water schemes usually carry their own material approvals at destination, which are project-specific: ask for the type-test and documentation package for the exact model and confirm acceptance with the specifying authority before you order.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-a-sluice-valve-is', label: '1. What a Sluice Valve Is - and Why the Word Matters' },
+	{ id: 'wedge-materials-and-body-design', label: '2. Resilient Wedge vs Brass Wedge' },
+	{ id: 'stem-choices-above-and-below-ground', label: '3. Stem Choices Above and Below Ground' },
+	{ id: 'pressure-ratings-and-end-connections', label: '4. Pressure Ratings, Flanges and End Connections' },
+	{ id: 'getting-buried-valves-to-the-surface', label: '5. Getting Buried Valves to the Surface' },
+	{ id: 'sectionalising-the-network', label: '6. Sectionalising the Network' },
+	{ id: 'specification-and-rfq-checklist', label: '7. Specification and RFQ Checklist' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Resilient Seat Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 - DN700, PN10 / PN16, EPDM encapsulated wedge, flat-bottom body' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'Telescopic Gate Valve Z41X-T', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50 - DN600 with ±25 mm expansion sleeve, for pits and settlement zones' },
+	{ slug: 'brass-gate-valve-z15w-16t', name: 'Z15W-16T Forged Brass Gate Valve', img: '/assets/products/brass-gate-valve-z15w-16t.webp', desc: 'DN15 - DN100, 200 WOG, NPT threaded, non-rising stem - small-bore duty' }
+];
+---
+
+<Layout
+	title="Sluice Valve Guide: Resilient Wedge Valves for Water Mains"
+	description="How to specify sluice valves for water supply networks: resilient wedge vs brass gates, PN10 vs PN16, stem choice, valve boxes and the RFQ lines."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Sluice Valve Guide' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Sluice Valve Guide</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Water Supply Valve Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Sluice Valves for Water Supply Networks: Selection, Specification and Procurement (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: a sluice valve is a gate valve, and everything that makes or breaks the purchase is decided by six lines on the datasheet - wedge pattern, stem type, DN, pressure rating, end connection and how the valve will be reached and exercised after it is buried. Get those six right and the same valve serves a treatment-works outlet or a housing-estate branch for decades. Get the names right but the details wrong, and the utility inherits valves it cannot operate, flanges that do not meet and seats that wash out in the first flush. This guide works through the terminology, the materials, the stem and access arrangements and the specification lines, using the real product range behind them.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-a-sluice-valve-is" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. What a Sluice Valve Is - and Why the Word Matters</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A sluice valve shuts a line by sliding a wedge across the bore, perpendicular to the flow. Open, the wedge retracts fully into the bonnet and the waterway is almost unobstructed - which is why sluice valves are the default isolation valve on water mains: the pressure drop when open is small and the bore is full. Closed, the wedge seats and the line stops. There is no third position; the design is not built to regulate flow and should not be used that way.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The word itself is regional. British, Middle Eastern, African and South and Southeast Asian water-utility documents routinely say "sluice valve" where American procurement says "gate valve", and both terms cover the resilient-wedge ductile-iron valves and the older solid or flexible brass-wedge designs. The trap is tendering on the name alone: two bidders can both deliver "DN200 sluice valves" and quote entirely different animals - one a flanged EPDM-wedge non-rising-stud valve, the other a rising-stem bolted-bonnet valve with a different flange drill. The specification lines that follow decide what arrives, not the title of the datasheet.</p>
+			<p class="text-gray-700 leading-relaxed">Two site references carry the adjacent decisions: how big to make the valve and what velocity the line should run at is covered in the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing, flow and pressure-drop guide</a>, and how the body and wedge materials hold up in real water is covered in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">valve body material selection guide</a>.</p>
+
+			<h2 id="wedge-materials-and-body-design" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Resilient Wedge vs Brass Wedge</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The wedge is the seat, and its material is the first real choice. Traditional gate valves close a metal wedge - solid or flexible brass - onto metal seats; the seal depends on the wedge finding its own seating with enough torque. A resilient wedge is a ductile-iron core moulded fully inside EPDM rubber: the elastomer deforms onto the seat faces, so sealing does not depend on metal-to-metal contact and tolerates the small amount of grit that lives in any network. Modern water-utility specifications for mains service have overwhelmingly moved to the resilient pattern, and our <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X resilient seat flanged gate valve</a> is built on exactly that logic: fully EPDM-encapsulated wedge, flat-bottom seat pocket that does not collect sediment, and a non-toxic epoxy coating inside and out, in DN50 - DN700 at PN10 / PN16.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Brass-wedge and forged-brass valves have not disappeared - they remain common in small bores, service connections and building inlets, where a compact threaded valve like the <a href="/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">Z15W-16T forged brass gate valve</a> (DN15 - DN100, NPT threads, 200 WOG, non-rising stem) is proportionate duty. The table sets out what a buyer actually weighs between the two patterns.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What to check</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Resilient (EPDM) wedge</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Brass / metal wedge</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">How it seals</td>
+							<td class="px-4 py-3 text-gray-700">Moulded elastomer deforms onto the seat faces; tolerant of small debris</td>
+							<td class="px-4 py-3 text-gray-700">Metal-on-metal; relies on precise wedge loading and clean seats</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Seat pocket</td>
+							<td class="px-4 py-3 text-gray-700">Flat-bottom designs let sediment pass instead of bank up in a step</td>
+							<td class="px-4 py-3 text-gray-700">Conventional pocket can collect grit and hold the wedge off its seat</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Typical body</td>
+							<td class="px-4 py-3 text-gray-700">Ductile iron, epoxy coated - the standard mains pattern</td>
+							<td class="px-4 py-3 text-gray-700">Bronze / brass bodies, mostly in smaller bores</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Where it fits</td>
+							<td class="px-4 py-3 text-gray-700">Transmission and distribution mains, plant isolation, DN50 - DN700 on our range</td>
+							<td class="px-4 py-3 text-gray-700">Service connections, building inlets, instrument and small-bore lines</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Buyer's line on the RFQ</td>
+							<td class="px-4 py-3 text-gray-700">"Encapsulated wedge, EPDM, fully moulded; state elastomer"</td>
+							<td class="px-4 py-3 text-gray-700">"Flexible brass wedge" - and expect a different valve, price and life</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">One honest limit: EPDM is a material, not a magic bullet. The Z41X is rated for water, non-corrosive liquids and air from 0°C to 80°C - a hot-water or aggressive-medium duty moves the selection into different materials, and that branch is developed in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">material selection guide</a>.</p>
+
+			<h2 id="stem-choices-above-and-below-ground" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Stem Choices Above and Below Ground</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">On a water network, stem choice follows one question: who has to see the valve position, and from where? A rising-stem valve (the outside-screw-and-yoke arrangement) shows open or shut by the stem itself, which is why fire protection risers demand it - that duty belongs to the <a href="/guides/osy-gate-valve-guide/" class="text-brand-blue font-semibold hover:underline">OS&amp;Y gate valve guide</a>. Distribution isolation is different: most sluice valves sit below grade in a valve chamber, where nobody is looking at a stem. There the working pattern is a non-rising stem that turns in place and drives the wedge through an internal nut, operated through a box with a key, with the operating position recorded by the chamber cover and the exercise log rather than by eye.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The buried service trade-off is headroom against visibility. A non-rising stem keeps the whole valve within its pit height and suits the valve-box arrangement, but position can only be proved by turns counted or a supervisory device. A rising stem needs headroom above the bonnet - available in a chamber built for it, impossible in a shallow verge. Where the drawing puts a sluice valve above ground in a pump station, meter room or yard, treat it like any isolation valve and decide the indication requirement first; where it goes below grade, budget for the access in the next section instead of pretending the stem will be looked at.</p>
+			<p class="text-gray-700 leading-relaxed">Whichever stem is specified, the closing effort matters more than catalogue pictures suggest: DN300 and larger valves on live mains are two-person work with a key extension, and the specification should say who operates them and how often - the exercise logic is developed in the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">valve maintenance and spares guide</a>.</p>
+
+			<h2 id="pressure-ratings-and-end-connections" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Pressure Ratings, Flanges and End Connections</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Water-main sluice valves are ordered by pressure class and bolted to a mating flange - and both numbers have to agree with the pipework, not just with the valve. The Z41X range is offered at 1.0 MPa (PN10) and 1.6 MPa (PN16); the class is decided by the design and test pressures of the main, and the flange drill then follows the standard named on the project. The trap is the phrase "standard flanges" on a datasheet: DN200 PN16 valves exist to several drilling patterns with different bolt circles, and a valve with the right pressure and the wrong drill is scrap until someone brings a drill press to site.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Specification line</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What it decides</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">How to pin it down on the RFQ</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Pressure class (PN10 / PN16)</td>
+							<td class="px-4 py-3 text-gray-700">Seat and body duty, bolting, test pressures</td>
+							<td class="px-4 py-3 text-gray-700">State the design pressure and the required shell / seat test as numbers, per the quoted class</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Flange standard and drill</td>
+							<td class="px-4 py-3 text-gray-700">Whether the valve bolts to the gateframes and pipework on site</td>
+							<td class="px-4 py-3 text-gray-700">Name the standard and the facing; our range is supplied to GB / ANSI / DIN / JIS per project specification</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Face-to-face length (L)</td>
+							<td class="px-4 py-3 text-gray-700">Whether the valve fits between existing spools after a replacement</td>
+							<td class="px-4 py-3 text-gray-700">Ask for the dimension table for the quoted class - the Z41X tables give L per DN, e.g. 230 mm at DN100, 365 mm at DN300</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Body coating</td>
+							<td class="px-4 py-3 text-gray-700">Corrosion life in buried, humid or potable duty</td>
+							<td class="px-4 py-3 text-gray-700">Z41X ships with non-toxic epoxy resin inside and out; state any thicker-film requirement as a number</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Bolting and gaskets</td>
+							<td class="px-4 py-3 text-gray-700">Whether the joint actually holds at test pressure</td>
+							<td class="px-4 py-3 text-gray-700">Say on the order whether studs, nuts and wedges are included or site-supplied</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Small-bore branches, sample points and instrument tails are the one place the question shifts from flanges to threads - and thread standards (tapered pipe thread versus parallel, British versus American form) behave like a flange drill: close is not close enough. The comparison of drilling standards is in the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard guide</a>, and the threaded small-bore pattern on our side is the <a href="/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">Z15W-16T</a>.</p>
+
+			<h2 id="getting-buried-valves-to-the-surface" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Getting Buried Valves to the Surface</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A sluice valve is only useful if someone can reach its operating nut with the right key, at the right angle, without excavating. The access chain - valve, spindle or stem extension, valve box, cover - is where network budgets quietly fail: covers set at formation level that end up two hundred millimetres under fresh turf, boxes that silt and hold water around the nut, extensions run past their usable length. The same discipline that governs below-grade hydrant chambers applies here, and it is written out in the <a href="/guides/underground-fire-hydrant-installation-guide/" class="text-brand-blue font-semibold hover:underline">underground fire hydrant installation guide</a>: measure finished grade, order to the measurement, and let nothing be packed or cut in the trench.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Where the pit depth is uncertain, or where a valve in a tight chamber has to be removed without cutting the line, the built-in answer is the <a href="/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">telescopic resilient seat gate valve Z41X-T</a>: the same EPDM-encapsulated wedge and ductile-iron body, with a ±25 mm expansion sleeve that absorbs settlement and thermal movement and lets the valve be installed and pulled as one unit. Specify it the way you would specify any sluice valve - DN, class, end standard - and add the sleeve travel as a stated number so the substitution is auditable.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Depth to operating nut</strong>, measured from finished grade, before ordering extensions or boxes.</li>
+				<li><strong>Box and cover load class</strong> for the location - verge, footway, yard or carriageway - ordered to the cover standard the project applies, which is not the valve standard.</li>
+				<li><strong>Free drainage</strong> of the box, so the nut is not standing in water eleven months of the year.</li>
+				<li><strong>Identification</strong>: tag number on the cover or marker, reconciled to the network drawing, or the exercise programme will drift.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">None of these lines cost much on a purchase order and all of them are excavation jobs to retrofit. Treat access as part of the valve specification, not as site overhead.</p>
+
+			<h2 id="sectionalising-the-network" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Sectionalising the Network</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sluice valves are bought by the hundred, but they are justified by the outage they prevent. A main without isolation points is one long drain: a burst service connection cuts supply to a whole street while two hundred metres of pipe is emptied. The design question is therefore spacing and turnability, not the valve itself: how many customers lose supply when any single valve closes, and can that valve still be turned after five years in the ground. Grid and ring layouts with sectionalising valves at junctions keep outage blocks small; dead-end branches concentrate complaints at whoever owns the far valve.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Operation practice follows from the same logic. Isolation valves that are never worked seize exactly when they are needed; a written exercise programme, two valves at a time on any block so the network keeps flowing, is cheap insurance and it doubles as the proof that the valve still turns when the utility audits. The wear mechanics - gland packing, stem nut, wedge-to-seat wear - and the spares worth holding per DN class are covered in the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">valve maintenance and spares guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Two hydraulic cautions belong on the drawing review. Fast closure of large-bore sluice valves on moving flow is a water-hammer event - the surge protection options are worked through in the <a href="/guides/water-hammer-protection-fire-water-systems/" class="text-brand-blue font-semibold hover:underline">water hammer protection guide</a>. And a sectionalised network is a dead-leg network until it is flushed: stagnation between exercises is a water-quality question for the operator, not a valve question, but the valve schedule is where both get tracked. For the hydrant-bearing side of the same mains, the package logic is in the <a href="/guides/municipal-fire-water-main-upgrade-guide/" class="text-brand-blue font-semibold hover:underline">municipal fire water main upgrade guide</a>.</p>
+
+			<h2 id="specification-and-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Specification and RFQ Checklist</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A complete sluice-valve enquiry answers ten lines. Anything the supplier has to guess, they will guess commercially - and the cheapest quotation is usually the one that guessed first.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Name the product, not the trade word:</strong> "resilient seat gate valve" with the wedge and seat described, so "sluice" cannot be quoted as a brass wedge.</li>
+				<li><strong>DN and pressure class</strong> as a pair (e.g. DN300 PN16), and the required shell / seat test pressures as numbers.</li>
+				<li><strong>Body, wedge and stem materials:</strong> ductile iron QT450 body, EPDM fully encapsulated wedge, stainless stem on the Z41X pattern - state equivalents if accepting alternatives.</li>
+				<li><strong>Stem arrangement</strong> - rising or non-rising - with the operating-nut depth from finished grade for buried sets.</li>
+				<li><strong>End connection:</strong> flange standard, facing and drill; or thread form for small-bore brass sets.</li>
+				<li><strong>Coating:</strong> fusion-bonded or liquid epoxy and the minimum film thickness if the project states one; the Z41X is coated non-toxic epoxy inside and out as standard.</li>
+				<li><strong>Access package:</strong> valve boxes, covers by load class, keys and stem extensions - on the same order or explicitly excluded.</li>
+				<li><strong>Documentation:</strong> dimensioned general arrangement, material certificates, test records for the delivered lot; type-test and certification documents are available on request for this range.</li>
+				<li><strong>Spares:</strong> gland seals and stem nuts by part designation per DN band, priced now rather than in year three.</li>
+				<li><strong>Identification:</strong> tag numbers stamped or cast to match the network register.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Related reading on this site: the <a href="/guides/osy-gate-valve-guide/" class="text-brand-blue font-semibold hover:underline">OS&amp;Y gate valve guide</a> for rising-stem duties above ground, the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing guide</a> for bore and velocity, the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard comparison</a> for drill patterns, the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">API 598 testing guide</a> for what a factory test should actually show, and the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B valve sourcing checklist</a> for vetting who is quoting you.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Specifying Sluice Valves for a Water Network?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Send the DN and pressure class, the flange or thread standard, the stem arrangement and the depth to operating nut for buried sets - our engineers confirm the valve, coating and access combination and quote within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Z41X%20Resilient%20Seat%20Gate%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20sluice%20valves%20with%20DN%2C%20PN%20and%20flange%20standard%20details" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
