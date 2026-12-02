@@ -1,0 +1,221 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and reused for structured data
+const faq = [
+	{
+		question: 'What is the actual difference between a pressure sustaining valve and a pressure reducing valve?',
+		answer: 'The sensing point. A pressure reducing valve reads the pressure downstream of itself and throttles to stop that reading rising above the pilot setting, so it protects what comes after it. A pressure sustaining (maintaining) valve reads the pressure upstream of itself and throttles to stop that reading falling below its setting, usually by spilling surplus flow away through a relief or bypass path, so it protects what feeds it. Same diaphragm body, same pilot logic, opposite job. Two quotations can both describe "a DN100 hydraulic control valve at PN16" and deliver valves that do opposite things on the same pipe.'
+	},
+	{
+		question: 'Can one valve do both sustaining and reducing?',
+		answer: 'Combination and duplex arrangements exist, and a single main valve can carry different pilot circuits, but the function is always set by which side the pilot senses and where the surplus goes. Do not assume a body can be re-labelled at site: ask for the datasheet of the pilot arrangement being offered, confirm the sensing point in words and on the general arrangement drawing, and check that the stated set range covers both your minimum hold value and your maximum outlet value. Where a duty genuinely needs both functions with independent set points, two valves with one job each is usually easier to commission, spares and troubleshoot.'
+	},
+	{
+		question: 'Our drawing calls for a sustaining valve but the quotation lists a 500X. Is that a problem?',
+		answer: 'Potentially yes, and it is worth settling in writing before you order. The 500X as listed on this site is a hydraulic adjustable pressure reducing valve: it holds a steady downstream pressure, adjustable 0.1 MPa to 1.6 MPa, in DN20 - DN600. A valve that modulates on downstream pressure cannot guarantee a minimum upstream pressure, because upstream pressure is exactly what it is not measuring. If your scheme must hold the supply or pump-discharge side, request the sustaining function explicitly, with the sensing tap shown upstream of the valve, and compare the returned datasheet line by line.'
+	},
+	{
+		question: 'Why does a pressure control valve hunt, or fail to hold its set point?',
+		answer: 'In practice the complaint is nearly always in the pilot circuit rather than the main valve. The usual causes: the sensing line or its small strainer is blocked with grit, so the pilot reads a stale pressure; the needle valve in the pilot line is fouled or has been moved off its commissioning setting; the tap is on the wrong side of the valve for the function required; there is not enough differential across the valve for the diaphragm to have authority; or the pilot spring is simply set outside the range it was built for. Work through the pilot lines, taps and settings before accepting a diagnosis of a "leaking valve".'
+	},
+	{
+		question: 'Does a hydraulic control valve need electrical power or a controller?',
+		answer: 'No. The valves in this family are self-operated: line pressure drives the diaphragm chamber and the pilot reacts to the measured pressure, so the 500X pressure reducing valve and the F745X level control valve both work wherever pipe pressure exists without an external supply. Electrical items appear only where a project asks for extra behaviour - for example a solenoid in the pilot line to shut the control function off remotely - and those are additions you should see priced and drawn, not assumed.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'one-body-two-jobs', label: '1. One Valve Body, Two Opposite Jobs' },
+	{ id: 'sustaining-vs-reducing-compared', label: '2. Sustaining vs Reducing, Side by Side' },
+	{ id: 'where-each-valve-belongs', label: '3. Where Each Valve Belongs in the Scheme' },
+	{ id: 'pilot-circuit-decides-function', label: '4. The Pilot Circuit Decides What You Bought' },
+	{ id: 'installation-and-commissioning', label: '5. Installation Details That Make the Set Point Hold' },
+	{ id: 'fire-system-angles', label: '6. Fire-System Angles: Churn, Reserve and Zone Hold' },
+	{ id: 'specification-and-rfq-checklist', label: '7. Specification and RFQ Checklist' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: '500X Pressure Reducing Valve', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20 - DN600, set 0.1 - 1.6 MPa, self-operated brass pilot' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'F745X Level Control Valve', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 - DN400, brass float pilot, slow closing' },
+	{ slug: 'remote-control-float-valve-100x', name: '100X-16P Remote Float Valve', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'DN40 - DN300 flanged, CF8 stainless, 0 - 1.0 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'SGL41H Telescopic Y-Strainer', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 - DN600, SS304/316 screen, protects control valves' }
+];
+---
+
+<Layout
+	title="Pressure Sustaining vs Reducing Valve: Which Do You Need?"
+	description="Sustaining holds upstream pressure, reducing protects downstream. How the pilot decides, how to install it, and the RFQ lines that prevent the wrong valve."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Pressure Sustaining vs Reducing' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Pressure Sustaining vs Reducing</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hydraulic Control Valve Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Pressure Sustaining vs Pressure Reducing Valves: How to Specify the Right One (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: the two valves are usually built the same way and behave in opposite directions. A pressure reducing valve reads the pipe after itself and keeps that reading from exceeding its pilot setting; a pressure sustaining - or maintaining - valve reads the pipe before itself and keeps that reading from dropping below its setting. Six words on a datasheet decide which job you have bought: which side the pilot senses, and where the surplus flow goes. This guide works through the difference, where each belongs in a water or fire scheme, the pilot plumbing that creates the function, the installation details that decide whether the set point survives commissioning, and the exact enquiry lines that stop a sustaining duty being quoted as a reducing valve.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="one-body-two-jobs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. One Valve Body, Two Opposite Jobs</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hydraulic control valves for water - reducing, sustaining, level control, relief - are not four different machines. They are one machine: a diaphragm or piston main valve whose upper chamber is pressurised or drained by a small pilot that reacts to a measured pressure. Change the pilot, move the sensing tap from downstream to upstream, and the same body that was protecting a lower zone from over-pressure is now protecting an upper supply from losing its head. The trade names proliferate because every catalogue names the function rather than the hardware: reducing valve, pressure regulator, sustaining valve, maintaining valve, back-pressure valve, relief valve.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Our <a href="/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X hydraulic adjustable pressure reducing valve</a> is a good example of the architecture. The catalogue entry describes a ductile iron QT450-10 body, a nylon-reinforced EPDM diaphragm, a stainless steel 304 internal stem, a solid forged brass pilot, and copper or stainless tubing and fittings - and then states the job: it "reduces a higher inlet pressure to a steady lower downstream pressure, regardless of flow fluctuations or inlet pressure variations", with the set value adjustable from 0.1 MPa to 1.6 MPa in DN20 - DN600. Nothing in that build is specific to reducing. What makes it a reducing valve is where the pilot listens.</p>
+			<p class="text-gray-700 leading-relaxed">The practical consequence for a buyer: never accept a hydraulic control valve on the model code alone, and never assume a code you have used before carries the same function from one supplier to the next. Confirm the function in plain language - "holds a minimum pressure upstream of the valve" or "holds a maximum pressure downstream of the valve" - and require the sensing point to be drawn. Two related pages on this site cover the reducing side in depth, the <a href="/guides/pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">500X pressure reducing valve guide</a>, and the third function people most often confuse with both of these, the <a href="/guides/water-level-control-valve-guide/" class="text-brand-blue font-semibold hover:underline">water level control valve guide</a>.</p>
+
+			<h2 id="sustaining-vs-reducing-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Sustaining vs Reducing, Side by Side</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The table is the whole difference in one place. Read the second and third rows first; if a quotation cannot answer them, it has not specified a control valve, only a valve-shaped object.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What to check</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Pressure sustaining / maintaining</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Pressure reducing (500X duty)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Where the pilot senses</td>
+							<td class="px-4 py-3 text-gray-700">Upstream of the valve, on the supply or pump-discharge side</td>
+							<td class="px-4 py-3 text-gray-700">Downstream of the valve, on the protected side</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">What it holds</td>
+							<td class="px-4 py-3 text-gray-700">A minimum pressure - the value must not fall below the setting</td>
+							<td class="px-4 py-3 text-gray-700">A maximum pressure - the value must not rise above the setting</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">How it modulates</td>
+							<td class="px-4 py-3 text-gray-700">Throttles surplus away - through a relief, bypass or spill path - so the supply side stays charged</td>
+							<td class="px-4 py-3 text-gray-700">Throttles the supply down by restricting the bore it passes through</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Behaviour with demand at zero</td>
+							<td class="px-4 py-3 text-gray-700">Spills or closes on the hold path; surplus has to go somewhere, so that route is a design item, not an afterthought</td>
+							<td class="px-4 py-3 text-gray-700">Approaches its set outlet pressure; if it passes on its seat, full inlet pressure reaches the protected side</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Typical duty</td>
+							<td class="px-4 py-3 text-gray-700">Hold a zone or a pump discharge above a floor value; preserve standby pressure for fire service</td>
+							<td class="px-4 py-3 text-gray-700">Break a pressure zone; protect lower floors, branches, equipment and hose stations from excess inlet pressure</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">What the set range means</td>
+							<td class="px-4 py-3 text-gray-700">A floor you must never fall below, at the busiest hour of the network</td>
+							<td class="px-4 py-3 text-gray-700">A ceiling you must never exceed - on our 500X, adjustable 0.1 MPa to 1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">What goes wrong on site</td>
+							<td class="px-4 py-3 text-gray-700">Installed without a spill path, or sensing downstream - it then simply passes and the zone loses pressure at peak draw</td>
+							<td class="px-4 py-3 text-gray-700">Grit under the seat or a tired pilot, and the "reducer" quietly delivers main pressure to the floor it was meant to shield</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">One more property is worth understanding before the failure discussion: valves of this family are normally open. Isolate the pilot line or strip the pilot and the main valve runs wide. That is deliberate - a control valve that fails should not cut off water - but it means the failure signatures differ. A failed reducing valve over-pressurises what is downstream. A failed sustaining valve stops holding, and the zone it was protecting drops to whatever the network can push through at that moment. Neither failure is loud, which is why the commissioning and gauge arrangements in section 5 matter more than the model code.</p>
+
+			<h2 id="where-each-valve-belongs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Where Each Valve Belongs in the Scheme</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Reducing</strong> is the duty most drawings actually show. A transmission main arrives at a housing estate, an industrial site or a high-rise riser at a pressure the downstream pipework, fittings and hose stations cannot use or survive, so a <a href="/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X</a> sits at the boundary and hands over a steady, lower value. It is also the standard answer where a single source feeds both a fire network and a lower-duty process or irrigation take-off. The bore is chosen for flow, not for pipe size, and the sizing logic - velocity, pressure drop, Cv/Kv and the cost of an oversized valve - is worked through in the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing, flow and pressure-drop guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Sustaining</strong> appears where the value being protected is upstream: a pump that must not see its discharge pressure collapse when a distant hydrant opens, a district that must stay above a contractual floor, a standpipe or network that must retain standby pressure between events, a tank that must not be drained backwards by a higher zone. Where the scheme has to hold a floor and pass flow at the same time, the surplus path needs to be drawn before the valve is ordered, because "sustaining" without somewhere to spill is not a control loop.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Level</strong> is the third function in the same hardware family, and the one most often mis-ordered when a project says "automatic valve". If the real requirement is "fill the tank and stop before it overflows", that is a <a href="/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X hydraulic water level control valve</a> reading a float pilot at the tank, offered here in DN50 - DN400 at 1.0 / 1.6 MPa, or the <a href="/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">100X-16P remote control float valve</a> in DN40 - DN300, cast stainless CF8, flanged, rated 0 - 1.0 MPa and -50°C to 100°C. None of these is a substitute for a pressure control valve, and a pressure control valve is not a substitute for one of these. The tank-side arrangement that these valves feed - suction, sump geometry, submergence - is covered in the <a href="/guides/fire-pump-suction-water-tank-guide/" class="text-brand-blue font-semibold hover:underline">fire pump suction and water tank guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Backflow prevention</strong> sits in the same catalogue family and is a different job again: the <a href="/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">HS41X anti-pollution backflow preventer</a> is two series-connected checks with a draining intermediate cavity, and it protects water quality rather than a pressure value. It does not regulate pressure, and no pressure control valve protects against backflow. The distinction, and the wording water authorities ask for, is set out in the <a href="/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">backflow prevention guide</a>.</p>
+
+			<h2 id="pilot-circuit-decides-function" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. The Pilot Circuit Decides What You Bought</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ask a supplier for the general arrangement drawing of a hydraulic control valve and the interesting part is not the body - it is the small assembly of brass and stainless hanging off it. In our catalogue the 500X is described with a solid forged brass adjustable pilot and copper or stainless steel 304 tubes and fittings; the F745X adds a brass float pilot with stainless and needle and ball valves. Those components are the function. The main valve is actuator.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Three lines on that assembly tell you which duty the valve will perform:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>The sensing line.</strong> Take it from downstream and the valve regulates what it feeds; take it from upstream and the valve defends what feeds it. On the drawing this should be a labelled tap with a distance from the valve, not an assumption.</li>
+				<li><strong>The pilot itself.</strong> A reducing pilot and a sustaining pilot look similar, fit similar ports and carry different spring ranges. State the required set range as numbers; on our listed 500X the adjustable range is 0.1 - 1.6 MPa, and a demand outside that band is a different build, not a turn of the screw.</li>
+				<li><strong>The spill or relief path.</strong> Sustaining duties need somewhere for surplus to go - back to a tank, to a drain, or around the valve. If the P&amp;ID shows a sustaining valve with no outlet other than the downstream line, the loop is incomplete and the valve cannot do its job at low demand.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">The pilot is also the fragile part of an otherwise robust valve, because its passages are millimetres across while the main bore is hundreds. That is why water-side practice protects the sensing circuit: a strainer at the valve inlet, and a small filter in the pilot line. Our <a href="/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H telescopic Y-strainer</a> is sold for exactly this duty - it is described as protecting hydraulic water control valves from clogging, in DN50 - DN600 at 1.0 / 1.6 MPa, with a stainless steel 304 or 316 screen and 18 - 30 mesh for water service, plus an integral expansion sleeve so the screen can be pulled without cutting pipe. Where a control valve is installed without protection upstream, the first maintenance call is almost never the main seat; it is the pilot reading a stale pressure because its sensing line has silted.</p>
+			<p class="text-gray-700 leading-relaxed">Where a project wants the control function to switch off remotely - for a zone test, a winterisation regime, or an interlock with the fire pump - the usual method is a solenoid acting on the pilot circuit rather than an electric actuator on the main valve. Our <a href="/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">GKZF-1 grooved solenoid control gate valve</a> is the catalogue entry for that pattern, and the electrical release logic is covered in the <a href="/guides/solenoid-operated-fire-water-valve-guide/" class="text-brand-blue font-semibold hover:underline">solenoid operated fire water valve guide</a>. Ask for the pilot circuit to be drawn with the solenoid shown, so that "automatic" cannot be quoted as "manual with extra wiring".</p>
+
+			<h2 id="installation-and-commissioning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Installation Details That Make the Set Point Hold</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hydraulic control valves are commissioned, not installed. The body arrives correct; the set point survives only if the plumbing around it is deliberate. These are the lines that decide whether the valve still holds its value at 03:00 on a Sunday.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Gauges on both sides, always.</strong> Two gauges - supply and controlled - are the difference between "the valve is faulty" and "the inlet pressure dropped below the differential the valve needs". They cost almost nothing at procurement and are impossible to add after backfill.</li>
+				<li><strong>Isolation and bypass.</strong> A control valve without a bypass means the zone goes down every time the pilot needs attention. Isolation valves each side plus a bypass gate lets you commission, service or swap the pilot while the network lives.</li>
+				<li><strong>Differential head.</strong> A diaphragm control valve needs pressure across it to have authority. Sizing a valve that sits inside a narrow margin of its own set point produces a unit that hunts, and every troubleshooting guide blames the valve first.</li>
+				<li><strong>Straight run and flow conditioning.</strong> Give the valve and its sensing taps clean flow. A tap sitting in the turbulence off an elbow reads a pressure that is not the network pressure, and the pilot faithfully controls the wrong number.</li>
+				<li><strong>Strainer protection, sized to be cleaned.</strong> See section 4 - and record the mesh. 18 - 30 mesh is the water-service band on our listed SGL41H; finer catches more but fouls sooner, which matters on a network with any iron or grit carryover.</li>
+				<li><strong>Slow closure.</strong> Surges come from the closing speed of large-bore valves on moving water, which is exactly what a pilot-controlled diaphragm valve is built to avoid - our 500X is described as a smooth slow-closing design that avoids high pressure surges and water hammer. Do not defeat it by adding a fast-closing isolation valve in series and closing it first at the end of a test.</li>
+				<li><strong>Commission at both extremes.</strong> Set the value at no flow, then re-check under full demand, then record both readings against the tag number on the same sheet as the test pressures. A single no-flow reading is how a zone floor gets signed off and then fails in the first week of peak use.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">The surge question and the protection options around it - including where an air valve belongs and where it does not - are treated in the <a href="/guides/water-hammer-protection-fire-water-systems/" class="text-brand-blue font-semibold hover:underline">water hammer protection guide</a>; the coating and body-material decisions that decide how long any of this lasts in real water are in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">valve body material selection guide</a>.</p>
+
+			<h2 id="fire-system-angles" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Fire-System Angles: Churn, Reserve and Zone Hold</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Fire networks add two pressures - in both senses - to an ordinary water control duty. The first is churn. A centrifugal fire pump produces its highest head at zero flow, so a system that can close every outlet has to have somewhere for that energy to go; relief capacity and its sizing come from the pump curve and the system design, not from a valve catalogue, and a valve vendor who confidently specifies your relief without the curve is guessing. What belongs in the procurement file is the requirement as a number - the churn pressure of the installed pump, the allowable continuous-run condition if the design states one, and the setting range you expect the relief or sustaining device to hold - so the quotation can be checked against it.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The second is standby pressure, and this is where a genuine sustaining duty usually appears in fire work. A network charged for fire service has to sit above a floor value between events; if the domestic or process draw can pull the shared main down overnight, the system technically "works" and fails the inspection. A sustaining valve holding the fire side above its floor, with the normal demand taken off downstream of it, is one of the ways schemes solve that - the other common answer is a dedicated fire tank and a separated supply, which the <a href="/guides/fire-pump-suction-water-tank-guide/" class="text-brand-blue font-semibold hover:underline">pump suction and water tank guide</a> covers. Which one your project should use is a design decision, but it is a decision the valve specification has to reflect, and it is worth checking that the drawing and the bill of quantities say the same thing before tenders go out. For the wider package view - which valves, hydrants and hose items travel together in a municipal upgrade - see the <a href="/guides/municipal-fire-water-main-upgrade-guide/" class="text-brand-blue font-semibold hover:underline">municipal fire water main upgrade guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Do not take "it holds" on trust. Pressure is the one variable in a fire network you can cheaply measure continuously, and it is the one that quietly drifts: <a href="/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">our IoT smart ground fire hydrant (SS100/65-1.6ZN)</a> carries pipeline water-pressure detection with NB-IoT or 4G reporting and alarms, which is how a district proves its floor value is being held between inspections rather than remembered from commissioning day. The monitoring and telemetry choices behind that are in the <a href="/guides/smart-fire-hydrant-iot-monitoring-guide/" class="text-brand-blue font-semibold hover:underline">smart fire hydrant IoT monitoring guide</a>.</p>
+
+			<h2 id="specification-and-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Specification and RFQ Checklist</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Send these ten lines and a supplier cannot quietly substitute a different function for the one your drawing needs. Where a line is missing, the cheapest quotation is usually the one that filled the gap commercially.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Function, in one sentence:</strong> "holds a minimum pressure upstream of the valve" or "holds a maximum pressure downstream of the valve". Name the sensing side explicitly.</li>
+				<li><strong>Numbers, not adjectives:</strong> inlet pressure range, required controlled pressure, minimum and maximum flow, and the differential available at both peaks and troughs of demand.</li>
+				<li><strong>DN and pressure class as a pair</strong> (e.g. DN150 PN16), with the flange or grooved standard - the comparison of drilling standards is in the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard guide</a>.</li>
+				<li><strong>Set range inside the product's capability:</strong> our listed 500X covers 0.1 - 1.6 MPa adjustable, DN20 - DN600, at 1.0 / 1.6 / 2.5 MPa nominal. Anything outside that is a different build and must be quoted as one.</li>
+				<li><strong>Materials and trim:</strong> body, diaphragm, internal stem, pilot and tubing. The 500X build is ductile iron QT450-10, nylon-reinforced EPDM diaphragm, stainless steel 304 stem, forged brass pilot, copper or stainless tubing.</li>
+				<li><strong>Pilot circuit diagram:</strong> sensing tap location, needle and isolation valves, pilot filtration, and the solenoid if remote switching is required - on the drawing, not implied.</li>
+				<li><strong>Accessories on the order:</strong> upstream strainer (state mesh), gauges and gauge valves, bypass arrangement, and whether the spill or relief path is supplied or site-provided.</li>
+				<li><strong>Testing:</strong> shell and seat test pressures for the delivered lot and the standard the project applies - what a factory test should actually demonstrate is in the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">API 598 valve testing guide</a>.</li>
+				<li><strong>Documentation:</strong> dimensioned general arrangement, pilot circuit schematic, material records and test records. Type-test and certification documents are available on request for this range, and where a project needs a specific approval, name the exact scope and have the holder identified at quotation stage.</li>
+				<li><strong>Spares horizon:</strong> diaphragm and pilot kits, seat seals and screen by part designation - priced now, in the quantities your maintenance band uses, as set out in the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">valve maintenance and spares guide</a>.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Related reading on this site: the <a href="/guides/pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">pressure reducing valve guide</a> for the 500X reducing duty in detail, the <a href="/guides/water-level-control-valve-guide/" class="text-brand-blue font-semibold hover:underline">water level control valve guide</a> for F745X and 100X tank-fill circuits, the <a href="/guides/y-strainer-selection-guide/" class="text-brand-blue font-semibold hover:underline">Y-strainer selection guide</a> for the protection these valves depend on, the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing guide</a> for bore selection, and the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B valve sourcing checklist</a> for vetting who is quoting you.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Sustaining or Reducing? Send the Numbers and We Will Confirm</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Give us the function in one sentence, the inlet and controlled pressures, the DN, the class and the flow range, and tell us which side the pilot must sense - our engineers confirm the pilot circuit and the correct valve for the duty, with the datasheet to match, within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=500X%20Hydraulic%20Pressure%20Control%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20pressure%20sustaining%20or%20reducing%20valve%20-%20here%20are%20my%20DN%2C%20PN%20and%20pressure%20figures" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

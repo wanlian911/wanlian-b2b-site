@@ -709,4 +709,14 @@ export const guides: Guide[] = [
     readTime: '9 min read',
     tags: ['industrial-valves', 'procurement']
   },
+  {
+    title: 'Pressure Sustaining vs Reducing Valve Guide (2026)',
+    description: 'Sustaining holds upstream pressure, reducing protects downstream. How the pilot decides, how to install it, and the RFQ lines that prevent the wrong valve.',
+    href: '/guides/pressure-sustaining-vs-pressure-reducing-valve-guide/',
+    tocPreview: ['1. One Valve Body, Two Opposite Jobs', '2. Sustaining vs Reducing, Side by Side', '3. Where Each Valve Belongs in the Scheme'],
+    date: '2026-12',
+    category: 'Hydraulic Safety',
+    readTime: '11 min read',
+    tags: ['backflow-prevention', 'industrial-valves', 'procurement']
+  },
 ];
