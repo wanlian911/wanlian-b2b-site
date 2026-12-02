@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and reused for structured data
+const faq = [
+	{
+		question: 'Are the 100X, 200X, 500X model codes defined by an international standard?',
+		answer: 'No. The X-series shorthand is a catalogue convention that grew up around Chinese hydraulic control valve ranges, and it is not a standard that every manufacturer is bound to follow. One maker\'s "200X" pressure relieving valve can be close to another maker\'s "400X" sustaining duty, and some export catalogues drop the codes entirely and write the function in English. That is why a code alone should never appear as the whole line item on a bill of quantities. Write the function, the sensing side and the set range, then check the code the supplier answers with.'
+	},
+	{
+		question: 'What is the difference between the 100X and the F745X float valve?',
+		answer: 'Both are hydraulic float-type level control valves, but they are different builds for different duties. Our listed 100X-16P is a cast stainless steel (CF8) remote control float valve in DN40 - DN300, flanged, rated 0 - 1.0 MPa and -50 C to 100 C. The F745X is a ductile-iron hydraulic water level control valve in DN50 - DN400 at 1.0 / 1.6 MPa, with a brass float pilot, nylon-reinforced EPDM diaphragm and stainless stem, and a slow-closing action that avoids water hammer. Choose the F745X for higher-pressure buried or plant-room supply into a tank, and the stainless 100X where corrosion duty or a lower pressure band governs.'
+	},
+	{
+		question: 'Our drawing calls for a 200X, but your catalogue shows a 500X. Can the 500X do that job?',
+		answer: 'Usually not directly, because the codes stand for opposite sensing arrangements. In the common catalogue usage the 200X name covers a pressure relieving / sustaining duty - it reads the upstream side and spills surplus so the supply never falls below its setting. The 500X in this catalogue is explicitly a pressure reducing valve: it reads downstream and holds a steady lower outlet, adjustable 0.1 MPa to 1.6 MPa. A valve that modulates on downstream pressure cannot guarantee a minimum upstream pressure. The full side-by-side is in our pressure sustaining vs reducing valve guide; settle the sensing side in writing before ordering.'
+	},
+	{
+		question: 'Do hydraulic control valves need electrical power or a controller?',
+		answer: 'No. The whole point of this family is that line pressure does the work: the medium feeds the diaphragm chamber through the pilot, and the pilot reacts to the pressure or level it senses. Our 500X product data states it is completely self-operated with no external electrical power required, and the F745X is likewise driven entirely by pipeline pressure. Electricity appears only where you add a behaviour - a solenoid in the pilot line for remote on/off, or instrumentation for monitoring - and those extras should be drawn and priced, not assumed.'
+	},
+	{
+		question: 'Why does the same code mean different things in two quotations?',
+		answer: 'Because the code names a function the catalogue chose, not a hardware build. The main valve, diaphragm and chamber are common to the family; the pilot, the sensing tap and the spill path are what differ. Two suppliers quoting "DN100 PN16 hydraulic control valve, 300X" can honestly deliver a slow-closing check from one and a pilot-operated control valve from the other. Resolve it the same way every time: require the general arrangement drawing with the sensing tap location, the pilot type and the set range stated as numbers.'
+	},
+	{
+		question: 'What has to accompany a hydraulic control valve on the purchase order?',
+		answer: 'At minimum: the function in one sentence naming the sensing side; inlet and controlled pressure ranges; minimum and maximum flow; DN and pressure class with the flange standard; the set range as numbers inside the product\'s capability; strainer protection with the mesh stated; isolation, bypass and gauges; and the shell and seat test pressures for the lot. The valve-sizing guide and API 598 testing guide on this site cover the bore selection and testing logic behind those lines.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'why-a-code-is-not-a-spec', label: '1. Why a Model Code Is Not a Specification' },
+	{ id: 'how-the-pilot-decides', label: '2. One Machine, Many Functions: How the Pilot Decides' },
+	{ id: 'x-series-function-map', label: '3. The X-Series Decoded: Typical Function Map' },
+	{ id: 'catalogue-real-coverage', label: '4. What This Catalogue Actually Carries' },
+	{ id: 'sizing-and-set-points', label: '5. Sizing and Set Points for Pilot-Operated Valves' },
+	{ id: 'circuit-around-the-valve', label: '6. The Circuit Around the Valve' },
+	{ id: 'rfq-checklist', label: '7. RFQ Checklist: Order the Function, Not the Code' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: '500X Pressure Reducing Valve', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20 - DN600, set 0.1 - 1.6 MPa, self-operated brass pilot' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'F745X Level Control Valve', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 - DN400, brass float pilot, slow closing' },
+	{ slug: 'remote-control-float-valve-100x', name: '100X-16P Remote Float Valve', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'DN40 - DN300 flanged, CF8 stainless, 0 - 1.0 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'SGL41H Telescopic Y-Strainer', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 - DN600, SS304/316 screen, protects control valves' }
+];
+---
+
+<Layout
+	title="Hydraulic Control Valve Model Codes: 100X to 800X (2026)"
+	description="What 100X, 200X, 300X, 400X and 500X hydraulic control valve codes mean, how pilot circuits decide the function, and the RFQ lines that stop wrong valves."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Hydraulic Control Valve Codes' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Hydraulic Control Valve Codes</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hydraulic Control Valve Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hydraulic Control Valve Model Codes Explained: What 100X, 200X, 300X, 400X and 500X Actually Buy You (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Short answer first: 100X, 200X, 300X, 400X, 500X, 600X and 800X are catalogue shorthand used across Chinese hydraulic control valve ranges - they are not a standard, and they are not a hardware specification. The function of any of these valves is decided by one small assembly: which side of the main valve the pilot senses, and where the surplus flow goes. A bill of quantities that says only "300X DN100" can honestly be filled with a slow-closing check by one supplier and a pilot-operated control valve by another. This guide decodes the convention, shows how one diaphragm body becomes seven different duties through its pilot circuit, maps the codes as they are most commonly catalogued, and closes with the enquiry lines that get the function - not just the code - onto the datasheet.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-a-code-is-not-a-spec" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Why a Model Code Is Not a Specification</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">If you buy water-side equipment for a municipal, industrial or fire project in a market served by Chinese manufacturers, you will see the X-codes on quotations, export catalogues and increasingly on consultant drawings. The pattern is consistent enough to be useful: a number, an X, and sometimes a pressure suffix - 100X-16P, for instance, where our catalogue lists the suffix 16 as the PN16-class flanged stainless build. But consistency of pattern is not the same as a standard. There is no international or national document that binds every maker to a fixed meaning for each code; the numbers are a trade convention attached to function names in Chinese-language catalogues (float valve, relieving-sustaining valve, slow-closing check, flow control, pressure reducing, electric control), and export teams translate them loosely and price accordingly.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Two practical consequences follow. First, a code tells you the supplier's <em>intended</em> function, not the delivered hardware - so it is a starting point for a conversation, never the end of one. Second, when a consultant lifts codes into a tender document from a reference project, the codes carry the previous supplier\'s meaning, not yours, and the lowest bidder will happily exploit the gap. The remedy is always the same three artifacts: the function written as a sentence naming the sensing side, the set range written as numbers, and a general arrangement drawing showing the pilot circuit. That is also the discipline behind honest quote comparison in general - our <a href="/guides/china-valve-supplier-quote-guide/" class="text-brand-blue font-semibold hover:underline">Chinese valve supplier quote comparison guide</a> works through the same problem at the quotation level.</p>
+
+			<h2 id="how-the-pilot-decides" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. One Machine, Many Functions: How the Pilot Decides</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The hardware reality behind all of these codes is one architecture: a large diaphragm or piston main valve whose upper chamber is pressurised or drained through a small-bore control circuit, and a pilot that opens or closes that circuit in reaction to a measured value - a pressure on one side of the valve, or a float level at a tank. The main valve is the actuator; the pilot is the product. Our <a href="/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X hydraulic adjustable pressure reducing valve</a> catalogue entry shows the parts split exactly that way: ductile iron QT450-10 body, nylon-reinforced high-elastic EPDM diaphragm, stainless steel 304 internal stem - and then a solid forged brass adjustable pilot with copper or stainless steel 304 tubes and fittings. Swap that pilot and move the sensing tap, with the same body, and you have a different code.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Three features of the architecture explain most field behaviour, and both quotations and site teams should know them. First, valves in this family are normally open: if the pilot circuit is isolated or fails, the main valve runs wide rather than cutting off flow - safe for water supply, but it changes what "failure" looks like. Second, the pilot passages are millimetres across while the main bore is hundreds, which is why clean water protection decides whether the control still works after a year (section 6). Third, the whole family is self-powered by line pressure - our <a href="/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X hydraulic water level control valve</a> is listed as driven entirely by pipeline pressure with no external electric power, and the same statement applies to the rest of the pilot-operated range unless a solenoid is added.</p>
+			<p class="text-gray-700 leading-relaxed">The clearest worked example of "same body, opposite job" is pressure reducing versus pressure sustaining, and it is covered in depth in its own guide: <a href="/guides/pressure-sustaining-vs-pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">Pressure Sustaining vs Pressure Reducing Valves</a>. Read that pair with this one - this guide maps the catalogue codes; that one dissects the two pressure duties that get confused most often.</p>
+
+			<h2 id="x-series-function-map" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. The X-Series Decoded: Typical Function Map</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The table below records how the codes are <em>most commonly</em> used across Chinese hydraulic control valve catalogues. Treat it as a translation aid for reading quotations, not as a guarantee of what any one supplier will ship - the right-hand column says what to do about that. Codes you do not see here (400X-8, 600X-4, and similar suffixed variants) are usually zone-control or pilot-arrangement variants of the same family; the same rule applies: draw the circuit, then order.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Model code</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function name you will usually see</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What the pilot senses</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Where you typically find it</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">100X</td>
+							<td class="px-4 py-3 text-gray-700">Remote control float valve (hydraulic level)</td>
+							<td class="px-4 py-3 text-gray-700">Float pilot at the tank; closes as level reaches high set</td>
+							<td class="px-4 py-3 text-gray-700">Pump-fed domestic, process and fire-water tanks and reservoirs</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">200X</td>
+							<td class="px-4 py-3 text-gray-700">Pressure relieving / sustaining valve</td>
+							<td class="px-4 py-3 text-gray-700">Upstream pressure; spills surplus so the supply never falls below setting</td>
+							<td class="px-4 py-3 text-gray-700">Pump discharge protection; holding standby pressure on a zone or fire main</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">300X</td>
+							<td class="px-4 py-3 text-gray-700">Slow-closing (damped) check valve</td>
+							<td class="px-4 py-3 text-gray-700">Not pilot-sensed - closure speed controlled by a damping circuit</td>
+							<td class="px-4 py-3 text-gray-700">Pump discharge lines where slam and surge, not control, are the problem</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">400X</td>
+							<td class="px-4 py-3 text-gray-700">Flow control valve (often sustaining-plus-flow)</td>
+							<td class="px-4 py-3 text-gray-700">Flow through a restriction orifice, sometimes plus upstream pressure</td>
+							<td class="px-4 py-3 text-gray-700">Distribution networks with a contractual floor and a delivery limit at once</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">500X</td>
+							<td class="px-4 py-3 text-gray-700">Pressure reducing valve</td>
+							<td class="px-4 py-3 text-gray-700">Downstream pressure; throttles to stop the reading exceeding setting</td>
+							<td class="px-4 py-3 text-gray-700">Pressure zone breaks; lower floors, branches and hose stations fed from a high main</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">600X</td>
+							<td class="px-4 py-3 text-gray-700">Electrically operated control valve</td>
+							<td class="px-4 py-3 text-gray-700">A solenoid acting on the pilot circuit - remote on/off of the control function</td>
+							<td class="px-4 py-3 text-gray-700">Zone valves on irrigated or industrial networks; interlocked supply switching</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">800X</td>
+							<td class="px-4 py-3 text-gray-700">Combined pressure reducing-and-relieving or pump-control variants</td>
+							<td class="px-4 py-3 text-gray-700">Varies by catalogue - the widest-ranging code of the family</td>
+							<td class="px-4 py-3 text-gray-700">Pump start/load management packages; always resolve this code drawing-first</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Read the table once more with the caution column in mind and the procurement rule becomes obvious: the code is a question to ask, not an answer to accept. Two of the seven rows (300X, 800X) are not even the same machine underneath - one is a damped check, one is a combination duty - which is exactly why the same three-digit-plus-X style of naming misleads people who assume the family is standardised.</p>
+
+			<h2 id="catalogue-real-coverage" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. What This Catalogue Actually Carries</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">It is worth being blunt about the other side of the same problem: which of these duties this site actually lists, with published specifications, versus which codes are only trade shorthand you may see elsewhere. The catalogue\'s hydraulic control range is built around named functions: the <a href="/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X pressure reducing valve</a> (DN20 - DN600, adjustable 0.1 - 1.6 MPa, nominal 1.0 / 1.6 / 2.5 MPa), the <a href="/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X water level control valve</a> (DN50 - DN400 at 1.0 / 1.6 MPa, ductile iron or cast steel, brass float pilot) and the <a href="/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">100X-16P remote control float valve</a> in cast stainless CF8 (DN40 - DN300, flanged, 0 - 1.0 MPa, -50 C to 100 C). If your bill calls for a float duty, those two entries are the honest answer, chosen by pressure band and corrosion duty.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The non-control neighbours matter just as much on a pump discharge: the <a href="/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">HQ44X-16 spherical ball check valve</a> (DN50 - DN400, PN16, EPDM-encapsulated rolling ball, listed as low start-up flow and silent non-slam closing) is the catalogue answer where the real requirement behind a "300X" line item is anti-slam check duty rather than a controlled function. On potable and fire-water tie-ins, the <a href="/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">HS41X-16 anti-pollution backflow preventer</a> (DN50 - DN600, two series-connected checks with a draining intermediate cavity) protects water quality - a job no pressure control valve in this family does. And where the requirement is remote switching of a fire-water line, the <a href="/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">GKZF-1 grooved solenoid control gate valve</a> is the listed electric-release pattern; its logic is unpacked in the <a href="/guides/solenoid-operated-fire-water-valve-guide/" class="text-brand-blue font-semibold hover:underline">solenoid operated fire water valve guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Notice what this section does not do: it does not claim a full 100X-through-800X range under those numbers. Codes are marketing; datasheets are inventory. When you compare suppliers, count published DN bands, pressure ratings, materials and set ranges - the columns a factory can fill in today - and discount catalogue whose only range evidence is a table of model numbers.</p>
+
+			<h2 id="sizing-and-set-points" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Sizing and Set Points for Pilot-Operated Valves</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sizing discipline for a hydraulic control valve is the same as for any valve on moving water: the bore is chosen from flow and velocity, not copied from pipe diameter, and the control function then lives or dies on the differential available across that bore. The full arithmetic - flow areas, target velocities, pressure drop, Cv/Kv and the failure modes of an oversized valve - is worked through in the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing, flow and pressure drop guide</a>; what matters here are the two control-specific overlays on top of bore selection.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Overlay one: the set range must sit inside the pilot\'s capability.</strong> A requested outlet of 2 bar is trivial or impossible depending on the offered build. Our listed 500X covers a controlled pressure adjustable from 0.1 MPa to 1.6 MPa across DN20 - DN600; a demand outside that band is a different pilot build, not a turn of the screw, and a quotation that bridges the gap with an adjective has not specified anything. Where the duty sits near the edge of the band, say so on the enquiry and ask for the pilot spring range in writing.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Overlay two: the differential head is part of the specification.</strong> A diaphragm control valve needs pressure across it to have authority; a valve installed inside a narrow margin of its own set point will hunt no matter how good the brass is. State inlet pressure at minimum and maximum demand, required controlled value, and the flow at both extremes, so the supplier is forced to price a valve that is in control at the worst hour rather than the datasheet hour. The commissioning habits that make a set point actually hold - gauges both sides, isolation and bypass, clean flow at the sensing taps, commissioning under load - are detailed in section 5 of the <a href="/guides/pressure-sustaining-vs-pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">sustaining vs reducing guide</a> and apply identically to every code in the map above.</p>
+
+			<h2 id="circuit-around-the-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. The Circuit Around the Valve</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A pilot-operated valve is only as reliable as the small-bore plumbing around it, and in the field the circuit - not the body - generates the complaints. Four items belong on every order for a control duty. <strong>Protection:</strong> a strainer at the valve inlet, because the pilot reads pressure through passages that grit will plug long before the main bore notices; the <a href="/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H telescopic Y-strainer</a> is listed for exactly this duty - DN50 - DN600 at 1.0 / 1.6 MPa with a steel 304 or 316 screen at 18 - 30 mesh for water, and an integral expansion sleeve so the screen pulls without cutting pipe. The mesh choice and sizing logic are in the <a href="/guides/y-strainer-selection-guide/" class="text-brand-blue font-semibold hover:underline">Y-strainer selection guide</a>. <strong>Visibility:</strong> a gauge on each side plus gauge valves - the difference between a valve diagnosis and a network diagnosis. <strong>Serviceability:</strong> isolation either side and a bypass, so a pilot swap does not drain a zone. <strong>Switching, if required:</strong> the solenoid in the pilot line, drawn as part of the circuit.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">One behaviour deserves special attention on fire-water and pump duties: closing speed. The diaphragm family is inherently gentle - the 500X is described in its own catalogue entry as a smooth slow-closing design that avoids high pressure surges and water hammer - and that virtue is quietly defeated by a fast-closing isolation valve shut first at the end of a test, or by an application that actually needs a damped check rather than a control valve (the 300X row of the map). The surge arithmetic and the honest options are laid out in the <a href="/guides/water-hammer-protection-fire-water-systems/" class="text-brand-blue font-semibold hover:underline">water hammer protection guide</a>; where the duty is tank-filling, remember that the slow-close virtue is also designed into the <a href="/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X</a>, whose product data lists a smooth, slow-closing mechanism that prevents destructive hammer.</p>
+			<p class="text-gray-700 leading-relaxed">Body and trim materials decide how long any of this survives in real water; the coating and alloy choices are compared in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">valve body material selection guide</a>, and the maintenance rhythm for the diaphragm, pilot and seat that follows goes with the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">valve maintenance and spares guide</a>.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. RFQ Checklist: Order the Function, Not the Code</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">These are the lines that make quotations comparable, whoever wrote the original code. Missing any of them, the cheapest bid will usually be the one that quietly filled the gap commercially.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>The function, in one sentence,</strong> naming the sensing side: "holds a minimum pressure upstream of the valve", "holds a maximum pressure downstream", "closes on high tank level", "limits delivered flow to X".</li>
+				<li><strong>Numbers on both sides:</strong> inlet pressure at min and max demand, required controlled value, flow range - and the differential available at the worst hour.</li>
+				<li><strong>DN and pressure class as a pair</strong> with the connection standard, e.g. DN100 PN16 flanged to the drilling pattern your pipework uses; the drilling comparison is in the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard guide</a>.</li>
+				<li><strong>Set range as numbers,</strong> and inside the offered build's capability (our listed 500X: 0.1 - 1.6 MPa adjustable).</li>
+				<li><strong>The code as written on your drawing, plus this checklist.</strong> If your BOM says 200X, 300X or 800X, say so - and require the supplier to answer with the pilot circuit that matches the sentence above, not the number alone.</li>
+				<li><strong>Materials and trim:</strong> body, diaphragm, stem, pilot, tubing; the 500X build published on this site is ductile iron QT450-10, nylon-reinforced EPDM, steel 304 stem, forged brass pilot, copper or 304 tubing.</li>
+				<li><strong>The circuit items priced:</strong> inlet strainer with mesh stated (18 - 30 mesh on the listed SGL41H), gauges and gauge valves, isolation and bypass, solenoid if remote switching is required.</li>
+				<li><strong>Testing:</strong> shell and seat test pressures for the delivered lot and the standard applied - what a factory test should demonstrate is in the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">API 598 valve testing guide</a>.</li>
+				<li><strong>Documentation:</strong> dimensioned general arrangement with the sensing tap drawn and labelled, pilot schematic, material and test records. Type-test and certification documents are available on request for the catalogue range; where a project needs a specific approval, name the exact scope and have the certificate holder identified at quotation stage.</li>
+				<li><strong>Spares horizon:</strong> diaphragm assemblies, pilot kits and strainer screens by part designation, priced now - the method is in the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">maintenance and spares guide</a>.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Related reading on this site: the <a href="/guides/pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">500X pressure reducing valve guide</a> for the reducing duty in depth, the <a href="/guides/pressure-sustaining-vs-pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">pressure sustaining vs reducing valve guide</a> for the pair most often mis-coded on drawings, the <a href="/guides/water-level-control-valve-guide/" class="text-brand-blue font-semibold hover:underline">water level control valve guide</a> for the F745X and 100X tank-fill circuit, the <a href="/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">backflow prevention guide</a> for the water-quality duty no control valve performs, and the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B valve sourcing checklist</a> for vetting the supplier answering your code question in the first place.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Unclear Code on Your Bill? Send It Over and We Will Decode It</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Paste the line item exactly as drawn - 100X, 200X, 300X, 800X, whatever it says - with your DN, class, pressures and flow, and our engineers answer with the function named in words, the pilot circuit drawn, and the matching catalogue valve or an honest "different build" note, within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Hydraulic%20Control%20Valve%20(100X-800X)" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20my%20BOM%20lists%20a%20hydraulic%20control%20valve%20code%20-%20I%20need%20help%20confirming%20the%20function%20and%20the%20right%20valve" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -719,4 +719,14 @@ export const guides: Guide[] = [
     readTime: '11 min read',
     tags: ['backflow-prevention', 'industrial-valves', 'procurement']
   },
+  {
+    title: 'Hydraulic Control Valve Model Codes: 100X to 800X (2026)',
+    description: 'What 100X, 200X, 300X, 400X and 500X hydraulic control valve codes mean, how pilot circuits decide the function, and the RFQ lines that stop wrong valves.',
+    href: '/guides/hydraulic-control-valve-model-code-guide/',
+    tocPreview: ['1. Why a Model Code Is Not a Specification', '2. One Machine, Many Functions: How the Pilot Decides', '3. The X-Series Decoded: Typical Function Map'],
+    date: '2026-12',
+    category: 'Hydraulic Safety',
+    readTime: '10 min read',
+    tags: ['backflow-prevention', 'industrial-valves', 'procurement']
+  },
 ];
