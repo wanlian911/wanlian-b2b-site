@@ -729,4 +729,14 @@ export const guides: Guide[] = [
     readTime: '10 min read',
     tags: ['backflow-prevention', 'industrial-valves', 'procurement']
   },
+  {
+    title: 'Valve Face-to-Face Dimensions: EN 558 vs ASME B16.10 (2026)',
+    description: 'Why a replacement valve in the right DN, PN and flange standard still will not fit: face-to-face length, EN 558 series, ASME B16.10 patterns and PO clauses.',
+    href: '/guides/valve-face-to-face-dimension-guide/',
+    tocPreview: ['1. The Dimension Nobody Specifies', '2. What Face-to-Face Actually Measures', '3. The Standards That Set Body Length'],
+    date: '2026-12',
+    category: 'Valve Engineering',
+    readTime: '12 min read',
+    tags: ['industrial-valves', 'procurement']
+  },
 ];

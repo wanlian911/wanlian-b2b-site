@@ -1,0 +1,272 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and reused for structured data
+const faq = [
+	{
+		question: 'Is the "L" on a valve datasheet the same thing as face-to-face?',
+		answer: 'Usually yes, but confirm the datum. L on our published dimension tables is the distance between the two finished flange faces of the valve body, measured on the port centreline, with the valve closed. What changes between makers is what the maker included: some tables quote the unmachined casting length, some quote the length after facing, and for butt-weld valves the equivalent measurement is called end-to-end because there is no face to measure from. Ask the supplier to state on the drawing which two surfaces the number is taken between, and the ambiguity disappears.'
+	},
+	{
+		question: 'The existing valve is made to ASME B16.10. Can we replace it with a valve built to EN 558?',
+		answer: 'You can buy the valve, but you cannot assume it fits. B16.10 and EN 558 are independent length systems, and each of them offers more than one series or pattern for the same size and class. The replacement is dimensionally valid only when the number matches, not when the standard name matches. Two practical routes: specify the measured length as a hard number with the flange data attached, or accept a different length and budget the pipe modification - a stub spool, a new set of sleeves, or a telescopic valve that pulls the gap in.'
+	},
+	{
+		question: 'Our new valve is 40 mm shorter than the one we removed. Can we pack out the joints?',
+		answer: 'Not with gaskets. A gasket is a sealing element with a compressed thickness; a stack of them will relax, creep and leak, and on a fire main or potable line it is a defect an inspector will reject. The clean fixes are a machined spacer spool made to the missing length with its own flanges, an expansion joint, or a telescopic valve body that takes up the difference within its adjustment band. If none of those is acceptable, the old valve length was a design value and the pipeline must be rebuilt to the new standard rather than the other way round.'
+	},
+	{
+		question: 'Do wafer and grooved valves have a face-to-face dimension at all?',
+		answer: 'They have the same problem in different clothes. A wafer valve is clamped between two flanges, so the dimension that governs is the body thickness plus the gasket contact - and the flanges must still close onto it, which is why wafer bodies for the same DN vary from maker to maker. A grooved valve is positioned by the pipe, not by its own length: the spacing that matters is the distance between coupling centres, and the valve must be long enough to bridge the gap with both grooves engaged. Treat both as a clearance question, and draw it.'
+	},
+	{
+		question: 'How much room do I need above an OS&Y gate valve, beyond the face-to-face length?',
+		answer: 'Face-to-face is only the horizontal problem. A rising-stem gate valve adds axial height when it opens, so the number that hits the ceiling or the insulation is the height with the stem raised, not the catalogue height at rest. Our flanged gate valve tables publish an overall height H for each DN, and that is the figure to check against the plant-room section drawing; for a rising-stem unit, ask for the height with the stem fully open plus clear travel for the handwheel. Where the headroom is not there, the answer is a non-rising stem below ground, a stem extension, or a quarter-turn valve with a gear.'
+	},
+	{
+		question: 'We are ordering 30 valves for a network upgrade. What is the cheapest dimensional mistake to avoid?',
+		answer: 'Ordering by name and size. The single cheapest control is to require one line on the order: each valve shall be delivered to the face-to-face length stated on the approved general arrangement drawing, in millimetres, with the flange standard, facing and bolt data on the same sheet. That one clause forces the supplier to draw the valve before casting it, which is where every length dispute is actually resolved. It costs nothing at quotation and saves a site weld programme after delivery.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'the-dimension-nobody-specifies', label: '1. The Dimension Nobody Specifies' },
+	{ id: 'what-face-to-face-measures', label: '2. What Face-to-Face Actually Measures' },
+	{ id: 'standards-that-set-body-length', label: '3. The Standards That Set Body Length' },
+	{ id: 'same-dn-same-pn-still-wont-fit', label: '4. Same DN, Same PN, Same Flange - Still Wrong' },
+	{ id: 'published-lengths-on-this-site', label: '5. Published Lengths From This Catalogue' },
+	{ id: 'how-to-measure-the-valve-you-are-replacing', label: '6. How to Measure the Valve You Are Replacing' },
+	{ id: 'purchase-order-wording', label: '7. Purchase Order Wording That Prevents the Failure' },
+	{ id: 'changing-the-length-on-purpose', label: '8. Changing the Length Deliberately' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Flanged Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 - DN700, PN10 / PN16, published L and H per size' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'Z41X-T Telescopic Gate Valve', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50 - DN600 with +-25 mm length adjustment' },
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'D71X Wafer Butterfly Valve', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'DN50 - DN200, slim body clamped between flanges' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'OS&Y Grooved Gate Valve', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2" - 10", grooved ends positioned by the pipe' }
+];
+---
+
+<Layout
+	title="Valve Face-to-Face Dimensions: EN 558 vs ASME B16.10"
+	description="Why a replacement valve in the right DN, PN and flange standard still will not fit: face-to-face length, EN 558 series, ASME B16.10 patterns, PO clauses."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Valve Face-to-Face Dimensions' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Valve Face-to-Face Dimensions</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Valve Engineering Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Valve Face-to-Face Dimensions: Why the Right DN, PN and Flange Standard Still Will Not Fit (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">The maintenance supervisor signs for a DN200 PN16 ductile-iron gate valve, flanged, exactly like the one on the drawing. It arrives, the old valve comes out, and the new body sits 60 mm short inside the gap, because the valve that was cast into that pipeline in 2011 was built to a different length. Nobody specified a wrong thing - they specified a DN, a PN and a flange standard, and none of those three is the dimension that decides whether the pipe fits. This guide is about the fourth dimension: face-to-face length. What it measures, which standards decide it, why two compliant valves disagree by millimetres, how to measure the valve you are replacing, and the purchase-order clause that turns a site weld programme into a drawing check.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="the-dimension-nobody-specifies" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. The Dimension Nobody Specifies</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Most valve enquiries carry four dimensional fields: nominal size, pressure class, end connection standard, and sometimes overall height. Face-to-face length - the dimension the fitter actually needs - is usually absent. It is absent for a reason that is entirely reasonable on paper and entirely wrong on site: buyers assume the length is fixed by the first three fields, because in a standardised product family it ought to be. It is not. Face-to-face length is set by a separate standard, chosen by the manufacturer, and in several of those standards there is more than one legal answer for the same DN, the same class and the same flange drilling.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The failures are predictable and they cluster in three situations. <strong>Replacement in an existing line:</strong> the new valve goes where an old one was cast in years ago, possibly by a different maker, possibly to a different design series. <strong>Mixed sourcing on a new build:</strong> valves from two suppliers land in one riser room and the pipe spools were modelled on one catalogue, not on the two. <strong>Standard migration:</strong> a project written to a European PN designation is filled with equipment from a supplier whose ranges descend from ANSI Class tables, or the other way round, and the bolt circles match while the bodies do not.</p>
+			<p class="text-gray-700 leading-relaxed">There is a quiet commercial dimension as well. Body length is metal. A shorter casting is cheaper to pour, cheaper to machine and cheaper to ship, and a quotation that looks 8 per cent better than its neighbour is sometimes 8 per cent better because the body left a different dimension table. That is not automatically a defect - a short-series valve may be exactly what the design intended - but it has to be a decision on the drawing rather than a surprise at the flange.</p>
+
+			<h2 id="what-face-to-face-measures" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. What Face-to-Face Actually Measures</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Face-to-face (often written FTF, and labelled L on dimension tables) is the distance between the two mating faces of the valve body on the port centreline: for a straight-through flanged valve, from the finished face that meets the upstream flange to the finished face that meets the downstream flange. Three sibling dimensions get confused with it, and the confusion is where orders go wrong.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Face-to-face</strong> applies to valves with flanges or other flat mating faces. The measurement is taken between machined metal surfaces - not between bolt holes, not over a gasket, not including the flanges of the pipe.</li>
+				<li><strong>End-to-end</strong> is the same idea for butt-weld-end valves, where there is no face to touch a datum probe. The number includes the weld preparation, so a butt-weld valve is quoted end-to-end and its behaviour on site depends on how much material is burned off at the joints.</li>
+				<li><strong>Centre-to-face</strong> (CTF) is used when a valve sits at a corner or against a wall: the useful dimension is from the bore centreline to the single face that locates the valve. Corner-pattern and angle valves are laid out this way, and a drawing that gives only face-to-face for an angle valve has not told the fabricator anything.</li>
+				<li><strong>Centre-to-end</strong> is the weld-end equivalent of the same idea.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>What L deliberately excludes.</strong> Gaskets live inside the envelope - two compressed non-metallic gaskets plus the flange nut space is real pipe-work length that the valve dimension never mentions. Bolt holes are not a datum. Handwheel diameter, gear operator length and the height of a rising stem are separate envelope items, which is why our published dimension table for the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X flanged gate valve</a> carries an overall height H alongside L: one number decides whether the valve fits between the flanges, the other decides whether the stem and the wheel can move in the room that exists.</p>
+			<p class="text-gray-700 leading-relaxed">One more subtlety that matters on replacement orders. On a valve with raised faces, the faces that seal are the raised portions, and the measurement is to those. On a flat-faced or full-face design the datum is the whole face. If the old valve is a full-face pattern and the replacement is a raised-face pattern, the joint geometry - and therefore the effective gap - changes even when both catalogues print the same L. Write the facing on the order as well as the drilling; the flange standard guide on this site covers why the facing and the seal are not interchangeable.</p>
+
+			<h2 id="standards-that-set-body-length" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. The Standards That Set Body Length</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Body length is standardised, but by a different family of documents from the ones people usually quote. Pressure and materials come from a design standard; the bolt circle comes from a flange standard; the length comes from a dimension standard, and there are several of those in parallel use. The practical set for water and fire-protection duty looks like this.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">Document</th>
+							<th class="px-4 py-3 font-bold text-gray-900">What it actually fixes</th>
+							<th class="px-4 py-3 font-bold text-gray-900">How the length is expressed</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Where it bites on a replacement order</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-semibold text-gray-900">EN 558</td>
+							<td class="px-4 py-3">Face-to-face and centre-to-face dimensions of metal valves for use in flanged pipe systems, for PN-designated and Class-designated valves (CEN).</td>
+							<td class="px-4 py-3">Numbered series, cross-referenced by valve type and size. Several series can exist for one valve type.</td>
+							<td class="px-4 py-3">A drawing note that says "to EN 558" does not identify one length. It identifies a table with a choice in it.</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-semibold text-gray-900">ISO 5752</td>
+							<td class="px-4 py-3">The international parent of the same series concept for flanged metal valves; the basis adopted (with national modifications) by the Chinese structural-length standard.</td>
+							<td class="px-4 py-3">Series numbers per valve category and size.</td>
+							<td class="px-4 py-3">Quoting "ISO series" without the series number leaves the maker free to pick its own stock pattern.</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-semibold text-gray-900">GB/T 12221</td>
+							<td class="px-4 py-3">Metal valves - face to face, end to end, centre to face and centre to end dimensions. This is the standard a Chinese foundry's internal length tables are most often built to.</td>
+							<td class="px-4 py-3">Structural-length series aligned with the ISO 5752 concept.</td>
+							<td class="px-4 py-3">A quotation that says only "standard length" is usually quoting this document's default pattern - which may not be the pattern in your pipeline.</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-semibold text-gray-900">EN 1171</td>
+							<td class="px-4 py-3">Requirements for cast iron gate valves with flanged, socket or spigot ends - the water-industry gate valve product standard, which publishes its own dimensional expectations.</td>
+							<td class="px-4 py-3">Face-to-face values tied to the valve pattern the product standard describes.</td>
+							<td class="px-4 py-3">A water-works pattern valve and a general industrial gate valve of the same DN and PN are different bodies, and this is where the difference is written down.</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-semibold text-gray-900">ASME B16.10</td>
+							<td class="px-4 py-3">Face-to-face and end-to-end dimensions of straightway valves, and centre-to-face and centre-to-end dimensions of angle valves (ASME).</td>
+							<td class="px-4 py-3">Tables by NPS/DN, pressure class and valve pattern - and more than one pattern per type, including long and short series for some families.</td>
+							<td class="px-4 py-3">"B16.10" alone does not pick a pattern. Class 150 and Class 300 rows for the same NPS are also not the same number.</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-semibold text-gray-900">AWWA C509</td>
+							<td class="px-4 py-3">Iron-body resilient-seated gate valves for water service - the North American water-works specification, whose data sheets publish a face-to-face value per size.</td>
+							<td class="px-4 py-3">A single published length per size on the certified data sheet, tied to that valve's design.</td>
+							<td class="px-4 py-3">Interchangeability here comes from the manufacturer's sheet, not from a general dimension table - so compare sheets, not standards.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Read the fourth column twice, because it is the whole argument of this section. Every one of those documents is a legitimate reference and none of them, cited alone, guarantees a length. Standards fix families of numbers; your pipeline needs one number. That is why the mature specification on a valve schedule is a millimetre value with the standard written beside it as justification - not a standard name standing in for a dimension.</p>
+			<p class="text-gray-700 leading-relaxed">It is worth noting what none of these documents does: it does not make two makers' valves interchangeable the way a flange drilling does. The bolt holes genuinely are interchangeable, which is precisely why the failure is so annoying - the new valve bolts up happily, the joint closes on a spacer of air, and the only symptom at goods-in is a gap you can put your hand through.</p>
+
+			<h2 id="same-dn-same-pn-still-wont-fit" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Same DN, Same PN, Same Flange - Still Wrong</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Six mechanisms produce the mismatch, and they are worth knowing by name because each one has a different fix.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Series or pattern choice inside one standard.</strong> Dimension tables offer more than one legal length for a valve type - a long pattern and a short pattern, a series favoured by water works and a series favoured by process plant. Two quotations can both be honest and both be compliant, and differ by tens of millimetres. The drawing has to name the series or print the number.</li>
+				<li><strong>Pressure class migration.</strong> The same nominal size in a higher class usually gets a longer body: thicker walls, a heavier bonnet joint, more bolting. A Class 150 line rebuilt with Class 300 valves because the pump duty changed is a length change as well as a rating change, and the spools were not modelled for it.</li>
+				<li><strong>Design lineage: water-works body versus industrial body.</strong> A ductile-iron resilient-seated gate valve is a shallow, flat-bottomed casting built to sit in a buried main. A general service cast-steel or cast-iron gate valve built to industrial patterns is a deeper body with a different bonnet. They share a DN and a flange drilling and share almost nothing else. Our own range makes this visible: the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X resilient-seat gate valve</a> and the <a href="/products/flange-manual-bellows-gate-valve/" class="text-brand-blue font-semibold hover:underline">bellows-seal gate valve</a> for steam and thermal oil are both gate valves, both flanged, and both dimensionally their own animals.</li>
+				<li><strong>End conversion.</strong> Replacing a flanged valve with a wafer unit such as the <a href="/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">D71X wafer butterfly valve</a> removes the flange-to-flange question and replaces it with a body-thickness-and-bolt-length question: the existing flanges must still draw together onto a much slimmer body, and the studs you reuse may now be far too long.</li>
+				<li><strong>Grooved substitution.</strong> A grooved valve such as the <a href="/products/z85x-stainless-steel-grooved-gate-valve/" class="text-brand-blue font-semibold hover:underline">Z85X grooved gate valve</a> is positioned by the pipe and the couplings, not by a face-to-face number. The control dimension becomes the clear distance between coupling centres, and the failure mode is not a gap but a groove that will not engage because the valve body runs out before the second coupling does.</li>
+				<li><strong>Manufacturer internal design.</strong> Even inside one standard series and one class, bonnet style, wedge pocket depth and facing allowance differ between foundries. Treat any published length as that maker's number until a drawing says otherwise - including ours.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">There is a procurement reflex worth resisting here. When a quotation comes in short on documentation, a buyer sometimes accepts a standard name as a substitute for a dimension because it sounds authoritative. It is authoritative about something - materials, testing, drilling - just not about the number you are standing in front of. The correct reflex is narrower: no length on the sheet, no award.</p>
+
+			<h2 id="published-lengths-on-this-site" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Published Lengths From This Catalogue</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Abstract argument is easy; numbers are what settles an interchangeability question. The table below is transcribed from the dimension data published on the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X ductile-iron resilient-seat flanged gate valve</a> product page - the PN10 / PN16 build in ductile iron QT450-10 with an EPDM-encapsulated wedge, listed from DN50 to DN700. L is face-to-face in millimetres, D the flange outside diameter, D1 the bolt circle, H the overall height as published.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">DN</th>
+							<th class="px-4 py-3 font-bold text-gray-900">L face-to-face (mm)</th>
+							<th class="px-4 py-3 font-bold text-gray-900">D flange OD (mm)</th>
+							<th class="px-4 py-3 font-bold text-gray-900">D1 bolt circle (mm)</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Bolt holes</th>
+							<th class="px-4 py-3 font-bold text-gray-900">H overall height (mm)</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">50</td><td class="px-4 py-3">180</td><td class="px-4 py-3">160</td><td class="px-4 py-3">125</td><td class="px-4 py-3">4 x 18</td><td class="px-4 py-3">350</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">65</td><td class="px-4 py-3">195</td><td class="px-4 py-3">180</td><td class="px-4 py-3">145</td><td class="px-4 py-3">4 x 18</td><td class="px-4 py-3">370</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">80</td><td class="px-4 py-3">205</td><td class="px-4 py-3">195</td><td class="px-4 py-3">160</td><td class="px-4 py-3">4 x 18</td><td class="px-4 py-3">395</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">100</td><td class="px-4 py-3">230</td><td class="px-4 py-3">215</td><td class="px-4 py-3">180</td><td class="px-4 py-3">8 x 18</td><td class="px-4 py-3">415</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">125</td><td class="px-4 py-3">258</td><td class="px-4 py-3">245</td><td class="px-4 py-3">210</td><td class="px-4 py-3">8 x 18</td><td class="px-4 py-3">460</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">150</td><td class="px-4 py-3">265</td><td class="px-4 py-3">280</td><td class="px-4 py-3">240</td><td class="px-4 py-3">8 x 23</td><td class="px-4 py-3">500</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">200</td><td class="px-4 py-3">295</td><td class="px-4 py-3">335</td><td class="px-4 py-3">295</td><td class="px-4 py-3">8 x 23</td><td class="px-4 py-3">710</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">250</td><td class="px-4 py-3">325</td><td class="px-4 py-3">390</td><td class="px-4 py-3">350</td><td class="px-4 py-3">12 x 23</td><td class="px-4 py-3">1150</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">300</td><td class="px-4 py-3">365</td><td class="px-4 py-3">440</td><td class="px-4 py-3">400</td><td class="px-4 py-3">12 x 23</td><td class="px-4 py-3">1400</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">350</td><td class="px-4 py-3">420</td><td class="px-4 py-3">500</td><td class="px-4 py-3">460</td><td class="px-4 py-3">12 x 23</td><td class="px-4 py-3">1680</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">400</td><td class="px-4 py-3">450</td><td class="px-4 py-3">565</td><td class="px-4 py-3">515</td><td class="px-4 py-3">16 x 23</td><td class="px-4 py-3">1750</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">450</td><td class="px-4 py-3">480</td><td class="px-4 py-3">615</td><td class="px-4 py-3">565</td><td class="px-4 py-3">20 x 25</td><td class="px-4 py-3">1850</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">500</td><td class="px-4 py-3">510</td><td class="px-4 py-3">670</td><td class="px-4 py-3">620</td><td class="px-4 py-3">20 x 25</td><td class="px-4 py-3">1950</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3">600</td><td class="px-4 py-3">540</td><td class="px-4 py-3">780</td><td class="px-4 py-3">725</td><td class="px-4 py-3">20 x 30</td><td class="px-4 py-3">2100</td></tr>
+						<tr><td class="px-4 py-3">700</td><td class="px-4 py-3">660</td><td class="px-4 py-3">895</td><td class="px-4 py-3">840</td><td class="px-4 py-3">24 x 30</td><td class="px-4 py-3">2250</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Three observations that generalise to any supplier comparison. First, length does not scale with size in a smooth ratio you can extrapolate: DN600 to DN700 adds 120 mm while DN500 to DN600 adds 30 mm, because the large bores move into a different body construction and a different flange hole pattern. Interpolating between catalogues is not engineering. Second, height jumps hardest in the middle of the range - DN200 to DN250 goes from 710 mm to 1150 mm as published - so a riser-room layout that cleared the old valve may not clear the new one even when L matches. Third, the bolt circle changes pattern at DN150 and again at DN450 in this table, which is a good reminder that a length conversation and a drilling conversation are the same conversation: they arrive on one drawing or they arrive as a problem.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Now compare the other body styles sold alongside it, because this is where "same duty, different length" becomes obvious. The <a href="/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">D71X wafer butterfly valve</a> (DN50 - DN200, 1.0 / 1.6 MPa, EPDM or NBR lined ductile iron with a polished stainless disc) is a slim body clamped between two flanges - it needs a fraction of the space a flanged gate valve needs, which is a virtue in a crowded plant room and a problem if the spool was cut for the gate valve. The <a href="/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">OS&Y resilient-seated gate valve in grooved ends</a> (2" - 10", nodular cast iron, rising stem) is located by couplings on the pipe, so its installation length is a coupling conversation. And the <a href="/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">Z41X-T telescopic gate valve</a> (DN50 - DN600, 1.0 / 1.6 MPa) is built specifically because lengths do not match: its published specification carries a telescopic range of plus or minus 25 mm, described on the product page as absorbing pipe movement and settlement and, in the FAQ on that same page, allowing the valve to be replaced without cutting the pipe.</p>
+
+			<h2 id="how-to-measure-the-valve-you-are-replacing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. How to Measure the Valve You Are Replacing</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">For a replacement order, the existing installation is the specification - not the original datasheet, not the drawing revision nobody updated after the 2014 modification. The sequence below takes about ten minutes at the flange and removes almost every argument later.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Isolate, drain and confirm the line is depressurised</strong> before anything else. Nothing on a valve schedule is worth the alternative, and on a fire main the isolation plan itself needs to be agreed with whoever holds the permit.</li>
+				<li><strong>Record the nameplate first</strong>: maker, model, DN, PN or class, body material and heat or batch marking. Photograph it. If the body carries a pattern or series code, that code is often the fastest route to the original length table.</li>
+				<li><strong>Measure L between the finished faces on the port centreline</strong>, with the valve in its normal service position and, if possible, before the bolts are broken. Use the metal face, not the gasket, and take the reading at the centreline of the bore rather than near the bolts where the flange lip curves away.</li>
+				<li><strong>Note the flange standard and the facing.</strong> Bolt count, bolt diameter and bolt circle tell you the drilling; whether the faces are raised or flat tells you how the joint actually closes. A number without the facing can still be installed wrong.</li>
+				<li><strong>Measure the height envelope with the stem fully open</strong>, not closed. For a rising-stem valve, the open position is the dimension that hits a duct, a beam or insulation; the closed position flatters the answer.</li>
+				<li><strong>Measure the free gap if the valve is already out</strong>, face to face of the pipe flanges, and write down both the gap and the gasket allowance you intend to use. Do not add the two and call it the valve length without saying so.</li>
+				<li><strong>Check the pipe, not just the space.</strong> Confirm the actual pipe outside diameter against the nominal size you are ordering - a line labelled DN200 in a 1998 drawing book can be a different OD series in the ground. Note whether the run is supported either side of the valve or whether the old valve has been carrying pipe weight.</li>
+				<li><strong>For grooved runs, measure coupling centre to coupling centre</strong> and identify the coupling and groove standard, since the valve must present both grooves to the couplings with its own body length in the way.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4">Two pitfalls are worth naming explicitly. The first is measuring a valve that was cold-fitted: if the installers pulled the joint together with the studs, the true as-built length is not the catalogue length of the valve that sits there, and copying the catalogue number instead of the measured gap reproduces the strain rather than the valve. The second is assuming the pipe will absorb the difference. It will not, in any benign way - a flanged joint forced together over a short valve bends the pipe, transfers load to the adjacent flanges and finds the weakest gasket in the bay, which on a fire main is usually the one you cannot see from the walkway.</p>
+			<p class="text-gray-700 leading-relaxed">If you are working from a drawing rather than from the field, the same discipline applies in a different form: measure the spool lengths the fabricator was issued, and check whether the model used the valve lengths the fabrication actually bought. Mixed-sourcing projects fail this way most often, because every document is individually correct.</p>
+
+			<h2 id="purchase-order-wording" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Purchase Order Wording That Prevents the Failure</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The clause set below costs nothing at enquiry stage and converts a dimensional argument into a drawing approval. It slots directly into the enquiry lines recommended in the <a href="/guides/china-valve-supplier-quote-guide/" class="text-brand-blue font-semibold hover:underline">Chinese valve supplier quotation guide</a> and the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B valve sourcing checklist</a>, and it should be read together with the flange-side choices in the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard comparison</a>.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>State the length as a number, with the standard as its footnote:</strong> "DN200 PN16 flanged gate valve, face-to-face 295 mm, flanges to EN 1092-1 PN16 pattern, raised face." A supplier who cannot meet 295 mm will say so in hour one rather than in week nine.</li>
+				<li><strong>Name the series or pattern,</strong> not just the standard. "EN 558 series as per drawing" or "B16.10 long pattern" - whichever document governs your project - and if the drawing gives only the standard, raise it as a query rather than guessing the cheap option.</li>
+				<li><strong>Require a dimensioned general arrangement drawing for approval before casting,</strong> showing L, H with the stem in the open position, flange facing, bolt data and connection holes on the same sheet, signed. The GA drawing is where every one of these disputes is actually resolved; after the mould is poured there is no argument left to have.</li>
+				<li><strong>Fix the datum and the tolerance in writing:</strong> which two surfaces L is measured between, whether facing and coating are included, and what deviation is acceptable. Unqualified body length drifts with whichever pattern the shop floor happens to be running.</li>
+				<li><strong>State the interface you will accept,</strong> including gasket type and thickness, stud length and whether the mating flanges are already welded. If the replacement is shorter, decide now whether the answer is a spacer spool, new studs or a different valve - not at the joint with a torque wrench waiting.</li>
+				<li><strong>For a network order, demand the as-built dimensional table,</strong> size by size and batch by batch, before dispatch. Thirty valves from two patterns in one shipment is a site problem multiplied by every trench on the route.</li>
+				<li><strong>Keep the documentation obligations with the rest of the lot:</strong> shell and seat test records for the delivered size and pressure (the logic behind a factory test is set out in the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">API 598 valve testing guide</a>), material certificates for body, wedge and stem, and the spare-part designations that matter later for stem seals and coatings.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">The bore selection questions behind that DN - velocity limits, pressure drop, Cv and Kv, and what an oversized valve does to control authority - are worked through in the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing, flow and pressure drop guide</a>, and the corrosion and coating choices that decide how long a buried body survives are in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">valve body material selection guide</a>. Length gets you the valve into the line; those two documents keep it working there.</p>
+
+			<h2 id="changing-the-length-on-purpose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Changing the Length Deliberately</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sometimes the right answer is not to match the old length but to change it knowingly, and there are four situations where that is standard practice rather than a compromise.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Buying back space in a plant room.</strong> Replacing a flanged gate valve with a wafer or grooved quarter-turn unit is the usual move where risers are crowded, and the trade-offs - position indication, pressure drop, torque, and the loss of a full-bore pigging path - are worked through properly in the <a href="/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">gate valve versus butterfly valve guide</a> and the <a href="/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">sprinkler control valve types guide</a>. Where the system needs to know the valve position, the space saving should be taken with a signal butterfly rather than a plain one, and the switch wiring specified at the same time.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Replacing without cutting pipe.</strong> Where the gap will not match and hot work is unwelcome - a live network, a plant room with no permit for welding, a trench you would rather backfill today - the telescopic body exists for exactly this. The published <a href="/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">Z41X-T</a> carries plus or minus 25 mm of adjustment, which absorbs both build tolerance and a mismatch of the size that commonly turns up on a replacement job, and the same sleeve takes thermal movement and settlement so the body is not stressed by the pipe. It is more metal and more cost per valve than a plain body; set that against a welding outage, a fire watch and two days of a pipe crew.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Adding isolation or test provisions that were never installed.</strong> A pump discharge with no test header, a zone with no sectionalising valve, a buried main with no way to reach the spindle: all three are length changes on an existing run, and all three belong in the same conversation as the valve you are buying. The pump-room arrangement is covered in the <a href="/guides/fire-pump-room-valves-guide/" class="text-brand-blue font-semibold hover:underline">fire pump room valve guide</a>, the network sectionalising logic in the <a href="/guides/sluice-valve-selection-guide/" class="text-brand-blue font-semibold hover:underline">sluice valve guide</a>, and below-grade access in the <a href="/guides/underground-fire-hydrant-installation-guide/" class="text-brand-blue font-semibold hover:underline">underground hydrant installation guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Converting a flanged joint to grooved for maintainability.</strong> Fire sections that are opened every inspection cycle are where a grooved conversion pays for itself, and the reason is dimensional: a grooved valve comes out by breaking two couplings rather than by unbolting a flange pair and prising the faces apart. The pattern choices and the coupling systems are compared in the <a href="/guides/grooved-fire-protection-valves-guide/" class="text-brand-blue font-semibold hover:underline">grooved fire protection valve guide</a>, and the OS&Y stem and orientation questions in the <a href="/guides/osy-gate-valve-guide/" class="text-brand-blue font-semibold hover:underline">OS&amp;Y gate valve guide</a>. Whatever route you take, re-check pipe support and thrust after any length change: shifting a valve moves the load path, and a body that fits is not the same as a run that is properly held.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Not Sure What Length Your Replacement Needs? Send Us the Nameplate</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Send the DN, the pressure class, the flange standard and one photograph of the valve in the line - or the measured face-to-face figure if you already have it. Our engineers answer with the catalogue build that matches the gap, the general arrangement drawing with L and H dimensioned, and an honest note where the length you need means a different body or a telescopic option, within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Resilient%20Seat%20Gate%20Valve%20(Z41X)" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20valve%20to%20match%20an%20existing%20face-to-face%20length%20-%20here%20are%20my%20DN%2C%20PN%20and%20flange%20standard" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
