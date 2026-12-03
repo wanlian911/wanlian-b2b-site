@@ -1,0 +1,579 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { productsTh as products } from '../../utils/products.th';
+import InquiryForm from '../../components/inquiry/InquiryForm.astro';
+import LeadCaptureSection from '../../components/inquiry/LeadCaptureSection.astro';
+
+const faq = [
+  {
+    question: 'Wanlian Fluid ผลิตและส่งออกอะไรบ้าง?',
+    answer: 'Wanlian Fluid เป็นผู้ผลิตและผู้ส่งออกในเมืองเฉวียนโจวสำหรับวาล์วอุตสาหกรรมและอุปกรณ์ป้องกันอัคคีภัย: วาล์วประตูแบบซีทียางและซีทโลหะ วาล์วปีกผีเสื้อและวาล์วกันกลับ หัวจ่ายน้ำดับเพลิงและชิ้นส่วนหัวจ่าย วาล์วสปริงเกลอร์และวาล์วแจ้งเหตุ รวมถึงสายส่งน้ำดับเพลิงบุยาง — หกกลุ่มผลิตภัณฑ์ มีโมเดลพร้อมสต็อกมากกว่า 43 รุ่น'
+  },
+  {
+    question: 'จะขอราคาวาล์วหรือหัวจ่ายน้ำดับเพลิงได้อย่างไร?',
+    answer: 'ราคาเสนอตามใบสอบถาม ส่งสเปกของท่านมาให้เรา — รุ่นหรือมาตรฐาน ขนาด ชั้นแรงดัน วัสดุ จำนวน และปลายทางจัดส่ง ทีมงานจะตอบกลับพร้อมใบเสนอราคาฉบับละเอียดภายใน 12 ชั่วโมง'
+  },
+  {
+    question: 'สินค้าแต่ละชิ้นผ่านการทดสอบก่อนจัดส่งหรือไม่?',
+    answer: 'ใช่ ทั้งวาล์ว หัวจ่ายน้ำดับเพลิง และสายส่งน้ำ ทุกชิ้นผ่านการทดสอบแรงดันตัวเรือนและการทดสอบการรั่วซึมของอากาศก่อนจัดส่ง พร้อมบันทึกผลรายชิ้น การผลิตดำเนินภายใต้ระบบบริหารคุณภาพ ISO 9001'
+  },
+  {
+    question: 'รับผลิต OEM หรือ private label หรือไม่?',
+    answer: 'รับ OEM/ODM แบรนด์ของลูกค้า และบรรจุภัณฑ์ส่งออกเป็นบริการมาตรฐาน ความสอดคล้องกับมาตรฐานเฉพาะ (เช่น AWWA C502 การขึ้นทะเบียน UL หรือการรับรอง FM) จะยืนยันเป็นรายรุ่น พร้อมรายงานทดสอบและใบรับรองก่อนเริ่มดำเนินการผลิต'
+  }
+];
+
+// Category grid and the grouped catalog index are both derived from this locale's product
+// module, so line names, counts and card photography cannot drift from the live catalog.
+// is keyed by English category names, so it stays empty and each line uses its first photo.
+const CATEGORY_LEAD: Record<string, string> = {};
+
+const categoryNames: string[] = [...new Set(products.map(p => p.category))];
+
+const categories = categoryNames.map(name => {
+  const inCategory = products.filter(p => p.category === name);
+  const lead = inCategory.find(p => p.slug === CATEGORY_LEAD[name]) ?? inCategory[0];
+  return { name, count: inCategory.length, image: lead.image, leadName: lead.name, href: `/th/products/#category=${encodeURIComponent(name)}` };
+});
+
+const catalogByCategory = categoryNames.map(name => ({
+  name,
+  href: `/th/products/#category=${encodeURIComponent(name)}`,
+  items: products.filter(p => p.category === name).map(p => ({ name: p.name, href: '/th/products/' + p.slug + '/' }))
+}));
+
+const productionSteps = [{"step":"01","title":"การถักทอความแม่นยำ","desc":"การถักทอเส้นใยโพลีเอสเตอร์ความแม่นยำสูงสำหรับชั้นนอกของสายส่งน้ำดับเพลิงให้ทนทาน"},{"step":"02","title":"การยึดติดชั้นวัสดุ","desc":"กระบวนการวัลคาไนซ์ขั้นสูงสำหรับชั้นยางที่ปิดผนึกแน่นหนา"},{"step":"03","title":"การกลึง CNC","desc":"การกลึงชิ้นส่วนตัวเรือนวาล์วเหล็กหล่อเหนียวและชิ้นส่วนประกอบด้วยความแม่นยำ"},{"step":"04","title":"การทดสอบความปลอดภัย","desc":"ทดสอบแรงดันตัวเรือนและทดสอบการรั่วซึมของอากาศในทุกชิ้น 100%"},{"step":"05","title":"การเคลือบอีพ็อกซี่","desc":"เคลือบเรซินอีพ็อกซี่ปลอดสารพิษเพื่อความต้านทานการกัดกร่อนที่สูงขึ้น"}];
+
+
+
+// Own-name assurance only. Third-party listings belong to the factory that holds them, so this
+// strip must never imply that Wanlian itself holds UL, FM, CE or LPCB listings.
+const certifications = [];
+
+const waCallbackHref = `https://wa.me/8618684324501?text=${encodeURIComponent('สวัสดีครับ สนใจวาล์วอุตสาหกรรมและอุปกรณ์ดับเพลิงของท่าน โปรดส่งแคตตาล็อกสินค้าและรายการราคาให้ด้วย')}`;
+
+const resources: { href: string; eyebrow: string; title: string; desc: string }[] = [];
+
+// On-site project evidence: real fire pump room installation (photos + portrait walkthrough video)
+const projectPhotos = [
+  { src: '/assets/projects/pump-skids.webp', alt: 'ชุดปั๊มดับเพลิงพร้อมป้ายตำแหน่ง OPEN และ CLOSE ในห้องสูบน้ำที่ติดตั้งแล้ว', caption: 'ชุดปั๊มบนฐานพร้อมป้ายตำแหน่ง OPEN/CLOSE' },
+  { src: '/assets/projects/valve-train.webp', alt: 'แนววาล์วประตูและเกจวัดแรงดันบนท่อตั้งสีแดงในห้องสูบน้ำที่ติดตั้งแล้ว', caption: 'ท่อตั้งและแนววาล์วประตู' },
+  { src: '/assets/projects/riser-grid.webp', alt: 'ชุดท่อตั้งพร้อมท่อส่วนบนและรางเดินสายในห้องสูบน้ำ', caption: 'ชุดท่อตั้งและท่อส่วนบน' },
+  { src: '/assets/projects/pump-room-final.webp', alt: 'ห้องสูบน้ำดับเพลิงที่ติดตั้งเสร็จ พร้อมสำหรับการตรวจรับและการส่งมอบ', caption: 'ห้องสูบน้ำพร้อมส่งมอบ' }
+];
+
+const projectScope = [
+  'ชุดปั๊มสปริงเกลอร์และปั๊มดับเพลิงหลายชุดติดตั้งบนฐานคอนกรีต',
+  'ชุดท่อตั้งครบพร้อมวาล์วประตู เกจวัดแรงดัน และป้ายบอกตำแหน่ง OPEN/CLOSE',
+  'ท่อส่วนบนและรางเดินสายวางตลอดแนวยาวของชุดท่อตั้ง',
+  'พื้นที่ติดตั้งจัดเตรียมไว้สำหรับการตรวจรับครั้งสุดท้ายและการส่งมอบ'
+];
+
+const industries = [{"name":"น้ำมันและก๊าซ","desc":"การลำเลียงของไหลอย่างปลอดภัยในสภาวะอุตสาหกรรมที่รุนแรง","icon":"pipe"},{"name":"การบำบัดน้ำ","desc":"เครือข่ายจ่ายน้ำประปา การระบายน้ำ และการกรอง","icon":"drop"},{"name":"การป้องกันอัคคีภัย","desc":"หัวจ่ายน้ำที่ได้มาตรฐาน วาล์วสปริงเกลอร์ และระบบดับเพลิง","icon":"flame"}];
+
+type Clip = { src: string; poster: string; title: string; desc: string };
+
+const clips = [{"src":"/videos/factory/assembly.mp4","poster":"/videos/factory/assembly-poster.webp","title":"การประกอบ","desc":"ตรวจสอบแรงบิดที่ข้อต่อวาล์วควบคุมไฮดรอลิก"},{"src":"/videos/factory/blue-valves.mp4","poster":"/videos/factory/blue-valves-poster.webp","title":"การทดสอบแรงดัน","desc":"ชิ้นงานที่ผ่านการทดสอบแรงดันพร้อมจัดส่ง"},{"src":"/videos/factory/red-field.mp4","poster":"/videos/factory/red-field-poster.webp","title":"คลังสินค้าสำเร็จรูป","desc":"หัวจ่ายน้ำดับเพลิงที่ผลิตเสร็จพร้อมส่งมอบ"},{"src":"/videos/factory/loading-close.mp4","poster":"/videos/factory/loading-close-poster.webp","title":"การบรรจุ & ขนขึ้น","desc":"คำสั่งซื้อส่งออกที่ท่าโหลด บรรจุในลังไม้และวางบนพาเลท"},{"src":"/videos/factory/dispatch.mp4","poster":"/videos/factory/dispatch-poster.webp","title":"การจัดส่ง","desc":"รถบรรทุกเต็มคันออกจากโรงงานมุ่งสู่ท่าเรือ"}];
+
+const walkthroughClip = {"src":"/assets/projects/project-walkthrough.mp4","poster":"/assets/projects/pump-room-wide.webp","title":"วิดีโอหน้างานจริง"};
+
+const stats = [
+  { value: String(products.length), unit: '', label: "รุ่นพร้อมจำหน่าย" },
+  { value: String(categories.length), unit: '', label: "กลุ่มผลิตภัณฑ์" },
+  { value: '100', unit: '%', label: "ทดสอบแรงดัน" },
+  { value: 'ISO 9001', unit: '', label: "ระบบคุณภาพ" }
+];
+
+const capability = [{"icon":"valve","title":"ไลน์ผลิตของเราเอง","body":"งานกลึง CNC การประกอบ การทดสอบแรงดัน และการเคลือบผิว ดำเนินการในไลน์ผลิตของเราเองในเขตอุตสาหกรรมเฉวียนโจว เสริมกำลังการผลิตด้วยพันธมิตรที่ผ่านการรับรองเมื่อมีคำสั่งซื้อจำนวนมาก"},{"icon":"gauge","title":"ใบเสนอราคาละเอียดภายใน 12 ชั่วโมง","body":"ส่งแบบ สเปก หรือเพียงภาพถ่ายมาให้เรา ทีมวิศวกรจะตอบกลับพร้อมใบเสนอราคาละเอียด สถานะสต็อก และกำหนดเวลาผลิตภายใน 12 ชั่วโมง ทุกวันตลอดสัปดาห์"},{"icon":"doc","title":"ได้มาตรฐาน ทดสอบทุกล็อต","body":"ทุกชิ้นผ่านลำดับการควบคุมเดียวกัน ตั้งแต่การหล่อและการกลึง CNC การทดสอบแรงดัน 100% ไปจนถึงการเคลือบอีพ็อกซี่"}];
+
+const svgOpen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">';
+const icons: Record<string, string> = {
+  valve: svgOpen + '<path d="M4 16 12 9l8 7H4Z"/><path d="M12 9V4"/><path d="M8.5 4h7"/></svg>',
+  gauge: svgOpen + '<circle cx="12" cy="10" r="6"/><path d="M12 10l3.2-2.6"/><path d="M6 20h12"/></svg>',
+  cog: svgOpen + '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></svg>',
+  doc: svgOpen + '<path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v4h4"/><path d="M10 12h6M10 16h6"/></svg>',
+  flame: svgOpen + '<path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-2.2 1.1-3.8 2.6-5.2"/></svg>',
+  drop: svgOpen + '<path d="M12 3l5.4 7a6.4 6.4 0 1 1-10.8 0L12 3Z"/></svg>',
+  pipe: svgOpen + '<path d="M3 8.5h7v7H3zM14 8.5h7v7h-7z"/><path d="M10 12h4"/><path d="M3 8.5v7M21 8.5v7"/></svg>',
+  guide: svgOpen + '<path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M7 9h1M16 9h1"/></svg>',
+  chat: svgOpen + '<path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>'
+};
+const tick = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17.5 20 6.5"/></svg>';
+---
+
+<Layout
+  locale="th"
+  title="Wanlian Fluid | โรงงานวาล์วและอุปกรณ์ดับเพลิง"
+  description="ผู้ผลิตวาล์วอุตสาหกรรมและอุปกรณ์ป้องกันอัคคีภัยในเมืองเฉวียนโจว ประเทศจีน โรงงานของเราเอง ISO 9001 งานกลึง CNC และใบเสนอราคาภายใน 12 ชั่วโมง"
+  faq={faq}
+  video={{ name: 'Wanlian Fluid ใน 50 วินาที', description: 'วิดีโอแนะนำบริษัท: โชว์รูม ไลน์ผลิต การปรับแต่ง OEM และการควบคุมคุณภาพที่โรงงานเฉวียนโจว', thumbnail: '/videos/company-intro-poster.webp', src: '/videos/company-intro.mp4', duration: 'PT49S', uploadDate: '2026-09-18' }}
+>
+  <div class="c68">
+
+    <section class="c68-hero">
+      <div class="c68-wrap c68-hero-grid">
+        <div class="c68-rv">
+          <p class="c68-eyebrow"><span class="c68-dot"></span>ผู้ผลิตและผู้ส่งออก — วาล์วและอุปกรณ์ป้องกันอัคคีภัย</p>
+          <h1>วาล์วและระบบป้องกันอัคคีภัย <em>สำหรับโครงการระดับโลก</em></h1>
+          <p class="c68-rule" aria-hidden="true"></p>
+          <p class="c68-lede">วาล์วอุตสาหกรรม หัวจ่ายน้ำดับเพลิง และระบบวาล์วสปริงเกลอร์-แจ้งเหตุ — ทดสอบแรงดัน 100% มาตรฐาน ISO 9001 ใบเสนอราคาละเอียดภายใน 12 ชั่วโมง</p>
+          <div class="c68-cta">
+            <a class="c68-btn c68-btn-red" href="/th/products/">ดูแคตตาล็อก</a>
+            <a class="c68-btn c68-btn-ghost" href="/th/contact/#inquiry">ขอใบเสนอราคา</a>
+          </div>
+        </div>
+        <figure class="c68-frame c68-rv">
+          <span class="c68-frame-tab"></span>
+          <img src="/assets/factory/plant-exterior.webp" alt="อาคารโรงงาน Wanlian Fluid ในเมืองเฉวียนโจว มณฑลฝูเจี้ยน" decoding="async" />
+          <figcaption>ภาพจริงจากโรงงานผลิตของเรา</figcaption>
+        </figure>
+      </div>
+      <div class="c68-stats">
+        <div class="c68-wrap c68-stats-grid">
+          {stats.map((s) => (
+            <div class="c68-stat">
+              <p class="c68-stat-num">{s.value}<span>{s.unit}</span></p>
+              <p class="c68-stat-label">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band c68-band-mist" id="product-lines">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker">หมวดหมู่ผลิตภัณฑ์หลัก</p>
+          <h2>งานวิศวกรรมความแม่นยำสูงสำหรับระบบท่อดับเพลิงและระบบจ่ายน้ำทั่วโลก</h2>
+        </header>
+        <div class="c68-lines">
+          {categories.map((c) => (
+            <a class="c68-line c68-rv" href={c.href}>
+              <span class="c68-line-media"><img src={c.image} alt={c.leadName} loading="lazy" decoding="async" /></span>
+              <span class="c68-line-body">
+                <span class="c68-line-count">{c.count}</span>
+                <span class="c68-line-name">{c.name}</span>
+                <span class="c68-line-more">เปิดกลุ่มนี้ <i aria-hidden="true">&rarr;</i></span>
+              </span>
+            </a>
+          ))}
+          <a class="c68-line c68-line-full c68-rv" href="/th/products/">
+            <span class="c68-line-body">
+              <span class="c68-line-count">แคตตาล็อกฉบับเต็ม →</span>
+              <span class="c68-line-name c68-line-name-inv">{products.length}</span>
+              <span class="c68-line-more c68-line-more-inv">สินค้าทั้งหมด →</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band">
+      <div class="c68-wrap">
+        <div class="c68-cap-grid">
+          {capability.map((c) => (
+            <article class="c68-cap c68-rv">
+              <span class="c68-ico" set:html={icons[c.icon]}></span>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band c68-band-mist" id="about">
+      <div class="c68-wrap c68-profile-grid">
+        <div class="c68-rv">
+          <header class="c68-head">
+            <p class="c68-kicker">เกี่ยวกับเรา</p>
+            <h2>โซลูชันควบคุมของไหล <em>สำหรับโครงการระดับโลก</em></h2>
+          </header>
+          <p class="c68-body">ตั้งอยู่ในเมืองเฉวียนโจว มณฑลฝูเจี้ยน — ศูนย์กลางอุตสาหกรรมท่อและวาล์วชั้นนำของจีน — Quanzhou Wanlian Fluid Equipment Co., Ltd. ผลิตและส่งออกวาล์วอุตสาหกรรม ผลิตภัณฑ์ควบคุมไฮดรอลิก ชิ้นส่วนหัวจ่ายน้ำดับเพลิง และอุปกรณ์ป้องกันอัคคีภัยสำหรับโครงการ B2B ระหว่างประเทศ การผลิตดำเนินในไลน์ผลิตของเราเองที่เมืองเฉวียนโจว โดยบางรายการผลิตโดยพันธมิตรการผลิตที่ผ่านการรับรอง ตัวเรือนวาล์วผ่านการกลึง CNC และทุกชิ้นผ่านการทดสอบแรงดันตัวเรือนและการทดสอบการรั่วซึมของอากาศก่อนจัดส่ง ภายใต้ระบบบริหารคุณภาพ ISO 9001</p>
+          <p class="c68-profile-link"><a href="/th/about/">เกี่ยวกับเรา &rarr;</a><a href="/th/applications/">การใช้งาน &rarr;</a></p>
+        </div>
+        <div class="c68-shots">
+          <figure class="c68-shot c68-rv">
+            <img src="/assets/factory/workshop.webp" alt="พื้นที่ผลิตหลักของโรงงานเฉวียนโจว" loading="lazy" decoding="async" />
+            <figcaption>พื้นที่ผลิต</figcaption>
+          </figure>
+          <figure class="c68-shot c68-rv">
+            <img src="/assets/factory/powder-coating.webp" alt="ไลน์เคลือบผงของโรงงานเฉวียนโจว" loading="lazy" decoding="async" />
+            <figcaption>ไลน์เคลือบผง</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band" id="process">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker">ขั้นตอนการผลิต</p>
+          <h2>กระบวนการผลิตของเรา</h2>
+        </header>
+        <ol class="c68-steps">
+          {productionSteps.map((s) => (
+            <li class="c68-step c68-rv">
+              <span class="c68-step-n">{s.step}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="c68-band c68-dark" id="factory">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker c68-kicker-red">จากโรงงานโดยตรง</p>
+          <h2>ภาพจริงจาก<em>โรงงานผลิต</em>ของเรา</h2>
+          <p class="c68-head-sub">ไม่ใช่วิดีโอสต็อก ไม่ใช่การจัดฉาก — โรงงานเฉวียนโจวของเรากำลังเดินเครื่องจริง ตั้งแต่การประกอบจนถึงการจัดส่ง</p>
+        </header>
+        <div class="c68-video-lead">
+          <figure class="c68-vid c68-rv">
+            <video src="/videos/company-intro.mp4" poster="/videos/company-intro-poster.webp" controls playsinline preload="none"></video>
+            <figcaption><strong>Wanlian Fluid ใน 50 วินาที</strong><span>โชว์รูม ไลน์ผลิตของเราเอง และการตรวจสอบคุณภาพที่โรงงานเฉวียนโจว — ภาพจริง ไม่ใช่วิดีโอสต็อก</span></figcaption>
+          </figure>
+          <div class="c68-side">
+            <ul class="c68-video-note">
+              <li>การตรวจสอบโดยบุคคลที่สามก่อนจัดส่ง ตามคำขอของท่าน</li>
+              <li>เล่นวิดีโอแนะนำบริษัท</li>
+              <li>ดูใบรับรองและข้อมูลจำเพาะ</li>
+            </ul>
+            <div class="c68-side-shots">
+              <figure class="c68-sshot c68-rv">
+                <img src="/assets/factory/assembly.webp" alt="พื้นที่ประกอบและเก็บงานสำเร็จรูป" loading="lazy" decoding="async" style="aspect-ratio: 5 / 2" />
+                <figcaption>การประกอบ</figcaption>
+              </figure>
+              <figure class="c68-sshot c68-rv">
+                <img src="/assets/factory/fire-hose.webp" alt="คลังสินค้าสำเร็จรูป" loading="lazy" decoding="async" style="aspect-ratio: 5 / 2" />
+                <figcaption>คลังสินค้าสำเร็จรูป</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="c68-clips">
+          {clips.map((c) => (
+            <figure class="c68-clip c68-rv">
+              <video src={c.src} poster={c.poster} controls playsinline preload="none"></video>
+              <figcaption><strong>{c.title}</strong><span>{c.desc}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band c68-band-mist">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker">โซลูชันระบบ</p>
+          <h2>ออกแบบสำหรับ <em>งานแรงดันสูง</em></h2>
+          <p class="c68-head-sub"><a class="c68-inlink" href="/th/applications/">การใช้งาน &rarr;</a></p>
+        </header>
+        <div class="c68-ind">
+          {industries.map((i) => (
+            <a class="c68-ind-card c68-rv" href="/th/applications/">
+              <span class="c68-ico" set:html={icons[i.icon]}></span>
+              <h3>{i.name}</h3>
+              <p>{i.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band" id="quality">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker">ทำไมต้องเลือกเรา</p>
+          <h2>ทำไมต้องเลือก <em>Wanlian</em></h2>
+        </header>
+        <div class="c68-cert-grid">
+          {certifications.map((c) => (
+            <div class="c68-cert c68-rv">
+              <p class="c68-cert-name">{c.name}</p>
+              <p class="c68-cert-code">{c.code}</p>
+            </div>
+          ))}
+        </div>
+        <p class="c68-scope">รับ OEM/ODM แบรนด์ของลูกค้า และบรรจุภัณฑ์ส่งออกเป็นบริการมาตรฐาน ความสอดคล้องกับมาตรฐานเฉพาะ (เช่น AWWA C502 การขึ้นทะเบียน UL หรือการรับรอง FM) จะยืนยันเป็นรายรุ่น พร้อมรายงานทดสอบและใบรับรองก่อนเริ่มดำเนินการผลิต</p>
+        <div class="c68-chips">
+          <a class="c68-chip c68-chip-link" href="/th/certificates/">ใบรับรอง &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band" id="projects">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <p class="c68-kicker">กรณีศึกษาโครงการ</p>
+          <h2>โครงการของเรา <em>หน้างานจริง</em></h2>
+          <p class="c68-head-sub">ภาพและวิดีโอจากโครงการห้องสูบน้ำดับเพลิง — การติดตั้งจริง พร้อมส่งมอบ</p>
+        </header>
+        <div class="c68-proj-grid">
+          <figure class="c68-vid c68-vid-tall c68-rv">
+            <video src={walkthroughClip.src} poster={walkthroughClip.poster} controls playsinline preload="none"></video>
+            <figcaption><strong>{walkthroughClip.title}</strong></figcaption>
+          </figure>
+          <div class="c68-proj-cards">
+            {projectPhotos.map((s) => (
+              <figure class="c68-pcard c68-rv">
+                <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
+                <figcaption>{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <ul class="c68-scope-list">
+          {projectScope.map((s) => (<li set:html={tick + '<span>' + s + '</span>'}></li>))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="c68-band c68-band-mist" id="model-index">
+      <div class="c68-wrap">
+        <header class="c68-head">
+          <h2>กลุ่มผลิตภัณฑ์<em>ครบครัน</em></h2>
+        </header>
+        <div class="c68-index">
+          {catalogByCategory.map((g) => (
+            <div class="c68-index-col c68-rv">
+              <p class="c68-index-head"><a href={g.href}>{g.name}</a><span>{g.items.length}</span></p>
+              <ul>
+                {g.items.map((it) => (<li><a href={it.href}>{it.name}</a></li>))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="c68-band c68-dark" id="inquiry">
+      <div class="c68-wrap c68-rfq-grid">
+        <div class="c68-rv">
+          <p class="c68-kicker c68-kicker-red">ติดต่อ</p>
+          <h2>รับ<br /><span class="c68-plate">ใบเสนอราคามืออาชีพ</span></h2>
+          <p class="c68-head-sub">ส่งแบบทางเทคนิคหรือข้อกำหนดสินค้าของท่านมาให้เรา เราจะพิจารณารายละเอียดและตอบกลับพร้อมข้อมูลสินค้าและขั้นตอนการเสนอราคา</p>
+          <div class="c68-rfq-links">
+            <a class="c68-btn c68-btn-red" href="/th/contact/">ปรึกษาโครงการของท่าน</a>
+            <a class="c68-btn c68-btn-ghost" href={waCallbackHref}>ติดต่อเราทาง WhatsApp</a>
+          </div>
+          <p class="c68-fine">QUANZHOU WANLIAN FLUID EQUIPMENT CO., LTD. · FOB · CIF · T/T</p>
+        </div>
+        <div class="c68-rv">
+          <InquiryForm locale="th" />
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <LeadCaptureSection />
+
+  <script is:inline>
+    const root = document.documentElement;
+    const marks = Array.from(document.querySelectorAll('.c68-rv'));
+    root.classList.add('c68-js');
+    const showAll = () => marks.forEach((m) => m.classList.add('c68-in'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { e.target.classList.add('c68-in'); io.unobserve(e.target); }
+        }
+      }, { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
+      marks.forEach((m) => io.observe(m));
+      setTimeout(showAll, 1500);
+    } else {
+      showAll();
+    }
+  </script>
+
+  <style is:inline>
+    .c68 { --navy: #004797; --navy-deep: #00306b; --navy-ink: #00204a; --red: #cc2128; --mist: #f1f3f7; --ink: #1c2735; --muted: #5c6879; --line: #dde2ea; }
+    .c68-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .c68-band { padding: 84px 0; background: #fff; }
+    .c68-band-mist { background: var(--mist); }
+    .c68-dark { background: var(--navy-ink); color: #fff; }
+    .c68-head { max-width: 680px; margin-bottom: 40px; }
+    .c68-kicker { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--red); font-weight: 700; margin: 0 0 12px; }
+    .c68-kicker::before { content: ''; display: inline-block; width: 28px; height: 2px; background: var(--red); vertical-align: middle; margin-right: 12px; }
+    .c68-head h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -.01em; font-weight: 800; text-transform: uppercase; margin: 0; color: var(--navy-ink); }
+    .c68-head h2 em { font-style: normal; color: var(--red); }
+    .c68-head-sub { font-size: 15px; line-height: 1.7; color: var(--muted); margin: 16px 0 0; }
+    .c68-dark .c68-head h2 { color: #fff; }
+    .c68-dark .c68-head-sub { color: #b9c6d8; }
+    .c68-kicker-red { color: #ff8b90; }
+    .c68-plate { color: #fff; background: var(--red); display: inline-block; padding: 0 10px 4px; }
+    .c68-inlink { color: var(--red); font-weight: 700; font-size: 14px; text-decoration: none; }
+    .c68-rfq-grid h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.08; font-weight: 800; text-transform: uppercase; margin: 0; color: #fff; }
+
+    .c68-hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 62%, var(--navy-ink) 100%); color: #fff; }
+    .c68-hero-grid { display: grid; gap: 48px; align-items: center; padding-top: 84px; padding-bottom: 76px; }
+    .c68-eyebrow { display: inline-block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); padding: 8px 14px; margin: 0 0 26px; }
+    .c68-dot { display: inline-block; width: 6px; height: 6px; background: var(--red); border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+    .c68-hero-grid h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; text-transform: uppercase; letter-spacing: -.015em; font-weight: 800; margin: 0; color: #fff; overflow-wrap: anywhere; }
+    .c68-hero-grid h1 em { font-style: normal; color: #fff; }
+    .c68-rule { width: 64px; height: 4px; background: var(--red); margin: 22px 0 24px; }
+    .c68-lede { font-size: 17px; line-height: 1.7; color: #d3ddea; max-width: 44ch; margin: 0 0 30px; }
+    .c68-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .c68-btn { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 15px 24px; text-decoration: none; }
+    .c68-btn-red { background: var(--red); color: #fff; }
+    .c68-btn-red:hover { background: #b01b21; }
+    .c68-btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
+    .c68-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+    .c68-frame { position: relative; margin: 0; padding: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+    .c68-frame-tab { position: absolute; top: -1px; left: -1px; width: 54px; height: 8px; background: var(--red); }
+    .c68-frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .c68-frame figcaption { display: block; font-size: 11px; letter-spacing: .16em; color: #b9c6d8; padding-top: 12px; }
+
+    .c68-stats { background: var(--red); }
+    .c68-stats-grid { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .c68-stat { padding: 30px 24px; border-left: 1px solid rgba(255,255,255,.28); }
+    .c68-stat:first-child { border-left: 0; padding-left: 0; }
+    .c68-stat-num { font-size: 40px; font-weight: 800; line-height: 1; margin: 0 0 8px; }
+    .c68-stat-num span { font-size: 15px; font-weight: 700; margin-left: 4px; }
+    .c68-stat-label { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; margin: 0; color: rgba(255,255,255,.9); }
+
+    .c68-lines { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+    .c68-line { display: block; background: #fff; border: 1px solid var(--line); text-decoration: none; color: inherit; }
+    .c68-line:hover { box-shadow: 0 18px 40px rgba(0,32,74,.12); }
+    .c68-line-media { display: block; height: 190px; background: #fff; border-bottom: 1px solid var(--line); }
+    .c68-line-media img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+    .c68-line-body { display: block; padding: 20px; }
+    .c68-line-count { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+    .c68-line-name { display: block; font-size: 19px; font-weight: 800; margin: 8px 0 14px; color: var(--navy-ink); }
+    .c68-line-more { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .c68-line-full { background: var(--navy); border-color: var(--navy); display: flex; align-items: center; }
+    .c68-line-name-inv { color: #fff; font-size: 26px; }
+    .c68-line-more-inv { color: #cdd9e8; text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.6; }
+
+    .c68-cap-grid, .c68-ind { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    .c68-cap { padding: 30px 26px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy); }
+    .c68-cap h3 { font-size: 18px; font-weight: 800; margin: 16px 0 10px; color: var(--navy-ink); }
+    .c68-cap p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .c68-ind-card { display: block; padding: 30px 26px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--red); text-decoration: none; }
+    .c68-ind-card h3 { font-size: 18px; font-weight: 800; margin: 16px 0 10px; color: var(--navy-ink); }
+    .c68-ind-card p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .c68-ico { display: block; width: 34px; height: 34px; color: var(--navy); }
+    .c68-ico svg { width: 100%; height: 100%; display: block; }
+
+    .c68-profile-grid { display: grid; gap: 40px; align-items: start; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .c68-body { font-size: 15px; line-height: 1.8; color: var(--ink); margin: 0 0 20px; }
+    .c68-profile-link { display: flex; gap: 24px; flex-wrap: wrap; margin: 0; }
+    .c68-profile-link a { color: var(--navy); font-weight: 700; font-size: 14px; text-decoration: none; }
+
+    .c68-steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); list-style: none; margin: 0; padding: 0; }
+    .c68-step { padding: 26px 22px; background: #fff; border: 1px solid var(--line); }
+    .c68-step-n { font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--red); }
+    .c68-step-line { float: right; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 3px 7px; }
+    .c68-step h3 { font-size: 16px; font-weight: 800; margin: 12px 0 8px; color: var(--navy-ink); }
+    .c68-step p { font-size: 13px; line-height: 1.65; color: var(--muted); margin: 0; }
+
+    .c68-video-lead { display: grid; gap: 24px; align-items: start; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-bottom: 24px; }
+    .c68-side { display: grid; gap: 18px; }
+    .c68-video-note { list-style: none; margin: 0; padding: 0; }
+    .c68-video-note li { font-size: 14px; line-height: 1.7; color: #cdd9e8; padding: 12px 0 12px 24px; border-bottom: 1px solid rgba(255,255,255,.12); position: relative; }
+    .c68-video-note li::before { content: ''; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; background: var(--red); }
+    .c68-side-shots { display: grid; gap: 12px; }
+    .c68-sshot { margin: 0; }
+    .c68-sshot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid rgba(255,255,255,.18); }
+    .c68-sshot figcaption { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #9fb0c6; padding-top: 7px; }
+    .c68-vid { margin: 0; background: #000; }
+    .c68-vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #00122b; }
+    .c68-vid figcaption { padding: 16px 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-top: 0; }
+    .c68-vid figcaption strong { display: block; font-size: 14px; color: #fff; }
+    .c68-vid figcaption span { display: block; font-size: 13px; color: #b9c6d8; margin-top: 4px; }
+    .c68-clips { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c68-clip { margin: 0; }
+    .c68-clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #00122b; }
+    .c68-clip figcaption { padding-top: 11px; }
+    .c68-clip figcaption strong { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+    .c68-clip figcaption span { display: block; font-size: 12px; color: #9fb0c6; margin-top: 4px; line-height: 1.55; }
+
+    .c68-cert-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 26px; }
+    .c68-cert { padding: 20px; background: var(--mist); border-left: 3px solid var(--navy); }
+    .c68-cert-name { font-size: 15px; font-weight: 800; color: var(--navy-ink); margin: 0 0 6px; }
+    .c68-cert-code { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .c68-scope { font-size: 14px; line-height: 1.75; color: var(--muted); background: var(--mist); border-left: 3px solid var(--red); padding: 16px 18px; margin: 0 0 22px; max-width: 860px; }
+    .c68-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .c68-chip { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 8px 12px; text-decoration: none; }
+    .c68-chip-link { border-color: var(--navy); color: var(--navy); }
+
+    .c68-guides { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .c68-guide { display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; background: #fff; border: 1px solid var(--line); text-decoration: none; }
+    .c68-guide-eyebrow { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+    .c68-guide-title { font-size: 17px; font-weight: 800; color: var(--navy-ink); line-height: 1.3; }
+    .c68-guide-desc { font-size: 13px; line-height: 1.65; color: var(--muted); flex-grow: 1; }
+    .c68-guide-more { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); font-weight: 700; }
+    .c68-guide-more i { font-style: normal; }
+
+    .c68-proj-grid { display: grid; gap: 22px; grid-template-columns: 290px minmax(0, 1fr); align-items: start; }
+    .c68-vid-tall { max-width: 290px; }
+    .c68-vid-tall video { aspect-ratio: 9 / 16; }
+    .c68-proj-cards { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .c68-pcard { margin: 0; background: #fff; border: 1px solid var(--line); }
+    .c68-pcard img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .c68-pcard figcaption { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; }
+    .c68-scope-list { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); list-style: none; margin: 26px 0 0; padding: 0; }
+    .c68-scope-list li { display: flex; gap: 10px; align-items: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    .c68-scope-list svg { flex: none; color: var(--red); }
+
+    .c68-shots { display: grid; gap: 14px; }
+    .c68-shot { margin: 0; }
+    .c68-shot img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; }
+    .c68-shot figcaption { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+
+    .c68-index { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(268px, 1fr)); }
+    .c68-index-col { background: #fff; border: 1px solid var(--line); padding: 22px; }
+    .c68-index-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 12px; font-weight: 800; font-size: 15px; }
+    .c68-index-head a { color: var(--navy-ink); text-decoration: none; }
+    .c68-index-head span { font-size: 12px; color: var(--red); }
+    .c68-index-col ul { list-style: none; margin: 0; padding: 0; }
+    .c68-index-col li { border-top: 1px solid var(--line); }
+    .c68-index-col a { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); padding: 8px 0; text-decoration: none; }
+    .c68-index-col a:hover { color: var(--navy); }
+
+    .c68-rfq-grid { display: grid; gap: 44px; align-items: start; padding-top: 84px; padding-bottom: 84px; }
+    .c68-rfq-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .c68-fine { font-size: 11px; letter-spacing: .16em; color: #8fa2ba; margin-top: 26px; }
+
+    /* Arabic cannot carry tracking: letter-spacing pulls joined letters apart and breaks the word
+       shapes. This sheet is shared by all nine locales, so the exemption is scoped by writing
+       direction rather than by a separate locale stylesheet - the eight Latin-script pages keep the
+       approved values. .c68-fine is the English legal line and stays tracked. ASCII on purpose: the
+       locale pages are generated from this block line by line and drop any CJK-bearing line. */
+    html[dir="rtl"] .c68-kicker, html[dir="rtl"] .c68-eyebrow, html[dir="rtl"] .c68-btn,
+    html[dir="rtl"] .c68-stat-label, html[dir="rtl"] .c68-line-count, html[dir="rtl"] .c68-line-more,
+    html[dir="rtl"] .c68-chip, html[dir="rtl"] .c68-cert-code, html[dir="rtl"] .c68-step-n,
+    html[dir="rtl"] .c68-guide-eyebrow, html[dir="rtl"] .c68-guide-more,
+    html[dir="rtl"] .c68-frame figcaption, html[dir="rtl"] .c68-sshot figcaption,
+    html[dir="rtl"] .c68-clip figcaption strong, html[dir="rtl"] .c68-pcard figcaption,
+    html[dir="rtl"] .c68-shot figcaption, html[dir="rtl"] .c68-hero-grid h1,
+    html[dir="rtl"] .c68-head h2 { letter-spacing: normal; }
+
+    html.c68-js .c68-rv { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    html.c68-js .c68-rv.c68-in { opacity: 1; transform: none; }
+
+    @media (min-width: 760px) {
+      .c68-clips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .c68-clips { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .c68-hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    }
+    @media (max-width: 899px) {
+      .c68-band { padding: 60px 0; }
+      .c68-hero-grid { padding-top: 56px; padding-bottom: 56px; gap: 36px; }
+      .c68-video-lead, .c68-profile-grid, .c68-proj-grid, .c68-rfq-grid { grid-template-columns: minmax(0, 1fr); }
+      .c68-vid-tall { max-width: 260px; }
+      .c68-stat { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.28); }
+      .c68-stat:first-child { border-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.c68-js .c68-rv { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</Layout>

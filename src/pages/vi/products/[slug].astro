@@ -1,0 +1,327 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import PdpSheetStyles from '../../../components/shared/PdpSheetStyles.astro';
+import { productsVi, productsViBySlug } from '../../../utils/products.vi';
+import { PRODUCT_FAMILY_RELATED } from '../../../utils/product-families';
+
+export async function getStaticPaths() {
+  return Object.values(productsViBySlug).map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+
+// FAQ chung theo danh mục (khóa phải trùng khớp giá trị category trong src/utils/vi-parts)
+const faqByCategory: Record<string, { question: string; answer: string }[]> = {
+  'Van công nghiệp và phụ kiện': [
+    { question: 'Van Wanlian có những tiêu chuẩn và kiểu kết nối nào?', answer: 'Van Wanlian được sản xuất theo đơn đặt hàng với các tiêu chuẩn GB, ANSI, DIN và JIS. Kết nối mặt bích, kiểu rãnh, kiểu wafer và ren đều có sẵn tùy model. Hãy gửi DN/PN và kiểu kết nối cho đội kỹ thuật khi yêu cầu báo giá, chúng tôi sẽ xác nhận cấu hình phù hợp.' },
+    { question: 'Thân van và đế van dùng vật liệu gì?', answer: 'Thân van thường bằng gang cầu (QT450), gang xám hoặc thép đúc/rèn tùy model. Chi tiết bịt kín dùng cao su EPDM hoặc NBR, trục van bằng thép không gỉ (2Cr13/304). Có thể điều chỉnh vật liệu theo môi chất và dải nhiệt độ cụ thể.' },
+    { question: 'MOQ và thời gian giao hàng là bao nhiêu?', answer: 'MOQ tiêu chuẩn thường là 20 chiếc mỗi model với cỡ có sẵn trong kho, thời gian sản xuất 15 đến 30 ngày tùy số lượng và mức độ tùy chỉnh. Có thể đặt hàng mẫu để thử nghiệm trước khi giao lô lớn.' },
+    { question: 'Van được thử nghiệm thế nào trước khi xuất hàng?', answer: 'Mỗi van đều qua thử áp thân và thử đế 100% theo tiêu chuẩn áp dụng (ví dụ GB/T13927, EN 12266-1). Báo cáo thử nghiệm và giám định bên thứ ba có thể bố trí theo yêu cầu.' }
+  ],
+  'Trụ chữa cháy và đầu nối bơm': [
+    { question: 'Trụ chữa cháy xuất khẩu có những tiêu chuẩn đầu ra nào?', answer: 'Các kiểu đầu ra phổ biến gồm BS336 (Anh/Khối Thịnh vượng chung), NIST (Trung Đông), KWS (Đức) và tùy chọn mặt bích mềm. Chúng tôi cung cấp trụ với đúng kiểu kết nối theo yêu cầu của thị trường bạn.' },
+    { question: 'Trụ chữa cháy đô thị nên dùng cấp áp nào?', answer: 'Trụ đô thị tiêu chuẩn được phân cấp PN16 (1,6 MPa), đáp ứng phần lớn mạng cấp nước đô thị và công nghiệp. Khu công nghiệp áp cao hoặc nhu cầu lưu lượng lớn có thể cần trụ PN25.' },
+    { question: 'Trụ Wanlian có chứng nhận UL hoặc FM không?', answer: 'Tùy model và thị trường đích. Hãy liên hệ đội bán hàng kèm đặc tính kỹ thuật dự án và khu vực đích để chúng tôi chọn đúng gói chứng nhận.' },
+    { question: 'Trụ chữa cháy ngoài nhà có chống đóng băng không?', answer: 'Các model như trụ nổi SS100 có cơ cấu tự xả chống đóng băng cho khí hậu lạnh. Biến thể chống va đập (SSFT100) và trụ thông minh IoT (SS100ZN) cũng có sẵn.' }
+  ],
+  'Đầu phun sprinkler và van báo động': [
+    { question: 'Van báo động ướt và van xả ngập khác nhau thế nào?', answer: 'Van báo động ướt (ZSFZ) giữ tuyến ống sprinkler luôn đầy nước và phát báo động khi có dòng chảy. Van xả ngập (ZSFM) giữ trạng thái đóng nhờ áp suất khí hoặc nước và chỉ làm ngập hệ thống khi tín hiệu phát hiện cháy mở van — dùng ở khu vực nguy cơ cao cần xả nước lưu lượng lớn tức thời.' },
+    { question: 'Các thiết bị hệ sprinkler này theo tiêu chuẩn nào?', answer: 'Thiết bị được sản xuất và thử nghiệm theo bộ tiêu chuẩn GB 5135, và có thể theo tiêu chuẩn quốc tế khác theo yêu cầu. Hãy xác nhận tiêu chuẩn áp dụng cho dự án với đội kỹ thuật của chúng tôi.' },
+    { question: 'Van báo động có áp suất làm việc bao nhiêu?', answer: 'Áp suất làm việc tiêu chuẩn là 1,6 MPa, áp suất thử 3,2 MPa. Dải kích thước thường từ DN50 đến DN300 tùy model.' },
+    { question: 'Cụm van báo động có tích hợp được với hệ phát hiện cháy hiện hữu không?', answer: 'Có. Van xả ngập và van tiền hành động hỗ trợ kích hoạt cơ khí, khí nén hoặc điện từ xa (van điện từ DC24V) và tích hợp được với hầu hết tủ điều khiển báo cháy.' }
+  ],
+  'Van điều khiển thủy lực': [
+    { question: 'Van điều khiển thủy lực có cần nguồn điện không?', answer: 'Phần lớn van điều khiển thủy lực (như van điều khiển mức nước F745X, van giảm áp 500X) hoạt động hoàn toàn bằng áp lực đường ống, không cần nguồn điện ngoài. Các model điều khiển bằng điện từ, như GKZF-1, dùng AC220V hoặc DC24V.' },
+    { question: 'Van 500X điều chỉnh được dải áp bao nhiêu?', answer: 'Van giảm áp 500X điều chỉnh áp hạ lưu từ 0,1 MPa đến 1,6 MPa và làm việc với áp đầu vào đến cấp danh định (PN10/PN16/PN25).' },
+    { question: 'Ứng dụng nước uống dùng vật liệu gì?', answer: 'Với mạng nước uống, các model như thiết bị chống chảy ngược HS41X dùng thân gang cầu với đệm EPDM và chi tiết bên trong thép không gỉ, đáp ứng yêu cầu vệ sinh GB/T17219.' },
+    { question: 'Van thủy lực tránh búa nước bằng cách nào?', answer: 'Van điều khiển bằng pilot đóng êm và chậm nên tránh được xung áp đột ngột. Van kim cho phép điều chỉnh tốc độ đóng theo điều kiện cụ thể của tuyến ống.' }
+  ],
+  'Súng phun nước chữa cháy': [
+    { question: 'Súng phun chữa cháy có những mức lưu lượng và tầm phun nào?', answer: 'Súng phun tay (dòng PS) đạt 20 đến 200 L/s với tầm phun 50 đến 110 mét. Súng tự bám mục tiêu (dòng ZDMS) cho 5 đến 30 L/s (chế tạo đến 150 L/s) với bán kính giám sát 40 đến 65 m.' },
+    { question: 'Súng tự bám mục tiêu phát hiện cháy như thế nào?', answer: 'Súng ZDMS kết hợp cảm biến hồng ngoại và tử ngoại để phát hiện và bám theo ngọn lửa, sau đó tự định hướng và phun nước. Có hỗ trợ điều khiển tay từ xa qua PC, ứng dụng di động hoặc tủ trung tâm.' },
+    { question: 'Có phiên bản chống cháy nổ không?', answer: 'Có, tùy chọn chống cháy nổ (ví dụ Exde II BT4 Gb) dành cho môi trường hóa dầu và khu vực nguy hiểm.' },
+    { question: 'Súng phun nước có áp suất làm việc bao nhiêu?', answer: 'Súng điều khiển tay làm việc ở 0,8-1,2 MPa, súng tự bám ở 0,6-0,8 MPa. Hãy xác nhận cỡ mặt bích đầu vào (DN100/DN150/DN200) cho hệ thống của bạn.' }
+  ],
+  'Tủ chữa cháy và vòi cuộn': [
+    { question: 'Bộ cuộn vòi chữa cháy gồm những gì?', answer: 'Bộ dòng JPS gồm cuộn có giá đỡ xoay bằng thép carbon, vòi trải phẳng PVC dẻo (20/25/30 m) và lăng phun đồng thau/nhôm hỗ trợ cả tia đặc và tia sương.' },
+    { question: 'Có tủ bọt cho đám cháy hóa chất không?', answer: 'Có. Tủ bọt PSG30 tích hợp bồn dung dịch bọt, bộ pha bọt, cuộn vòi và lăng phun bọt trong một khối gắn tường — hiệu quả với đám cháy nhiên liệu, hóa chất và dung môi (nhóm B).' },
+    { question: 'Khớp nối chuyển đổi vòi dùng tiêu chuẩn kết nối nào?', answer: 'Khớp nối dòng HS có cỡ DN50/DN65 với ren trong tương thích khớp nối chữa cháy quốc tế, sản xuất theo GB12514 hoặc tiêu chuẩn nhà máy.' },
+    { question: 'Tủ và cuộn vòi dùng vật liệu gì?', answer: 'Tủ và cuộn dùng thép carbon cán nguội phủ bột đỏ chống ăn mòn. Lăng phun và bộ pha bọt bằng đồng thau hoặc nhôm anod.' }
+  ]
+};
+
+// Ứng dụng và tiêu chuẩn thử nghiệm theo danh mục
+const categoryInfo: Record<string, { applications: string[]; testing: string }> = {
+  'Van công nghiệp và phụ kiện': {
+    applications: ['Cấp và phân phối nước', 'Mạng nước thải và thoát nước', 'Đường ống công nghệ công nghiệp', 'Hệ thống HVAC'],
+    testing: 'Thử áp thân và đế 100% theo GB/T13927 hoặc EN 12266-1; lớp phủ epoxy được thử khả năng chống ăn mòn.'
+  },
+  'Trụ chữa cháy và đầu nối bơm': {
+    applications: ['Mạng chữa cháy đô thị', 'Khu công nghiệp và sân bãi kho', 'Hệ trụ nước chữa cháy trong nhà', 'Công trình ngoài trời vùng khí hậu lạnh'],
+    testing: 'Thử áp thủy lực (thường 2,4 MPa) và thử lưu lượng theo GB 4452 hoặc tiêu chuẩn xuất khẩu áp dụng.'
+  },
+  'Đầu phun sprinkler và van báo động': {
+    applications: ['Hệ sprinkler tự động', 'Tòa nhà thương mại và chung cư', 'Kho công nghiệp', 'Hệ xả ngập và tiền hành động nguy cơ cao'],
+    testing: 'Thử áp và độ kín theo bộ tiêu chuẩn GB 5135; độ nhạy báo động được kiểm tra bằng công tắc dòng chảy và chuông báo động.'
+  },
+  'Van điều khiển thủy lực': {
+    applications: ['Điều khiển mức nước bể chứa', 'Quản lý áp lực mạng cấp nước', 'Bảo vệ chống chảy ngược nước uống', 'Bảo vệ cửa hút bơm'],
+    testing: 'Thử chức năng và thử áp theo tiêu chuẩn áp dụng; cụm màng và đệm kín được thử độ bền.'
+  },
+  'Súng phun nước chữa cháy': {
+    applications: ['Nhà máy hóa dầu và bãi chứa bồn', 'Sân bay và trung tâm triển lãm', 'Kho hàng quy mô lớn', 'Xe chữa cháy và chữa cháy trên tàu'],
+    testing: 'Thử lưu lượng, tầm phun và khả năng quay; model chống cháy nổ được kiểm định theo tiêu chuẩn Ex (tùy chọn).'
+  },
+  'Tủ chữa cháy và vòi cuộn': {
+    applications: ['Trạm chữa cháy trong nhà', 'Khu lưu trữ hóa chất và nhiên liệu', 'Hệ vòi chữa cháy tòa nhà', 'Công trình hàng hải và trên biển'],
+    testing: 'Thử áp và thử chức năng cuộn vòi, lăng phun và bộ pha bọt; tỷ lệ nở bọt được kiểm tra theo từng model.'
+  }
+};
+
+// Ưu tiên FAQ riêng của sản phẩm; nếu không có thì dùng FAQ chung theo danh mục
+const faqs = product.faqs ?? faqByCategory[product.category] ?? [];
+const info = categoryInfo[product.category];
+
+// Video sản phẩm (tùy chọn): hiển thị kèm JSON-LD VideoObject khi dữ liệu có cấu hình
+const videoData = product.video
+  ? {
+      name: `${product.name} — Video tổng quan`,
+      description: product.video.description ?? `Video tổng quan ${product.name}: kết cấu, kích thước chính và các điểm lắp đặt.`,
+      thumbnail: product.video.poster ?? product.image,
+      src: product.video.src,
+      duration: product.video.duration ?? 'PT2M0S',
+      uploadDate: product.video.uploadDate ?? '2026-09-21'
+    }
+  : undefined;
+// Sản phẩm liên quan theo nhóm sản phẩm; sản phẩm không thuộc nhóm nào dùng liên kết theo danh mục
+const bySlug = new Map(productsVi.map(p => [p.slug, p]));
+const familySlugs = PRODUCT_FAMILY_RELATED[product.slug] ?? [];
+const relatedProducts = familySlugs.length
+  ? familySlugs.map(s => bySlug.get(s)).filter((p): p is typeof productsVi[number] => Boolean(p))
+  : productsVi.filter(p => p.category === product.category && p.slug !== product.slug).slice(0, 4);
+const catAnchor = encodeURIComponent(product.category);
+
+// First-screen key parameters (labels come from the product's own localized spec keys)
+const keySpecs = (Object.entries(product.specs ?? {}) as [string, string][]).slice(0, 4);
+---
+
+<Layout
+  locale="vi"
+  title={product.seoTitle}
+  description={product.seoDescription}
+  productData={product}
+  type="product"
+  faq={faqs}
+  video={videoData}
+  breadcrumbs={[{ name: 'Sản phẩm', href: '/vi/products/' }, { name: product.category, href: `/vi/products/#category=${catAnchor}` }, { name: product.name }]}
+>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 mb-20">
+    <PdpSheetStyles />
+    <!-- Breadcrumbs -->
+    <nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-8 flex gap-2">
+      <a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+      <span>/</span>
+      <a href="/vi/products/" class="hover:text-blue-600">Sản phẩm</a>
+      <span>/</span>
+      <a href={`/vi/products/#category=${catAnchor}`} class="hover:text-blue-600">{product.category}</a>
+      <span>/</span>
+      <span class="text-gray-600">{product.name}</span>
+    </nav>
+
+    <header class="border border-gray-200 border-t-2 border-t-brand-blue bg-white p-5 sm:p-6 mb-6">
+      <p class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-red">
+        <span class="inline-block h-2 w-2 bg-brand-red" aria-hidden="true"></span>
+        <span>{product.category}</span>
+      </p>
+      <h1 class="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-black text-gray-900 tracking-tight leading-tight">{product.name}</h1>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+      <!-- Product Image -->
+      <div class="relative overflow-hidden bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+        <img
+          src={product.image}
+          alt={product.name}
+          class="w-full h-auto rounded-xl object-contain aspect-square"
+        />
+      </div>
+
+      <!-- Video sản phẩm (chỉ hiển thị khi dữ liệu có cấu hình product.video) -->
+      {product.video && (
+        <div class="mt-4 rounded-2xl overflow-hidden shadow-sm border border-gray-100 bg-gray-900">
+          <video class="w-full h-auto" controls playsinline preload="metadata" poster={product.video.poster}>
+            <source src={product.video.src} type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ video nhúng.
+          </video>
+        </div>
+      )}
+
+      <!-- Product Details -->
+      <div class="pdp-sheet space-y-5">
+        <!-- Key parameters (labels come from the product's own localized spec keys) -->
+        <section class="border border-gray-200 bg-white">
+          <dl class="grid grid-cols-2 gap-px bg-gray-200">
+            {keySpecs.map(([key, value]) => (
+              <div class="bg-white px-3.5 py-3">
+                <dt class="text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-500">{key}</dt>
+                <dd class="mt-1 font-mono text-[13px] font-bold text-gray-900 leading-snug">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <div class="pdp-desc text-lg text-gray-600 leading-relaxed space-y-4">
+          {product.description.split('\n\n').map(paragraph => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold border-b pb-2">Đặc điểm chính</h2>
+          <ul class="grid grid-cols-1 gap-2">
+            {product.features.map(feature => (
+              <li class="flex items-start">
+                <svg class="h-6 w-6 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-gray-700">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-gray-100 p-6 rounded-xl space-y-4">
+          <h2 class="text-xl font-bold">Thông số kỹ thuật</h2>
+          <dl class="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+            {Object.entries(product.specs).map(([key, value]) => (
+              <div class="border-b border-gray-200 py-2">
+                <dt class="text-sm font-medium text-gray-500">{key}</dt>
+                <dd class="mt-1 text-sm font-bold text-gray-900">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {product.materials && (
+          <div class="bg-gray-50 p-6 rounded-xl border border-gray-200/60 space-y-4">
+            <h2 class="text-xl font-bold text-gray-900">Danh mục vật liệu và chi tiết</h2>
+            <dl class="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+              {Object.entries(product.materials).map(([part, material]) => (
+                <div class="border-b border-gray-200/60 py-2 flex justify-between items-center text-sm">
+                  <dt class="font-medium text-gray-500">{part}</dt>
+                  <dd class="font-bold text-gray-900 text-right">{material}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {product.dimensions && (
+          <div class="bg-white p-6 rounded-xl border border-gray-100 space-y-4 shadow-sm overflow-x-auto">
+            <h2 class="text-xl font-bold text-gray-900">Bảng kích thước tiêu chuẩn</h2>
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+              <thead class="bg-gray-50">
+                <tr>
+                  {product.dimensions.headers.map(header => (
+                    <th class="px-3 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                {product.dimensions.rows.map(row => (
+                  <tr class="hover:bg-gray-50/50">
+                    {row.map(cell => (
+                      <td class="px-3 py-3 text-gray-700 font-medium whitespace-nowrap">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {info && (
+          <div class="space-y-4">
+            <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100/50">
+              <h2 class="text-xl font-bold text-gray-900 mb-3">Ứng dụng</h2>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {info.applications.map(app => (
+                  <li class="flex items-start text-sm text-gray-700">
+                    <svg class="h-5 w-5 text-blue-600 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {app}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200/60">
+              <h2 class="text-xl font-bold text-gray-900 mb-3">Ứng dụng và thử nghiệm</h2>
+              <p class="text-sm text-gray-700 leading-relaxed">{info.testing}</p>
+            </div>
+          </div>
+        )}
+
+        <div class="pdp-cta flex flex-col sm:flex-row gap-4 pt-6">
+          <a
+            href={`/vi/contact/?product=${encodeURIComponent(product.name)}`}
+            class="flex-1 text-center py-4 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-600/20"
+          >
+            Yêu cầu báo giá
+          </a>
+          <a
+            href={`/vi/contact/?product=${encodeURIComponent('Yêu cầu danh mục PDF')}`}
+            class="flex-1 text-center py-4 bg-white text-blue-600 font-bold border-2 border-blue-600 rounded-xl hover:bg-blue-50 transition"
+          >
+            Yêu cầu tài liệu sản phẩm
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    {faqs.length > 0 && (
+      <section class="mt-20 max-w-4xl">
+        <h2 class="text-3xl font-black text-gray-900 mb-8">Câu hỏi thường gặp</h2>
+        <div class="space-y-4">
+          {faqs.map((faq, index) => (
+            <details class="group bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+              <summary class="flex items-center justify-between cursor-pointer px-6 py-5 font-bold text-gray-900 hover:bg-gray-50 transition list-none">
+                <span>{faq.question}</span>
+                <svg class="w-5 h-5 text-gray-400 group-open:rotate-45 transition-transform flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+              </summary>
+              <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+                {faq.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Related Products -->
+    {relatedProducts.length > 0 && (
+      <section class="mt-20">
+        <h2 class="text-3xl font-black text-gray-900 mb-8">Sản phẩm liên quan</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {relatedProducts.map(related => (
+            <a href={`/vi/products/${related.slug}/`} class="group bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg hover:border-brand-blue/30 transition p-6 flex flex-col">
+              <img src={related.image} alt={related.name} class="w-full h-40 object-contain rounded-lg bg-gray-50 p-2 mb-4" loading="lazy" />
+              <span class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">{related.category}</span>
+              <h3 class="text-sm font-bold text-gray-900 group-hover:text-brand-blue transition leading-snug">{related.name}</h3>
+              <span class="mt-4 inline-flex items-center text-brand-red font-bold text-xs group-hover:gap-1 transition-all">
+                Xem chi tiết
+                <svg class="w-3.5 h-3.5 ml-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+</Layout>

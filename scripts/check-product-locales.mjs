@@ -16,20 +16,26 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const S = String.fromCharCode(39);
-const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
+const D = String.fromCharCode(34);
+const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
 
+// Locale catalogues are authored in either quote style (vi/th-parts use double
+// quotes throughout), so both delimiters are honoured here - otherwise a whole
+// locale silently scans as "0 slugs".
 function slugsIn(text) {
   const found = [];
-  const marker = 'slug: ' + S;
-  let i = 0;
-  while (true) {
-    const k = text.indexOf(marker, i);
-    if (k < 0) break;
-    const start = k + marker.length;
-    const end = text.indexOf(S, start + 1);
-    if (end < 0) break;
-    found.push(text.slice(start, end));
-    i = end + 1;
+  for (const q of [S, D]) {
+    const marker = 'slug: ' + q;
+    let i = 0;
+    while (true) {
+      const k = text.indexOf(marker, i);
+      if (k < 0) break;
+      const start = k + marker.length;
+      const end = text.indexOf(q, start + 1);
+      if (end < 0) break;
+      found.push(text.slice(start, end));
+      i = end + 1;
+    }
   }
   return found;
 }

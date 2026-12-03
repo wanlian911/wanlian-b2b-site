@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
-const LOCALES = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
+const LOCALES = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
 const SQ = String.fromCharCode(39);
 const DQ = String.fromCharCode(34);
 const NL = String.fromCharCode(10);

@@ -2,7 +2,7 @@
 // 默认语言（en）始终位于根路径（SEO 资产零回归）；其他语言使用 /xx/ 前缀子目录。
 // 新增语言只需：1) 扩展 Locale 类型  2) 在下方映射表中登记  3) 提供页面与字典。
 
-export type Locale = 'en' | 'es' | 'ru' | 'fr' | 'ar' | 'pt' | 'de' | 'tr' | 'id';
+export type Locale = 'en' | 'es' | 'ru' | 'fr' | 'ar' | 'pt' | 'de' | 'tr' | 'id' | 'vi' | 'th';
 
 import { productsArBySlug } from '../utils/products.ar';
 import { productsDeBySlug } from '../utils/products.de';
@@ -11,11 +11,13 @@ import { productsFrBySlug } from '../utils/products.fr';
 import { productsIdBySlug } from '../utils/products.id';
 import { productsPtBySlug } from '../utils/products.pt';
 import { productsRuBySlug } from '../utils/products.ru';
+import { productsThBySlug } from '../utils/products.th';
 import { productsTrBySlug } from '../utils/products.tr';
+import { productsViBySlug } from '../utils/products.vi';
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
-export const SUPPORTED_LOCALES: Locale[] = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
+export const SUPPORTED_LOCALES: Locale[] = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
 
 /** 非默认语言（URL 带前缀）。 */
 export const PREFIXED_LOCALES: Locale[] = SUPPORTED_LOCALES.filter(locale => locale !== DEFAULT_LOCALE);
@@ -31,6 +33,8 @@ export const LOCALE_LABEL: Record<Locale, string> = {
   de: 'Deutsch',
   tr: 'Türkçe',
   id: 'Bahasa Indonesia',
+  vi: 'Tiếng Việt',
+  th: 'ไทย',
 };
 
 /** 书写方向（RTL 语言预留）。 */
@@ -44,6 +48,8 @@ export const LOCALE_DIR: Record<Locale, 'ltr' | 'rtl'> = {
   de: 'ltr',
   tr: 'ltr',
   id: 'ltr',
+  vi: 'ltr',
+  th: 'ltr',
 };
 
 /** hreflang 值。 */
@@ -57,6 +63,8 @@ export const LOCALE_HREFLANG: Record<Locale, string> = {
   de: 'de',
   tr: 'tr',
   id: 'id',
+  vi: 'vi',
+  th: 'th',
 };
 
 /** 语言在 URL 中的目录前缀：默认语言无前缀，其余带 /xx 前缀。 */
@@ -70,6 +78,8 @@ export const LOCALE_PREFIX: Record<Locale, string> = {
   de: '/de',
   tr: '/tr',
   id: '/id',
+  vi: '/vi',
+  th: '/th',
 };
 
 /** 根据当前路径推导语言。 */
@@ -317,6 +327,28 @@ const TRANSLATED_PREFIXES: Record<Locale, string[]> = {
     '/glossary/',
     '/cost-calculator/',
   ],
+  // VI/TH 首期为「核心页 + 产品目录」：产品详情页由各自目录文件渲染，故 /products/ 前缀有效；
+  // 指南、博客、术语表等尚未翻译，保持不登记，语言切换器会自动回退到该语言首页。
+  vi: [
+    '/',
+    '/products/',
+    '/about/',
+    '/certificates/',
+    '/applications/',
+    '/contact/',
+    '/privacy/',
+    '/terms/',
+  ],
+  th: [
+    '/',
+    '/products/',
+    '/about/',
+    '/certificates/',
+    '/applications/',
+    '/contact/',
+    '/privacy/',
+    '/terms/',
+  ],
 };
 
 /**
@@ -359,7 +391,9 @@ const PRODUCT_SLUGS_BY_LOCALE: Partial<Record<Locale, string[]>> = {
   pt: Object.keys(productsPtBySlug),
   de: Object.keys(productsDeBySlug),
   tr: Object.keys(productsTrBySlug),
-  id: Object.keys(productsIdBySlug)
+  id: Object.keys(productsIdBySlug),
+  vi: Object.keys(productsViBySlug),
+  th: Object.keys(productsThBySlug)
 };
 
 export function isTranslated(pathname: string, locale: Locale): boolean {

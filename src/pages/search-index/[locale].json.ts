@@ -14,6 +14,8 @@ import { productsPt } from '../../utils/products.pt';
 import { productsDe } from '../../utils/products.de';
 import { productsTr } from '../../utils/products.tr';
 import { productsId } from '../../utils/products.id';
+import { productsVi } from '../../utils/products.vi';
+import { productsTh } from '../../utils/products.th';
 
 const productsByLocale: Record<Locale, Product[]> = {
   en: products,
@@ -24,7 +26,9 @@ const productsByLocale: Record<Locale, Product[]> = {
   pt: productsPt,
   de: productsDe,
   tr: productsTr,
-  id: productsId
+  id: productsId,
+  vi: productsVi,
+  th: productsTh
 };
 
 // 阿拉伯语去掉变音符号（tashkeel），查询端做同样归一化以提升命中率

@@ -1,0 +1,165 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { productsVi } from '../../../utils/products.vi';
+
+// Get all unique categories
+const categories = ['Tất cả', ...new Set(productsVi.map(p => p.category))];
+
+// ItemList JSON-LD (VI)
+const itemCatalog = [
+  ...[...productsVi].sort((a, b) => a.slug.localeCompare(b.slug)).map(p => ({
+    name: p.name,
+    url: `https://wanlian911.com/vi/products/${p.slug}/`
+  }))
+];
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Danh mục sản phẩm Wanlian Fluid',
+  description: 'Danh mục đầy đủ van, trụ chữa cháy, vòi chữa cháy, đầu phun sprinkler và thiết bị phòng cháy chữa cháy do Quanzhou Wanlian Fluid Equipment Co., Ltd. sản xuất.',
+  itemListElement: itemCatalog.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    url: item.url
+  }))
+};
+
+// FAQ mua hàng của danh mục (đồng thời xuất JSON-LD FAQPage)
+const faqs = [
+  { question: 'Danh sách sản phẩm trên trang này có phải danh mục đầy đủ không?', answer: 'Trang này liệt kê hơn 43 model có sẵn trong kho, gồm van, trụ chữa cháy, van hệ sprinkler, cuộn vòi, bình chữa cháy xách tay và súng phun chữa cháy. Năng lực sản xuất của chúng tôi rộng hơn — nếu không tìm thấy model, kích thước hoặc vật liệu cụ thể, hãy gửi yêu cầu và đội kỹ thuật sẽ xác nhận khả năng cung cấp cùng phương án tương đương.' },
+  { question: 'MOQ cho van và thiết bị phòng cháy chữa cháy là bao nhiêu?', answer: 'MOQ tiêu chuẩn thường là 20 chiếc mỗi model với cỡ có sẵn trong kho, thời gian sản xuất 15 đến 30 ngày tùy số lượng và mức tùy chỉnh. Có thể đặt hàng mẫu để thử nghiệm và phê duyệt trước khi giao hàng.' },
+  { question: 'Sản phẩm có thể tùy chỉnh theo tiêu chuẩn và kiểu kết nối xuất khẩu không?', answer: 'Có. Van và trụ chữa cháy có thể sản xuất theo tiêu chuẩn GB, ANSI, DIN, JIS, BS hoặc EN, với kết nối mặt bích, kiểu rãnh, kiểu wafer hoặc ren. Vật liệu, lớp phủ và chứng nhận (UL/FM/CE ở model áp dụng) có thể điều chỉnh theo đặc tính kỹ thuật dự án.' },
+  { question: 'Đơn hàng đi kèm những tài liệu nào?', answer: 'Mỗi lô hàng đều có bộ chứng từ thương mại, kèm báo cáo thử nghiệm theo lô phù hợp tiêu chuẩn áp dụng. Chứng nhận ISO 9001, chứng chỉ vật liệu và báo cáo giám định bên thứ ba có thể bố trí và ghi rõ trong đơn đặt hàng.' },
+  { question: 'Làm thế nào để yêu cầu báo giá?', answer: 'Hãy dùng biểu mẫu tư vấn ở trang liên hệ và ghi rõ model, kích thước, cấp áp, kiểu kết nối, số lượng và điểm đến. Đội bán hàng và kỹ thuật phản hồi trong vòng 12 giờ kèm thông số, giá và thời gian giao hàng.' }
+];
+---
+
+<Layout locale="vi" faq={faqs} title="Danh mục sản phẩm | Van công nghiệp và thiết bị phòng cháy" description="Danh mục B2B Wanlian Fluid: hơn 43 model van, trụ chữa cháy, đầu phun sprinkler, cuộn vòi và van thủy lực. Báo giá qua tư vấn trực tiếp." breadcrumbs={[{ name: 'Sản phẩm' }]}>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 mb-20">
+    <div class="text-center mb-8 space-y-3">
+      <span class="text-xs font-bold tracking-widest text-blue-600 uppercase">Trung tâm sản phẩm</span>
+      <h1 class="text-4xl font-black text-gray-900 tracking-tight">Danh mục hệ thống chất lỏng cao cấp</h1>
+      <p class="mt-4 text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        Linh kiện hiệu năng cao được thiết kế cho độ tin cậy, độ bền và an toàn tối đa trên toàn hệ thống công nghiệp.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap justify-center items-center gap-2 mb-10" id="filter-container">
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-400 mr-1">Lọc theo danh mục:</span>
+      {categories.map((category) => (
+        <button
+          data-category={category}
+          class="px-5 py-2.5 rounded-lg text-sm font-semibold tracking-wide border border-gray-200 text-gray-600 bg-white hover:border-blue-500 hover:text-blue-600 transition cursor-pointer filter-btn [&.active]:bg-blue-600 [&.active]:text-white [&.active]:border-blue-600"
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+      {productsVi.map((product) => (
+        <div
+          data-product-category={product.category}
+          class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col product-card"
+        >
+          <div class="aspect-square relative overflow-hidden bg-white">
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold tracking-widest bg-gray-900/90 text-white rounded-md uppercase">
+              {product.category}
+            </span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col space-y-3">
+            <h2 class="text-lg font-bold text-gray-900 line-clamp-2 min-h-[3rem] group-hover:text-blue-600 transition">
+              {product.name}
+            </h2>
+            <p class="text-gray-500 text-xs line-clamp-3 leading-relaxed flex-grow">
+              {product.description}
+            </p>
+            <div class="pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+              <a
+                href={`/vi/products/${product.slug}/`}
+                class="text-blue-600 text-sm font-bold hover:text-blue-700 inline-flex items-center gap-1 group/btn"
+              >
+                Xem thông số
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </a>
+              <a
+                href={`/vi/contact/?product=${encodeURIComponent(product.name)}`}
+                class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition"
+              >
+                Tư vấn
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Catalog FAQ Section -->
+    <section class="mt-24 max-w-4xl mx-auto">
+      <h2 class="text-3xl font-black text-gray-900 mb-8 text-center">Câu hỏi thường gặp về danh mục</h2>
+      <div class="space-y-4">
+        {faqs.map(faq => (
+          <details class="group bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer px-6 py-5 font-bold text-gray-900 hover:bg-gray-50 transition list-none">
+              <span>{faq.question}</span>
+              <svg class="w-5 h-5 text-gray-400 group-open:rotate-45 transition-transform flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+            </summary>
+            <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- ItemList structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+
+  <!-- Client-side filtering script -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.product-card');
+
+      const applyFilter = (category) => {
+        buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === category));
+        cards.forEach(card => {
+          const cardCategory = card.getAttribute('data-product-category');
+          card.style.display = (category === 'Tất cả' || cardCategory === category) ? 'flex' : 'none';
+        });
+      };
+
+      // Set 'Tất cả' button as active initially
+      applyFilter('Tất cả');
+
+      // Hỗ trợ liên kết trực tiếp /vi/products/#category=xxx
+      const hashMatch = window.location.hash.match(/^#category=(.+)$/);
+      if (hashMatch) {
+        const target = decodeURIComponent(hashMatch[1]);
+        if ([...buttons].some(b => b.getAttribute('data-category') === target)) {
+          applyFilter(target);
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.getAttribute('data-category'));
+        });
+      });
+    });
+  </script>
+</Layout>

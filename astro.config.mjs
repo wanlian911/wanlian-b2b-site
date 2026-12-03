@@ -23,7 +23,9 @@ export default defineConfig({
           pt: 'pt',
           de: 'de',
           tr: 'tr',
-          id: 'id'
+          id: 'id',
+          vi: 'vi',
+          th: 'th'
         }
       }
     })

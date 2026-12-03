@@ -1,0 +1,368 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+
+// Factory evidence assets are dropped into public/assets/factory/.
+// The section only renders for files that actually exist, so the live site
+// never shows a broken image or an empty placeholder before assets arrive.
+const factoryDir = path.join(process.cwd(), 'public', 'assets', 'factory');
+const hasFactoryAsset = (file) => fs.existsSync(path.join(factoryDir, file));
+
+const plantPhotos = [
+  { file: 'plant-exterior.webp', alt: 'Nhà máy Wanlian Fluid tại Tuyền Châu, Phúc Kiến', caption: 'Nhà máy của chúng tôi — Tuyền Châu, Phúc Kiến' },
+  { file: 'workshop.webp', alt: 'Khu tạo hình tấm với máy ép và cầu trục trong khu sản xuất Wanlian Fluid', caption: 'Khu tạo hình tấm — máy ép và cầu trục' },
+  { file: 'powder-coating.webp', alt: 'Dây chuyền phủ bột với băng tải treo tại Wanlian Fluid', caption: 'Dây chuyền phủ bột — từ buồng phun đến sấy khô' },
+  { file: 'assembly.webp', alt: 'Khu lắp ráp và hoàn thiện với tủ vòi chữa cháy tại Wanlian Fluid', caption: 'Khu lắp ráp và hoàn thiện' },
+  { file: 'fire-hose.webp', alt: 'Cuộn vòi chữa cháy thành phẩm và vòi cuộn sẵn sàng xuất khẩu tại Wanlian Fluid', caption: 'Sản xuất vòi chữa cháy và cuộn vòi' },
+  { file: 'qc-test-bench.webp', alt: 'Bệ thử áp thân và thử rò rỉ van của Wanlian Fluid', caption: 'Bệ thử áp thân và thử rò rỉ' }
+].filter((p) => hasFactoryAsset(p.file));
+
+const verifiableItems = [
+  'Chứng nhận hệ thống quản lý chất lượng ISO 9001, kèm phạm vi và tổ chức cấp chứng nhận',
+  'Báo cáo thử áp thân và thử rò rỉ theo lô cho các sản phẩm trong đơn hàng của bạn',
+  'Giám định bên thứ ba (theo mẫu SGS / BV) trước khi giao hàng, theo yêu cầu của bạn',
+  'Video tham quan trực tiếp khu sản xuất và bệ thử trong thời gian đơn hàng đang sản xuất',
+  'Nhãn OEM/ODM, đóng gói xuất khẩu và trọn bộ hồ sơ xuất khẩu'
+];
+
+const hasBusinessLicense = hasFactoryAsset('business-license.webp');
+const hasProductionVideo = hasFactoryAsset('production-line.mp4');
+const hasFactoryEvidence = plantPhotos.length > 0 || hasBusinessLicense || hasProductionVideo;
+const heroPhoto = hasFactoryAsset('plant-exterior.webp') ? '/assets/factory/plant-exterior.webp' : '/og-image.jpg';
+
+const productionSteps = [
+  { step: '01', name: 'Kiểm tra vật tư đầu vào', desc: 'Kiểm tra vật tư đầu vào theo đặc tính đơn hàng: gang cầu, vật đúc, vật liệu bịt kín và lớp phủ.' },
+  { step: '02', name: 'Gia công CNC', desc: 'Gia công chính xác thân van, đĩa van và chi tiết bên trong theo dung sai kích thước yêu cầu.' },
+  { step: '03', name: 'Lắp ráp', desc: 'Lắp ráp chi tiết bên trong, phần tử bịt kín và cơ cấu vận hành trong khu vực sản xuất được kiểm soát.' },
+  { step: '04', name: 'Thử áp và thử rò rỉ', desc: 'Thử áp thân và thử rò rỉ đế 100% trên từng sản phẩm trước khi hoàn thiện.' },
+  { step: '05', name: 'Phủ epoxy', desc: 'Lớp phủ nhựa epoxy không độc hại giúp chống ăn mòn và kéo dài tuổi thọ.' },
+  { step: '06', name: 'Đóng gói xuất khẩu', desc: 'Đóng gói, ghi nhãn và hồ sơ tiêu chuẩn xuất khẩu được chuẩn bị cho vận chuyển quốc tế.' }
+];
+
+const values = [
+  { title: 'Đổi mới', desc: 'Tối ưu thiết kế và nghiên cứu đột phá liên tục để tạo ra hệ thống chữa cháy và hệ thống chất lỏng thông minh, hiệu quả hơn.' },
+  { title: 'Chất lượng', desc: 'Vì hệ thống chữa cháy và đường ống công nghiệp có tính sống còn, chúng tôi kiểm tra từng van nghiêm ngặt, vượt cả tiêu chuẩn quốc tế.' },
+  { title: 'Trách nhiệm', desc: 'Là doanh nghiệp có trách nhiệm với xã hội, chúng tôi nỗ lực nâng cao an toàn cộng đồng và bảo đảm an toàn chất lỏng trong các mạng lưới toàn cầu.' },
+  { title: 'Môi trường', desc: 'Đưa tiêu chuẩn sản xuất xanh và tư duy phát triển bền vững vào quy trình sản xuất để hỗ trợ an toàn sinh thái.' }
+];
+
+const faq = [
+  {
+    question: 'Wanlian Fluid là nhà sản xuất hay công ty thương mại?',
+    answer: 'Chúng tôi là nhà sản xuất có dây chuyền riêng tại Tuyền Châu, Phúc Kiến: thân van được gia công CNC tại xưởng và việc lắp ráp, thử áp được thực hiện trong khu sản xuất của chúng tôi. Một số hạng mục do đối tác sản xuất đủ tiêu chuẩn gia công và được ghi rõ theo từng đơn hàng. Đơn vị xuất hóa đơn cho đơn hàng của bạn là đơn vị sản xuất được ghi trên giấy phép kinh doanh của chúng tôi.'
+  },
+  {
+    question: 'Wanlian Fluid sản xuất những nhóm sản phẩm nào?',
+    answer: 'Sáu nhóm sản phẩm với hơn 43 model có sẵn hàng: van cửa đệm cao su và đệm kim loại, van bướm và van một chiều, trụ chữa cháy cùng phụ kiện, đầu phun sprinkler và van báo động, vòi chữa cháy lót cao su, cùng súng phun chữa cháy và bình chữa cháy xách tay — cho dự án cấp nước, điều khiển chất lỏng công nghiệp và phòng cháy chữa cháy.'
+  },
+  {
+    question: 'Van và trụ chữa cháy được thử nghiệm thế nào trước khi giao hàng?',
+    answer: 'Mỗi sản phẩm đều qua thử áp thân và thử rò rỉ 100% trên bệ thử của chúng tôi trước khi hoàn thiện, có ghi nhận kết quả theo từng chiếc. Video thử nghiệm có đánh số sê-ri trên một chiếc mẫu cùng giám định bên thứ ba (theo mẫu SGS / BV) có thể được chuẩn bị theo yêu cầu.'
+  },
+  {
+    question: 'Wanlian Fluid có nhận OEM và ODM không?',
+    answer: 'Có — nhãn OEM/ODM, tùy chỉnh phi tiêu chuẩn, đóng gói xuất khẩu và trọn bộ hồ sơ xuất khẩu, với cam kết phản hồi trong 12 giờ cho cả báo giá và câu hỏi kỹ thuật.'
+  },
+  {
+    question: 'Làm sao xác minh công ty trước khi đặt hàng?',
+    answer: 'Hãy yêu cầu chứng nhận ISO 9001 kèm tổ chức cấp chứng nhận, video tham quan trực tiếp khu sản xuất và bệ thử, báo cáo thử nghiệm theo lô cho model bạn chọn, cùng đơn hàng mẫu một chiếc. Nhà cung cấp né tránh việc xác minh thực chất đã tự trả lời câu hỏi đó.'
+  }
+];
+---
+
+<Layout
+  locale="vi"
+  title="Về chúng tôi | Nhà sản xuất van Wanlian Fluid"
+  description="Nhà sản xuất và xuất khẩu van, thiết bị phòng cháy chữa cháy và thiết bị điều khiển chất lỏng với dây chuyền riêng tại Tuyền Châu, Phúc Kiến."
+  faq={faq}
+  breadcrumbs={[{ name: 'Về chúng tôi' }]}
+>
+  <!-- Banner Header -->
+  <section class="relative bg-gray-900 text-white overflow-hidden py-20">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('/og-image.jpg');"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <span class="text-xs font-bold tracking-widest text-blue-500 uppercase">Hồ sơ công ty</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight">Về Quanzhou Wanlian</h1>
+      <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
+        Nhà sản xuất và xuất khẩu van cùng thiết bị phòng cháy chữa cháy, có dây chuyền riêng tại trung tâm công nghiệp van và đường ống của Trung Quốc.
+      </p>
+    </div>
+  </section>
+
+  <!-- Factory Profile -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+          <div class="border-l-4 border-blue-600 pl-4">
+            <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">Hồ sơ công ty</span>
+            <h2 class="text-3xl font-black text-gray-900 tracking-tight mt-1">Bắt nguồn từ trung tâm ngành công nghiệp van</h2>
+          </div>
+           <p class="text-base text-gray-600 leading-relaxed">
+             Quanzhou Wanlian Fluid Equipment Co., Ltd. đặt tại Tuyền Châu, Phúc Kiến — điểm khởi đầu của Con đường tơ lụa trên biển và là cụm công nghiệp van, đường ống cốt lõi của Trung Quốc. Chúng tôi sản xuất và xuất khẩu van, thiết bị chữa cháy, thiết bị điều khiển chất lỏng và giải pháp tích hợp cho các ngành công nghiệp, đô thị, phòng cháy chữa cháy và cấp thoát nước; đội kỹ sư hỗ trợ chọn sản phẩm và tùy chỉnh cho từng đơn hàng.
+           </p>
+           <p class="text-base text-gray-600 leading-relaxed">
+             Dây chuyền sản xuất của chúng tôi tại Tuyền Châu, Phúc Kiến kết hợp đội kỹ sư giàu kinh nghiệm với gia công CNC, lắp ráp và thử áp nội bộ — có hỗ trợ của đối tác sản xuất đủ tiêu chuẩn cho một số hạng mục. Thân van được gia công CNC tại xưởng, mỗi sản phẩm đều qua thử áp thân và thử rò rỉ trước khi giao hàng, và sản xuất vận hành dưới hệ thống quản lý chất lượng ISO 9001 cùng các tiêu chuẩn công nghiệp quốc gia liên quan, nhờ đó giữ được độ ổn định, tin cậy và bền bỉ của từng sản phẩm.
+           </p>
+           <p class="text-base text-gray-600 leading-relaxed">
+             Danh mục sản phẩm được xây dựng theo đúng những thông số mà kỹ sư thiết kế thực sự dùng — cấp áp, tiêu chuẩn kết nối, vật liệu thân và chi tiết trong, cùng ứng dụng — với báo giá theo yêu cầu và hỗ trợ kỹ thuật cho dự án cấp nước, điều khiển chất lỏng công nghiệp và chữa cháy.
+           </p>
+           <div class="grid grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+             <div>
+               <span class="block text-2xl font-black text-blue-600">Van</span>
+               <span class="block text-xs text-gray-400 font-bold tracking-wider uppercase mt-1">Hệ thống điều khiển chất lỏng</span>
+             </div>
+             <div>
+               <span class="block text-2xl font-black text-blue-600">Phòng cháy chữa cháy</span>
+               <span class="block text-xs text-gray-400 font-bold tracking-wider uppercase mt-1">Dây chuyền sản xuất riêng</span>
+             </div>
+           </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden aspect-video shadow-lg border border-gray-100 bg-gray-50">
+          <img 
+            src={heroPhoto}
+            alt="Nhà máy và dây chuyền sản xuất van Wanlian Fluid, Tuyền Châu, Phúc Kiến"
+            loading="lazy"
+            class="object-cover w-full h-full"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manufacturing Evidence: plant photos, business license, production video -->
+  {hasFactoryEvidence && (
+  <section class="py-24 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">Bằng chứng sản xuất</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Bên trong dây chuyền sản xuất tại Tuyền Châu</h2>
+        <p class="text-base text-gray-500">Tài liệu và hình ảnh phục vụ việc xác minh của bạn — cũng chính là những gì khách hàng của chúng tôi kiểm tra. Hãy yêu cầu trọn bộ chứng nhận và báo cáo thử nghiệm theo đơn hàng của bạn.</p>
+      </div>
+
+      {plantPhotos.length > 0 && (
+      <div class="columns-1 sm:columns-2 gap-6 mb-16">
+        {plantPhotos.map((photo) => (
+          <figure class="mb-6 break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+            <img src={`/assets/factory/${photo.file}`} alt={photo.alt} loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-5 py-4 text-sm font-semibold text-gray-700">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        {hasProductionVideo && (
+        <div class="lg:col-span-1 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <video
+            class="w-full aspect-[9/16] bg-gray-900 object-cover"
+            controls
+            playsinline
+            preload="metadata"
+            poster={hasFactoryAsset('production-line-poster.webp') ? '/assets/factory/production-line-poster.webp' : undefined}
+          >
+            <source src="/assets/factory/production-line.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ phát video nhúng.
+          </video>
+          <div class="px-6 py-5">
+            <h3 class="font-bold text-lg text-gray-900">Tại khu sản xuất</h3>
+            <p class="mt-2 text-sm text-gray-500 leading-relaxed">Hai mươi lăm giây ghi hình không cắt dựng từ dây chuyền của chúng tôi — tạo hình tấm, hàn, dây chuyền phủ bột và dệt lớp vỏ ngoài vòi chữa cháy. Không phải video stock.</p>
+          </div>
+        </div>
+        )}
+
+        <div class={hasProductionVideo ? 'lg:col-span-2 space-y-8' : 'lg:col-span-3 space-y-8'}>
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+            <h3 class="font-bold text-lg text-gray-900">Những gì bạn có thể xác minh cùng chúng tôi</h3>
+            <p class="mt-2 text-sm text-gray-500 leading-relaxed">Xác minh là phần bình thường khi làm việc với nhà cung cấp Trung Quốc. Đây là những gì chúng tôi sẽ cung cấp trước khi bạn ra quyết định — hãy yêu cầu tất cả.</p>
+            <ul class="mt-6 space-y-3">
+              {verifiableItems.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-gray-600 leading-relaxed">
+                  <span class="mt-1.5 w-1.5 h-1.5 bg-brand-red rounded-full flex-shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {hasBusinessLicense && (
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <img src="/assets/factory/business-license.webp" alt="Giấy phép kinh doanh của Quanzhou Wanlian Fluid Equipment Co., Ltd. với phạm vi có hoạt động sản xuất" loading="lazy" class="w-full object-contain bg-gray-50 max-h-[420px]" />
+            <div class="px-6 py-5">
+              <h3 class="font-bold text-lg text-gray-900">Giấy phép kinh doanh</h3>
+              <p class="mt-2 text-sm text-gray-500 leading-relaxed">Đăng ký tại Tuyền Châu, Phúc Kiến. Phạm vi kinh doanh gồm sản xuất, gia công và xuất khẩu van cùng thiết bị phòng cháy chữa cháy — đơn vị xuất hóa đơn cho đơn hàng của bạn cũng là đơn vị sản xuất ra sản phẩm.</p>
+            </div>
+          </div>
+          )}
+        </div>
+      </div>
+
+      <p class="mt-10 text-center text-sm text-gray-500">
+        Muốn tham quan trực tiếp khu sản xuất và bệ thử qua video cho dự án của bạn? <a href="/vi/contact/" class="text-brand-blue font-semibold hover:underline">Đặt lịch tham quan nhà máy</a>.
+      </p>
+    </div>
+  </section>
+  )}
+
+  <!-- Products & Services -->
+  <section class="py-24 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">Sản phẩm &amp; dịch vụ</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Danh mục đầy đủ &amp; dịch vụ đa dạng</h2>
+        <p class="text-base text-gray-500">Thực hiện chức năng truyền dẫn, điều chỉnh, đóng ngắt và bảo vệ an toàn trên hệ thống chất lỏng của nhiều ngành công nghiệp.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">Sản phẩm chính</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            {['Van cửa', 'Van bướm', 'Van bi', 'Van cân bằng', 'Van chặn', 'Van một chiều', 'Bộ lọc', 'Van điều khiển thủy lực', 'Phụ kiện đường ống', 'Bộ truyền động'].map(item => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-brand-red rounded-full flex-shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">Thiết bị phòng cháy chữa cháy</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            {['Tủ chữa cháy', 'Trụ chữa cháy', 'Bình chữa cháy xách tay', 'Cuộn vòi chữa cháy', 'Vòi chữa cháy', 'Lăng phun chữa cháy', 'Khớp nối vòi chữa cháy', 'Đầu phun sprinkler'].map(item => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-brand-blue rounded-full flex-shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">Ứng dụng &amp; dịch vụ</h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6">Được dùng rộng rãi trong công nghiệp hóa dầu, nhà máy điện, luyện kim, cấp thoát nước đô thị, phòng cháy chữa cháy công trình, xử lý nước thải, HVAC và nhiều lĩnh vực khác.</p>
+          <div class="flex flex-wrap gap-2">
+            {['OEM', 'ODM', 'Tùy chỉnh phi tiêu chuẩn'].map(tag => (
+              <span class="px-3 py-1.5 bg-white border border-gray-200 text-xs font-black uppercase tracking-wider text-gray-700 rounded-full">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Production Process -->
+  <section class="py-24 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">Kiểm soát chất lượng</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Quy trình sản xuất tiêu chuẩn</h2>
+          <p class="text-base text-gray-500">Mỗi đơn hàng đều theo cùng một quy trình sản xuất được kiểm soát — từ kiểm tra vật tư đầu vào đến đóng gói xuất khẩu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {productionSteps.map(step => (
+          <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm relative overflow-hidden group">
+            <span class="absolute right-6 top-6 text-4xl font-black text-gray-100 group-hover:text-blue-50 transition duration-300">
+              {step.step}
+            </span>
+            <div class="space-y-4">
+              <h3 class="font-bold text-lg text-gray-900 pr-12">{step.name}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">Giá trị cốt lõi</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Bốn trụ cột của doanh nghiệp</h2>
+        <p class="text-base text-gray-500">Thúc đẩy an toàn bền vững và sự xuất sắc trong ngành trên toàn thế giới.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {values.map(val => (
+          <div class="flex gap-6 items-start">
+            <div class="bg-blue-500/10 p-4 rounded-xl text-blue-600 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-bold text-xl text-gray-900">{val.title}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">{val.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Philosophy & Vision -->
+  <section class="py-24 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-500 uppercase">Cam kết của chúng tôi</span>
+        <h2 class="text-3xl font-black tracking-tight">Triết lý kinh doanh</h2>
+      </div>
+
+      <blockquote class="text-center text-2xl sm:text-3xl font-black tracking-tight text-white mb-16">
+        "Lấy chất lượng làm trọng, khách hàng là trên hết, chữ tín vì cùng thắng, <span class="text-brand-red">đổi mới vì phát triển bền vững</span>"
+      </blockquote>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {[
+          { title: 'Tư vấn trước bán hàng', desc: 'Hướng dẫn chọn sản phẩm chuyên nghiệp và giải pháp kỹ thuật tùy chỉnh theo nhu cầu dự án của bạn.' },
+          { title: 'Hỗ trợ trong quá trình', desc: 'Hướng dẫn kỹ thuật lắp đặt và chạy thử, phản hồi nhanh các yêu cầu của khách hàng.' },
+          { title: 'Dịch vụ sau bán hàng', desc: 'Bảo trì sau bán hàng và xử lý sự cố thực tiễn trong ứng dụng hệ thống chất lỏng.' }
+        ].map((item, idx) => (
+          <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center">
+            <span class="block text-4xl font-black text-white/10 mb-4">{String(idx + 1).padStart(2, '0')}</span>
+            <h3 class="font-bold text-lg mb-3">{item.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center max-w-3xl mx-auto space-y-6">
+        <p class="text-lg text-gray-300 leading-relaxed">
+          Bắt nguồn từ Tuyền Châu, vươn tới thị trường trong nước và nắm bắt cơ hội toàn cầu, chúng tôi tiếp tục tập trung vào lĩnh vực thiết bị chất lỏng — thúc đẩy nâng cấp sản phẩm bằng đổi mới công nghệ và xây dựng uy tín thương hiệu vững chắc nhờ dịch vụ chất lượng cao.
+        </p>
+        <p class="text-gray-400 leading-relaxed">
+          Mục tiêu của chúng tôi là trở thành nhà sản xuất và đối tác xuất khẩu đáng tin cậy trong lĩnh vực điều khiển chất lỏng trong nước và quốc tế, mang đến giải pháp hệ thống chất lỏng hiệu quả hơn, an toàn hơn và thông minh hơn cho khách hàng mọi quy mô, đồng thời đóng góp vào phát triển công nghiệp và hạ tầng.
+        </p>
+        <a href="/vi/contact/" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-red hover:opacity-90 text-white font-bold rounded-lg transition">
+          Bắt đầu tư vấn <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24 bg-gray-50 border-t border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">FAQ</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">Câu hỏi thường gặp</h2>
+      </div>
+      <div class="space-y-4">
+        {faq.map(item => (
+          <details class="group bg-white rounded-xl border border-gray-100 p-6 open:border-brand-red/30">
+            <summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+              <span>{item.question}</span>
+              <span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

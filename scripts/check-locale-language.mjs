@@ -7,8 +7,8 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'src');
 const BASELINE_PATH = path.join(ROOT, 'scripts', 'locale-language-baseline.json');
-const LO = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
-const FAMILY = { es: 'rom', pt: 'rom', fr: 'rom', en: 'ger', de: 'ger', ru: 'slav', ar: 'sem', tr: 'tur', id: 'aus' };
+const LO = ['en', 'es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
+const FAMILY = { es: 'rom', pt: 'rom', fr: 'rom', en: 'ger', de: 'ger', ru: 'slav', ar: 'sem', tr: 'tur', id: 'aus', vi: 'as', th: 'tha' };
 
 const FULL = {
   en: [' the ', ' and ', ' with ', ' your ', ' are ', ' that ', ' this ', ' from ', ' will ', ' you ', ' our ', ' we '],
@@ -19,7 +19,9 @@ const FULL = {
   ru: [' и ', ' не ', ' для ', ' или ', ' это ', ' при ', ' если ', ' когда ', ' как ', ' но ', ' с ', ' на '],
   ar: [' من ', ' في ', ' على ', ' إلى ', ' الذي ', ' التي ', ' مع ', ' كيف ', ' لماذا ', ' هل ', ' أو ', ' ثم '],
   tr: [' için ', ' değil ', ' nasıl ', ' ancak ', ' bir ', ' ile ', ' olduğu ', 'ması ', 'ları ', 'leri ', ' ve ', ' bu ', ' gibi '],
-  id: [' yang ', ' dengan ', ' untuk ', ' adalah ', ' atau ', ' kami ', ' anda ', ' dari ', ' dalam ', ' tidak ', ' dapat ', ' setiap ', ' juga ', ' sebelum ', ' setelah ', ' dan ', ' ini ']
+  id: [' yang ', ' dengan ', ' untuk ', ' adalah ', ' atau ', ' kami ', ' anda ', ' dari ', ' dalam ', ' tidak ', ' dapat ', ' setiap ', ' juga ', ' sebelum ', ' setelah ', ' dan ', ' ini '],
+  vi: [' và ', ' của ', ' cho ', ' với ', ' không ', ' được ', ' khi ', ' hoặc ', ' mỗi ', ' trước ', ' sau ', ' theo ', ' này ', ' nếu ', ' chúng tôi ', ' bạn ', ' áp suất ', ' sản phẩm '],
+  th: [' และ', ' ของ', ' สำหรับ', ' ด้วย', ' ที่', ' หรือ', ' ไม่', ' ทุก', ' ก่อน', ' หลัง', ' ตาม', ' เมื่อ', ' นี้', ' สามารถ', ' แรงดัน']
 };
 
 const NARROW = {
@@ -31,7 +33,13 @@ const NARROW = {
   ru: [' и ', ' не ', ' для ', ' или ', ' это ', ' если ', ' когда '],
   ar: [' من ', ' في ', ' على ', ' إلى ', ' الذي ', ' التي ', ' كيف '],
   tr: [' için ', ' değil ', ' nasıl ', ' ancak ', ' olduğu ', 'ması ', 'ları ', 'leri '],
-  id: [' yang ', ' dengan ', ' untuk ', ' adalah ', ' kami ', ' anda ', ' sebelum ', ' setelah ', ' setiap ']
+  id: [' yang ', ' dengan ', ' untuk ', ' adalah ', ' kami ', ' anda ', ' sebelum ', ' setelah ', ' setiap '],
+  // Vietnamese carries tone marks on its most frequent function words, so these
+  // stay clear of both Indonesian and English.
+  vi: [' và ', ' của ', ' cho ', ' với ', ' không ', ' được ', ' theo ', ' hoặc '],
+  // Thai is written without spaces between words: a following space never occurs,
+  // so each token keeps the boundary space that the script actually emits.
+  th: [' และ', ' สำหรับ', ' หรือ', ' ตาม', ' ไม่', ' แรงดัน', ' ของ', ' ด้วย']
 };
 
 // Rule 2: single-character tokens match across unrelated languages

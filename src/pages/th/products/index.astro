@@ -1,0 +1,165 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { productsTh } from '../../../utils/products.th';
+
+// Get all unique categories
+const categories = ['ทั้งหมด', ...new Set(productsTh.map(p => p.category))];
+
+// ItemList JSON-LD: 52 products + 3 thematic pages (prefix /th/)
+const itemCatalog = [
+  ...[...productsTh].sort((a, b) => a.slug.localeCompare(b.slug)).map(p => ({
+    name: p.name,
+    url: `https://wanlian911.com/th/products/${p.slug}/`
+  }))
+];
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'แคตตาล็อกสินค้า Wanlian Fluid',
+  description: 'แคตตาล็อกวาล์ว หัวจ่ายน้ำดับเพลิง สายส่งน้ำดับเพลิง สปริงเกลอร์ และอุปกรณ์ป้องกันอัคคีภัยครบชุด ผลิตโดย Quanzhou Wanlian Fluid Equipment Co., Ltd.',
+  itemListElement: itemCatalog.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    url: item.url
+  }))
+};
+
+// FAQ การจัดซื้อของแคตตาล็อก (แสดงเป็น JSON-LD FAQPage ด้วย)
+const faqs = [
+  { question: 'รายการสินค้าในหน้านี้เป็นแคตตาล็อกฉบับสมบูรณ์หรือไม่?', answer: 'หน้านี้แสดงรุ่นสินค้าพร้อมสต็อกมากกว่า 43 รุ่น ครอบคลุมวาล์ว หัวจ่ายน้ำดับเพลิง วาล์วระบบสปริงเกลอร์ ม้วนสายส่งน้ำ ถังดับเพลิง และปืนฉีดน้ำดับเพลิง ไลน์ผลิตของเรากว้างกว่านี้ — หากไม่พบรุ่น ขนาด หรือวัสดุที่ต้องการ ส่งคำถามมาได้ ทีมวิศวกรจะยืนยันสถานะสินค้าและรุ่นทดแทนที่เทียบเท่าให้' },
+  { question: 'ปริมาณสั่งซื้อขั้นต่ำ (MOQ) ของวาล์วและอุปกรณ์ป้องกันอัคคีภัยคือเท่าไร?', answer: 'MOQ มาตรฐานอยู่ที่ 20 ชิ้นต่อรุ่นสำหรับขนาดที่มีในสต็อก ระยะเวลาผลิต 15 ถึง 30 วันตามจำนวนและระดับการปรับแต่ง มีบริการสั่งตัวอย่างเพื่อทดสอบและอนุมัติก่อนจัดส่งล็อตใหญ่' },
+  { question: 'ปรับแต่งสินค้าตามมาตรฐานและข้อต่อส่งออกได้หรือไม่?', answer: 'ได้ วาล์วและหัวจ่ายน้ำดับเพลิงผลิตได้ตามมาตรฐาน GB, ANSI, DIN, JIS, BS หรือ EN พร้อมข้อต่อแบบหน้าแปลน ร่อง (grooved) แบบเวเฟอร์ หรือแบบเกลียว วัสดุ การเคลือบผิว และใบรับรอง (UL/FM/CE ในรุ่นที่เกี่ยวข้อง) ปรับให้ตรงกับสเปกโครงการของท่านได้' },
+  { question: 'เอกสารใดบ้างที่แนบมากับคำสั่งซื้อ?', answer: 'ทุกการจัดส่งมีเอกสารทางการค้าครบชุด พร้อมรายงานผลทดสอบรายล็อตตามมาตรฐานที่ใช้ ใบรับรอง ISO 9001 ใบรับรองวัสดุ และรายงานตรวจสอบโดยบุคคลที่สามสามารถจัดเตรียมและระบุในใบสั่งซื้อได้' },
+  { question: 'จะขอใบเสนอราคาได้อย่างไร?', answer: 'ใช้แบบฟอร์มปรึกษาบนหน้าติดต่อ พร้อมระบุรุ่น ขนาด ชั้นแรงดัน ชนิดข้อต่อ จำนวน และปลายทางจัดส่ง ทีมขายและวิศวกรจะตอบกลับภายใน 12 ชั่วโมง พร้อมสเปก ราคา และกำหนดส่งมอบ' }
+];
+---
+
+<Layout locale="th" faq={faqs} title="แคตตาล็อกสินค้า | วาล์วอุตสาหกรรมและอุปกรณ์ดับเพลิง" description="แคตตาล็อก B2B ของ Wanlian Fluid: วาล์ว หัวจ่ายน้ำดับเพลิง สปริงเกลอร์ ม้วนสายส่งน้ำ และวาล์วควบคุมไฮดรอลิกกว่า 43 รุ่น เสนอราคาตามใบสอบถาม" breadcrumbs={[{ name: 'สินค้า' }]}>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 mb-20">
+    <div class="text-center mb-8 space-y-3">
+      <span class="text-xs font-bold tracking-widest text-blue-600 uppercase">ศูนย์รวมสินค้า</span>
+      <h1 class="text-4xl font-black text-gray-900 tracking-tight">แคตตาล็อกระบบของไหลคุณภาพสูง</h1>
+      <p class="mt-4 text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+        ชิ้นส่วนประสิทธิภาพสูงที่ออกแบบเพื่อความน่าเชื่อถือ ความทนทาน และความปลอดภัยสูงสุดในเครือข่ายอุตสาหกรรม
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap justify-center items-center gap-2 mb-10" id="filter-container">
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-400 mr-1">กรองตามหมวดหมู่:</span>
+      {categories.map((category) => (
+        <button
+          data-category={category}
+          class="px-5 py-2.5 rounded-lg text-sm font-semibold tracking-wide border border-gray-200 text-gray-600 bg-white hover:border-blue-500 hover:text-blue-600 transition cursor-pointer filter-btn [&.active]:bg-blue-600 [&.active]:text-white [&.active]:border-blue-600"
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+      {productsTh.map((product) => (
+        <div
+          data-product-category={product.category}
+          class="group bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col product-card"
+        >
+          <div class="aspect-square relative overflow-hidden bg-white">
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              class="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-bold tracking-widest bg-gray-900/90 text-white rounded-md uppercase">
+              {product.category}
+            </span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col space-y-3">
+            <h2 class="text-lg font-bold text-gray-900 line-clamp-2 min-h-[3rem] group-hover:text-blue-600 transition">
+              {product.name}
+            </h2>
+            <p class="text-gray-500 text-xs line-clamp-3 leading-relaxed flex-grow">
+              {product.description}
+            </p>
+            <div class="pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+              <a
+                href={`/th/products/${product.slug}/`}
+                class="text-blue-600 text-sm font-bold hover:text-blue-700 inline-flex items-center gap-1 group/btn"
+              >
+                ดูสเปก
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+              </a>
+              <a
+                href={`/th/contact/?product=${encodeURIComponent(product.name)}`}
+                class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition"
+              >
+                ปรึกษา
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Catalog FAQ Section -->
+    <section class="mt-24 max-w-4xl mx-auto">
+      <h2 class="text-3xl font-black text-gray-900 mb-8 text-center">คำถามที่พบบ่อยเกี่ยวกับแคตตาล็อก</h2>
+      <div class="space-y-4">
+        {faqs.map(faq => (
+          <details class="group bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+            <summary class="flex items-center justify-between cursor-pointer px-6 py-5 font-bold text-gray-900 hover:bg-gray-50 transition list-none">
+              <span>{faq.question}</span>
+              <svg class="w-5 h-5 text-gray-400 group-open:rotate-45 transition-transform flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+            </summary>
+            <div class="px-6 pb-6 text-gray-600 leading-relaxed">
+              {faq.answer}
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- ItemList structured data -->
+  <script type="application/ld+json" set:html={JSON.stringify(itemListJsonLd)} />
+
+  <!-- Client-side filtering script -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.product-card');
+
+      const applyFilter = (category) => {
+        buttons.forEach(b => b.classList.toggle('active', b.getAttribute('data-category') === category));
+        cards.forEach(card => {
+          const cardCategory = card.getAttribute('data-product-category');
+          card.style.display = (category === 'ทั้งหมด' || cardCategory === category) ? 'flex' : 'none';
+        });
+      };
+
+      // Set the "all" button as active initially
+      applyFilter('ทั้งหมด');
+
+      // Supports direct links /th/products/#category=xxx
+      const hashMatch = window.location.hash.match(/^#category=(.+)$/);
+      if (hashMatch) {
+        const target = decodeURIComponent(hashMatch[1]);
+        if ([...buttons].some(b => b.getAttribute('data-category') === target)) {
+          applyFilter(target);
+        }
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.getAttribute('data-category'));
+        });
+      });
+    });
+  </script>
+</Layout>

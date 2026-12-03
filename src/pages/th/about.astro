@@ -1,0 +1,367 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+
+// Factory evidence assets are dropped into public/assets/factory/.
+// The section only renders for files that actually exist, so the live site
+// never shows a broken image or an empty placeholder before assets arrive.
+const factoryDir = path.join(process.cwd(), 'public', 'assets', 'factory');
+const hasFactoryAsset = (file) => fs.existsSync(path.join(factoryDir, file));
+
+const plantPhotos = [
+  { file: 'plant-exterior.webp', alt: 'อาคารโรงงาน Wanlian Fluid ในเมืองเฉวียนโจว มณฑลฝูเจี้ยน', caption: 'โรงงานของเรา — เมืองเฉวียนโจว มณฑลฝูเจี้ยน' },
+  { file: 'workshop.webp', alt: 'พื้นที่ขึ้นรูปแผ่นโลหะด้วยเครื่องพับแผ่นและเครนโครงสำหรับตั้งแขวนในสายการผลิต Wanlian Fluid', caption: 'พื้นที่ขึ้นรูปแผ่นโลหะ — เครื่องพับแผ่นและเครนโครงสำหรับตั้งแขวน' },
+  { file: 'powder-coating.webp', alt: 'ไลน์เคลือบผงด้วยระบบลำเลียงแขวนในโรงงาน Wanlian Fluid', caption: 'ไลน์เคลือบผง — ตั้งแต่ห้องพ่นสีจนถึงเตาอบชุบแข็ง' },
+  { file: 'assembly.webp', alt: 'พื้นที่ประกอบและเก็บงานสำเร็จรูปพร้อมตู้เก็บสายดับเพลิงในโรงงาน Wanlian Fluid', caption: 'พื้นที่ประกอบและเก็บงานสำเร็จรูป' },
+  { file: 'fire-hose.webp', alt: 'ม้วนสายส่งน้ำดับเพลิงสำเร็จรูปและสายที่ม้วนพร้อมส่งออกในโรงงาน Wanlian Fluid', caption: 'การผลิตสายส่งน้ำดับเพลิงและม้วนสาย' },
+  { file: 'qc-test-bench.webp', alt: 'แท่นทดสอบแรงดันตัวเรือนและทดสอบการรั่วซึมของอากาศของวาล์ว Wanlian Fluid', caption: 'แท่นทดสอบแรงดันตัวเรือนและการรั่วซึมของอากาศ' }
+].filter((p) => hasFactoryAsset(p.file));
+
+const verifiableItems = [
+  'ใบรับรองระบบบริหารคุณภาพ ISO 9001 พร้อมขอบเขตการรับรองและหน่วยงานที่ออกใบรับรอง',
+  'รายงานทดสอบแรงดันตัวเรือนและการรั่วซึมของอากาศรายล็อตสำหรับชิ้นงานในใบสั่งซื้อของท่าน',
+  'การตรวจสอบโดยบุคคลที่สาม (เช่น SGS / BV) ก่อนจัดส่ง ตามคำสั่งของท่าน',
+  'ทัวร์วิดีโอสดในพื้นที่ผลิตและที่แท่นทดสอบระหว่างการผลิตคำสั่งซื้อของท่าน',
+  'การสร้างแบรนด์ OEM/ODM บรรจุภัณฑ์ส่งออก และชุดเอกสารส่งออกครบชุด'
+];
+
+const hasBusinessLicense = hasFactoryAsset('business-license.webp');
+const hasProductionVideo = hasFactoryAsset('production-line.mp4');
+const hasFactoryEvidence = plantPhotos.length > 0 || hasBusinessLicense || hasProductionVideo;
+const heroPhoto = hasFactoryAsset('plant-exterior.webp') ? '/assets/factory/plant-exterior.webp' : '/og-image.jpg';
+
+const productionSteps = [
+  { step: '01', name: 'การตรวจรับวัตถุดิบ', desc: 'ตรวจรับวัตถุดิบเทียบกับสเปกของคำสั่งซื้อ: เหล็กหล่อเหนียว งานหล่อ วัสดุซีล และสารเคลือบผิว' },
+  { step: '02', name: 'การกลึง CNC', desc: 'กลึงตัวเรือนวาล์ว จานวาล์ว และชิ้นส่วนควบคุมด้วยความแม่นยำตามค่าความคลาดเคลื่อนที่กำหนด' },
+  { step: '03', name: 'การประกอบ', desc: 'ประกอบชิ้นส่วนภายใน ชิ้นส่วนซีล และกลไกการใช้งานในพื้นที่ผลิตที่ควบคุมสภาพแวดล้อม' },
+  { step: '04', name: 'การทดสอบแรงดันและการรั่วซึม', desc: 'ทดสอบแรงดันตัวเรือนและทดสอบซีทรั่วซึม 100% ทุกชิ้นก่อนเข้าสู่ขั้นตอนเคลือบผิว' },
+  { step: '05', name: 'การเคลือบอีพ็อกซี่', desc: 'เคลือบเรซินอีพ็อกซี่ปลอดสารพิษเพื่อความต้านทานการกัดกร่อนและอายุการใช้งานที่ยาวนาน' },
+  { step: '06', name: 'การบรรจุเพื่อส่งออก', desc: 'จัดเตรียมการบรรจุ การทำเครื่องหมาย และเอกสารมาตรฐานส่งออกสำหรับการขนส่งระหว่างประเทศ' }
+];
+
+const values = [
+  { title: 'นวัตกรรม', desc: 'การปรับปรุงการออกแบบและการวิจัยที่ต่อเนื่อง เพื่อสร้างระบบดับเพลิงและระบบของไหลที่ชาญฉลาดและมีประสิทธิภาพยิ่งขึ้น' },
+  { title: 'คุณภาพ', desc: 'เนื่องจากระบบดับเพลิงและระบบท่ออุตสาหกรรมมีความสำคัญสูง เราจึงตรวจสอบวาล์วทุกตัวอย่างเข้มงวดจนเกินมาตรฐานสากล' },
+  { title: 'ความรับผิดชอบ', desc: 'ในฐานะองค์กรที่มีความรับผิดชอบต่อสังคม เรามุ่งยกระดับความปลอดภัยสาธารณะและความมั่นคงของระบบของไหลในเครือข่ายทั่วโลก' },
+  { title: 'สิ่งแวดล้อม', desc: 'ฝังมาตรฐานการผลิตสีเขียวและแนวคิดความยั่งยืนไว้ในกระบวนการผลิต เพื่อสนับสนุนความปลอดภัยเชิงนิเวศ' }
+];
+
+const faq = [
+  {
+    question: 'Wanlian Fluid เป็นผู้ผลิตหรือเป็นบริษัทการค้า?',
+    answer: 'เราเป็นผู้ผลิตที่มีไลน์ผลิตของตนเองในเมืองเฉวียนโจว มณฑลฝูเจี้ยน: ตัวเรือนวาล์วกลึงด้วยเครื่อง CNC ภายในโรงงาน และการประกอบกับการทดสอบแรงดันทำในพื้นที่ผลิตของเราเอง บางรายการผลิตโดยพันธมิตรการผลิตที่ผ่านการรับรองและมีเอกสารยืนยันเป็นรายคำสั่งซื้อ นิติบุคคลที่ออกใบกำกับให้คำสั่งซื้อของท่านคือนิติบุคคลผู้ผลิตที่ระบุไว้ในใบอนุญาตประกอบธุรกิจของเรา'
+  },
+  {
+    question: 'Wanlian Fluid ผลิตสินค้ากลุ่มใดบ้าง?',
+    answer: 'หกกลุ่มผลิตภัณฑ์และโมเดลพร้อมสต็อกกว่า 43 รุ่น: วาล์วประตูแบบซีทียางและซีทโลหะ วาล์วปีกผีเสื้อและวาล์วกันกลับ หัวจ่ายน้ำดับเพลิงและชิ้นส่วนหัวจ่าย สปริงเกลอร์และวาล์วแจ้งเหตุ สายส่งน้ำดับเพลิงบุยาง รวมถึงปืนฉีดน้ำดับเพลิงและถังดับเพลิงแบบมือถือ — สำหรับโครงการจ่ายน้ำ การควบคุมของไหลในอุตสาหกรรม และการป้องกันอัคคีภัย'
+  },
+  {
+    question: 'วาล์วและหัวจ่ายน้ำดับเพลิงได้รับการทดสอบอย่างไรก่อนจัดส่ง?',
+    answer: 'ทุกชิ้นผ่านการทดสอบแรงดันตัวเรือนและทดสอบการรั่วซึมของอากาศ 100% บนแท่นทดสอบของเราเองก่อนเคลือบผิว พร้อมบันทึกผลทดสอบรายชิ้น เราจัดทำวิดีโอทดสอบพร้อมหมายเลขซีเรียลของชิ้นงานตัวอย่างและการตรวจสอบโดยบุคคลที่สาม (เช่น SGS / BV) ได้ตามคำขอ'
+  },
+  {
+    question: 'Wanlian Fluid รับงาน OEM และ ODM หรือไม่?',
+    answer: 'รับ — การสร้างแบรนด์ OEM/ODM การปรับแต่งงานนอกมาตรฐาน บรรจุภัณฑ์ส่งออก และชุดเอกสารส่งออกครบชุด พร้อมกำหนดตอบกลับภายใน 12 ชั่วโมงทั้งใบเสนอราคาและคำถามทางเทคนิค'
+  },
+  {
+    question: 'จะตรวจสอบยืนยันบริษัทของท่านก่อนสั่งซื้อได้อย่างไร?',
+    answer: 'ขอใบรับรอง ISO 9001 พร้อมหน่วยงานที่ออกใบรับรอง ขอทัวร์วิดีโอสดในพื้นที่ผลิตและที่แท่นทดสอบ ขอรายงานผลทดสอบรายล็อตของรุ่นที่ท่านเลือก และสั่งซื้อตัวอย่างหนึ่งชิ้น ผู้จำหน่ายที่หลีกเลี่ยงการตรวจสอบยืนยันได้ตอบคำถามนี้ไปแล้วโดยปริยาย'
+  }
+];
+---
+
+<Layout
+  locale="th"
+  title="เกี่ยวกับเรา | ผู้ผลิตวาล์ว Wanlian Fluid"
+  description="ผู้ผลิตและผู้ส่งออกวาล์ว อุปกรณ์ป้องกันอัคคีภัย และอุปกรณ์ควบคุมของไหล พร้อมไลน์ผลิตของตนเองในเมืองเฉวียนโจว มณฑลฝูเจี้ยน"
+  faq={faq}
+  breadcrumbs={[{ name: 'เกี่ยวกับเรา' }]}
+>
+  <!-- Banner Header -->
+  <section class="relative bg-gray-900 text-white overflow-hidden py-20">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('/og-image.jpg');"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <span class="text-xs font-bold tracking-widest text-blue-500 uppercase">ข้อมูลบริษัท</span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight">เกี่ยวกับ Quanzhou Wanlian</h1>
+      <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
+        ผู้ผลิตและผู้ส่งออกวาล์วและอุปกรณ์ป้องกันอัคคีภัย พร้อมไลน์ผลิตของตนเองในศูนย์กลางอุตสาหกรรมวาล์วและระบบท่อของจีน
+      </p>
+    </div>
+  </section>
+
+  <!-- Factory Profile -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+          <div class="border-l-4 border-blue-600 pl-4">
+            <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">ข้อมูลบริษัท</span>
+            <h2 class="text-3xl font-black text-gray-900 tracking-tight mt-1">หยั่งรากในใจกลางศูนย์อุตสาหกรรมวาล์ว</h2>
+          </div>
+           <p class="text-base text-gray-600 leading-relaxed">
+             Quanzhou Wanlian Fluid Equipment Co., Ltd. ตั้งอยู่ในเมืองเฉวียนโจว มณฑลฝูเจี้ยน — จุดเริ่มต้นของเส้นทางสายไหมทางทะเลและศูนย์กลางอุตสาหกรรมวาล์วและระบบท่อของจีน เราผลิตและส่งออกวาล์ว อุปกรณ์ดับเพลิง อุปกรณ์ควบคุมของไหล และโซลูชันแบบครบวงจรสำหรับภาคอุตสาหกรรม งานเทศบาล การป้องกันอัคคีภัย และระบบจ่ายน้ำ-ระบายน้ำ โดยทีมวิศวกรของเราสนับสนุนการเลือกสินค้าและการปรับแต่งเฉพาะสำหรับทุกคำสั่งซื้อ
+           </p>
+           <p class="text-base text-gray-600 leading-relaxed">
+             ไลน์ผลิตของเราเองในเมืองเฉวียนโจว มณฑลฝูเจี้ยน ผสานทีมวิศวกรอาวุโสเข้ากับงานกลึง CNC การประกอบ และการทดสอบแรงดันภายในโรงงาน พร้อมพันธมิตรการผลิตที่ผ่านการรับรองสำหรับบางรายการ ตัวเรือนวาล์วกลึงด้วย CNC ภายในโรงงาน ทุกชิ้นผ่านการทดสอบแรงดันตัวเรือนและการทดสอบการรั่วซึมของอากาศก่อนจัดส่ง และการผลิตดำเนินภายใต้ระบบบริหารคุณภาพ ISO 9001 ควบคู่กับมาตรฐานอุตสาหกรรมแห่งชาติที่เกี่ยวข้อง จึงมั่นใจได้ในความสม่ำเสมอ ความน่าเชื่อถือ และความทนทานของทุกผลิตภัณฑ์
+           </p>
+           <p class="text-base text-gray-600 leading-relaxed">
+             แคตตาล็อกของเราจัดเรียงตามสเปกที่วิศวกรออกแบบใช้งานจริง — ชั้นแรงดัน มาตรฐานข้อต่อ วัสดุตัวเรือนและชิ้นส่วนควบคุม และการใช้งาน — โดยเสนอราคาตามใบสอบถามพร้อมการสนับสนุนทางเทคนิคสำหรับโครงการจ่ายน้ำ การควบคุมของไหลในอุตสาหกรรม และงานดับเพลิง
+           </p>
+           <div class="grid grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+             <div>
+               <span class="block text-2xl font-black text-blue-600">วาล์ว</span>
+               <span class="block text-xs text-gray-400 font-bold tracking-wider uppercase mt-1">ระบบควบคุมของไหล</span>
+             </div>
+             <div>
+               <span class="block text-2xl font-black text-blue-600">งานป้องกันอัคคีภัย</span>
+                <span class="block text-xs text-gray-400 font-bold tracking-wider uppercase mt-1">ไลน์ผลิตของเราเอง</span>
+             </div>
+           </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden aspect-video shadow-lg border border-gray-100 bg-gray-50">
+          <img 
+            src={heroPhoto}
+            alt="โรงงานและสายการผลิตวาล์วของ Wanlian Fluid เมืองเฉวียนโจว มณฑลฝูเจี้ยน"
+            loading="lazy"
+            class="object-cover w-full h-full"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manufacturing Evidence: plant photos, business license, production video -->
+  {hasFactoryEvidence && (
+  <section class="py-24 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">หลักฐานการผลิต</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">ภายในไลน์ผลิตของเราในเมืองเฉวียนโจว</h2>
+        <p class="text-base text-gray-500">เอกสารและบันทึกสำหรับการตรวจสอบยืนยันของท่าน — ชุดเดียวกับที่ผู้ซื้อของเราใช้ตรวจเอง ขอชุดใบรับรองและรายงานผลทดสอบฉบับเต็มที่ตรงกับใบสั่งซื้อของท่าน</p>
+      </div>
+
+      {plantPhotos.length > 0 && (
+      <div class="columns-1 sm:columns-2 gap-6 mb-16">
+        {plantPhotos.map((photo) => (
+          <figure class="mb-6 break-inside-avoid bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm">
+            <img src={`/assets/factory/${photo.file}`} alt={photo.alt} loading="lazy" class="w-full h-auto" />
+            <figcaption class="px-5 py-4 text-sm font-semibold text-gray-700">{photo.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      )}
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        {hasProductionVideo && (
+        <div class="lg:col-span-1 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <video
+            class="w-full aspect-[9/16] bg-gray-900 object-cover"
+            controls
+            playsinline
+            preload="metadata"
+            poster={hasFactoryAsset('production-line-poster.webp') ? '/assets/factory/production-line-poster.webp' : undefined}
+          >
+            <source src="/assets/factory/production-line.mp4" type="video/mp4" />
+            เบราว์เซอร์ของท่านไม่รองรับการเล่นวิดีโอฝังในหน้าเว็บ
+          </video>
+          <div class="px-6 py-5">
+            <h3 class="font-bold text-lg text-gray-900">ในพื้นที่ผลิต</h3>
+            <p class="mt-2 text-sm text-gray-500 leading-relaxed">ภาพต่อเนื่อง 25 วินาทีที่ไม่ผ่านการตัดต่อจากไลน์ผลิตของเราเอง — การขึ้นรูปแผ่นโลหะ การเชื่อม ไลน์เคลือบผง และการถักทอชั้นนอกของสายส่งน้ำดับเพลิง ไม่ใช่วิดีโอสต็อก</p>
+          </div>
+        </div>
+        )}
+
+        <div class={hasProductionVideo ? 'lg:col-span-2 space-y-8' : 'lg:col-span-3 space-y-8'}>
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sm:p-8">
+            <h3 class="font-bold text-lg text-gray-900">สิ่งที่ท่านตรวจสอบยืนยันร่วมกับเราได้</h3>
+            <p class="mt-2 text-sm text-gray-500 leading-relaxed">การตรวจสอบยืนยันเป็นขั้นตอนปกติในการทำงานกับผู้จำหน่ายจากจีน นี่คือสิ่งที่เราพร้อมส่งมอบก่อนท่านตัดสินใจ — ขอได้ทั้งหมด</p>
+            <ul class="mt-6 space-y-3">
+              {verifiableItems.map((item) => (
+                <li class="flex items-start gap-3 text-sm text-gray-600 leading-relaxed">
+                  <span class="mt-1.5 w-1.5 h-1.5 bg-brand-red rounded-full flex-shrink-0"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {hasBusinessLicense && (
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <img src="/assets/factory/business-license.webp" alt="ใบอนุญาตประกอบธุรกิจของ Quanzhou Wanlian Fluid Equipment Co., Ltd. พร้อมขอบเขตธุรกิจที่ครอบคลุมการผลิต" loading="lazy" class="w-full object-contain bg-gray-50 max-h-[420px]" />
+            <div class="px-6 py-5">
+              <h3 class="font-bold text-lg text-gray-900">ใบอนุญาตประกอบธุรกิจ</h3>
+              <p class="mt-2 text-sm text-gray-500 leading-relaxed">จดทะเบียนในเมืองเฉวียนโจว มณฑลฝูเจี้ยน ขอบเขตธุรกิจครอบคลุมการผลิต การแปรรูป และการส่งออกวาล์วและอุปกรณ์ป้องกันอัคคีภัย — นิติบุคคลที่ออกใบกำกับให้คำสั่งซื้อของท่านคือนิติบุคคลที่ผลิตสินค้านั้นจริง</p>
+            </div>
+          </div>
+          )}
+        </div>
+      </div>
+
+      <p class="mt-10 text-center text-sm text-gray-500">
+        ต้องการทัวร์วิดีโอสดในพื้นที่ผลิตและที่แท่นทดสอบสำหรับโครงการของท่านหรือไม่? <a href="/th/contact/" class="text-brand-blue font-semibold hover:underline">นัดหมายเข้าชมโรงงาน</a>
+      </p>
+    </div>
+  </section>
+  )}
+  <!-- Products & Services -->
+  <section class="py-24 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">สินค้า &amp; บริการ</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">กลุ่มผลิตภัณฑ์ครบครัน &amp; บริการหลากหลาย</h2>
+        <p class="text-base text-gray-500">ทำหน้าที่ส่งผ่าน ปรับแรงดัน ปิดกั้น และป้องกันความปลอดภัยในระบบของไหลของหลากหลายอุตสาหกรรม</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">ผลิตภัณฑ์หลัก</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            {['วาล์วประตู', 'วาล์วปีกผีเสื้อ', 'วาล์วบอล', 'วาล์วปรับสมดุล', 'วาล์วโกลบ', 'วาล์วกันกลับ', 'สเตรนเนอร์', 'วาล์วควบคุมไฮดรอลิก', 'อุปกรณ์ประกอบท่อ', 'อุปกรณ์ขับวาล์ว'].map(item => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-brand-red rounded-full flex-shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">อุปกรณ์ดับเพลิง</h3>
+          <ul class="space-y-2 text-sm text-gray-600">
+            {['ตู้ดับเพลิง', 'หัวจ่ายน้ำดับเพลิง', 'ถังดับเพลิงแบบมือถือ', 'ม้วนสายส่งน้ำดับเพลิง', 'สายส่งน้ำดับเพลิง', 'หัวฉีดน้ำดับเพลิง', 'ข้อต่อสายส่งน้ำดับเพลิง', 'สปริงเกลอร์ดับเพลิง'].map(item => (
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 bg-brand-blue rounded-full flex-shrink-0"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-100">
+          <h3 class="font-bold text-lg text-gray-900 mb-4">การใช้งาน &amp; บริการ</h3>
+          <p class="text-sm text-gray-600 leading-relaxed mb-6">ใช้งานอย่างแพร่หลายในอุตสาหกรรมปิโตรเคมี โรงไฟฟ้า โลหกรรม ระบบจ่ายและระบายน้ำของเทศบาล งานป้องกันอัคคีภัยอาคาร การบำบัดน้ำเสีย HVAC และอื่น ๆ</p>
+          <div class="flex flex-wrap gap-2">
+            {['OEM', 'ODM', 'ปรับแต่งนอกมาตรฐาน'].map(tag => (
+              <span class="px-3 py-1.5 bg-white border border-gray-200 text-xs font-black uppercase tracking-wider text-gray-700 rounded-full">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Production Process -->
+  <section class="py-24 bg-gray-50 border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">การควบคุมคุณภาพ</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">ลำดับการผลิตมาตรฐานของเรา</h2>
+          <p class="text-base text-gray-500">ทุกคำสั่งซื้อดำเนินตามลำดับการผลิตที่ถูกควบคุมเหมือนกัน — ตั้งแต่การตรวจรับวัตถุดิบจนถึงการบรรจุเพื่อส่งออก</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {productionSteps.map(step => (
+          <div class="bg-white p-8 rounded-xl border border-gray-100 shadow-sm relative overflow-hidden group">
+            <span class="absolute right-6 top-6 text-4xl font-black text-gray-100 group-hover:text-blue-50 transition duration-300">
+              {step.step}
+            </span>
+            <div class="space-y-4">
+              <h3 class="font-bold text-lg text-gray-900 pr-12">{step.name}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">ค่านิยมหลัก</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">เสาหลักสี่ประการขององค์กร</h2>
+        <p class="text-base text-gray-500">ขับเคลื่อนความปลอดภัยอย่างยั่งยืนและความเป็นเลิศของอุตสาหกรรมทั่วโลก</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        {values.map(val => (
+          <div class="flex gap-6 items-start">
+            <div class="bg-blue-500/10 p-4 rounded-xl text-blue-600 flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h3 class="font-bold text-xl text-gray-900">{val.title}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">{val.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Philosophy & Vision -->
+  <section class="py-24 bg-gray-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-500 uppercase">พันธะของเรา</span>
+        <h2 class="text-3xl font-black tracking-tight">ปรัชญาธุรกิจ</h2>
+      </div>
+
+      <blockquote class="text-center text-2xl sm:text-3xl font-black tracking-tight text-white mb-16">
+        "ยึดคุณภาพนำ ลูกค้าคือที่หนึ่ง ซื่อสัตย์เพื่อชัยชนะร่วมกัน <span class="text-brand-red">นวัตกรรมเพื่อการพัฒนาที่ยั่งยืน</span>"
+      </blockquote>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        {[
+          { title: 'การให้คำปรึกษาก่อนการขาย', desc: 'แนะนำการเลือกสินค้าอย่างมืออาชีพและโซลูชันทางเทคนิคที่ปรับให้ตรงกับความต้องการของโครงการท่าน' },
+          { title: 'การสนับสนุนระหว่างดำเนินงาน', desc: 'คำแนะนำทางเทคนิคสำหรับการติดตั้งและการทดสอบระบบ พร้อมการตอบสนองอย่างรวดเร็วต่อความต้องการของลูกค้า' },
+          { title: 'บริการหลังการขาย', desc: 'การบำรุงรักษาหลังการขายและการแก้ปัญหาภาคปฏิบัติในงานระบบของไหล' }
+        ].map((item, idx) => (
+          <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center">
+            <span class="block text-4xl font-black text-white/10 mb-4">{String(idx + 1).padStart(2, '0')}</span>
+            <h3 class="font-bold text-lg mb-3">{item.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center max-w-3xl mx-auto space-y-6">
+        <p class="text-lg text-gray-300 leading-relaxed">
+          ด้วยรากฐานในเมืองเฉวียนโจว เราขยายสู่ตลาดทั่วประเทศและเปิดรับโอกาสระดับโลก โดยยังคงมุ่งเน้นด้านอุปกรณ์ระบบของไหล — ยกระดับผลิตภัณฑ์ด้วยนวัตกรรมทางเทคโนโลยี และสร้างชื่อเสียงของแบรนด์ให้มั่นคงด้วยบริการที่มีคุณภาพสูง
+        </p>
+        <p class="text-gray-400 leading-relaxed">
+          เรามุ่งเป็นผู้ผลิตและพันธมิตรการส่งออกที่ได้รับความไว้วางใจในภาคการควบคุมของไหลทั้งในและต่างประเทศ มอบโซลูชันระบบของไหลที่มีประสิทธิภาพ ปลอดภัย และชาญฉลาดยิ่งขึ้นให้แก่ลูกค้าหลากหลายกลุ่ม พร้อมมีส่วนร่วมในการพัฒนาอุตสาหกรรมและโครงสร้างพื้นฐาน
+        </p>
+        <a href="/th/contact/" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-red hover:opacity-90 text-white font-bold rounded-lg transition">
+          เริ่มปรึกษา <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-24 bg-gray-50 border-t border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-sm font-bold tracking-widest text-blue-600 uppercase">คำถามที่พบบ่อย</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight">คำถามที่พบบ่อย</h2>
+      </div>
+      <div class="space-y-4">
+        {faq.map(item => (
+          <details class="group bg-white rounded-xl border border-gray-100 p-6 open:border-brand-red/30">
+            <summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+              <span>{item.question}</span>
+              <span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

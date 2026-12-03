@@ -25,7 +25,8 @@ import { createHash } from 'node:crypto';
 import { join, sep } from 'node:path';
 
 const S = String.fromCharCode(39);
-const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
+const D = String.fromCharCode(34);
+const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
 const BASELINE_FILE = 'scripts/product-image-baseline.json';
 const PUBLIC_DIR = 'public';
 
@@ -46,25 +47,35 @@ function catalogueFiles() {
 
 // An entry is the text between one `slug: '...'` marker and the next, which keeps
 // every substitution inside its own product instead of leaking into a neighbour.
-function entriesIn(text) {
-  const marker = 'slug: ' + S;
+// vi/th-parts write their entries with double quotes, so the slug marker and the
+// image field are read in both quote styles; a locale that only ever used double
+// quotes would otherwise contribute zero entries and still report a clean run.
+function marksIn(text) {
   const marks = [];
-  let i = 0;
-  for (;;) {
-    const k = text.indexOf(marker, i);
-    if (k < 0) break;
-    const start = k + marker.length;
-    const end = text.indexOf(S, start);
-    if (end < 0) break;
-    marks.push({ slug: text.slice(start, end), at: k });
-    i = end + 1;
+  for (const q of [S, D]) {
+    const marker = 'slug: ' + q;
+    let i = 0;
+    for (;;) {
+      const k = text.indexOf(marker, i);
+      if (k < 0) break;
+      const start = k + marker.length;
+      const end = text.indexOf(q, start);
+      if (end < 0) break;
+      marks.push({ slug: text.slice(start, end), at: k });
+      i = end + 1;
+    }
   }
+  return marks.sort((a, b) => a.at - b.at);
+}
+
+function entriesIn(text) {
+  const marks = marksIn(text);
   const out = [];
   for (let n = 0; n < marks.length; n++) {
     const stop = n + 1 < marks.length ? marks[n + 1].at : text.length;
     const seg = text.slice(marks[n].at, stop);
-    const m = seg.match(/image: '([^']+)'/);
-    out.push({ slug: marks[n].slug, image: m ? m[1] : null });
+    const m = seg.match(/image: (['"])([^'"]+)\1/);
+    out.push({ slug: marks[n].slug, image: m ? m[2] : null });
   }
   return out;
 }

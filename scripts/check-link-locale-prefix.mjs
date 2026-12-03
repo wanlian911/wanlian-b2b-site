@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, sep } from 'node:path';
 
-const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id'];
+const LOCALES = ['es', 'ru', 'fr', 'ar', 'pt', 'de', 'tr', 'id', 'vi', 'th'];
 const SECTIONS = [
   '/guides/', '/products/', '/contact/', '/about/', '/faq/', '/faq/',
   '/glossary/', '/sourcing-guide/', '/certificates/', '/blog/', '/tags/',
