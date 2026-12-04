@@ -1,0 +1,327 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-the-system-is-actually-for', label: '1. Ống rỗng mang lại cho bạn điều gì' },
+	{ id: 'single-interlock-double-interlock-dry-pipe', label: '2. Tiền hành động khóa đơn, khóa kép và kiểu ống khô' },
+	{ id: 'how-the-zsfy-group-holds-and-trips', label: '3. Cụm ZSFY giữ đóng và kích hoạt thế nào' },
+	{ id: 'trim-and-supervision-around-the-valve', label: '4. Trim và giám sát quanh van' },
+	{ id: 'sizing-air-side-and-hydraulic-checks', label: '5. Chọn cỡ, phía khí và các phép kiểm thủy lực' },
+	{ id: 'pre-action-compared-with-wet-dry-and-deluge', label: '6. So sánh tiền hành động với hệ ướt, ống khô và xả ngập' },
+	{ id: 'installation-freeze-protection-and-drains', label: '7. Lắp đặt, chống đóng băng và bố trí xả' },
+	{ id: 'commissioning-and-periodic-testing', label: '8. Chạy thử và thử định kỳ' },
+	{ id: 'nuisance-trips-and-how-to-find-them', label: '9. Kích hoạt nhầm và cách truy nguyên' },
+	{ id: 'pre-action-valve-rfq-checklist', label: '10. Danh mục RFQ cho van tiền hành động' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Hệ tiền hành động có xả nước nếu một đầu phun vỡ do tai nạn không?',
+		answer: 'Điều đó phụ thuộc cụm van được đấu dây cho kiểu khóa liên động nào, và đây là việc đầu tiên cần chốt trong thư hỏi hàng. Với bố trí khóa kép như thiết kế hai tín hiệu của ZSFY, cần hai tín hiệu độc lập trước khi buồng màng nhả — thường là một tín hiệu phát hiện cộng một thay đổi áp suất từ tuyến ống. Vì vậy một đầu phun rơi, một ống thủng hoặc một đầu dò lỗi đơn lẻ không thể xả nước lên tài sản bên dưới. Đánh đổi là thời gian: không gì tới được tuyến ống cho tới khi cả hai điều kiện cùng tồn tại, nên một đám cháy thật lan không bị cản trong những giây đó. Bố trí khóa đơn cho nước vào ngay khi phát hiện tác động, và một đầu phun tác động trước cũng sẽ kích hoạt van, khi đó van hành xử gần như hệ ống khô.'
+	},
+	{
+		question: 'Phía hệ thống của van tiền hành động giữ áp suất bao nhiêu?',
+		answer: 'Cụm ZSFY được cung cấp cho áp suất khí phía hệ thống 0.03 - 0.05 MPa, cùng dải áp thấp dùng trên van báo động khô ZSFC, với phía nước giữ đầy tới 1.6 MPa. Áp suất đó tồn tại để giám sát, không phải để dập cháy: nó là thứ cho phép một thiết bị phát hiện rò chứng minh tuyến ống còn nguyên vẹn trước khi có cháy, và là thứ làm một đầu phun mở hoặc một chỗ vỡ hiện ra trong vài phút thay vì ở kỳ kiểm tra kế tiếp. Vì biên giữa 0.05 MPa và ngưỡng kích hoạt rất hẹp, phía khí được giữ bởi một thiết bị duy trì tự động và được theo dõi bởi một công tắc báo áp thấp đặt cao hơn hẳn điểm kích hoạt.'
+	},
+	{
+		question: 'ZSFY có những cỡ và lựa chọn tác động nào?',
+		answer: 'Dải catalogue là DN80 - DN250 ở 1.6 MPa danh nghĩa, với các lựa chọn kích hoạt khí nén, điện hoặc bằng tay cùng thiết bị duy trì áp và cấp khí tích hợp trong cụm. Thân và nắp là gang cầu QT450-10, đĩa trong bằng đồng hoặc gang cầu bọc EPDM, buồng màng bằng NBR gia cường, đường ống mạ kẽm và phụ kiện hợp kim đồng. Ở nơi ống đứng cần DN300, cụm xả ngập ZSFM bao được DN50 - DN300 ở cùng áp suất làm việc, nhưng đó là một kiểu van khác với các điểm xả hở — chỉ thay thế khi có kỹ sư ký duyệt thay đổi.'
+	},
+	{
+		question: 'Hệ tiền hành động có cần thiết bị tăng tốc xả khí không?',
+		answer: 'Hãy đặt câu hỏi thay vì giả định một trong hai đáp án. Thời gian cấp nước là khoảng giữa lúc van mở và lúc nước tới đầu phun đang tác động xa nhất; trên hệ tiền hành động hoặc ống khô, khoảng đó bị chi phối bởi việc khí trong tuyến ống thoát ra nhanh đến đâu. Ống thể tích lớn, tuyến dài, ống đứng qua nhiều tầng và áp suất khí hệ thống cao đều làm khoảng đó dài thêm. Thiết bị tăng tốc xả khí cảm nhận độ tụt áp khí và tăng tốc độ mở van để nước bắt đầu vào sớm hơn, và ở nơi dự án quy định thời gian cấp nước tối đa thì đây thường là cách rẻ nhất để đạt. Hãy xác nhận trị số yêu cầu từ bài tính thủy lực trong hồ sơ thầu, rồi chọn cỡ trim theo đó.'
+	},
+	{
+		question: 'Vì sao van tiền hành động lại kích hoạt khi không có cháy?',
+		answer: 'Phần lớn các lần kích hoạt nhầm đều truy về phía khí hoặc phần trim, không phải van chính. Bốn nguyên nhân phổ biến: khí hệ thống rò xuống nhanh hơn mức thiết bị duy trì bù được, nên áp suất tụt về ngưỡng kích hoạt qua đêm; nước ngưng đóng băng trong một đường trim hoặc đường xả khi trời lạnh, rồi nhả ra khi tan; nước đọng trong buồng mồi, làm thay đổi sự cân bằng mà van dùng để tự giữ đóng; và mất nguồn giám sát hoặc hỏng cuộn solenoid trong mạch nhả điện. Cặn trong các đường pilot thuộc cùng danh sách — một van màng được giữ đóng bằng áp pilot là được giữ đóng bằng những đường nhỏ đến mức cặn mà một van cửa tuyến chính cho qua vô tư cũng đủ bít, đó là lý do một bộ lọc trên đường cấp pilot đáng để chỉ định trong cùng đơn hàng.'
+	},
+	{
+		question: 'Van tiền hành động có phải là van xả ngập không?',
+		answer: 'Không, và nhầm hai loại này là một lỗi thiết kế với hậu quả tốn kém. Hệ tiền hành động bảo vệ các đầu phun kín và giữ tuyến ống rỗng, chứa khí, nên nước chỉ vào sau khi điều kiện khóa liên động được thỏa, rồi phải làm đầy mạng trước khi các đầu phun xả. Hệ xả ngập bảo vệ các đầu phun hở hoặc súng phun: tuyến ống thường trực rỗng, và khi van xả ngập mở, mọi điểm xả trong khu vực bảo vệ cùng nhả một lúc. Tiền hành động được chọn để ngăn xả nước ngoài ý muốn; xả ngập được chọn để trùm ngập một nguy cơ cùng lúc. Vì tuyến ống, chi tiết xả và logic phát hiện đều khác nhau, hai loại không bao giờ được coi là những dòng hàng thay thế được cho nhau trong hồ sơ thầu.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'Cụm van tiền hành động ZSFY', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'DN80–DN250, 1.6 MPa, kích hoạt hai tín hiệu, phía khí 0.03–0.05 MPa' },
+	{ slug: 'dry-alarm-valve-zsfc', name: 'Van báo động khô ZSFC', img: '/assets/products/dry-alarm-valve-zsfc.webp', desc: 'DN100–DN200 PN16, đĩa vận hành bằng khí, buồng trễ và chuông' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Van báo động xả ngập ZSFM', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'DN50–DN300, pilot solenoid DC24V / 0.5A, nhiệm vụ xả đầu phun hở' },
+	{ slug: 'water-flow-indicator-zsjz', name: 'Công tắc dòng chảy ZSJZ', img: '/assets/products/water-flow-indicator-zsjz.png', desc: 'DN50–DN200, trễ 2-60 s, tiếp điểm khô báo về tủ' }
+];
+---
+
+<Layout
+	title="Van tiền hành động ZSFY: cấu tạo trim và chọn cỡ"
+	description="Cách van tiền hành động ZSFY hoạt động: khóa liên động đơn và kép, trim khí, chọn cỡ DN80-DN250, chạy thử, kích hoạt nhầm và dòng RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van tiền hành động ZSFY</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van hệ sprinkler</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van tiền hành động (ZSFY): khóa liên động, trim, chọn cỡ và kích hoạt nhầm</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van tiền hành động tồn tại để giữ nước cách xa tuyến ống tự bảo vệ mình bằng khí. <a href="/vi/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">Cụm ZSFY</a> giữ mạng sprinkler khô và có áp bằng khí ở 0.03 - 0.05 MPa trong khi phía cấp vẫn đầy ở 1.6 MPa, và nó chỉ cho nước vào khi khóa liên động mà nó được đấu dây đã thỏa — đó là lý do nó được chỉ định cho kho lưu trữ, bảo tàng, phòng dữ liệu và không gian lạnh, nơi một lần xả nhầm tốn kém hơn đám cháy. Việc độ trễ đó có chấp nhận được hay không, van thực sự cần bộ trim nào, và những gì phải ghi trên đơn đặt hàng là nội dung bên dưới. Hướng dẫn này nói về van và trim của nó; quyết định giữa hệ ướt, ống khô và tiền hành động như một kiểu hệ thống được trình bày trong <a href="/vi/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn kiểu hệ sprinkler</a>.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-the-system-is-actually-for" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Ống rỗng mang lại cho bạn điều gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Người mua thường biết đến bảo vệ tiền hành động qua một khiếu nại chứ không qua một buổi duyệt thiết kế. Một hệ ướt với <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">van báo động ướt ZSFZ</a> giữ nước thường trực trong mọi ống nhánh, ngay tới chi tiết dễ chảy của từng đầu phun. Đó chính là điều làm hệ ướt nhanh, và cũng chính là điều làm nó dễ tổn thương: một tee bị ăn mòn, một cú va của dầm kệ, một đoạn bị đóng băng nứt khi tan, hay một đầu phun bị lỏng trong lúc thi công trần đều biến tuyến ống thành một chỗ rò với van mở toang phía trước. Không có gì trong sự cố đó cần tới một đám cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Tiền hành động loại bỏ rủi ro đó. Trong điều kiện bình thường tuyến ống chứa khí ở áp suất giám sát thấp — 0.03 - 0.05 MPa trên cụm này — và nước bị giữ lại tại van. Hệ quả cho việc mua hàng có ba điểm:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xả nhầm cần tới một hư hỏng thứ hai.</strong> Hư hại tuyến ống làm xả khí, và cách van phản ứng với việc xả khí đó chính là điều bố trí khóa liên động quyết định. Đây là toàn bộ lý do một kho hồ sơ hay một phòng chuyển mạch được chỉ định tiền hành động thay vì ướt.</li>
+				<li><strong>Đường khí trở thành một phần của phạm vi.</strong> Hệ tiền hành động cần nguồn khí, một bố trí duy trì khí, các công tắc áp giám sát, và tuyến ống thực sự kín. Hãy lập ngân sách cho phía khí và bài thử rò, không chỉ cho cái van.</li>
+				<li><strong>Cấp nước không còn tức thời.</strong> Sau khi van mở, mạng phải xả hết khí và đầy nước. Thời gian làm đầy đó là cái giá của sự bảo vệ, và bộ trim, thể tích ống cùng bố trí xả khí quyết định cái giá đó lớn đến đâu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Không gian lạnh là nhóm dự án thứ hai. Một nhà kho không sưởi, một mái che bốc xếp, một vỏ kho lạnh hay một phần gắn ngoài trời ở khí hậu giá không thể giữ nước; các phương án là khí — hoặc chất chống đông, thứ mà phần lớn chỉ định hiện đại tránh. Ở nơi đáp án là khí, các chương về ống khô và tiền hành động trong hướng dẫn tiêu chuẩn NFPA và hướng dẫn tuân thủ CE và EN 12845 chỉ cách truy yêu cầu về đúng tài liệu điều chỉnh dự án của bạn.</p>
+
+			<h2 id="single-interlock-double-interlock-dry-pipe" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Tiền hành động khóa đơn, khóa kép và kiểu ống khô</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba bố trí chia sẻ cùng nguyên lý ống rỗng và khác nhau ở điều gì phải xảy ra trước khi nước được cho vào. Chúng không thay thế được cho nhau, và hồ sơ thầu thường nêu một loại. ZSFY được chế tạo như một cụm hai tín hiệu — cần cả tín hiệu báo cháy và tín hiệu áp suất — nên nó thuộc họ khóa kép, nhưng cùng thân van đó cũng được dùng cho nhiệm vụ khóa đơn và ống khô khi trim và logic phát hiện được bố trí cho phù hợp. Hãy xác nhận kỹ sư mong đợi bố trí nào trước khi báo giá các chi tiết trim.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung kiểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khóa đơn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khóa kép (ZSFY hai tín hiệu)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiền hành động kiểu ống khô</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Điều gì mở van</td>
+							<td class="px-4 py-3 text-gray-700">Hệ phát hiện tác động một mình</td>
+							<td class="px-4 py-3 text-gray-700">Hai tín hiệu độc lập — phát hiện cộng một thay đổi áp suất</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun tác động, hoặc phát hiện, tùy logic trim</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trạng thái tuyến ống khi mở</td>
+							<td class="px-4 py-3 text-gray-700">Rỗng; đầy nước sau khi van mở</td>
+							<td class="px-4 py-3 text-gray-700">Rỗng cho tới khi có cả hai tín hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Chứa khí; một đầu phun tác động trước sẽ xả khí</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Rủi ro xả nhầm</td>
+							<td class="px-4 py-3 text-gray-700">Thấp hơn hệ ướt, nhưng một đầu dò lỗi có thể làm ngập cả khu vực</td>
+							<td class="px-4 py-3 text-gray-700">Thấp nhất — một đầu phun vỡ hay một đầu dò lỗi không mở được van</td>
+							<td class="px-4 py-3 text-gray-700">Thấp hơn hệ ướt; hành xử như hệ khô</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thời gian tới nước</td>
+							<td class="px-4 py-3 text-gray-700">Nhanh nhất trong ba loại — tuyến ống đã đầy trước khi đầu phun mở</td>
+							<td class="px-4 py-3 text-gray-700">Chậm nhất — việc làm đầy chỉ bắt đầu sau khi có cả hai tín hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Bị chi phối bởi tốc độ xả khí qua đầu phun đang tác động</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chỉ định điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Văn phòng đang sử dụng, bán lẻ, nơi hư hại do nước quan trọng nhưng đáp ứng còn quan trọng hơn</td>
+							<td class="px-4 py-3 text-gray-700">Kho lưu trữ, bảo tàng, phòng dữ liệu, phòng điều khiển, công trình di sản</td>
+							<td class="px-4 py-3 text-gray-700">Không gian không sưởi và lạnh, khu bảo quản lạnh và kho đông</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phụ thuộc phát hiện</td>
+							<td class="px-4 py-3 text-gray-700">Cao nhất — phát hiện chính là tác nhân kích hoạt</td>
+							<td class="px-4 py-3 text-gray-700">Cao nhất — phát hiện là một nửa điều kiện kích hoạt</td>
+							<td class="px-4 py-3 text-gray-700">Thấp hơn khi chỉ cần đầu phun tác động là được chấp nhận</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hãy đọc bảng này đối chiếu với tòa nhà, không đối chiếu với catalogue. Một bố trí khóa kép trong nhà kho nơi đám cháy pallet lan nhanh gấp đôi mỗi hai phút là đang mua sự bảo vệ khỏi hư hại do nước bằng cái giá là thời gian dập cháy, và ít kỹ sư chấp nhận đánh đổi đó ngoài một phòng thực sự nhạy cảm với nước. Ở nơi đánh đổi không đáng, một hệ ống khô trên <a href="/vi/products/dry-alarm-valve-zsfc/" class="text-brand-blue font-semibold hover:underline">van báo động khô ZSFC</a> cho cùng khả năng chống đóng băng và cùng tuyến ống rỗng với ít logic hơn trên đường kích hoạt.</p>
+
+			<h2 id="how-the-zsfy-group-holds-and-trips" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Cụm ZSFY giữ đóng và kích hoạt thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đây là một van chính kiểu màng hoặc kiểu đĩa, được giữ đóng bằng sự cân bằng áp suất chứ không bằng lò xo hay tay quay. Thân và nắp bằng gang cầu QT450-10; đĩa trong bằng đồng hoặc gang cầu bọc EPDM; buồng màng dùng NBR gia cường; phần trim là ống mạ kẽm với phụ kiện hợp kim đồng. Trong điều kiện bình thường, phía cấp ở áp suất nước hệ thống tới 1.6 MPa, phía hệ thống giữ 0.03 - 0.05 MPa khí, và phần trim giữ một áp suất mồi để đĩa van tiếp xúc đế. Không gì chuyển động và không gì chảy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trình tự kích hoạt là một câu chuyện về áp suất. Hệ phát hiện tác động và thiết bị nhả — khí nén, điện hoặc bằng tay, cả ba đều có trên cụm này — xả áp suất giữ khỏi buồng màng. Nước cấp sau đó vào buồng và nâng đĩa van, nước chảy vào tuyến ống mà tới thời điểm đó chứa khí, và khí bị đẩy ra qua đầu phun đang tác động, qua thiết bị tăng tốc xả khí nếu có lắp, và qua các van xả. Khi phía nước chuyển động, đường báo động ghi nhận: công tắc áp về tủ, chuông thủy lực tại chỗ, đồng hồ áp cho thấy thay đổi ngay tại van. Các thiết bị duy trì áp và cấp khí tích hợp trong cụm chính là thứ giữ phía khí ở trị số giám sát giữa các lần kích hoạt và ngăn những mối nối rỉ thông thường làm cạn nó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ quả mà người mua nên mang theo vào báo giá. Thứ nhất, mạch nhả là một giao diện với một bên khác — tủ báo cháy, không phải nhà cung cấp van. Hãy nêu loại tín hiệu và điện áp bạn định dùng; pilot solenoid trên <a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">cụm xả ngập ZSFM</a> liên quan được chỉ định DC24V / 0.5A và cùng kỷ luật nêu rõ điện áp cuộn cùng mức giám sát cũng áp dụng ở đây, kể cả hành vi an toàn bạn mong đợi khi tủ mất điện. Thứ hai, một cụm được giữ đóng bằng áp pilot là được giữ đóng bằng những đường nhỏ. Cặn trong phần trim là một lần kích hoạt hoặc một chỗ rò đang chờ xảy ra, và câu hỏi về bộ lọc được xử lý trong hướng dẫn chọn bộ lọc trên tuyến ống.</p>
+			<p class="text-gray-700 leading-relaxed">Về phần báo động và ống khô của cùng họ van, hướng dẫn van báo động khô trình bày cách ZSFC giữ nhờ áp suất khí và cách buồng trễ cùng chuông được bố trí — logic trim chuyển gần như nguyên dòng.</p>
+
+			<h2 id="trim-and-supervision-around-the-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Trim và giám sát quanh van</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thân van chỉ là một phần nhỏ của phạm vi giao hàng. Điều làm một công trình tiền hành động bảo trì được là mọi thứ được bắt bu lông, nối ống và đấu dây quanh nó, và mỗi hạng mục xứng đáng có một dòng trong thư hỏi hàng thay vì cụm từ "trim đầy đủ".</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Duy trì và cấp khí.</strong> Một máy nén hoặc bộ bình khí cùng thiết bị duy trì áp giữ khí giám sát trong dải đặt. Việc chọn cỡ theo thể tích bù chấp nhận được, vì một thiết bị duy trì không bù nổi một chỗ rò hợp lệ sẽ giữ hệ thống sống trong khi che giấu một lỗ đang lớn dần.</li>
+				<li><strong>Báo áp khí thấp.</strong> Đặt cao hơn hẳn trị số kích hoạt để áp khí tụt là một báo động mà người ta có thể xử lý, chứ không phải một trận ngập. Đây là thiết bị giá trị nhất trên một hệ chứa khí.</li>
+				<li><strong>Tăng tốc xả khí.</strong> Lắp ở nơi thời gian cấp nước được quy định; xem mục 5 để biết cách quyết định.</li>
+				<li><strong>Cô lập và giám sát vị trí.</strong> Van điều khiển chính phải được giám sát ở trạng thái mở. Một <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">van cửa OS&amp;Y</a> có trục nhô (DN50 - DN250, gang cầu, đầu rãnh) cho thấy vị trí ngay khi nhìn; một <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">van bướm tín hiệu</a> (DN50 - DN300 PN16, wafer hoặc kiểu rãnh, công tắc vi mô chống nước) gửi vị trí về tủ, đó mới là thứ một người trực ca đêm thực sự cần. Sự đánh đổi giữa hai loại được trình bày trong <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van điều khiển sprinkler</a>.</li>
+				<li><strong>Báo lưu lượng theo khu vực.</strong> Trên một mạng đầu phun kín, một <a href="/vi/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">công tắc dòng chảy kiểu cánh ZSJZ</a> (DN50 - DN200, 1.2 hoặc 1.6 MPa, ngưỡng tác động từ 15 đến 37.5 L/min, trễ điều chỉnh 2 - 60 giây, đầu ra tiếp điểm khô) cho tủ biết khu vực nào đang có dòng chảy, và độ trễ của nó chính là thứ ngăn dao động áp suất bị báo thành cháy.</li>
+				<li><strong>Đầu nối thử, nhỏ giọt và xả.</strong> Phần trim cần một cách có kiểm soát để chứng minh đường báo động mà không làm rỗng thể tích được bảo vệ, cộng một đường nhỏ giọt để một đế rỉ hiện ra như một dòng xả chứ không như một lần mất khí bí ẩn.</li>
+				<li><strong>Đầu phun.</strong> Các chi tiết xả vẫn kín, và <a href="/vi/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">đầu phun bầu thủy tinh ZST</a> đáp ứng tiêu chuẩn hoặc đáp ứng nhanh (K=80 ±4 hoặc K=115 ±9, 57 / 68 / 79 / 93 / 141 độ C) hay <a href="/vi/products/esfr-sprinkler-head/" class="text-brand-blue font-semibold hover:underline">đầu phun ESFR</a> dùng bầu 74 độ C được chọn theo cấp nguy hiểm — xem hướng dẫn chọn đầu phun sprinkler.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Ở nơi dự án còn cần một van tác động từ xa cho súng phun hoặc một khu vực xả ngập, <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">van cửa điều khiển solenoid kiểu rãnh GKZF-1</a> (DN50 - DN300, 300 PSI / 2.0 MPa, AC220V hoặc DC24V) là một vai trò riêng và không nên được thay vào một cụm van báo động chỉ vì trông giống nhau trên bản vẽ.</p>
+
+			<h2 id="sizing-air-side-and-hydraulic-checks" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chọn cỡ, phía khí và các phép kiểm thủy lực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cỡ là phần dễ nhất và ít thú vị nhất. ZSFY bao DN80 - DN250 ở 1.6 MPa, đủ cho phần lớn ống đứng và nhiệm vụ theo khu vực; ở nơi thiết kế cần lớn hơn, cụm xả ngập bao DN50 - DN300 ở cùng áp suất làm việc với áp suất thử 3.2 MPa và thử thân 6.4 MPa. Điều thực sự cần kiểm trên một công trình tiền hành động là hành vi của không khí.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thể tích khí và thời gian xả.</strong> Hãy cộng thể tích trong của mọi thứ phải được xả hết khí trước khi nước tới đầu phun xa nhất. So thể tích đó với đường xả khí sẵn có — lỗ đầu phun đang tác động, thiết bị tăng tốc, các van xả đang mở — và bạn có thời gian làm đầy mà thiết kế hoặc chấp nhận hoặc không. Hãy hỏi kỹ sư trị số thời gian từ lúc kích hoạt tới lúc có nước tối đa trong chỉ định và báo giá trim theo trị số đó, thay vì thống nhất "tiền hành động" rồi phát hiện lúc chạy thử rằng bài thử nghiệm thu không đạt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Tốc độ rò.</strong> Dải áp giám sát 0.03 - 0.05 MPa rất hẹp, nên thể tích bù mà thiết bị duy trì khí phải cấp chính là con số phơi ra tình trạng thực của tuyến ống. Hãy quy định một trị số rò đo được ở áp suất nêu rõ như một hạng mục nghiệm thu khi chạy thử; đó là bằng chứng khách quan duy nhất rằng phía khí đủ khả năng giữ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Dao động nhiệt độ.</strong> Khí ở 0.05 MPa giãn nở theo nhiệt độ môi trường theo cách nước không làm. Một chu kỳ ngày-đêm trong một khoảng mái không cách nhiệt có thể làm áp giám sát dao động đủ để kích hoạt nhầm hoặc báo động nhầm. Hãy che nắng cho tuyến ống ở nơi có thể, và để thiết bị duy trì hấp thụ phần còn lại.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Khả năng tải phía nước.</strong> Hãy xác nhận van theo lưu lượng thiết kế và áp suất đầu vào sẵn có, và yêu cầu Kv hoặc Cv nêu tại một chênh áp xác định cùng trị số tổn thất áp suất ở lưu lượng của bạn — cùng kỷ luật như trong chương chọn cỡ van xả ngập. Cộng áp suất tại đầu phun xa và chiều cao ống đứng, rồi kiểm toàn bộ nhiệm vụ với bố trí phòng bơm để nguồn cấp và van được báo giá cho cùng một trường hợp. Ở nơi dự án cần các con số được kiểm chứ không chỉ được khẳng định, một <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">đồng hồ đo lưu lượng điện từ</a> trên đầu thử biến bài thử nghiệm thu thành một hồ sơ.</p>
+
+			<h2 id="pre-action-compared-with-wet-dry-and-deluge" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. So sánh tiền hành động với hệ ướt, ống khô và xả ngập</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bốn cụm van báo động, bốn kiểu hỏng khác nhau, bốn RFQ khác nhau. Bảng dưới đây dùng số liệu catalogue của chính các van này để so sánh có thể kiểm chứng thay vì chung chung.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chỉ định</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ZSFZ báo động ướt</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ZSFC báo động khô</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ZSFY tiền hành động</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ZSFM xả ngập</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tuyến ống ở trạng thái bình thường</td>
+							<td class="px-4 py-3 text-gray-700">Đầy nước</td>
+							<td class="px-4 py-3 text-gray-700">Khí hoặc nitơ, điển hình 0.03 - 0.05 MPa</td>
+							<td class="px-4 py-3 text-gray-700">Khí, 0.03 - 0.05 MPa</td>
+							<td class="px-4 py-3 text-gray-700">Rỗng và thông với khí trời</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chi tiết xả</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun kín</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun kín</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun kín</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun hở, vòi phun hoặc súng phun</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tín hiệu kích hoạt</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun tác động, dòng chảy nâng đĩa van</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun tác động, khí hệ thống xả ra</td>
+							<td class="px-4 py-3 text-gray-700">Phát hiện cộng thay đổi áp suất (hai tín hiệu)</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến phát hiện nhả áp suất giữ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải cỡ trong catalogue</td>
+							<td class="px-4 py-3 text-gray-700">DN100 / DN150 / DN200</td>
+							<td class="px-4 py-3 text-gray-700">DN100 / DN150 / DN200</td>
+							<td class="px-4 py-3 text-gray-700">DN80 - DN250</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN300</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Áp suất danh nghĩa</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa, thử 3.2 / thân 6.4 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trim báo động điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Buồng trễ, chuông, công tắc áp</td>
+							<td class="px-4 py-3 text-gray-700">Buồng trễ, chuông, đồng hồ áp</td>
+							<td class="px-4 py-3 text-gray-700">Duy trì khí, báo áp thấp, đồng hồ áp, thiết bị nhả</td>
+							<td class="px-4 py-3 text-gray-700">Pilot solenoid DC24V / 0.5A, chuông, công tắc áp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Yếu tố chọn chính</td>
+							<td class="px-4 py-3 text-gray-700">Đáp ứng nhanh nhất, nước thường trực trong tuyến ống</td>
+							<td class="px-4 py-3 text-gray-700">Chống đóng băng</td>
+							<td class="px-4 py-3 text-gray-700">Ngăn xả nước ngoài ý muốn</td>
+							<td class="px-4 py-3 text-gray-700">Bao trùm đồng thời một nguy cơ lan nhanh</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Nếu bạn đang chọn giữa bốn loại chứ không chỉ báo giá một loại, hãy bắt đầu từ cấp nguy hiểm và tài sản bên trong, rồi đi xuống tới van — đó là mục đích của hướng dẫn van hệ sprinkler và hướng dẫn hệ xả ngập bọt cho nguy cơ loại B. Ở nơi hồ sơ thầu liệt kê tiền hành động và xả ngập như hai lựa chọn, hãy coi chúng là hai hệ thống khác nhau chứ không phải hai van khác nhau, và báo giá tuyến ống, đầu phun và hệ phát hiện theo đúng hệ được chọn.</p>
+
+			<h2 id="installation-freeze-protection-and-drains" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Lắp đặt, chống đóng băng và bố trí xả</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một van tiền hành động được lắp như van báo động ướt sẽ gây thất vọng ngay đợt rét đầu tiên. Ba quyết định lắp đặt mang phần lớn rủi ro.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Độ dốc và thoát nước.</strong> Tuyến ống chứa khí bị ngưng tụ, và trong một công trình lạnh lượng ngưng đó đóng băng ngay tại chỗ nó tụ lại. Các tuyến phải dốc về phía van xả, và mọi điểm thấp cần một van xả mà kỹ thuật viên thực sự mở được và thấy nước chảy ra. Van xả phụ và van xả chính là hạng mục trim trên đơn hàng, không phải thứ đi nhặt tại công trường.</li>
+				<li><strong>Sục rửa trước khi nối phần trim.</strong> Cặn thi công là nguyên nhân hàng đầu gây hỏng pilot và trim sớm trên mọi van màng. Hãy sục rửa tuyến chính, làm sạch các bộ lọc, rồi mới nối ống pilot, solenoid và công tắc — trình tự này được trình bày trong phần chạy thử van điều khiển thủy lực và áp dụng như nhau ở đây.</li>
+				<li><strong>Giữ khí cấp khô.</strong> Một máy nén cấp khí giám sát mà không sấy sẽ mang hơi ẩm vào tuyến ống rồi đóng băng từ bên trong. Hãy nêu rõ chất lượng khí bạn cấp và thiết bị xử lý đã lắp.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4">Chiến lược chống đóng băng thuộc về bản vẽ trước khi đặt hàng. Ở nơi không gian luôn lạnh, hệ tiền hành động hoặc ống khô chính là biện pháp bảo vệ; ở nơi rủi ro chỉ là một đợt sương giá thỉnh thoảng trong một tòa nhà vốn có sưởi, đáp án trung thực là cách nhiệt và gia nhiệt điện trở trên đoạn dễ tổn thương chứ không phải đổi van. Hành vi của thiết bị trên mặt đất ở khí hậu lạnh được xử lý trong hướng dẫn trụ chữa cháy chống đông và chống va chạm, và lý do cơ học khiến một đoạn ướt bị đóng băng hỏng một cách âm thầm là như nhau ở cả hai nơi.</p>
+			<p class="text-gray-700 leading-relaxed">Cuối cùng, hãy đấu mạch nhả với giao diện báo cháy được lập thành chứng từ: đấu vào đầu nào, điện áp nào, mức giám sát nào, và van làm gì khi tủ mất điện hoặc một đường dây bị cắt. Một mạch nhả hỏng theo hướng mở đã biến một hệ thống ngăn hư hại do nước thành một hệ xả ngập không kiểm soát, và hành vi đó nên là một hạng mục nghiệm thu bằng văn bản chứ không phải một giả định.</p>
+
+			<h2 id="commissioning-and-periodic-testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Chạy thử và thử định kỳ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chạy thử một công trình tiền hành động theo từng giai đoạn và ghi lại từng giai đoạn. Trình tự đã phục vụ tốt các dự án xuất khẩu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Phía nước:</strong> chứng minh thân và đế của van giao hàng cùng phần trim tới áp suất ghi trên bảng dữ liệu — ngôn ngữ báo cáo được trình bày trong hướng dẫn thử áp — sau đó là một bài thử kích hoạt có kiểm soát với hệ thống đã xả và có thể nạp lại.</li>
+				<li><strong>Độ kín khí:</strong> nạp tới dải giám sát, ghi thể tích bù trong một khoảng thời gian cố định, và nghiệm thu theo trị số rò đã thống nhất trong chỉ định. Riêng bài thử này dự báo hành vi vận hành của toàn bộ công trình.</li>
+				<li><strong>Chứng minh khóa liên động:</strong> thử riêng từng đường — chỉ phát hiện, chỉ đầu phun hoặc xả khí, cả hai cùng lúc, nhả bằng tay — và ghi lại van đã làm gì trong từng trường hợp. Trên hệ khóa kép, bài thử chỉ phát hiện phải chứng minh rằng van <strong>không</strong> cho nước vào; đó chính là chức năng đang được mua.</li>
+				<li><strong>Thời gian cấp nước:</strong> với mạng đã nạp khí, kích hoạt hệ thống và bấm giờ nước tại đầu ra xa nhất. So với trị số đã quy định.</li>
+				<li><strong>Tín hiệu:</strong> xác nhận báo áp khí thấp, chỉ báo dòng chảy và vị trí van đều tới tủ và nhận diện được tại đó.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong vận hành, tài liệu kiểm tra và bảo trì được nêu trong hợp đồng của bạn quy định tần suất — NFPA 25 là mốc tham chiếu thông thường với công việc theo tiêu chuẩn Hoa Kỳ, còn EN hoặc tiêu chuẩn quốc gia tương đương ở nơi khác, với edition phải xác nhận từ chỉ định chứ không giả định. Điều quan trọng về thương mại là phía khí được kiểm tra theo một chu kỳ thật, vì rò khí giám sát là kiểu hỏng vừa tạo ra kích hoạt nhầm vừa tạo ra sự tự tin sai rằng hệ thống đang sống trong khi nó không.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy giữ biên bản chạy thử cùng van. Một công trình đã năm năm với các trị số kín khí ban đầu có thể được chẩn đoán từ sự thay đổi thể tích bù; cùng công trình đó mà không có biên bản sẽ phải xả, dò tìm và thử lại với chi phí lớn hơn nhiều.</p>
+
+			<h2 id="nuisance-trips-and-how-to-find-them" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Kích hoạt nhầm và cách truy nguyên</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Kích hoạt nhầm là lý lẽ mà mọi người quản lý tòa nhà nêu ra để phản đối tiền hành động, và gần như tất cả đều có nguyên nhân xác định được. Hãy làm theo danh sách này theo thứ tự tần suất.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khí rò xuống.</strong> Triệu chứng là áp giám sát tụt đều và thiết bị duy trì chạy thường xuyên. Hãy tìm chỗ rò theo từng khu vực với hệ thống đã nạp, không phải bằng cách nâng trị số đặt — nâng trị số đặt chỉ biến một chỗ rò chậm thành một lần kích hoạt ở áp suất cao hơn.</li>
+				<li><strong>Trim bị đóng băng hoặc bít.</strong> Một đường bị đóng băng vào mùa đông hành xử bình thường cho tới lúc tan, khi sự cân bằng giữ van thay đổi và van kích hoạt. Kích hoạt vào buổi sáng khi nhiệt độ đang lên là dấu hiệu chẩn đoán của nguyên nhân này.</li>
+				<li><strong>Nước đọng trong buồng mồi.</strong> Hãy kiểm bố trí đường nhỏ giọt và đường xả; một buồng không "thở" hoặc không xả được cho hành vi giữ van thất thường.</li>
+				<li><strong>Lỗi mạch nhả.</strong> Mất nguồn giám sát, hỏng cuộn dây, đường khởi động bị chập hoặc đứt, hay một tủ được lập trình sai chế độ an toàn. Hãy kích hoạt đường điện một cách có chủ ý trong lúc chạy thử để biết nó phải làm gì.</li>
+				<li><strong>Cặn trong các đường pilot.</strong> Dấu hiệu thường gặp là một van giữ kém, rỉ vào đường báo động, hoặc kích hoạt theo một dao động áp suất ở chỗ khác trên tuyến chính. Hãy lọc đường cấp pilot và làm sạch các đường dẫn thay vì chỉnh trị số đặt để bù trừ.</li>
+				<li><strong>Nhu cầu thật.</strong> Đôi khi một lần "kích hoạt nhầm" là hệ thống đang làm việc — một đầu phun tác động trong một phòng không ai vào. Hãy đọc khu vực chỉ báo dòng chảy và lịch sử tủ trước khi gạt bỏ.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4">Báo động giả mà không xả nước là một vấn đề khác và thường thuộc về đường báo động: một <a href="/vi/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">công tắc dòng chảy</a> có độ trễ đặt quá ngắn sẽ báo một xung áp suất thành dòng chảy, và một đường báo động của hệ ướt không có buồng trễ sẽ làm điều tương tự bằng cơ khí. Hướng dẫn công tắc dòng chảy bao quát dải điều chỉnh đó.</p>
+			<p class="text-gray-700 leading-relaxed">Hành vi sóng áp liên quan ở phía nước — kể cả việc vì sao một van đóng nhanh phía trước có thể trông giống hệt một van báo động lỗi — được trình bày trong hướng dẫn bảo vệ chống búa nước.</p>
+
+			<h2 id="pre-action-valve-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Danh mục RFQ cho van tiền hành động</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các cụm tiền hành động được báo giá như những bộ lắp ghép, và khoảng cách giữa hai báo giá trông có vẻ giống nhau hầu như luôn nằm ở phần trim. Hãy đưa những dòng này vào thư hỏi hàng.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Bố trí khóa liên động.</strong> Khóa đơn, khóa kép hay nhiệm vụ ống khô — hãy nêu loại, và nêu hành vi yêu cầu khi chỉ hệ phát hiện tác động.</li>
+				<li><strong>Cỡ và cấp.</strong> DN80 - DN250 ở 1.6 MPa trên cụm này, cộng kiểu đầu nối và tiêu chuẩn khoan của nó (xem hướng dẫn tiêu chuẩn mặt bích).</li>
+				<li><strong>Cách kích hoạt.</strong> Khí nén, điện hoặc bằng tay, và với loại điện phải nêu điện áp cuộn cùng mức giám sát. Pilot của ZSFM liên quan là DC24V / 0.5A; trị số tương đương cũng phải được nêu trên thư hỏi hàng này.</li>
+				<li><strong>Phạm vi phía khí.</strong> Áp suất giám sát phía hệ thống (0.03 - 0.05 MPa ở đây), việc thiết bị duy trì áp và cấp khí có được bao gồm hay không, và việc máy nén hoặc bộ bình khí thuộc phạm vi của bạn hay của chúng tôi.</li>
+				<li><strong>Tăng tốc xả khí.</strong> Nêu thời gian cấp nước tối đa đã quy định, hoặc nêu rằng không có quy định và chấp nhận hệ quả bằng văn bản.</li>
+				<li><strong>Trim báo động.</strong> Buồng trễ, chuông thủy lực, tiếp điểm công tắc áp, đồng hồ áp, đầu nối thử và đầu nối nhỏ giọt.</li>
+				<li><strong>Vật liệu.</strong> Thân và nắp gang cầu QT450-10, đĩa van bằng đồng hoặc gang cầu bọc EPDM, màng NBR gia cường, trim mạ kẽm và hợp kim đồng — và nêu mọi sai lệch mà chỉ định yêu cầu.</li>
+				<li><strong>Thiết bị giám sát.</strong> Kiểu van cô lập có hoặc không có báo vị trí, và công tắc dòng chảy theo khu vực theo cỡ và cách lắp (kiểu yên, ren, mặt bích hoặc kiểu rãnh).</li>
+				<li><strong>Chứng từ.</strong> Biên bản thử thân và đế cho đúng cỡ giao, chứng nhận vật liệu, bản vẽ bố trí chung có thể hiện phần trim, cùng danh mục chạy thử và phụ tùng — phương pháp xác minh tám điểm nằm trong danh mục kiểm tra nguồn hàng.</li>
+				<li><strong>Tình trạng chứng nhận.</strong> Nếu dự án yêu cầu thiết bị có chứng nhận, hãy nói ngay từ thư hỏi hàng: chứng nhận thuộc về những cấu hình cụ thể và đơn vị giữ chứng nhận phải được nêu tên và xác minh, như hướng dẫn van chứng nhận UL giải thích.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Gộp van tiền hành động với đầu phun, công tắc dòng chảy, van cô lập và van xả trên một đơn hàng là nơi khoản tiết kiệm thực sự xuất hiện — hướng dẫn bảng kê vật tư hệ sprinkler cho công trình thương mại trình bày gói đó từng dòng.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định hệ tiền hành động cho phòng nhạy cảm với nước?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi bố trí khóa liên động, DN và cấp áp suất, áp suất khí phía hệ thống, cách kích hoạt và thời gian cấp nước yêu cầu — kỹ sư của chúng tôi xác nhận cụm van và phần trim theo bài tính thủy lực của bạn và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=ZSFY%20Pre-action%20Valve%20Group" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20c%E1%BB%A5m%20van%20ti%E1%BB%81n%20h%C3%A0nh%20%C4%91%E1%BB%99ng%20ZSFY%20k%C3%A8m%20trim" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

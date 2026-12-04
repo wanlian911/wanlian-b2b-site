@@ -1,0 +1,333 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'valve-size-is-not-pipe-size', label: '1. Cỡ van không phải cỡ ống' },
+	{ id: 'the-sizing-calculation-flow-area-velocity', label: '2. Bài tính chọn cỡ: lưu lượng, tiết diện và vận tốc' },
+	{ id: 'flow-capacity-by-dn-at-two-velocities', label: '3. Khả năng tải theo DN ở hai mức vận tốc' },
+	{ id: 'typical-velocity-bands-for-water-systems', label: '4. Dải vận tốc điển hình và điều gì hỏng khi vượt ra ngoài' },
+	{ id: 'pressure-drop-cv-kv-and-what-the-valve-adds', label: '5. Tổn thất áp suất, Cv/Kv và phần van cộng thêm' },
+	{ id: 'what-an-oversized-valve-costs', label: '6. Cái giá của một van quá cỡ' },
+	{ id: 'valve-family-changes-the-answer', label: '7. Họ van làm thay đổi đáp án' },
+	{ id: 'line-size-reducers-and-installation-effects', label: '8. Cỡ tuyến, côn thu và ảnh hưởng khi lắp đặt' },
+	{ id: 'verifying-flow-and-velocity-in-the-field', label: '9. Kiểm tra lưu lượng và vận tốc tại công trường' },
+	{ id: 'valve-sizing-data-for-the-rfq', label: '10. Dữ liệu chọn cỡ van cần ghi vào RFQ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Tôi có thể đặt van cùng DN với ống không?',
+		answer: 'Được, và trên nhiều tuyến đó chính là điều thiết kế yêu cầu — nhưng đó là một kết luận, không phải điểm xuất phát. Cỡ ống được chọn theo lưu lượng và tổn thất ma sát mà người thiết kế cho phép; van sau đó phải nằm trong cùng khoản cho phép đó. Nếu thiết kế cho bạn 0.4 bar trên toàn nhánh mà tổn thất khi mở toang của van cộng bộ lọc cộng van một chiều đã vượt quá, bơm sẽ không đưa nước tới đầu xa. Hãy yêu cầu nhà cung cấp kiểm chênh áp khi mở toang của mẫu đề xuất với tổn thất cho phép của bạn ở lưu lượng thiết kế. Việc kiểm đó không tốn gì ở khâu báo giá và không thể làm rẻ sau khi tuyến ống đã đóng kín.'
+	},
+	{
+		question: 'Làm sao đổi m3/h sang L/s để tính chọn cỡ?',
+		answer: 'Chia m3/h cho 3.6 để được L/s, vì một mét khối mỗi giờ là 1000 lít trên 3600 giây. Vậy 42 m3/h là 11.7 L/s, và 27 m3/h là 7.5 L/s. Theo chiều ngược lại, nhân L/s với 3.6. Hãy giữ một đơn vị xuyên suốt bài tính: công thức tiết diện dòng A = pi x D2 / 4 cho kết quả mét vuông, nên lưu lượng phải tính bằng m3/s khi bạn chia tiết diện cho vận tốc, và chỉ đổi sang m3/h hay L/s cho bảng dữ liệu và thư hỏi hàng.'
+	},
+	{
+		question: 'Các anh có công bố trị số Cv hoặc Kv cho van không?',
+		answer: 'Hệ số lưu lượng thuộc về một mẫu, một cỡ và một vị trí mở cụ thể, nên nó được cấp theo từng mẫu chứ không phải một bảng chung cho cả catalogue. Kỹ sư của chúng tôi phản hồi yêu cầu bằng đường cong tổn thất cột áp và bảng dữ liệu của đúng mẫu và đúng DN bạn đang hỏi giá, kèm chênh áp tại lưu lượng thiết kế bạn nêu. Hãy ghi lưu lượng thiết kế và tổn thất áp suất cho phép vào thư hỏi hàng và yêu cầu hệ số ở vị trí mở toang cùng đường cong — một con số Cv đơn lẻ không nêu cơ sở thử không so sánh được giữa hai nhà máy.'
+	},
+	{
+		question: 'Điều gì xảy ra nếu vận tốc trong tuyến chính chữa cháy quá cao?',
+		answer: 'Ba điều, và chúng cộng dồn. Tổn thất ma sát tăng theo bình phương vận tốc, nên áp suất dư tại đầu ra xa nhất giảm nhanh hơn mức lưu lượng tăng — đầu ra vốn đã sát ngưỡng khi bàn giao sẽ không đạt khi bơm thứ hai khởi động. Sóng áp tạo ra khi bất kỳ van nào đóng tỷ lệ với độ thay đổi vận tốc, nên một tuyến chính chạy nhanh tạo ra xung áp cao hơn ở mọi lần đóng, và đó là cơ chế đứng sau các vấn đề búa nước được trình bày trong hướng dẫn bảo vệ chống búa nước. Và vận tốc cao duy trì gây xói mòn cùng tiếng ồn ở cút, côn thu và hốc đế. Vận tốc không phải một biến số miễn phí trong tuyến chính chữa cháy: nó được mua bằng áp suất mà bạn không còn nữa.'
+	},
+	{
+		question: 'Van có lòng thu nhỏ như van bướm có phải vấn đề không?',
+		answer: 'Không phải vấn đề với nhiệm vụ cô lập, và nó thường là lựa chọn đúng vì lý do không gian và khối lượng. Một van bướm wafer như D71X của chúng tôi giữ một đĩa đánh bóng trong lòng van, nên sức cản khi mở toang của nó cao hơn van cửa đệm đàn hồi lòng toàn phần cùng DN, và khác biệt đó nhỏ ở lưu lượng thiết kế nhưng tăng lên nếu tuyến đang chạy gần đỉnh dải vận tốc. Chỗ nó thực sự thành vấn đề là tiết lưu: một đĩa gần đóng là một nhiệm vụ không ổn định, sinh khí thực và bào mòn đế. Nếu tuyến cần điều chỉnh lưu lượng thường xuyên, hãy chọn cỡ và chỉ định một van dành cho điều chỉnh, và ghi dải điều chỉnh yêu cầu vào thư hỏi hàng.'
+	},
+	{
+		question: 'Van tôi cần nhỏ hơn tuyến. Tôi có phải cấp côn thu không?',
+		answer: 'Có, và hãy đặt chúng trên cùng một đơn hàng. Một van nhỏ hơn tuyến một hoặc hai cỡ cần côn thu đồng tâm ở cả hai bên khi ống nằm ngang, và côn thu lệch tâm với mặt phẳng quay lên trên ở đầu hút bơm để không tạo túi khí tại cửa vào. Hãy giữ một đoạn thẳng ngắn giữa côn thu và van để dòng chảy bám lại trước khi gặp đĩa hoặc nêm. Nếu côn thu bị bỏ khỏi đơn van, chúng sẽ được mua từ nhà cung cấp khác với vật liệu khác, và tiêu chuẩn mặt tì mặt bích hay kiểu rãnh sẽ bị phát hiện tại công trường.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đệm đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Cô lập lòng toàn phần, DN50-DN700, PN10 / PN16, gang cầu QT450-10' },
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'Van bướm wafer D71X', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'DN50-DN200, 1.0 / 1.6 MPa, lớp lót EPDM hoặc NBR, đĩa thép không gỉ' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp thủy lực 500X', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20-DN600, tự vận hành, điểm đặt hạ lưu 0.1-1.6 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Bộ lọc Y kiểu ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50-DN600, lưới SS304/316 18-30 mesh, tích hợp khớp giãn nở' }
+];
+---
+
+<Layout
+	title="Chọn cỡ van: DN theo lưu lượng, vận tốc và tổn thất"
+	description="Cách chọn DN van từ lưu lượng và vận tốc: công thức chọn cỡ, tổn thất áp suất, Cv/Kv, lỗi do van quá cỡ và các dòng RFQ cần ghi."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn cỡ van</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn kỹ thuật van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn cỡ van: cách chọn DN từ lưu lượng, vận tốc và tổn thất áp suất</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: cỡ van được quyết định bởi ba con số, không phải bởi đường ống. Bạn cần lưu lượng mà nhiệm vụ đòi hỏi, lòng van trong mang được lưu lượng đó ở vận tốc mà ống và van chịu được, và tổn thất áp suất mà hệ thống có thể cho đi. Sao chép DN của tuyến vào thư hỏi hàng là lối tắt phổ biến nhất trong mua sắm thiết bị nước và chữa cháy, và chính nó tạo ra những van không qua được bài thử lưu lượng, những tay quay không ai vặn nổi, và những máy bơm chạy vượt cuối đường cong. Hướng dẫn này đi qua bài tính, các dải vận tốc, phần van đóng góp vào ngân sách áp suất, vì sao quá cỡ không phải an toàn, và những dòng chính xác cần ghi vào yêu cầu báo giá để nhà cung cấp kiểm tra cỡ của bạn thay vì chỉ chấp nhận nó.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="valve-size-is-not-pipe-size" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Cỡ van không phải cỡ ống</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một cỡ danh nghĩa — DN100, NPS 4 — là một nhãn, không phải một phép đo, và nó không mô tả lòng ống cũng không mô tả lòng van. Ba con số riêng biệt quyết định một van có đúng cỡ hay không, và cả ba đều thuộc về thư hỏi hàng:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Lưu lượng yêu cầu.</strong> Lít trên giây hoặc mét khối trên giờ, và đó là nhiệm vụ liên tục (tuyến cấp, nhánh HVAC) hay một sự kiện thiết kế nhất thời (nhu cầu sprinkler cho một cấp nguy hiểm, lưu lượng ống đứng tại đầu ra trên cùng). Trộn hai loại này là cách một van bị chọn cỡ cho một sự kiện cháy chỉ gặp một lần mỗi năm và tiết lưu rất kém mỗi ngày.</li>
+				<li><strong>Lòng van mang lưu lượng đó.</strong> Lưu lượng chia tiết diện trong cho vận tốc. Vận tốc dẫn dắt tổn thất ma sát, xói mòn, tiếng ồn và độ lớn của sóng áp khi van đóng. Tiết diện trong do cấp ống và thiết kế van quyết định — van cửa lòng toàn phần và van bướm wafer cùng DN không trình ra cùng một tiết diện cho dòng nước.</li>
+				<li><strong>Áp suất mà hệ thống có thể dành ra.</strong> Mỗi van, bộ lọc, van một chiều, cút và mỗi mét ống đều tiêu một phần cột áp sẵn có. Van chỉ được hưởng một phần sau khi tuyến ống và thiết bị đầu cuối đã lấy phần của chúng. Đây là con số người mua không bao giờ nêu, và chính nó biến một DN được chọn đúng thành một bài thử chạy thử thất bại.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Ở nơi cỡ thực sự bị thiết kế cố định — nhánh trụ chữa cháy, ống đứng, đầu hút bơm — câu hỏi chọn cỡ thay đổi nhưng không biến mất: nó trở thành câu hỏi về <em>kiểu</em> và <em>cấp</em> van, và về việc kiểu được chọn cộng thêm bao nhiêu chênh áp. Sự đánh đổi đó được triển khai cho hai họ van trong <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">so sánh van cửa và van bướm</a> và trong hướng dẫn van cửa OS&amp;Y. Điều không bao giờ thay đổi là: người mua cung cấp dữ liệu lưu lượng, áp suất và ống thì nhận được một cỡ đã được kiểm, còn người mua chỉ cung cấp một DN thì nhận được một cái giá.</p>
+
+			<h2 id="the-sizing-calculation-flow-area-velocity" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Bài tính chọn cỡ: lưu lượng, tiết diện và vận tốc</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phép tính đơn giản đến mức làm được ngay trên mặt sau một thư hỏi hàng, nên không có lý do gì để bỏ qua. Với một lòng tròn:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Tiết diện <strong>A = pi x D x D / 4</strong>, với D là đường kính trong tính bằng mét và A tính bằng mét vuông.</li>
+				<li>Lưu lượng <strong>Q = A x v</strong>, với v là vận tốc trung bình tính bằng mét trên giây và Q tính bằng mét khối trên giây.</li>
+				<li>Biến đổi để tìm cỡ cần: <strong>D = sqrt(4 x Q / (pi x v))</strong>.</li>
+				<li>Phép đổi đơn vị bạn sẽ cần xuyên suốt: <strong>m3/h chia 3.6 = L/s</strong>.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Lấy một nhánh cấp cho tòa nhà phải mang 13.9 L/s — tức 50 m3/h — với mục tiêu 1.8 m/s. Đổi lưu lượng thành 0.0139 m3/s, rồi D = sqrt(4 x 0.0139 / (pi x 1.8)) = 0.0992 m, hay 99.2 mm. Cỡ danh nghĩa tiêu chuẩn kế tiếp phía trên là DN100, nên DN100 là đáp án và nó đến từ lưu lượng, không từ bản vẽ ống.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bây giờ đọc cùng nhiệm vụ đó với một van nhỏ hơn. Ở DN80 tiết diện là 0.00503 m2, nên 13.9 L/s buộc vận tốc lên 2.76 m/s — vẫn chảy, nhưng nhanh hơn mục tiêu 53 phần trăm, và tổn thất ma sát tăng xấp xỉ theo bình phương vận tốc, nên tổn thất trên mỗi mét khoảng 2.3 lần so với giả định của thiết kế. Đó là cách một van trông có vẻ hợp quy tạo ra một bài thử áp suất dư thất bại ở tầng trên cùng.</p>
+			<p class="text-gray-700 leading-relaxed">Một lưu ý trung thực, và nó quan trọng khi bạn so sánh các nhà máy: bài tính trên dùng cỡ danh nghĩa làm lòng van. Lòng thực thay đổi theo cấp ống và theo kết cấu van — một nêm đệm đàn hồi phải tì vào đế ở đâu đó, và một van bướm mang theo một đĩa và một trục trong dòng. Hãy coi phép tính theo lòng danh nghĩa là bước sàng lọc đưa bạn tới một DN, rồi xác nhận bằng đường kính trong hoặc hệ số lưu lượng của nhà sản xuất cho đúng mẫu giao hàng. Ở nơi thiết kế là một phương án chữa cháy, lưu lượng điều chỉnh không phải do bạn hay nhà cung cấp chọn: nó đến từ phân cấp nguy hiểm và bài tính thủy lực, như được ánh xạ trong hướng dẫn tiêu chuẩn NFPA.</p>
+
+			<h2 id="flow-capacity-by-dn-at-two-velocities" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Khả năng tải theo DN ở hai mức vận tốc</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây đổi lòng danh nghĩa thành lưu lượng mang được ở 1.5 m/s và 2.5 m/s, giả định lòng danh nghĩa bằng đường kính trong. Hãy dùng nó để đặt một nhiệm vụ vào một dải cỡ trước khi yêu cầu báo giá, và dùng lại theo chiều ngược lại khi một báo giá về với cỡ bạn không dự kiến.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cỡ danh nghĩa</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lòng điển hình dùng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lưu lượng điển hình ở 1.5 m/s</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lưu lượng điển hình ở 2.5 m/s</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vị trí thường gặp</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN50</td>
+							<td class="px-4 py-3 text-gray-700">50 mm</td>
+							<td class="px-4 py-3 text-gray-700">2.9 L/s – 11 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">4.9 L/s – 18 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến nhánh, cấp cho cuộn vòi và tủ trụ chữa cháy, đầu nối thiết bị</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN80</td>
+							<td class="px-4 py-3 text-gray-700">80 mm</td>
+							<td class="px-4 py-3 text-gray-700">7.5 L/s – 27 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">12.6 L/s – 45 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">Ống đứng, khu sprinkler nhỏ, tuyến FDC một nhánh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN100</td>
+							<td class="px-4 py-3 text-gray-700">100 mm</td>
+							<td class="px-4 py-3 text-gray-700">11.8 L/s – 42 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">19.6 L/s – 71 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính sprinkler, cấp tòa nhà, xả bơm, nhánh sân bãi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN150</td>
+							<td class="px-4 py-3 text-gray-700">150 mm</td>
+							<td class="px-4 py-3 text-gray-700">26.5 L/s – 95 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">44.2 L/s – 159 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến phân phối, đầu hút bơm chữa cháy, cấp cho súng phun</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN200</td>
+							<td class="px-4 py-3 text-gray-700">200 mm</td>
+							<td class="px-4 py-3 text-gray-700">47.1 L/s – 170 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">78.5 L/s – 283 m3/h</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến trục chính, manifold phòng máy, tuyến vòng sân công nghiệp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Đây là những con số sàng lọc theo lòng danh nghĩa, không phải định mức khả năng tải, và chúng không nói gì về phần van cộng thêm — đó là mục 5. Chúng đủ để bắt hai lỗi xuất hiện trên yêu cầu thực tế: một van DN200 đặt cho 40 m3/h nhiệm vụ liên tục, sẽ tốn gấp nhiều lần mức cần và sẽ tiết lưu kém nếu có ai thử; và một van DN50 đặt trên nhánh trụ chữa cháy 65 mm, sẽ không mang được lưu lượng mà tủ phải cấp.</p>
+
+			<h2 id="typical-velocity-bands-for-water-systems" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Dải vận tốc điển hình và điều gì hỏng khi vượt ra ngoài</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Không có một vận tốc đúng duy nhất. Có một dải giữ đồng thời tổn thất ma sát, tiếng ồn, xói mòn, sóng áp và hành vi lắng cặn ở mức chấp nhận được, và dải đó dịch theo nhiệm vụ. Các khoảng dưới đây là trị số sàng lọc dùng trong thực hành kỹ thuật chung cho nước ở nhiệt độ môi trường; chúng không phải giới hạn thiết kế, và con số điều chỉnh dự án của bạn là con số trong bài tính thủy lực do người thiết kế ký và cơ quan có thẩm quyền chấp nhận.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung kiểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dải sàng lọc</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Quá thấp — điều gì xảy ra</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Quá cao — điều gì xảy ra</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu hút bơm</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 0.9–2.4 m/s</td>
+							<td class="px-4 py-3 text-gray-700">Tốn chi phí, và không khí có thể tách ra và tụ ở điểm cao</td>
+							<td class="px-4 py-3 text-gray-700">Không đủ cột áp hút dương thực, sinh khí thực, mất mồi bơm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Xả bơm và ống đứng</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 1.5–3.0 m/s</td>
+							<td class="px-4 py-3 text-gray-700">Vốn bị đọng trong ống và van mà không có lợi ích thủy lực</td>
+							<td class="px-4 py-3 text-gray-700">Tổn thất ma sát tăng theo bình phương vận tốc; sóng áp khi đóng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tuyến phân phối</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 0.6–2.4 m/s</td>
+							<td class="px-4 py-3 text-gray-700">Cặn lắng, nước tù đọng, chất lượng nước giảm</td>
+							<td class="px-4 py-3 text-gray-700">Thiếu hụt áp suất dư tại đầu ra xa, xói mòn, tiếng ồn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòng nước nóng và sưởi</td>
+							<td class="px-4 py-3 text-gray-700">Thấp hơn dải nước lạnh</td>
+							<td class="px-4 py-3 text-gray-700">Tuần hoàn quá chậm để thiết bị tỏa nhiệt cấp đủ nhiệm vụ</td>
+							<td class="px-4 py-3 text-gray-700">Công suất bơm và tiếng ồn tăng, nguy cơ hóa hơi ở điểm cao</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tuyến chính chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Do lưu lượng theo cấp nguy hiểm quyết định, rồi kiểm lại</td>
+							<td class="px-4 py-3 text-gray-700">Hiếm khi là vấn đề — lưu lượng thiết kế là cố định, không phải chọn</td>
+							<td class="px-4 py-3 text-gray-700">Áp suất dư tại đầu ra xa không đạt; sóng áp ở mọi lần đóng</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Một ghi chú về việc vì sao dòng chữa cháy cố ý để mở. Trong một mạng nước sinh hoạt, người thiết kế chọn vận tốc rồi suy ra đường ống; trong một mạng chữa cháy, lưu lượng do cấp nguy hiểm và thiết bị đầu cuối quy định, nên vận tốc là kết quả đầu ra. Điều người mua vẫn làm được là bảo đảm các van trên tuyến đó không phải thứ đẩy hệ thống vượt giới hạn — và ở nơi tuyến chạy nhanh, bảo đảm các van đóng êm. Quan hệ giữa thay đổi vận tốc và xung áp được triển khai trong hướng dẫn bảo vệ chống búa nước, và đó là lý do một van lớn đóng nhanh trên tuyến chạy nhanh là một lỗi chỉ định chứ không phải một sở thích.</p>
+
+			<h2 id="pressure-drop-cv-kv-and-what-the-valve-adds" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Tổn thất áp suất, Cv/Kv và phần van cộng thêm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chọn một lòng van mang được lưu lượng ở vận tốc chấp nhận được chỉ là một nửa công việc. Van sau đó tiêu một phần ngân sách áp suất, và cách trung thực để mô tả phần tiêu đó là một hệ số lưu lượng. <strong>Kv</strong> là lưu lượng tính bằng mét khối trên giờ của nước đi qua ở chênh áp 1 bar; <strong>Cv</strong> là cùng khái niệm đó theo đơn vị Mỹ — gallon Mỹ trên phút ở 1 psi. Chúng đổi trực tiếp: <strong>Kv = 0.865 x Cv</strong>, và Cv = 1.156 x Kv.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Từ định nghĩa đó, chênh áp một van tạo ra ở một lưu lượng cho trước là <strong>chênh áp tính bằng bar = (Q / Kv) bình phương</strong> với nước. Một van có Kv 300 cho 300 m3/h đi qua sẽ tiêu 1 bar; cùng van đó cho 150 m3/h đi qua sẽ tiêu 0.25 bar. Đây là bài tính để chạy với cột áp mà hệ thống có thể dành ra, và cũng là bài tính mà nhà cung cấp không thể thực hiện trừ khi thư hỏi hàng nêu lưu lượng — đó là lý do "DN100, 20 cái" chỉ mang lại một cái giá catalogue thay vì một đáp án kỹ thuật.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Rồi hãy nhớ rằng van hiếm khi đơn độc trong ngân sách. Một <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">bộ lọc Y</a> bảo vệ van điều khiển cũng tiêu cột áp, và tiêu tăng dần khi lưới lọc bám cặn, đó là lý do việc chọn mesh lọc và chênh áp sạch-so-với-bít thuộc cùng cuộc trao đổi với cỡ van — xem hướng dẫn chọn bộ lọc Y. Một van một chiều, một cút và một côn thu mỗi thứ lấy một phần. Hãy cộng chúng lại trước khi bạn chấp nhận rằng van cô lập chỉ được 0.1 bar.</p>
+			<p class="text-gray-700 leading-relaxed">Với van điều khiển thủy lực tự vận hành, chênh áp không chỉ là tổn thất, nó là năng lượng để van hoạt động. <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">Van giảm áp thủy lực 500X</a> có các cỡ từ DN20 đến DN600 ở PN10, PN16 và PN25, giữ điểm đặt hạ lưu điều chỉnh được từ 0.1 MPa đến 1.6 MPa. Hãy chọn cỡ nó từ lưu lượng, và xác nhận trong cùng thư hỏi hàng dải áp suất đầu vào và khả năng điều chỉnh (turndown) bạn thực sự cần: một van giảm áp được chọn cỡ cho tuyến thường chạy gần áp suất đầu vào nhỏ nhất sẽ không giữ được điểm đặt, và không mức chỉnh pilot nào chữa được điều đó.</p>
+
+			<h2 id="what-an-oversized-valve-costs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Cái giá của một van quá cỡ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">"Lớn hơn là an toàn hơn" là câu đắt nhất trong mua sắm van. Một van vượt quá nhiệm vụ không thêm biên an toàn; nó đưa công trình vào một chế độ mà van hành xử kém dự đoán hơn, và nó làm vậy một cách âm thầm, vì không gì hỏng vào ngày giao hàng.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khả năng điều khiển biến mất.</strong> Một van được yêu cầu điều chỉnh dùng hành trình hữu ích của nó trong vài độ hoặc vài vòng cuối của trục. Cho nó quá cỡ và toàn bộ dải điều khiển được sụp vào một dải hẹp gần vị trí đóng, nơi những dịch chuyển nhỏ tạo ra thay đổi lưu lượng lớn. Kết quả là dao động, mòn đế, hư hại do khí thực trên đĩa và lớp lót, và một người vận hành học cách để van mở toang hoặc đóng hẳn.</li>
+				<li><strong>Sóng áp tệ hơn, không tốt hơn.</strong> Mức tăng áp khi một van đóng phụ thuộc vào lượng nước đang chuyển động bị chặn lại và tốc độ chặn. Một van lớn hơn trên lòng lớn hơn giữ thể tích nước lớn hơn ở vận tốc, nên sự kiện đóng mà nó phải hãm cũng lớn hơn. Cơ chế và phép tính được trình bày trong hướng dẫn bảo vệ chống búa nước, kể cả loại van nào đóng mà không gây va đập.</li>
+				<li><strong>Tiền và khối lượng, cả hai đều lặp lại.</strong> DN lớn hơn nghĩa là thân định giá theo cấp cao hơn, mặt bích và bu lông lớn hơn, khối lượng van nặng hơn mà ống phải mang, và thường là một hộp số hoặc bộ truyền động lớn hơn trên khoảng DN200 với điều khiển tay. Chi phí đó lặp lại trên mọi van trong một gói đô thị hay một gói nhà máy.</li>
+				<li><strong>Vận tốc thấp có kiểu hỏng riêng.</strong> Trong những tuyến chạy gián đoạn hoặc non tải, một lòng quá cỡ làm vận tốc xuống dưới mức giữ chất rắn lơ lửng. Cặn lắng lại, gây ăn mòn, và cuối cùng giữ một cái đế ở trạng thái hở — đúng khuyết tật xuất hiện trong một lần kiểm tra giám sát chứ không phải trong một lần kiểm tra mua hàng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Chọn thiếu cỡ thì ồn ào hơn nên dễ bắt hơn: bài thử lưu lượng thất bại, bơm chạy ra khỏi đường cong, áp suất vòi phun thiếu, van không vặn nổi ngược chênh áp. Quá cỡ hỏng chậm và bị đổ lỗi cho bơm. Nếu lưu lượng thiết kế thực sự nằm gần đáy một dải cỡ, hãy nói rõ trong thư hỏi hàng và yêu cầu nhà cung cấp nêu vận tốc và chênh áp họ đã tính ở lưu lượng đó.</p>
+
+			<h2 id="valve-family-changes-the-answer" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Họ van làm thay đổi đáp án</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng một DN mang những nhiệm vụ khác nhau tùy theo van, vì hình học bên trong khác nhau. Đây là lý do thực tế khiến một sự thay thế được duyệt trên bảng dữ liệu — van bướm thay van cửa, cùng DN, cùng PN — vẫn có thể làm hỏng một bài tính thủy lực.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Họ van</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lòng van khi mở toang</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phù hợp để điều chỉnh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dải cỡ và cấp trong catalogue</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cửa đệm đàn hồi (Z41X)</td>
+							<td class="px-4 py-3 text-gray-700">Thực chất là lòng toàn phần; sức cản thấp nhất trong các kiểu cô lập</td>
+							<td class="px-4 py-3 text-gray-700">Không dành cho tiết lưu — nêm tì lên đế, không tì lên một lỗ điều chỉnh</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN700, PN10 / PN16, gang cầu QT450-10, nêm bọc EPDM</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van bướm wafer (D71X)</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa và trục nằm trong dòng, nên sức cản trên mỗi DN cao hơn</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ điều khiển vị trí một phần tư vòng; tránh nhiệm vụ gần đóng duy trì</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN200, 1.0 / 1.6 MPa, lớp lót EPDM hoặc NBR, đĩa thép không gỉ 304/316</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Điều khiển thủy lực (500X)</td>
+							<td class="px-4 py-3 text-gray-700">Van chính điều chỉnh; mạch pilot đặt nhiệm vụ</td>
+							<td class="px-4 py-3 text-gray-700">Được thiết kế để giữ một điểm đặt áp suất qua lưu lượng thay đổi</td>
+							<td class="px-4 py-3 text-gray-700">DN20–DN600, PN10 / PN16 / PN25, điểm đặt 0.1–1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cân bằng (SP45F)</td>
+							<td class="px-4 py-3 text-gray-700">Thân kiểu cầu chữ Y với hai điểm thử bằng thép không gỉ</td>
+							<td class="px-4 py-3 text-gray-700">Sinh ra để làm việc đó: đặt, đo và khóa lưu lượng một nhánh</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN300, gang cầu QT450, hiển thị khóa số</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hai hệ quả cho thư hỏi hàng. Thứ nhất, nếu một tuyến đã được tính với van cô lập lòng toàn phần mà báo giá trả về với van bướm wafer vì chúng rẻ hơn và nhẹ hơn, hãy yêu cầu tính lại chênh áp — hoặc chỉ định <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa mặt bích Z41X</a> ở nơi bài tính giả định loại đó. Thứ hai, nếu nhánh thực sự cần được đặt và đo, van bướm không phải van cân bằng: <a href="/vi/products/sp45f-flange-digital-balancing-valve/" class="text-brand-blue font-semibold hover:underline">van cân bằng số SP45F</a> tồn tại cho nhiệm vụ đó, với các điểm thử cần thiết để đọc chênh áp qua lỗ van.</p>
+
+			<h2 id="line-size-reducers-and-installation-effects" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Cỡ tuyến, côn thu và ảnh hưởng khi lắp đặt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một van được chọn cỡ đúng vẫn có thể làm việc kém vì cách nó được đưa vào tuyến. Những mục dưới đây rẻ khi chỉ định trên giấy và khó sửa một khi mặt bích đã siết.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Kiểu và hướng côn thu.</strong> Côn thu đồng tâm trên tuyến xả nằm ngang và tuyến đứng. Ở đầu hút bơm, dùng côn thu lệch tâm với mặt phẳng quay lên trên để không khí không tụ thành túi trước bánh công tác — cùng nhóm vấn đề mà một <a href="/vi/products/suction-vortex-preventer-en12845/" class="text-brand-blue font-semibold hover:underline">thiết bị chống xoáy hút</a> xử lý tại chỗ xuyên thành bể.</li>
+				<li><strong>Đoạn thẳng.</strong> Hãy cho lòng van một đoạn ống ngắn không bị nhiễu ở phía đầu vào để dòng chảy bám lại sau côn thu trước khi đi qua đế hoặc đĩa.</li>
+				<li><strong>Chiều dài mặt-đối-mặt.</strong> Thân wafer và kiểu lug ngắn hơn hẳn van cửa mặt bích, đó là lý do chúng được chọn — và cũng là lý do một sự thay thế làm thay đổi đoạn ống nối. Hãy xác nhận kích thước mặt-đối-mặt theo tiêu chuẩn đang áp dụng thay vì giả định khe của van cũ sẽ nhận van mới. Các họ khoan và mặt tì được so sánh trong hướng dẫn tiêu chuẩn mặt bích, và phương án kiểu rãnh trong hướng dẫn van kiểu rãnh.</li>
+				<li><strong>Không gian tiếp cận và hành trình.</strong> Trục nhô cần khoảng trống phía trên cho trục; tay quay hộp số cần chỗ để một người xoay, không chỉ chỗ để tồn tại. Hãy xác nhận không gian thao tác với hố van, trần kỹ thuật hoặc bố trí phòng bơm trước khi chốt cỡ.</li>
+				<li><strong>Khối lượng và gối đỡ.</strong> Van gang cầu DN lớn có bộ truyền động cần gối đỡ độc lập. Treo tải đó lên mặt bích sẽ truyền mô men uốn vào mối nối, và triệu chứng đầu tiên là một chỗ rò mà không long đền nào giải thích được.</li>
+				<li><strong>Không gian bảo trì.</strong> Hãy chừa chỗ để rút lưới lọc hoặc rút trục, và lắp bộ lọc kiểu ống lồng hoặc khớp giãn nở ở nơi tuyến chật — <a href="/vi/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">van cửa ống lồng Z41X-T</a> và SGL41H đều được chế tạo quanh bài toán này.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Chiều dòng cũng quan trọng: van một chiều, bộ lọc và phần lớn van điều khiển là một chiều theo thiết kế, và mũi tên phải khớp với dòng mà người lắp nghĩ là có. Các quy tắc định hướng theo từng kiểu van một chiều được trình bày trong <a href="/vi/guides/check-valve-types-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van một chiều</a>.</p>
+
+			<h2 id="verifying-flow-and-velocity-in-the-field" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Kiểm tra lưu lượng và vận tốc tại công trường</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các giả định chọn cỡ được kiểm một lần, và càng sớm càng tốt: lúc chạy thử. Hai biện pháp giúp làm được điều đó mà không phải mở tuyến.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Điểm thử tại van.</strong> <a href="/vi/products/sp45f-flange-digital-balancing-valve/" class="text-brand-blue font-semibold hover:underline">Van cân bằng số mặt bích SP45F</a> mang hai điểm thử áp bằng thép không gỉ trên thân kiểu chữ Y cùng một màn hiển thị khóa số, nên chênh áp được đo ngay tại nơi đặt lưu lượng và trị số đặt được ghi lại thay vì ghi nhớ. Đây là thiết bị cho phép nhà thầu bàn giao một bảng cân bằng nhánh thay vì một ý kiến. Để có cái nhìn tổng thể về những gì thuộc một phòng máy, xem hướng dẫn van phòng bơm chữa cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Một đồng hồ đo trên tuyến.</strong> <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">Đồng hồ đo lưu lượng điện từ thông minh</a> phủ DN10 đến DN2000 với cấp chính xác 0.5 phần trăm hoặc 1.0 phần trăm, không có chi tiết cản trong ống đo nên không thêm tổn thất áp suất, đầu ra xung hoặc 4-20 mA với RS485 Modbus để ghi log. Chỉ dùng cho chất lỏng dẫn điện — điều này bao trùm dịch vụ nước, và là lý do nó hợp với các tuyến chính nơi thêm một tấm orifice sẽ tiêu mất cột áp bạn không thể dành ra.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy đọc lưu lượng, chia cho tiết diện lòng van, và bạn có vận tốc thực trong ống thực. Nếu nó không khớp với thiết kế, thì đầu vào đã sai chứ không phải van — và đó là lúc cần xem lại ngân sách áp suất thay vì xem lại cỡ, vì tăng lòng van lên một cỡ trong khi cột áp sẵn có không đổi thường chỉ di chuyển sự cố chứ không loại bỏ nó. Hãy giữ hồ sơ: một biên bản chạy thử ghi lưu lượng đo được, áp suất tĩnh và áp suất dư theo từng lô là tài liệu giải quyết một khiếu nại hai năm sau đó, như trình bày trong hướng dẫn báo cáo thử API 598.</p>
+
+			<h2 id="valve-sizing-data-for-the-rfq" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Dữ liệu chọn cỡ van cần ghi vào RFQ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy gửi những dòng này và một nhà cung cấp có năng lực sẽ trả về một cỡ đã được kiểm kèm phép tính phía sau. Bỏ chúng đi thì mỗi nhà máy thay vào mặc định của mình, rồi bạn so sánh bốn đề xuất vốn không bao giờ là cùng một cái van.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Lưu lượng thiết kế, kèm đơn vị và tính chất.</strong> L/s hoặc m3/h, và đó là liên tục, gián đoạn hay một sự kiện cháy thiết kế.</li>
+				<li><strong>Áp suất sẵn có tại điểm đấu nối.</strong> Tĩnh và dư, hoặc áp suất đầu vào nhỏ nhất và lớn nhất, cộng áp suất hạ lưu yêu cầu.</li>
+				<li><strong>Tổn thất áp suất cho phép qua van</strong> ở lưu lượng thiết kế, sau khi ma sát ống và thiết bị đầu cuối đã lấy phần của chúng.</li>
+				<li><strong>Cỡ tuyến, đường kính ngoài và chiều dày ống</strong> — lòng thực, không chỉ cỡ danh nghĩa — và việc côn thu có thuộc phạm vi van hay không.</li>
+				<li><strong>Họ van và nhiệm vụ.</strong> Chỉ cô lập, hay cô lập cộng điều chỉnh; nêu rõ van có bao giờ chạy mở một phần hay không.</li>
+				<li><strong>Dữ liệu yêu cầu.</strong> Hệ số lưu lượng (Kv hoặc Cv) ở vị trí mở toang, đường cong tổn thất cột áp, và lòng van hoặc Cv theo cỡ cho mẫu giao hàng.</li>
+				<li><strong>Cấp áp suất và tiêu chuẩn đầu nối.</strong> PN hoặc Class, khoan và mặt tì mặt bích hoặc tiêu chuẩn rãnh, đơn vị và ngôn ngữ trên nhãn máy.</li>
+				<li><strong>Điều kiện môi chất.</strong> Nhiệt độ, nước uống được hay có chất rắn, và mesh lọc nếu có bộ lọc phía trước.</li>
+				<li><strong>Phương án vận hành.</strong> Tay quay, hộp số hay bộ truyền động, không gian tiếp cận tại vị trí lắp, và yêu cầu tín hiệu vị trí.</li>
+				<li><strong>Chứng từ.</strong> Biên bản thử thân và đế theo lô, công bố vật liệu, bản vẽ kích thước, và đơn vị giữ chứng nhận nếu có yêu cầu chứng nhận.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Khi cỡ đã thống nhất, phần rủi ro thương mại còn lại nằm ở cách đọc báo giá chứ không ở điều họ nói về DN — phạm vi ẩn, chứng từ thử và thời gian giao hàng được bao quát trong hướng dẫn so sánh báo giá nhà cung cấp van Trung Quốc, và cách tiếp cận trọn gói trong hướng dẫn bảng kê vật tư hệ sprinkler.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang chọn cỡ van và muốn được kiểm con số trước?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi lưu lượng thiết kế, áp suất tĩnh và áp suất dư sẵn có, lòng ống và tổn thất cho phép — kỹ sư của chúng tôi tính vận tốc và chênh áp cho mẫu đề xuất, phản hồi dữ liệu tổn thất cột áp và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Valve%20Sizing%20%26%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20x%C3%A1c%20nh%E1%BA%ADn%20c%E1%BB%A1%20van%20(DN)%20theo%20l%C6%B0u%20l%C6%B0%E1%BB%A3ng%20v%C3%A0%20%C3%A1p%20su%E1%BA%A5t" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

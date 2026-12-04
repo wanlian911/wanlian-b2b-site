@@ -1,0 +1,231 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'where-a-brass-ball-valve-belongs', label: '1. Van bi đồng dùng ở đâu — và không dùng ở đâu' },
+	{ id: 'how-a-quarter-turn-ball-actually-seals', label: '2. Cơ cấu bịt kín của một phần tư vòng' },
+	{ id: 'full-port-or-standard-port-the-bore-decision', label: '3. Lòng toàn phần hay lòng tiêu chuẩn: quyết định về đường kính trong' },
+	{ id: 'materials-behind-the-price', label: '4. Vật liệu phía sau giá: đồng H59, bi mạ crom, đệm PTFE' },
+	{ id: 'brass-ball-valve-vs-brass-gate-valve', label: '5. Van bi đồng và van cửa đồng: đối chiếu trực tiếp' },
+	{ id: 'thread-ends-and-sizing', label: '6. Đầu ren và chọn cỡ: BSP, NPT và dải DN8–DN50' },
+	{ id: 'pressure-temperature-and-service-limits', label: '7. Giới hạn áp suất, nhiệt độ và môi chất' },
+	{ id: 'installation-testing-and-common-field-failures', label: '8. Lắp đặt, thử nghiệm và lỗi thường gặp tại công trường' },
+	{ id: 'rfq-checklist-for-brass-ball-valves', label: '9. Danh mục yêu cầu báo giá van bi đồng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Van bi đồng ren có dùng được cho môi chất khí không?',
+		answer: 'Được, trong giới hạn mà bạn nên ghi rõ trên đơn hàng thay vì phát hiện tại công trường. Van bi đồng ren của chúng tôi được định cấp cho nước, dầu và khí không ăn mòn ở 1.6 MPa (PN16), đệm PTFE bảo đảm kín trong toàn dải nhiệt độ catalogue từ -20°C đến +120°C. Điều bảng dữ liệu không quyết định thay bạn là quy chuẩn lắp đặt: dịch vụ khí ở phần lớn thị trường có thêm yêu cầu về mối nối (tiêu chuẩn ren và keo bịt), về kết cấu bịt kín trục van và đôi khi về chứng nhận cho toàn bộ cụm. Hãy nêu rõ môi chất, áp suất và quốc gia đích trong yêu cầu, và đề nghị nhà cung cấp xác nhận cấu hình — kể cả việc chọn trục van thép không gỉ hay đồng — theo đúng các điều kiện đó trước khi báo giá.'
+	},
+	{
+		question: 'Lòng toàn phần hay lòng tiêu chuẩn — đơn đặt hàng nên ghi gì?',
+		answer: 'Hãy quyết định từ nhiệm vụ, rồi ghi thành lời vào đơn hàng, vì để mở "van bi DN15" là mời nhà máy giao đúng cấu hình họ đang có sẵn. Van bi ren của chúng tôi được chế tạo theo kiểu lòng toàn phần: lỗ xuyên qua bi gần với đường kính trong của ống, nên van gần như không thêm tổn thất và tuyến có thể được sục rửa hoặc lau qua van. Lòng tiêu chuẩn (thu nhỏ) rẻ hơn và nhỏ hơn một chút, trên một van nhánh nhỏ hầu như luôn mở thì điều đó thường không thấy được trong bài toán áp suất — nhưng trên tuyến có đồng hồ đo, tuyến trọng lực hay tuyến xả, mỗi chút cản trở ở DN15–DN25 quan trọng hơn vẻ ngoài của nó. Nếu lựa chọn thực sự còn tranh cãi, hãy đưa lưu lượng nhiệm vụ qua phép tính trong hướng dẫn chọn cỡ van và yêu cầu Kv hoặc Cv của đúng cấu hình đang được báo giá.'
+	},
+	{
+		question: 'Có thể trộn ren BSP và NPT bằng một bộ chuyển đổi không?',
+		answer: 'Về mặt vật lý, một bộ chuyển đổi có thể nối được chúng; về mặt thương mại, bạn nên tránh biến điều đó thành một đặc điểm thiết kế. BSP và NPT là hai hệ ren khác nhau — độ côn và dạng ren đều khác — nên đầu đực của hệ này sẽ không bịt kín đúng với đầu cái của hệ kia nếu không có bộ chuyển đổi chuyên dụng, và mỗi bộ chuyển đổi là thêm một mối nối, thêm một bề mặt bịt kín và thêm một đường truyền mô men trên tuyến định cấp 1.6 MPa. Cách làm có kỷ luật: chỉ định tiêu chuẩn ren mà người lắp của bạn thực sự dùng (BSP hay NPT, cỡ, đực hay cái) cho mọi van trên đơn hàng, và đặt ren tùy chỉnh ở nơi nhà máy dùng lẫn hệ. Van trong catalogue của chúng tôi được cung cấp tiêu chuẩn với đầu BSP hoặc NPT, các lựa chọn ren khác theo yêu cầu, nên sự không khớp thường được giải quyết ở khâu đặt hàng chứ không phải bằng bộ chuyển đổi trong hành lang.'
+	},
+	{
+		question: 'Van bi này có chứng nhận UL hay FM cho hệ chữa cháy không?',
+		answer: 'Không — và nói thẳng điều đó chính là điểm quan trọng. Van bi đồng ren này là van cô lập cho dịch vụ thông thường trên tuyến nước, dầu và khí; nó không được cung cấp như van điều khiển có giám sát, có chứng nhận trên tuyến chính chữa cháy hay hệ sprinkler. Quy chuẩn yêu cầu van điều khiển trên ống đứng và tuyến chính phải là loại có chứng nhận và chỉ báo vị trí — van cửa OS&amp;Y có trục nhô ra cho thấy vị trí bằng mắt, hoặc van bướm có công tắc vị trí gửi tín hiệu về tủ — như trình bày trong hướng dẫn các loại van điều khiển sprinkler và hướng dẫn van cửa OS&amp;Y. Chỗ van bi thực sự được dùng trong công tác chữa cháy là ở các rìa: cô lập đồng hồ đo, đầu nối thử và xả, và các nhánh tiện ích, nơi nhiệm vụ là cô lập thông thường và tiêu chuẩn điều chỉnh cụm lắp đặt sẽ quyết định.'
+	},
+	{
+		question: 'Van bi có thể tiết lưu hoặc điều chỉnh lưu lượng một phần không?',
+		answer: 'Hãy coi nó là thiết bị đóng–mở và van sẽ phục vụ bạn nhiều năm; dùng nó như van điều chỉnh thì nó hỏng sớm. Khi bi chỉ vừa rời khỏi đế, toàn bộ chênh áp sẽ đẩy một tia mảnh, vận tốc cao quét qua đệm PTFE và bề mặt bi. Kết quả là đệm bị bào mòn và ăn mòn dạng đường chỉ trên kim loại — một van vẫn lọt ở áp thấp trong khi tay gạt vẫn chỉ "đóng". Khi tuyến thực sự cần điều chỉnh — giảm áp, cân bằng vòng, điều khiển một dòng công nghệ nhỏ — dụng cụ đúng là van điều khiển chuyên dụng như van giảm áp 500X hoặc van cân bằng, còn van bi nằm phía trước như thiết bị cô lập.'
+	},
+	{
+		question: 'Đơn hàng nên kèm chứng từ gì, và tại công trường tôi kiểm tra gì?',
+		answer: 'Hãy yêu cầu chứng từ ngay trong thư hỏi hàng để báo giá còn so sánh được: biên bản thử thân và thử đế cho đúng cỡ và đúng lô giao, bản công bố vật liệu thân, bi và trục, bản công bố hợp chất đệm, và bản vẽ kích thước ghi rõ tiêu chuẩn ren — catalogue của chúng tôi nêu rõ hồ sơ thử nghiệm và chứng nhận có sẵn theo yêu cầu tùy tiêu chuẩn dự án (GB, ANSI, DIN hoặc JIS). Khi nhận hàng, hãy kiểm bốn điểm trước khi van biến mất vào kho công trường: nhãn máy so với đơn hàng (DN, kiểu lòng, ren), thao tác một phần tư vòng êm suốt 90 độ không kẹt, tay gạt thực sự tì đúng vào cữ chặn, và kiểm tra bằng mắt phần ren xem có hư hại do vận chuyển. Thử áp điểm một mẫu mối nối đã lắp ở áp suất thử quy định và ghi vào biên bản. Logic của việc đòi hồ sơ thử theo lô được trình bày trong hướng dẫn thử van API 598, còn các bước xác minh phía nhà cung cấp nằm trong danh mục kiểm tra nguồn hàng 8 điểm.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'brass-ball-valve-threaded', name: 'Van bi đồng ren', img: '/assets/products/brass-ball-valve-threaded.webp', desc: 'DN8–DN50 (1/4"–2"), PN16, lòng toàn phần, thân đồng rèn H59, đệm PTFE, đầu BSP / NPT' },
+	{ slug: 'brass-gate-valve-z15w-16t', name: 'Van cửa đồng Z15W-16T', img: '/assets/products/brass-gate-valve-z15w-16t.webp', desc: 'DN15–DN100, 200 WOG, ren NPT, trục không nhô — lựa chọn nhiều vòng quay' },
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'Van bướm wafer D71X', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'Khi tuyến vượt DN50: DN50–DN200, 1.0 / 1.6 MPa, kẹp giữa hai mặt bích' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Bộ lọc Y kiểu ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'Lọc cặn chạy thử trước khi tới đế van và thiết bị đo' }
+];
+---
+
+<Layout
+	title="Van bi đồng: chọn lòng toàn phần hay lòng tiêu chuẩn (2026)"
+	description="Hướng dẫn chỉ định van bi đồng ren: lòng toàn phần hay lòng thu nhỏ, thân đồng H59, đệm PTFE, PN16, đầu ren BSP/NPT, cỡ DN8 - DN50 và dòng RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn van bi đồng</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn kỹ thuật van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van bi đồng: cách chỉ định lòng toàn phần hay lòng tiêu chuẩn, đầu BSP hay NPT và dịch vụ PN16</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van bi đồng ren là thiết bị cô lập một phần tư vòng rẻ và đáng tin nhất mà một tuyến nước, dầu hay khí cỡ nhỏ có thể mua — DN8 đến DN50, PN16, bi mạ crom giữa hai đệm PTFE, đầu BSP hoặc NPT, không hàn và không cần bộ mặt bích. Nó được mua vì tốc độ thao tác, vị trí nhìn thấy được và giá trên mỗi điểm lắp, và nó hỏng vì ba lý do lặp lại: kiểu lòng bị bỏ trống trên đơn hàng, tiêu chuẩn ren bị trộn tại công trường, hoặc van bị yêu cầu tiết lưu. Hướng dẫn này đi qua các quyết định theo thứ tự — lòng van, vật liệu, bi so với cửa, ren, giới hạn dịch vụ và chạy thử — đối chiếu với hai cấu hình thực tế trong catalogue, và kết thúc bằng những dòng RFQ giúp các báo giá so sánh được với nhau.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="where-a-brass-ball-valve-belongs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van bi đồng dùng ở đâu — và không dùng ở đâu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trên bản vẽ nhà máy, <a href="/vi/products/brass-ball-valve-threaded/" class="text-brand-blue font-semibold hover:underline">van bi đồng ren</a> đảm nhiệm nhiệm vụ cô lập cỡ nhỏ: nhánh rẽ, chân thiết bị đo, tuyến đồng hồ và lấy mẫu, xả bơm, đầu nối tiện ích, vòng HVAC, và hàng trăm điểm giữa một vòi DN15 và một nhánh DN50 nơi van mặt bích là quá mức còn van cửa thì thao tác chậm. Ba đặc tính đưa nó vào vị trí đó: một phần tư vòng từ mở hoàn toàn tới đóng, một tay gạt mà góc nghiêng cho bất kỳ ai trong phòng biết trạng thái tuyến, và một mối nối ren chỉ cần cờ lê và keo bịt — không gia nhiệt, không căn mặt bích, không mô men khớp nối.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai nhiệm vụ không thuộc về nó, và người mua trong nhóm này mất tiền thật ở cả hai. Thứ nhất là cô lập chữa cháy có giám sát. Van điều khiển trên tuyến chính sprinkler và ống đứng phải chứng minh vị trí với thanh tra hoặc với tủ báo cháy, đó là việc của van cửa OS&amp;Y hoặc van bướm tín hiệu — một van bi tay gạt thường không đáp ứng được cả hai, đúng như lập luận về van bướm tay gạt trong <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van điều khiển sprinkler</a>. Thứ hai là điều chỉnh: van bi là thiết bị đóng–mở, và Mục 7 trình bày điều gì xảy ra với nó khi bị tiết lưu.</p>
+			<p class="text-gray-700 leading-relaxed">Giữa hai rìa đó, logic kinh tế rất đơn giản. Ở DN8–DN50, họ van bi đồng thường là điểm cô lập có tổng chi phí thấp nhất trong catalogue — thân rẻ, lắp nhanh, không cần chương trình bảo trì nào ngoài việc thỉnh thoảng đóng mở. Khi cùng nhiệm vụ đó vượt DN50, đồng ren nhường chỗ cho các họ van được chế tạo cho cỡ đó — <a href="/vi/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">van bướm wafer D71X</a> kẹp giữa hai mặt bích, hoặc van cửa đệm đàn hồi mặt bích — và ép một mối nối ren lớn hơn hai inch chính là cách tạo ra những nối ren nứt và phụ kiện lệch ren.</p>
+
+			<h2 id="how-a-quarter-turn-ball-actually-seals" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cơ cấu bịt kín của một phần tư vòng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Câu chuyện bịt kín là một khối cầu có lỗ xuyên qua, được kẹp giữa hai đệm mềm, quay chín mươi độ trên một trục. Ở vị trí mở, lòng van thẳng hàng với ống và môi chất đi qua gần như thể không có van. Ở vị trí đóng, thành bi che cả hai cửa và chính áp suất tuyến đẩy mỗi đệm PTFE ép mạnh hơn vào bi — đệm là lò xo, môi chất là lực ép, đó là lý do một van bi chế tạo tốt kín hơn khi áp suất tăng trong giới hạn định cấp, và cũng là lý do vật liệu đệm, không phải bi, mới là chi tiết mài mòn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trục van là nửa còn lại của ranh giới áp suất. Chuyển động quay truyền qua một trục đi qua một hoặc hai vòng bịt ra bên ngoài; ở một kết cấu chắc chắn, trục được giữ chặt để áp suất tuyến không thể đẩy bật ra (kết cấu trục chống bật), và lớp đệm chặn đường rò chính là thứ mà một trục bị rò đang cho bạn biết đã mòn hoặc đã bị siết quá mô men khi thay tay gạt. Cấu hình trong catalogue của chúng tôi là thân đồng rèn với bi thép không gỉ mạ crom và trục bằng đồng hoặc thép không gỉ tì vào đệm PTFE, đóng bằng tay gạt thép sơn đỏ — kết cấu được mô tả theo từng vật liệu ở Mục 4.</p>
+			<p class="text-gray-700 leading-relaxed">Vì sao điều này quan trọng về mặt thương mại: cơ cấu mang lại đúng những đặc tính bạn đang trả tiền — một phần tư vòng, cữ chặn cứng dương ở cả hai đầu, vị trí đọc được khắp phòng máy — và nó cũng mang lại những kiểu hỏng để bạn tính vào giá. Đệm mềm bị bào mòn nếu bị tiết lưu (Mục 7), và một van để mở toang nhiều năm không đóng mở có thể kẹt trục và đệm y như van cửa; kỷ luật đóng mở định kỳ trong hướng dẫn bảo trì và phụ tùng van chữa cháy áp dụng cho mọi van cô lập tại công trường, kể cả van đồng, dù quy chuẩn có yêu cầu lịch hay không.</p>
+
+			<h2 id="full-port-or-standard-port-the-bore-decision" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Lòng toàn phần hay lòng tiêu chuẩn: quyết định về đường kính trong</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bi lòng toàn phần có lỗ xuyên qua khối cầu gần với đường kính trong của ống nối; bi lòng tiêu chuẩn (thu nhỏ) có lỗ nhỏ hơn thân van một cách rõ rệt. Van bi ren của chúng tôi được chế tạo theo kiểu lòng toàn phần, và đó là lý do đầu tiên để ghi hai chữ "lòng toàn phần" lên đơn đặt hàng: hai cấu hình trông giống nhau khi nhìn từ bên kia kho, có giá khác nhau và hành xử khác nhau dưới dòng chảy. Nếu bỏ trống, người mua nhận cấu hình mặc định của nhà máy — không phải lúc nào cũng là cấu hình bản vẽ muốn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Khác biệt kỹ thuật được trả giá bằng áp suất. Lòng thu nhỏ bóp dòng hai lần — một lần khi vào, một lần khi ra khỏi lỗ nhỏ hơn — và tổn thất tăng theo bình phương vận tốc, nên hình phạt là không đáng kể trên tuyến nhỏ giọt và là thật trên một nhánh DN15–DN25 mang lưu lượng thực. Các phép thử thực tế: nếu tuyến được sục rửa hoặc đưa bọt bi qua, lỗ bi là đường kính giới hạn và lòng thu nhỏ bị loại; nếu van nằm trên tuyến xả trọng lực, mỗi kilopascal tổn thất thêm đều làm thay đổi thời gian xả; nếu van nằm trên tuyến có đồng hồ đo hoặc ngân sách cột áp chặt, hãy đưa lưu lượng nhiệm vụ qua phương pháp trong <a href="/vi/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cỡ van</a> và yêu cầu Kv hoặc Cv của đúng cấu hình được báo giá — con số biến việc này từ sở thích thành một đáp án số học.</p>
+			<p class="text-gray-700 leading-relaxed">Lòng thu nhỏ thực sự mua được gì: giá thấp hơn, kích thước bao nhỏ hơn một chút và khối lượng nhẹ hơn, những điều ở cỡ 3/4" và 1" hiếm khi mang tính quyết định — phần tiết kiệm vật liệu đáng kể ở các cỡ này nằm ở thiết kế thân, không phải ở lòng van. Đó là lý do lựa chọn mặc định trung thực cho công trình mới ở các cỡ này là lòng toàn phần, đúng như catalogue này chế tạo, và ngoại lệ nên là một quyết định trên giấy chứ không phải một bất ngờ trên phiếu giao hàng.</p>
+
+			<h2 id="materials-behind-the-price" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vật liệu phía sau giá: đồng H59, bi mạ crom, đệm PTFE</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mỗi dòng trong bảng vật liệu là một quyết định về tuổi thọ sử dụng, nên hãy đọc bảng dữ liệu thay vì nhìn ảnh. Cấu hình trong catalogue là: thân đồng rèn (H59); bi thép không gỉ mạ crom; trục bằng đồng hoặc thép không gỉ; đệm PTFE; tay gạt thép sơn đỏ — và phần thú vị là mỗi lựa chọn đang mua gì và từ chối gì.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thân đồng rèn H59.</strong> Rèn thay vì đúc cát nghĩa là các rãnh dẫn được kim loại nén chặt — đặc hơn, dự đoán được hơn dưới áp suất, ít đường co ngót để chỗ rò phát triển theo — và đồng mang lại những tính chất mà công việc cỡ nhỏ cần: chịu ăn mòn trong dịch vụ nước mà không cần lớp phủ, độ nhạy vết khía thấp, và ren có thể tạo liền với thân thay vì lắp thêm. H59 là đồng pha chì dễ cắt, được thiết kế cho gia công; ở nơi thị trường đích hạn chế chì cho tiếp xúc nước uống, đó là cuộc trao đổi về hợp kim cần làm trước khi đặt hàng chứ không phải sau — logic vật liệu thân rộng hơn, kể cả khi nào hợp kim đồng nhường chỗ cho gang cầu và thép không gỉ, được trình bày trong hướng dẫn chọn vật liệu thân van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bi thép không gỉ mạ crom.</strong> Bề mặt bịt kín tì vào đệm là một khối cầu được mạ: thép không gỉ bên dưới để có độ bền và biên an toàn chống ăn mòn, crom cứng trên bề mặt để có một mặt tiếp xúc một phần tư vòng nhẵn, chịu mài mòn khi tì vào PTFE. Một quả bi bị xước hoặc rỗ nhìn thấy được là nguyên nhân gốc thường gặp của một van "rò" đã từng bị tiết lưu hoặc chạy với cặn hạt — đó là lý do cặn phía trước là chuyện vật liệu, không chỉ là chuyện vệ sinh: hạt cứng lưu hành trong tuyến sẽ cắt đệm chỉ trong một chu kỳ đóng. Một <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">bộ lọc Y kiểu ống lồng</a> phía trước cụm thiết bị đo là cách ngăn điều đó với chi phí bằng một lần vệ sinh lưới lọc mỗi kỳ dừng máy.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Đệm PTFE.</strong> Polytetrafluoroethylene được chọn vì trơ về mặt hóa học trong dịch vụ nước, dầu và khí, có bề mặt ma sát thấp cho phép một tay gạt nhỏ quay được tuyến 1.6 MPa, và vẫn đủ đàn hồi trong toàn dải catalogue -20°C đến +120°C để bám theo bi. Giới hạn của nó định ra giới hạn của van: nó không thích cạnh kim loại sắc, không thích nhiệt duy trì ở đỉnh dải, và không thích tia xói của một lần đóng bị tiết lưu. Khi một báo giá đưa ra loại đệm khác — PTFE gia cường, nylon, PEEK — đó là một van khác khoác cùng một tay gạt; hãy xử lý riêng, với công bố nhiệt độ và áp suất riêng của nó, đúng kỷ luật đã áp dụng cho lớp lót elastomer trong <a href="/vi/guides/butterfly-valve-selection-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn van bướm</a>.</p>
+
+			<h2 id="brass-ball-valve-vs-brass-gate-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Van bi đồng và van cửa đồng: đối chiếu trực tiếp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai họ van đồng cỡ nhỏ trong catalogue này trả lời hai câu hỏi khác nhau, và bảng so sánh dưới đây là giữa các cấu hình thực tế: van bi ren và <a href="/vi/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">van cửa đồng rèn Z15W-16T</a>. Hãy đọc bảng như một sự phân công nhiệm vụ, không phải một bảng xếp hạng — cỡ, cấp áp suất và dải môi chất là số liệu catalogue của từng sản phẩm.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van bi đồng ren</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van cửa đồng Z15W-16T</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cơ cấu đóng</td>
+							<td class="px-4 py-3 text-gray-700">Khối cầu có lỗ quay một phần tư vòng; đệm PTFE kẹp lên bi</td>
+							<td class="px-4 py-3 text-gray-700">Cửa van hạ xuống đế bằng trục không nhô; nhiều vòng quay tay</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thời gian thao tác</td>
+							<td class="px-4 py-3 text-gray-700">90 độ tay gạt — đóng tức thì, vị trí nhìn thấy khắp phòng</td>
+							<td class="px-4 py-3 text-gray-700">Nhiều vòng tay quay; trục không nhô không cho bằng chứng mở/đóng bằng mắt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lòng van khi mở</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu lòng toàn phần — lỗ gần đường kính trong ống, tổn thất thêm tối thiểu</td>
+							<td class="px-4 py-3 text-gray-700">Lòng mở do prôfin cửa van quyết định; cửa van luôn nằm trong dòng khi mở</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải cỡ</td>
+							<td class="px-4 py-3 text-gray-700">DN8–DN50 (1/4"–2")</td>
+							<td class="px-4 py-3 text-gray-700">DN15–DN100 (1/2"–4")</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp suất</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa (PN16)</td>
+							<td class="px-4 py-3 text-gray-700">PN1.6 MPa, định cấp 200 WOG (nước lạnh / dầu / khí)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệt độ</td>
+							<td class="px-4 py-3 text-gray-700">-20°C đến +120°C (dải đệm PTFE)</td>
+							<td class="px-4 py-3 text-gray-700">Dịch vụ nhiệt độ thường theo catalogue</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Môi chất</td>
+							<td class="px-4 py-3 text-gray-700">Nước, dầu, khí (không ăn mòn)</td>
+							<td class="px-4 py-3 text-gray-700">Dầu, nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu nối</td>
+							<td class="px-4 py-3 text-gray-700">Ren BSP hoặc NPT; ren tùy chỉnh theo yêu cầu</td>
+							<td class="px-4 py-3 text-gray-700">Ren NPT (họ ANSI)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ phù hợp nhất</td>
+							<td class="px-4 py-3 text-gray-700">Cô lập thao tác thường xuyên: nhánh, thiết bị đo, xả, tiện ích</td>
+							<td class="px-4 py-3 text-gray-700">Cô lập để mở giữa các kỳ kiểm tra, tới DN100 nơi van bi dừng lại</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba điểm cần đọc ra. Thứ nhất, trên DN50 quyết định rời khỏi bảng này — họ van cửa (ren tới DN100, mặt bích với cỡ lớn hơn) và van bướm wafer nắm các cỡ đó, và logic đóng kín so với dòng chảy giữa hai họ này được triển khai trong <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">hướng dẫn van cửa và van bướm</a>. Thứ hai, ranh giới tay gạt so với tay quay không phải chuyện hình thức: nếu van sẽ được đóng bằng tay trong lúc gấp — có rò, đổi tuyến, dừng máy — một phần tư vòng tự nó thắng cuộc tranh luận, và tần suất thao tác là tiêu chí chọn trung thực. Thứ ba, cặp 200 WOG so với PN16 không phải một kẽ hở: cả hai đều là cấp 1.6 MPa nhưng công bố theo hai truyền thống khác nhau, và cả hai đều gắn với dịch vụ nhiệt độ thường, không sốc. Hệ định cấp mà dự án của bạn dùng quyết định chứng nhận nào đọc đúng trong hồ sơ đấu thầu — đúng kỷ luật gọi tên tiêu chuẩn mà hướng dẫn tiêu chuẩn mặt bích lập luận cho vòng bu lông.</p>
+			<p class="text-gray-700 leading-relaxed">Một cặp nữa đáng lưu ý vì đơn hàng hay nhầm: một van bi phía sau bơm tự nó không bảo vệ gì — nhiệm vụ chống chảy ngược thuộc về van một chiều, được chọn theo hành vi trong <a href="/vi/guides/check-valve-types-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van một chiều</a>. Van bi cô lập để van một chiều có thể được kiểm tra; hai thiết bị, hai dòng trên bản chỉ định.</p>
+
+			<h2 id="thread-ends-and-sizing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Đầu ren và chọn cỡ: BSP, NPT và dải DN8–DN50</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cô lập bằng ren sống hay chết ở mối nối, và ngã ba đầu tiên là hệ ren. BSP bao gồm họ tiêu chuẩn Anh — ren G song song bịt kín trên long đền hoặc mặt tì, và biến thể BSPT côn bịt kín trên sườn ren — trong khi NPT là họ côn của Mỹ, độ côn và dạng ren đều khác BSP. Chúng sẽ vặn vào nhau đủ sâu để có cảm giác chặt và vẫn rò khi có áp; trộn chúng được giải quyết ở khâu đặt hàng bằng đầu ren đúng hoặc một bộ chuyển đổi được chỉ định, như trình bày trong phần câu hỏi thường gặp bên dưới. Van trong catalogue của chúng tôi xuất xưởng tiêu chuẩn với đầu BSP hoặc NPT, có lựa chọn ren tùy chỉnh theo yêu cầu — nhưng "đúng như đặt" chỉ an toàn nếu đơn đặt hàng nói rõ là hệ nào.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Chọn cỡ trong họ này là đọc dải cỡ một cách trung thực: DN8–DN50 là 1/4" đến 2", và các lòng van tập thành ba nhóm làm việc. Cỡ một phần tư đến nửa inch là lãnh địa của thiết bị đo, đồng hồ, lấy mẫu và xả, nơi van được chọn theo kết nối chứ không theo lưu lượng. Cỡ ba phần tư đến một inch phủ nhánh thiết bị vệ sinh, xả bơm nhỏ và nhiệm vụ vòi nước, nơi lòng toàn phần so với lòng thu nhỏ bắt đầu thể hiện qua thời gian xả. Cỡ một phần tư đến hai inch là dòng nhánh thực sự — và ở đây phương pháp chọn cỡ không còn là chuyện của van: hãy đưa lưu lượng nhiệm vụ qua <a href="/vi/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cỡ van</a>, lấy DN từ vận tốc mà tuyến ống có thể mang, và coi cỡ lớn nhất trong catalogue là trần của họ sản phẩm, không phải lời mời ép đồng ren vào nhiệm vụ hai inch rưỡi.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy ghi trên đơn hàng, cho từng dòng: DN, kiểu lòng (toàn phần / thu nhỏ), tiêu chuẩn ren kèm cỡ và dạng (ví dụ G3/4 cái, hoặc 3/4" NPT đực), và phụ kiện nối mà nó vặn vào. Một báo giá ghi "van bi 1 inch" trả lời yêu cầu đó không so sánh được với một báo giá ghi "DN25 lòng toàn phần, BSP cái × BSP cái" — và khác biệt giữa hai câu này chính là điều mà hướng dẫn so sánh báo giá nhà cung cấp Trung Quốc dạy bạn nhận ra trước khi trao thầu.</p>
+
+			<h2 id="pressure-temperature-and-service-limits" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Giới hạn áp suất, nhiệt độ và môi chất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Catalogue đưa ra cái hộp mà kỹ sư phải ở trong: áp suất làm việc 1.6 MPa (PN16), -20°C đến +120°C, dịch vụ nước, dầu và khí, đệm PTFE, thân đồng rèn H59. Hãy đọc đó như một phát biểu ghép, không phải bốn con số độc lập. Áp suất và nhiệt độ đánh đổi lẫn nhau trong mọi vật liệu van và mọi polymer đệm — con số định cấp thuộc về một nhiệt độ tham chiếu, và khi môi chất tiến gần giới hạn của đệm và thân thì chênh áp cho phép giảm xuống. Yêu cầu đặt hàng nên nêu nhiệt độ môi chất lớn nhất và nhỏ nhất thực tế và yêu cầu nhà cung cấp xác nhận bằng văn bản con số áp suất đã giảm cấp cho điều kiện đó, thay vì tin vào cả hai góc của cái hộp cùng lúc.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Giới hạn dưới đáng có một đoạn riêng vì người mua gặp nó dưới dạng hư hỏng: ở -20°C đệm PTFE đang ở rìa dải đàn hồi của nó, và kẻ sát nhân thật sự trong thời tiết giá là nước còn lại bên trong thân van. Một thể tích nước bị giữ lại rồi đóng băng không quan tâm tới bất kỳ định cấp nào trên nhãn máy — nó làm nứt thân đồng và nứt tay gạt với mức thờ ơ như nhau. Ở nơi sương giá là điều kiện dịch vụ, đáp án thiết kế là khả năng xả cạn — van ở điểm thấp, thân van xả được — hoặc chuyển sang dịch vụ khô, không phải một nhãn máy ấm hơn.</p>
+			<p class="text-gray-700 leading-relaxed">Hai hành vi hoàn thiện bức tranh giới hạn. Tiết lưu: một quả bi mở hé đẩy toàn bộ chênh áp qua một tia hình vành khuyên, tia này bào đệm và ăn mòn dạng đường chỉ lớp crom — nếu tuyến cần điều chỉnh, hãy đặt một <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp 500X</a> hoặc một thiết bị cân bằng trong vòng và để van bi làm đúng việc nó được chế tạo cho: cô lập. Và tốc độ: van một phần tư vòng là van nhanh, đóng nhanh trên một cột nước dài là một sự kiện quá áp — Joukowsky không tạo ngoại lệ cho cỡ nhỏ, đó là lý do các trạm bơm và tuyến dài nên đóng theo lịch trình và đọc kèm hướng dẫn bảo vệ chống búa nước. Trong cái hộp của nó — nhiệm vụ đóng–mở, môi chất được nêu tên, nhiệt độ được công bố, việc đóng được cân nhắc — van bi đồng ren là một trong những dòng hàng đáng tin nhất trên đơn đặt hàng.</p>
+
+			<h2 id="installation-testing-and-common-field-failures" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Lắp đặt, thử nghiệm và lỗi thường gặp tại công trường</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Hãy để ren làm nhiệm vụ bịt kín, không phải keo.</strong> Ren côn (NPT, BSPT) bịt kín trên sườn ren và cần một lớp keo được kiểm soát — băng hoặc keo PTFE quấn trên đầu đực, bắt đầu cách đầu ren một hai vòng — trong khi ren G song song bịt kín trên long đền hoặc mặt tì và keo trên đó chỉ là bôi trơn, không phải bịt kín. Hai lỗi kinh điển tại công trường đến trực tiếp từ đây: quấn quá nhiều băng, các mảnh vụn trôi xuống làm bẩn đệm PTFE và cửa thiết bị đo; siết quá mô men, phần lục giác của một van đồng nhỏ bị nứt quanh một cái cờ lê quá dài. Hãy kẹp vào phần mặt phẳng của chính thân van, không kẹp vào phụ kiện nối, và để một hai vòng ren lộ ra ở mối nối côn sau khi siết xong.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Chuẩn bị tuyến trước khi đệm gặp cặn.</strong> Cặn chạy thử — cáu, phoi ren, hạt bắn hàn từ công việc bên cạnh — là kẻ giết đệm số một trong các van nhỏ: một lần phoi trôi qua đế DN15 ở 1.6 MPa và van lọt ở áp thấp mãi mãi về sau. Hãy sục rửa hoặc thổi tuyến trước khi lắp ở nơi trình tự cho phép; nơi không cho phép, hãy lắp van ở trạng thái đóng, mở từ từ sau khi sục rửa, và đặt bộ lọc phía trước mọi thứ cần giữ sạch. Hãy đóng mở mỗi van hoàn toàn một lần khi lắp đặt — một van đã nằm trong thùng từ lúc đóng container có thể bị cứng trục, và phát hiện điều đó trong lúc thử áp là một giờ đồng hồ đắt đỏ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Hãy thử thứ đã lắp, không phải thứ trên giá.</strong> Thử áp tuyến đã hoàn thiện ở điều kiện thử quy định với van ở vị trí mà chỉ dẫn thi công nêu, và kiểm rò mọi mối nối dưới áp thay vì sau khi đã bọc cách nhiệt. Về chứng từ những gì nhà máy đã thử — thân ở một lần rưỡi định cấp, đế ở bội số chặt hơn, thời gian giữ theo cỡ — logic và cấu trúc báo cáo nằm trong hướng dẫn thử áp van API 598, và việc hỏi đúng những câu đó với một báo giá van đồng sẽ phân biệt báo giá của nhà sản xuất với báo giá của người đóng lại thùng, như danh mục kiểm tra nguồn hàng 8 điểm trình bày.</p>
+			<p class="text-gray-700 leading-relaxed">Rồi hãy vận hành thứ bạn đã lắp. Lỗi mà hồ sơ bảo trì lặp lại không phải là van hỏng — mà là van không bao giờ được chạm tới: trục kẹt, đệm khô dính vào bi, và lần thao tác thật đầu tiên làm nứt tay gạt hoặc gãy tay quay. Một lịch đóng mở đơn giản — đóng và mở mọi điểm cô lập tại công trường theo chu kỳ cố định, có ghi chép — không tốn gì trên van đồng mới và chính là toàn bộ khác biệt giữa một van cô lập và một phụ kiện ống có tay gạt.</p>
+
+			<h2 id="rfq-checklist-for-brass-ball-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Danh mục yêu cầu báo giá van bi đồng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Yêu cầu báo giá van bi đồng được báo giá không nhất quán vì phần lớn chỉ nêu một cỡ và một tấm ảnh. Những dòng sau làm hai báo giá cùng mang một nghĩa:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Dịch vụ và nhiệm vụ.</strong> Môi chất (nước / dầu / khí được nêu tên), nhiệt độ lớn nhất và nhỏ nhất, van chỉ đóng–mở hay sẽ có lúc được thao tác ngược chênh áp toàn phần. Điều này quyết định việc xác nhận đệm, trục và ren trước khi báo giá.</li>
+				<li><strong>Cỡ, lòng van và cấp.</strong> DN kèm kiểu lòng viết thành lời — "DN25 lòng toàn phần", không phải "DN25" — ở 1.6 MPa (PN16) cho họ van này.</li>
+				<li><strong>Đầu nối.</strong> Tiêu chuẩn ren, cỡ và dạng cho từng đầu (ví dụ BSP cái × cái, 1" NPT đực × đực), kèm tên phụ kiện nối; ren tùy chỉnh được đánh dấu như một lựa chọn, vì catalogue có cung cấp theo yêu cầu.</li>
+				<li><strong>Vật liệu.</strong> Thân đồng rèn H59; bi thép không gỉ mạ crom; trục đồng hoặc thép không gỉ phải được nêu — hãy gọi tên lựa chọn; đệm PTFE kèm công bố nhiệt độ; vật liệu và lớp phủ tay gạt.</li>
+				<li><strong>Dữ liệu dòng chảy khi còn tranh cãi.</strong> Kv hoặc Cv của đúng cấu hình và đúng DN, ở trạng thái mở hoàn toàn, nếu tuyến có ngân sách áp suất thực — kỷ luật từ hướng dẫn chọn cỡ van.</li>
+				<li><strong>Chứng từ.</strong> Biên bản thử thân và thử đế cho lô giao, công bố vật liệu cho các chi tiết tiếp xúc môi chất, và hồ sơ thử điển hình / chứng nhận mà thị trường đích yêu cầu — có sẵn theo yêu cầu tùy chỉ định dự án GB / ANSI / DIN / JIS; hãy kiểm tra chúng theo các bước chống hàng giả trong hướng dẫn phát hiện van giả.</li>
+				<li><strong>Ghi nhãn và đóng gói.</strong> Nhãn máy hoặc dập trên thân (DN, PN, vật liệu, tiêu chuẩn), nắp bảo vệ ren, số lượng mỗi thùng và cấu hình pallet — van đồng ren hư hại trong vận chuyển là một cuộc tranh cãi bảo hành chờ sẵn.</li>
+				<li><strong>Phạm vi thương mại.</strong> Lựa chọn thương hiệu OEM và khắc laser, MOQ theo từng dải DN, chính sách mẫu cho hai cỡ dùng nhiều nhất, dự phòng tay gạt và đệm trục cho kho bảo trì.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: <a href="/vi/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cỡ van</a> cho bài toán DN và tổn thất áp suất, hướng dẫn vật liệu thân van cho ranh giới giữa đồng, gang và thép không gỉ, <a href="/vi/guides/butterfly-valve-selection-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn van bướm</a> và <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">so sánh van cửa và van bướm</a> cho mọi cỡ trên DN50, <a href="/vi/guides/check-valve-types-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van một chiều</a> cho nhiệm vụ chống chảy ngược mà van bi không đảm nhiệm, và hướng dẫn so sánh báo giá nhà cung cấp van Trung Quốc để biến những báo giá so sánh được thành một quyết định trao thầu.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định van bi đồng cho tuyến nước, dầu hoặc khí?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi DN và kiểu lòng, tiêu chuẩn ren từng đầu, môi chất và dải nhiệt độ — kỹ sư của chúng tôi xác nhận đệm, trục và áp suất đã giảm cấp cho điều kiện của bạn và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Brass%20Ball%20Valve%20DN8-DN50" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20van%20bi%20%C4%91%E1%BB%93ng%20ren%20cho%20tuy%E1%BA%BFn%20n%C6%B0%E1%BB%9Bc%2C%20d%E1%BA%A7u%20ho%E1%BA%B7c%20kh%C3%AD" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

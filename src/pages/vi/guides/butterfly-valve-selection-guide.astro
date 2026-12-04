@@ -1,0 +1,243 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-a-butterfly-valve-actually-buys-you', label: '1. Van bướm thực sự mang lại gì' },
+	{ id: 'wafer-grooved-or-flanged-the-mounting-decision', label: '2. Wafer, kiểu rãnh hay mặt bích: quyết định về kiểu lắp' },
+	{ id: 'the-three-catalogue-builds-compared', label: '3. So sánh ba cấu hình trong catalogue' },
+	{ id: 'liner-materials-epdm-nbr-and-ptfe', label: '4. Vật liệu lớp lót: EPDM, NBR và PTFE' },
+	{ id: 'sizing-dn-velocity-and-the-disc-in-the-way', label: '5. Chọn cỡ: DN, vận tốc và đĩa van nằm trong dòng' },
+	{ id: 'operating-torque-levers-worm-gears-and-actuation', label: '6. Mô men thao tác: tay gạt, hộp số và truyền động' },
+	{ id: 'signal-butterfly-valves-supervised-isolation', label: '7. Van bướm tín hiệu: cô lập có giám sát' },
+	{ id: 'installation-and-commissioning-traps', label: '8. Bẫy khi lắp đặt và chạy thử' },
+	{ id: 'rfq-checklist-for-butterfly-valves', label: '9. Danh mục yêu cầu báo giá van bướm' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Van bướm wafer có thể thay van cửa trên tuyến chính chữa cháy không?',
+		answer: 'Chỉ ở nơi nhiệm vụ cho phép, và hai điều quyết định: giám sát và ngân sách áp suất. Tuyến chính chữa cháy thường cần một van điều khiển mà vị trí mở có thể được chứng minh bằng kiểm tra hoặc báo về tủ, nên các thiết bị được chấp nhận là loại có chỉ báo — van cửa OS&amp;Y có trục nhô nhìn thấy được, hoặc van bướm có gắn công tắc vị trí. Một van wafer tay gạt thường không cho bạn cả hai. Giới hạn thứ hai là tổn thất cột áp: đĩa van bướm nằm thường trực trong lòng van, nên nó vẫn tiêu tốn áp suất khi mở toang, và mỗi mét ống bạn tiết kiệm được về khối lượng có thể phải trả lại bằng áp suất dư tại đầu ra xa nhất. Ở nơi kích thước, khối lượng và chi phí chi phối và bạn giám sát được vị trí, van bướm tín hiệu là đáp án đúng; ở nơi dòng chảy lòng toàn phần quan trọng, van cửa đệm đàn hồi là đáp án. Logic đối chiếu nằm trong hướng dẫn van cửa và van bướm.'
+	},
+	{
+		question: 'Vì sao D71X dùng tay gạt chỉ dừng ở DN200?',
+		answer: 'Vì mô men của đệm, không phải vì thân van. Mô men thao tác của một van bướm đệm đàn hồi tăng nhanh theo cỡ lòng — lớp lót ép lên đĩa trên toàn chu vi, còn cánh tay đòn mà người vận hành có không tăng cùng nhịp. Tới DN200 ở 1.0 / 1.6 MPa, một tay gạt nhiều vị trí vẫn còn khả thi cho một người, đó là lý do lựa chọn tay gạt dừng ở đó. Trên cỡ đó, hoặc bất cứ khi nào van phải được đóng bằng tay ngược áp theo lịch, thiết bị điều khiển đúng là hộp số trục vít có tay quay — kết cấu dùng trên D381X-16Q và trên van bướm tín hiệu. Hộp số còn giữ đĩa van ngược áp suất tuyến và sẽ không bị bật mở khi ai đó buông tay quay.'
+	},
+	{
+		question: 'Nên chọn lớp lót nào: EPDM, NBR hay PTFE?',
+		answer: 'Hãy chọn từ môi chất và nhiệt độ, không từ giá. EPDM là mặc định cho nhiệm vụ nước — nước ngọt, nước biển, nước đã xử lý và nước nhiễm bẩn nhẹ, và nước nóng — và chịu ozone cùng thời tiết tốt, điều quan trọng với van trong phòng máy và hầm ngầm; nó là lựa chọn sai cho dầu khoáng và nhiên liệu. NBR là đánh đổi ngược lại: chịu dầu, mỡ và nhiễm hydrocarbon tốt hơn, chịu nhiệt, ozone và ánh nắng kém hơn, nên nó thuộc về các dịch vụ có khả năng lẫn dầu. PTFE được chọn ở nơi nhiệt độ hoặc hóa chất loại bỏ cả hai elastomer. Van wafer D71X của chúng tôi được cung cấp với lớp lót EPDM, NBR hoặc PTFE lưu hóa toàn phần, còn van kiểu rãnh và van tín hiệu được chế tạo trên nền EPDM, nên hãy nêu môi chất dịch vụ và nhiệt độ lớn nhất trong yêu cầu để nhà cung cấp xác nhận đúng hợp chất.'
+	},
+	{
+		question: 'Thân wafer có an toàn khi kẹp giữa hai mặt bích bất kỳ không?',
+		answer: 'Nó an toàn giữa hai mặt bích đúng khoảng cách và đúng căn thẳng — và chính phần đó là chỗ hay sai. Van wafer được định vị bằng mặt bích chứ không bằng hai đầu của nó, nên khe hở phải khớp chiều dày van và hai mặt bích phải được siết đều vuông góc với ống. Cách tắt tại công trường thường gặp là nới rộng khe bằng hai long đền toàn mặt khi van mỏng hơn khoảng trống, việc này làm lớp lót chịu tải không đều, cho đĩa van cọ sát và tạo ra một chỗ rò mà không ai siết hết được. Hãy dùng đúng chiều dày, một long đền mỗi mặt đúng cỡ lòng, và gối đỡ hoặc cữ chặn ống đủ gần để thân van không phải mang tải trọng bu lông mặt bích. Với van wafer DN50–DN200 cung cấp theo kiểu ANSI, DIN, JIS hoặc GB, hãy nêu rõ tiêu chuẩn mặt bích và dạng mặt tì trên đơn hàng.'
+	},
+	{
+		question: 'Công tắc vi mô tín hiệu thực sự báo điều gì?',
+		answer: 'Nó báo vị trí của trục, và do đó là vị trí của đĩa, tại thời điểm tay quay được dịch chuyển. Trên van bướm tín hiệu, một công tắc vi mô chống nước được người vận hành gạt, nên sự thay đổi trạng thái đến được tủ báo cháy hoặc tủ điều khiển ngay cả khi van cách phòng điều khiển 500 m và không ai đi dọc tuyến. Hãy chính xác về điều đó mang lại gì: nó là thiết bị giám sát cho nhiệm vụ cô lập khu vực — nó cho bạn biết có ai đó đã đóng một van lẽ ra phải mở. Nó không phải thiết bị đo dòng và không chứng minh một sự kiện nhu cầu phía sau; đó là việc của công tắc dòng chảy ZSJZ. Ở nơi van có thể bị thao tác bằng tay, quy chuẩn yêu cầu đúng kiểu bố trí báo vị trí này — xem hướng dẫn các loại van điều khiển sprinkler.'
+	},
+	{
+		question: 'Van nên đi kèm chứng từ gì?',
+		answer: 'Hãy yêu cầu ngay trong thư hỏi hàng và chứng từ sẽ so sánh được giữa các báo giá. Với họ van này, bộ hồ sơ có nghĩa là: biên bản thử thân và thử đế cho đúng cỡ và đúng lô giao — van của chúng tôi được thử áp theo GB/T 13927 hoặc EN 12266-1 và hồ sơ thử điển hình theo các tiêu chuẩn đó được lập, chứng nhận có sẵn theo yêu cầu; chứng nhận vật liệu thân, đĩa và trục; công bố hợp chất lớp lót kèm dải nhiệt độ; bản vẽ kích thước ghi mặt-đối-mặt và tiêu chuẩn mặt bích hoặc rãnh; bảng đấu dây và định mức tiếp điểm của công tắc vi mô với đơn hàng có tín hiệu; và trị số mô men siết cho trình tự đóng. Tuân thủ giả và chỉ trên giấy là vấn đề thực trong nhóm hàng này, nên danh mục xác minh 8 điểm đáng để chạy trước khi trao thầu.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'Van bướm wafer D71X', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'DN50–DN200, 1.0 / 1.6 MPa, lớp lót EPDM / NBR / PTFE lưu hóa, điều khiển tay gạt' },
+	{ slug: 'd381x-16q-grooved-butterfly-valve', name: 'Van bướm kiểu rãnh D381X-16Q', img: '/assets/products/d381x-16q-grooved-butterfly-valve.webp', desc: 'DN50–DN300, PN16, đầu rãnh, tay quay hộp số, có lựa chọn tín hiệu' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Van bướm tín hiệu', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp', desc: 'DN50–DN300, PN16, công tắc vi mô chống nước báo vị trí về tủ' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đệm đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Lựa chọn lòng toàn phần: DN50–DN700, PN10 / PN16, mặt bích' }
+];
+---
+
+<Layout
+	title="Van bướm: chọn wafer, kiểu rãnh hay van tín hiệu"
+	description="Chọn van bướm cho tuyến nước và chữa cháy: wafer hay kiểu rãnh, lớp lót EPDM/NBR/PTFE, DN, PN, mô men, công tắc tín hiệu và dòng RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn van bướm</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn kỹ thuật van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van bướm: cách chỉ định kiểu wafer, kiểu rãnh và kiểu tín hiệu cho tuyến nước và chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van bướm được mua vì khối lượng, tốc độ và giá, và được trả giá bằng tổn thất áp suất và mô men đệm. Đĩa van vẫn nằm trong lòng van khi mở, lớp lót bịt kín trên đĩa đó suốt một vòng, và một phần tư vòng tay gạt đóng tuyến lại — nên bốn quyết định quyết định việc van có làm việc đúng vào ngày quan trọng hay không là kiểu lắp (wafer giữa hai mặt bích, đầu rãnh, hay mặt bích), hợp chất lớp lót (EPDM, NBR hay PTFE), thiết bị điều khiển (tay gạt dưới DN200, hộp số trên cỡ đó), và việc vị trí có phải báo về tủ hay không. Hướng dẫn này đi từng quyết định theo thứ tự, đối chiếu với ba cấu hình thực tế trong catalogue — van wafer tay gạt <strong>D71X</strong>, van kiểu rãnh hộp số <strong>D381X-16Q</strong> và van tín hiệu có công tắc vi mô — và kết thúc bằng những dòng RFQ giúp báo giá không còn không so sánh được.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-a-butterfly-valve-actually-buys-you" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van bướm thực sự mang lại gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cơ cấu là một đĩa trên trục, được kẹp giữa hai mặt bích ống hoặc gắn đầu rãnh, quay một phần tư vòng từ mở hoàn toàn đến đóng hoàn toàn. Quanh đĩa, một lớp lót đàn hồi — cao su lưu hóa trên thân, ở trường hợp của chúng tôi là EPDM hoặc NBR, có thêm PTFE — bị mép đĩa làm biến dạng nhẹ để tạo đế bịt hai chiều. Số chi tiết ít hơn nhiều so với van cửa, không có đai ốc trục để mòn, không có giá đỡ cong, không có gì phải bôi mỡ. Đó là toàn bộ sức hấp dẫn, và nó là thật: với cùng một DN, van bướm nhẹ và rẻ chỉ bằng một phần nhỏ <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa đệm đàn hồi Z41X</a> và chiếm một phần nhỏ không gian trong ống đứng chật chội.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cái giá cũng mang tính vật lý tương tự. Đĩa van, vòng đế và gối trục đều nằm trong đường dòng khi van mở toang, nên van bướm không bao giờ cho bạn lòng van thông thoáng như van cửa — luôn có tổn thất áp suất thường trực, và nó không nhỏ trên một tuyến chính dài hay một ống đứng nhà cao tầng nơi áp suất dư đã căng. Cái giá thứ hai là mô men: áp lực bịt kín tác động lên toàn chu vi đĩa, nên đóng một DN lớn ngược áp suất tuyến cần lực thật, đó là lý do điều khiển tay gạt dừng ở DN200 trong catalogue này và các cỡ lớn hơn đi kèm hộp số trục vít. Thứ ba là hành vi gần vị trí đóng, nơi vận tốc cao qua một đĩa quay dở có thể bào và làm hỏng lớp lót — những van này cô lập đáng tin và điều chỉnh một cách miễn cưỡng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Vậy khi nào nó là van đúng?</strong> Khi bạn cần thao tác thường xuyên, không gian chật, khối lượng thấp, chi phí thấp trên mỗi điểm lắp, và bạn chịu được tổn thất cột áp — cô lập từng khu vực trên mạng nước, điều khiển nhánh, nhiệm vụ hút và xả bơm nơi cỡ do thiết bị quyết định, tuyến HVAC và tuyến công nghệ. Khi câu trả lời là một van cô lập tuyến chính lòng toàn phần, mở một lần mỗi năm và không được tiêu tốn áp suất, thì so sánh trong <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">hướng dẫn van cửa và van bướm</a> thường ngả theo hướng ngược lại.</p>
+
+			<h2 id="wafer-grooved-or-flanged-the-mounting-decision" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wafer, kiểu rãnh hay mặt bích: quyết định về kiểu lắp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Kiểu lắp là quyết định chỉ định đầu tiên vì nó dẫn dắt phần còn lại: van được định vị thế nào, lắp tốn bao nhiêu, sau này tháo ra thế nào, và cuối cùng nó phải mang bao nhiêu khối lượng ống và lực đẩy. Ba kiểu lắp chi phối công việc nước và chữa cháy, và catalogue này bao trực tiếp hai kiểu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Wafer.</strong> Thân van là một vòng mỏng có lỗ định vị, được kẹp giữa hai mặt bích nối; chính mặt bích, không phải van, làm nhiệm vụ định vị và phần lớn nhiệm vụ giữ. Đó là lý do D71X được cung cấp theo kiểu wafer ANSI, DIN, JIS và GB, và vì sao tiêu chuẩn mặt bích trên đơn hàng quan trọng ngang với DN. Lắp đặt nhanh và rẻ — nhưng kiểu lắp này giả định khe hở khớp chiều dày van. Nới hai mặt bích bằng đệm lót để vừa một van mỏng hơn là lỗi lắp van wafer phổ biến nhất, và Mục 8 trình bày cái giá của nó. Xem hướng dẫn tiêu chuẩn mặt bích để hiểu vì sao "DN100 PN16" không phải một chỉ định kết nối đầy đủ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Kiểu rãnh.</strong> Hai đầu van được tạo rãnh để nhận một khớp nối cơ khí, nên mối nối được lắp bằng bu lông và một then — không gia nhiệt, không phải căn mặt bích, và một khớp nối chấp nhận được một chút lệch góc và lệch trục. Đây là D381X-16Q, và đó là lý do các họ van kiểu rãnh thắng trên tuyến chính chữa cháy: toàn tuyến, cút, tee và van, được dựng lên bằng cùng hai dụng cụ. Hệ quả thiết kế là van chỉ tốt ngang với hệ khớp nối quanh nó — độ sâu rãnh, long đền và định cấp khớp nối là một phần của ranh giới áp suất, nên chúng thuộc vào bản chỉ định, như lập luận trong hướng dẫn van chữa cháy kiểu rãnh. Hãy đặt <a href="/vi/products/groove-pipe-fitting-elbow/" class="text-brand-blue font-semibold hover:underline">phụ kiện ống kiểu rãnh</a> trên cùng một đơn hàng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Mặt bích.</strong> Van mang vòng bu lông của chính nó và được bắt trực tiếp vào một mặt bích. Đây là lựa chọn cứng, tự định vị, được ưu tiên ở cỡ lớn hơn, ở những van sẽ được tháo và lắp lại, và ở nơi bản chỉ định muốn một kích thước mặt-đối-mặt xác định. Nó cũng đặt câu hỏi tải trọng ống ra ánh sáng: một van mặt bích phải được ống đỡ, không phải được bu lông của các mặt bích bên cạnh đỡ. Ở nơi bản chỉ định ghi mặt bích mà nhà cung cấp báo giá wafer "tương đương", đó là một sự thay thế cần từ chối, không phải một khoản tiết kiệm để ghi vào sổ.</p>
+
+			<h2 id="the-three-catalogue-builds-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh ba cấu hình trong catalogue</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây là bản chỉ định những gì chúng tôi thực sự có hàng trong họ van này, đặt cạnh nhau. Hãy đọc như một ma trận chọn: nhiệm vụ ở bên trái, rồi tới cấu hình có đầu nối, thiết bị điều khiển và mức giám sát khớp với nó.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">D71X wafer (tay gạt)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">D381X-16Q kiểu rãnh (hộp số)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van bướm tín hiệu (DN80)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu nối</td>
+							<td class="px-4 py-3 text-gray-700">Wafer, theo kiểu ANSI / DIN / JIS / GB</td>
+							<td class="px-4 py-3 text-gray-700">Đầu rãnh, khớp nối cơ khí</td>
+							<td class="px-4 py-3 text-gray-700">Wafer hoặc kiểu rãnh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải cỡ</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN200 (2" đến 8")</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN300</td>
+							<td class="px-4 py-3 text-gray-700">DN50–DN300 (2" đến 12")</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp suất</td>
+							<td class="px-4 py-3 text-gray-700">1.0 MPa / 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">PN16</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa (PN16)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thân van</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450 / gang xám</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450, phủ điện di</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450, wafer gọn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đĩa và đế</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa SS 304 / 316 đánh bóng; lớp lót EPDM / NBR / PTFE lưu hóa toàn phần</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa gang cầu hoặc thép không gỉ; lớp lót EPDM</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu phủ epoxy / EPDM; đế đàn hồi EPDM hoặc NBR, hai chiều</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thiết bị điều khiển</td>
+							<td class="px-4 py-3 text-gray-700">Tay gạt nhiều vị trí, nhôm đúc hoặc gang cầu</td>
+							<td class="px-4 py-3 text-gray-700">Hộp số trục vít có tay quay; khả năng chịu tải 10–50 kN</td>
+							<td class="px-4 py-3 text-gray-700">Tay quay hộp số, mô men thấp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chỉ báo vị trí</td>
+							<td class="px-4 py-3 text-gray-700">Bằng mắt — vị trí tay gạt tại van</td>
+							<td class="px-4 py-3 text-gray-700">Tay quay nhìn thấy được; thiết bị khóa tín hiệu là lựa chọn</td>
+							<td class="px-4 py-3 text-gray-700">Công tắc vi mô chống nước báo mở / đóng về tủ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ điển hình</td>
+							<td class="px-4 py-3 text-gray-700">HVAC, xử lý nước, cô lập thiết bị, điều khiển nhánh</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính chữa cháy kiểu rãnh và tuyến ống nước</td>
+							<td class="px-4 py-3 text-gray-700">Cô lập khu vực có giám sát trên tuyến chính và ống đứng chữa cháy</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cơ sở thử áp</td>
+							<td class="px-4 py-3 text-gray-700">100% thử áp thân và đế</td>
+							<td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS theo chỉ định dự án; hồ sơ thử điển hình theo yêu cầu</td>
+							<td class="px-4 py-3 text-gray-700">100% thử thân và đế theo GB/T 13927 hoặc EN 12266-1</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba điểm cần đọc ra. Thứ nhất, van wafer tay gạt và van kiểu rãnh hộp số không phải hai cỡ của cùng một sản phẩm — chúng là hai triết lý lắp đặt, và hệ ống của công trường thường quyết định trước cả bản chỉ định van. Thứ hai, bộ tín hiệu là đáp án chữa cháy cho một câu hỏi giám sát, và nó được định giá cùng chỉ định như một van có thiết bị đo, không phải một van cộng thêm một phụ kiện rẻ. Thứ ba, hãy để ý điều cố ý vắng mặt trong bảng này: không có con số hệ số lưu lượng. Kv/Cv được công bố theo từng cỡ và từng cấu hình, và đó là con số bạn phải yêu cầu đích danh — Mục 5 giải thích cách dùng nó.</p>
+			<p class="text-gray-700 leading-relaxed">Ở nơi dự án cần một kiểu đầu nối khác hoặc một lòng van lớn hơn mọi thứ trên đây, hãy nói sớm: cô lập mặt bích và cỡ lớn hơn là lãnh địa van cửa được trình bày trong hướng dẫn van cửa OS&amp;Y, và việc trộn hai họ van trên cùng một bản vẽ là thực hành bình thường, không phải một sự thỏa hiệp.</p>
+
+			<h2 id="liner-materials-epdm-nbr-and-ptfe" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vật liệu lớp lót: EPDM, NBR và PTFE</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong một van bướm đệm đàn hồi, lớp lót chính là tuổi thọ của van. Nó là bề mặt bịt kín, là lò xo của đế, là long đền, và là hàng rào giữa thân van với môi chất — đó là lý do hợp chất này là một dòng chỉ định, không phải một mặc định catalogue. Cả ba lựa chọn trên <a href="/vi/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">D71X</a> đều được lưu hóa toàn phần vào thân thay vì được kẹp cơ khí, nên lớp lót không thể dịch chuyển, cuộn hay bật ra như một vòng đế rời.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>EPDM</strong> là hợp chất của nước: nước ngọt, nước đã xử lý, nước biển và nước nhiễm bẩn nhẹ, nước nóng, và các nhiệm vụ nơi van gặp ozone, ánh nắng hoặc khô ẩm gián đoạn. Nó là mặc định đúng cho tuyến chính chữa cháy, nước đô thị và phần lớn vòng HVAC, và nó là vật liệu mà D381X-16Q kiểu rãnh cùng van tín hiệu được chế tạo cùng. Điểm yếu của nó là hydrocarbon — dầu khoáng, mỡ và nhiên liệu lẫn vào làm nó trương, và một lớp lót EPDM bị trương biến một phần tư vòng êm ái thành một phần tư vòng kẹt cứng. <strong>NBR</strong> được mua chính vì điểm yếu đó: nó xử lý dịch vụ dầu và nhiễm hydrocarbon tốt hơn, đổi lại chịu nhiệt, ozone và thời tiết kém hơn, nên nó hợp với phòng máy có lẫn dầu hơn là hầm ngầm. <strong>PTFE</strong> được chọn ở nơi nhiệt độ hoặc hóa chất loại cả hai elastomer ra khỏi cuộc chơi; hãy dự kiến một trị số mô men khác và một bề mặt đế khác, nên hãy coi nó là một cấu hình riêng với bảng dữ liệu riêng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Dịch vụ nước uống và thực phẩm là một câu hỏi về chứng từ.</strong> Lót một van bằng một hợp chất cao su không đồng nghĩa với việc van đáp ứng chứng nhận mà dự án của bạn nêu tên. Ở nơi bản chỉ định yêu cầu chứng nhận nước uống, yêu cầu báo giá phải nêu rõ chứng nhận đó và thị trường đích, và yêu cầu nhà cung cấp nêu đích danh hợp chất kèm hồ sơ hỗ trợ — đúng kỷ luật theo từng mẫu được giải thích trong hướng dẫn chọn vật liệu thân van, áp dụng cho lớp lót tiếp xúc môi chất thay vì cho vật đúc. Đừng bao giờ để chữ "EPDM" trên một báo giá thay thế cho một chứng nhận mà hồ sơ thầu yêu cầu.</p>
+
+			<h2 id="sizing-dn-velocity-and-the-disc-in-the-way" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chọn cỡ: DN, vận tốc và đĩa van nằm trong dòng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chọn cỡ van bướm theo cách <a href="/vi/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cỡ van</a> chọn cỡ mọi thứ: từ lưu lượng, không từ đường ống. Lấy lưu lượng nhiệm vụ, chọn vận tốc mà tuyến ống chịu được, đổi ra lòng van, rồi lấy DN tiêu chuẩn kế tiếp. Điều van bướm thêm vào phép tính đó là một câu hỏi thứ hai mà không ai đặt: van này tiêu tốn bao nhiêu ngân sách áp suất ở lưu lượng thực, với đĩa van nằm trong dòng?</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Công cụ là hệ số lưu lượng. Dùng cùng quan hệ như trong hướng dẫn chọn cỡ — chênh áp tính bằng bar bằng (Q / Kv) bình phương với nước — một Kv được công bố cho bạn biết tổn thất ở mọi lưu lượng, và việc không có Kv được công bố cho bạn biết báo giá đó được lập từ catalogue chứ không được tính toán. Hãy yêu cầu Kv hoặc Cv <strong>cho đúng DN đang được báo giá, ở vị trí mở hoàn toàn</strong>, và kiểm nó với cột áp mà hệ thống có thể dành ra. Hai van DN50–DN200 cùng cỡ danh nghĩa có thể khác nhau đáng kể về tổn thất khi mở tùy prôfin đĩa, thiết kế đế và hình học lớp lót, và khác biệt đó rơi vào áp suất dư của bạn lúc chạy thử, không rơi vào đơn đặt hàng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hai bẫy riêng của van bướm.</strong> Thứ nhất là mua van bướm để tiết lưu. Gần vị trí đóng, chính vận tốc mang lại dải điều chỉnh cho van lại bào lớp lót; xói mòn, rung và một cái đế không còn kín là kết cục bình thường, và ở nơi nhiệm vụ là điều chỉnh tinh thì đáp án là van điều khiển — một <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp 500X</a> hoặc một van điều khiển mức — không phải một đĩa quay bằng tay. Thứ hai là ngược lại của lỗi chọn cỡ: một van bướm nhỏ hơn ống hai cỡ trông rẻ hơn và tiêu tốn áp suất gấp đôi, một lần vì lòng nhỏ hơn và một lần vì vận tốc cao hơn qua van. Trên tuyến truyền tải dài, hãy đọc điều này cùng hướng dẫn bảo vệ chống búa nước: van một phần tư vòng là van nhanh, và đóng nhanh trên tuyến chính dài là một máy tạo quá áp trừ khi thời gian đóng được chỉ định có chủ ý.</p>
+
+			<h2 id="operating-torque-levers-worm-gears-and-actuation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Mô men thao tác: tay gạt, hộp số và truyền động</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mô men đệm là con số âm thầm quyết định thiết bị điều khiển, và nó tăng theo cỡ lòng, theo chênh áp và theo hợp chất lớp lót. Một tay gạt nhiều vị trí là trung thực, rẻ và nhanh trên van wafer DN50–DN200, và đó chính là nơi catalogue này ngừng cung cấp nó. Trên cỡ đó — hoặc dưới cỡ đó, bất cứ khi nào van được đóng bằng tay theo quy trình, ở chênh áp toàn phần, hoặc ở trên cao — hộp số trục vít có tay quay trở thành đáp án đúng, và nó là tiêu chuẩn trên cả D381X-16Q lẫn van tín hiệu. Hộp số không phải xa xỉ: nó nhân lực thao tác, nó giữ đĩa van ngược áp suất tuyến, và nó không thể bị nhả đột ngột như một tay gạt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dữ liệu D381X-16Q ghi <strong>khả năng chịu tải 10–50 kN</strong>, và đáng để hiểu dòng đó có nghĩa gì về thương mại: đó là lực đẩy mà hộp số được chế tạo để mang, chính điều cho phép van được đóng và mở ngược chênh áp mà người vận hành không phải chịu tải. Hãy nêu chênh áp yêu cầu trong thư hỏi hàng và yêu cầu nhà cung cấp xác nhận thiết bị điều khiển cho điều kiện đó ở DN được báo giá — đúng kỷ luật như khi hỏi thời gian đóng khả thi trên một van có truyền động.</p>
+			<p class="text-gray-700 leading-relaxed">Ở nơi nhiệm vụ là tự động thay vì bằng tay, lớp cơ khí vẫn giữ nguyên và thêm một đầu hộp số hoặc một bộ truyền động, việc này kéo toàn bộ bản chỉ định điện vào cuộc: cấp điện áp, dây giám sát, hành vi an toàn khi mất tín hiệu, tiếp điểm phản hồi và thời gian đóng. Lãnh địa đó thuộc về hướng dẫn van chữa cháy điều khiển bằng điện từ, và quy tắc trung thực là như nhau ở cả hai: một bộ truyền động trên van không thay đổi giới hạn áp suất và mô men của van, nó chỉ thay đổi ai phải đứng cạnh van.</p>
+
+			<h2 id="signal-butterfly-valves-supervised-isolation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Van bướm tín hiệu: cô lập có giám sát</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chữa cháy có một quy tắc không khoan nhượng: một van không ai nhìn tới là một van không ai biết trạng thái, và một van điều khiển bị đóng biến một hệ thống được thiết kế thành một bản vẽ. Đó là lý do van điều khiển trên tuyến sprinkler và tuyến chính chữa cháy được chỉ định là có giám sát — và <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">van bướm tín hiệu</a> là đáp án gọn cho cô lập khu vực và ống đứng. Một công tắc vi mô chống nước được người vận hành tác động, nên ngay khi tay quay dịch chuyển, trạng thái mở hay đóng được báo về tủ, cách phòng điều khiển hàng trăm mét. Thân wafer chính là thứ giúp nó lắp vừa: DN50–DN300 ở PN16 trong một thân QT450 gọn, trong tủ ống đứng và phòng máy nơi một van OS&amp;Y đơn giản là không vào được.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Nhưng hãy mua nó vì lý do đúng. Một van tín hiệu báo <em>vị trí</em>, tại trục van, đúng điều mà giám sát một nhiệm vụ cô lập cần. Nó không báo lưu lượng, nó không chứng minh nước đã tới, và nó không được dùng thay cho một <a href="/vi/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">công tắc dòng chảy ZSJZ</a> trên nhánh sprinkler hay cho một cụm van báo động trên ống đứng hệ thống. Ba nhiệm vụ — cô lập và chỉ báo, phát hiện dòng chảy, kích hoạt hệ thống — do ba thiết bị khác nhau thực hiện, và <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van điều khiển sprinkler</a> trình bày thiết bị nào làm việc gì.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hãy chạy thử cả vòng, không chỉ chi tiết.</strong> Bài thử có chứng kiến rất ngắn: với tủ ở chế độ giám sát bình thường, đưa van từ mở hoàn toàn sang đóng hoàn toàn rồi trở lại, xác nhận tủ ghi nhận thay đổi trạng thái trong thời gian đáp ứng quy định, xác nhận tiếp điểm đúng loại và đúng định mức cho đầu vào, xác nhận tình trạng can thiệp không thể bị xóa bằng tay tại van, và ghi kết quả theo số bản vẽ. Một van tín hiệu được lắp với đầu vào có giám sát và có biên bản thử là một lớp giám sát; một van lắp với dây bỏ trong hộp nối chỉ là một tay quay đắt hơn.</p>
+
+			<h2 id="installation-and-commissioning-traps" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Bẫy khi lắp đặt và chạy thử</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van wafer: hãy tôn trọng khe hở.</strong> Thân wafer được mặt bích định vị, nên hai mặt bích phải được siết đều vuông góc trên một van đúng chiều dày, với một long đền đúng cỡ mỗi mặt. Nhồi khe bằng hai long đền toàn mặt để bù độ hở làm lớp lót chịu tải lệch một bên, cho đĩa van cọ sát, và tạo ra một mối nối rỉ mà bu lông không chữa được. Hãy giữ đĩa van hơi mở trong khi siết hai mặt bích và căn giữa để nó không bị kẹp lệch tâm, rồi đóng lại để kiểm tra độ kín. Hãy đỡ ống hai bên: van không phải một chi tiết kết cấu, và ở DN150–DN200 khối lượng tuyến sẽ hiện ra dưới dạng biến dạng đế.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van kiểu rãnh: khớp nối nằm trong ranh giới áp suất.</strong> Hãy tạo rãnh ống theo kích thước của nhà sản xuất khớp nối, kiểm độ sâu rãnh và long đền trước khi bắt bu lông, và siết đúng mô men trên các bu lông khớp nối. Đừng dùng van kiểu rãnh như một bộ chuyển mặt bích hay ép căn thẳng bằng bu lông khớp nối — dung sai mà một khớp nối được thiết kế để hấp thụ không phải vô hạn. Hướng dẫn van kiểu rãnh lập luận đầy đủ về kinh tế lắp đặt, và <a href="/vi/products/groove-pipe-fitting-elbow/" class="text-brand-blue font-semibold hover:underline">phụ kiện kiểu rãnh</a> nên đến từ cùng một đơn hàng để hệ thống là một họ tương thích.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Hãy bảo vệ đế khỏi công việc thi công.</strong> Hạt bắn hàn, cặn xây dựng và cáu là ba thứ phá hủy một lớp lót đàn hồi trước khi van vào vận hành. Hãy sục rửa tuyến chính trước khi lắp van ở nơi trình tự cho phép, hoặc lắp van với đĩa đóng và chỉ mở sau khi sục rửa. Đừng để vật sắc chạm vào mặt lớp lót — một cái cạo hay tua vít dùng để căn long đền tạo ra một đường rò mà không lượng mô men bu lông nào đảo ngược được. Nếu tuyến có cặn trong vận hành, hãy đặt một <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">bộ lọc Y kiểu ống lồng</a> phía trước và đưa lưới lọc vào lịch kiểm tra.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hãy thử thứ sẽ được tin cậy.</strong> Thử áp tuyến đã lắp ở điều kiện thử quy định với van ở vị trí mà chỉ dẫn nhà sản xuất nêu, đóng mở hoàn toàn mọi van trước khi bàn giao hệ thống — một van đã nằm mở toang từ năm 2019 và phải dịch chuyển trong tình huống khẩn cấp là thiết bị chưa được thử — và với các bộ tín hiệu, hoàn tất bài thử vòng tủ mô tả ở Mục 7. Hãy ghi kết quả theo số tag. Chứng từ ở đây không phải giấy tờ hình thức: hướng dẫn thử van API 598 giải thích chính xác vì sao một biên bản thử thân và thử đế là bằng chứng rẻ nhất mà người mua có thể yêu cầu.</p>
+
+			<h2 id="rfq-checklist-for-butterfly-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Danh mục yêu cầu báo giá van bướm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Yêu cầu báo giá van bướm được báo giá không nhất quán vì phần lớn chỉ nêu một cỡ và không gì khác. Những dòng sau làm các báo giá so sánh được theo từng dòng:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Dịch vụ và nhiệm vụ.</strong> Môi chất, dải nhiệt độ, van cô lập hay điều chỉnh, và tần suất thao tác. Điều này quyết định hợp chất lớp lót trước mọi thứ khác.</li>
+				<li><strong>Cỡ và cấp.</strong> DN kèm PN hoặc MPa — DN50–DN200 ở 1.0 / 1.6 MPa cho kiểu wafer tay gạt, DN50–DN300 ở PN16 cho cấu hình kiểu rãnh và tín hiệu.</li>
+				<li><strong>Kiểu đầu nối.</strong> Wafer (nêu tiêu chuẩn mặt bích và dạng mặt tì: ANSI, DIN, JIS hoặc GB), hoặc kiểu rãnh (nêu hệ khớp nối), hoặc mặt bích kèm kích thước mặt-đối-mặt yêu cầu.</li>
+				<li><strong>Vật liệu.</strong> Thân, đĩa, trục và lớp lót theo tên: gang cầu QT450, đĩa SS 304/316 đánh bóng hoặc gang cầu, trục SS 416 / 2Cr13, lớp lót EPDM / NBR / PTFE, và lớp phủ cho dịch vụ nước uống hoặc nước tái sử dụng nếu cần.</li>
+				<li><strong>Dữ liệu dòng chảy.</strong> Kv hoặc Cv cho đúng DN được báo giá ở vị trí mở hoàn toàn, và chênh áp tại lưu lượng thiết kế đã nêu — hai dòng biến một cái giá thành một đáp án kỹ thuật.</li>
+				<li><strong>Thiết bị điều khiển.</strong> Tay gạt, hộp số trục vít có tay quay, hoặc đầu hộp số sẵn sàng cho bộ truyền động; lực tay hoặc mô men yêu cầu ở chênh áp toàn phần; hướng và khả năng tiếp cận tay quay; và với van kiểu rãnh, xác nhận thiết bị điều khiển được định cấp cho chênh áp của bạn trong khả năng chịu tải 10–50 kN.</li>
+				<li><strong>Giám sát.</strong> Có cần công tắc vi mô hay không, loại và định mức tiếp điểm, số tiếp điểm, đường vào cáp, và việc van phải chỉ báo tại chỗ hay chỉ từ xa.</li>
+				<li><strong>Hành vi đóng.</strong> Ở nơi tuyến chính dài hoặc ống đứng cao, hãy nêu thời gian đóng yêu cầu tính bằng giây và yêu cầu xác nhận khả thi mà không gây quá áp.</li>
+				<li><strong>Chứng từ.</strong> Biên bản thử thân và thử đế theo GB/T 13927 hoặc EN 12266-1 cho đúng cỡ và đúng lô giao, chứng nhận vật liệu, công bố lớp lót, bản vẽ kích thước, và hồ sơ thử điển hình được cung cấp theo yêu cầu tùy tiêu chuẩn đích.</li>
+				<li><strong>Gộp phạm vi cung cấp.</strong> Van, phụ kiện kiểu rãnh, bộ lọc, van cô lập và thiết bị tín hiệu từ một nhà cung cấp giúp tránh chi tiết và kiểu khớp nối không tương thích; hướng dẫn so sánh báo giá và danh mục xác minh 8 điểm bao quát những gì cần xác nhận trước khi trao thầu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">so sánh van cửa và van bướm</a> cho quyết định chọn họ van, hướng dẫn van chữa cháy kiểu rãnh cho lắp đặt dựa trên khớp nối, <a href="/vi/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cỡ van</a> cho DN, vận tốc và tổn thất áp suất, hướng dẫn vật liệu thân van cho việc chọn gang xám và gang cầu, hướng dẫn tiêu chuẩn mặt bích cho chỉ định kết nối, và danh mục thiết bị sprinkler chữa cháy cho họ van báo động và van điều khiển.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định van bướm cho tuyến nước hoặc chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi môi chất và nhiệt độ, DN và PN, kiểu đầu nối, thiết bị điều khiển và việc vị trí có phải được báo về — kỹ sư của chúng tôi xác nhận lớp lót, mô men và Kv cho nhiệm vụ của bạn và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Butterfly%20Valve%20D71X%20%2F%20D381X" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20van%20b%C6%B0%E1%BB%9Bm%20cho%20tuy%E1%BA%BFn%20n%C6%B0%E1%BB%9Bc%20v%C3%A0%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

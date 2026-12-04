@@ -1,0 +1,292 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-a-standpipe-system-is', label: '1. Hệ ống đứng chữa cháy là gì — và chỗ hồ sơ thầu bị mất' },
+	{ id: 'class-i-vs-class-ii-vs-class-iii', label: '2. Ống đứng cấp I, cấp II và cấp III' },
+	{ id: 'automatic-semi-automatic-and-manual', label: '3. Cấp nước tự động, bán tự động và thủ công' },
+	{ id: 'outlet-assembly-valve-cabinet-hose-nozzle', label: '4. Cụm đầu ra: van, tủ, vòi và lăng phun' },
+	{ id: 'pressure-management-at-the-outlet', label: '5. Quản lý áp suất tại đầu ra' },
+	{ id: 'control-valves-supervision-and-risers', label: '6. Van điều khiển, giám sát và ống đứng' },
+	{ id: 'fire-department-connection', label: '7. Đầu nối cho lực lượng chữa cháy' },
+	{ id: 'quantifying-a-standpipe-package', label: '8. Bóc khối lượng gói ống đứng cho một tòa nhà' },
+	{ id: 'testing-handover-and-maintenance', label: '9. Thử nghiệm, bàn giao và bảo trì trong vận hành' },
+	{ id: 'standpipe-rfq-checklist', label: '10. Danh mục RFQ cho hệ ống đứng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Ống đứng cấp I và cấp III khác nhau thế nào?',
+		answer: 'Cỡ đầu ra và ai là người được dự kiến sử dụng. Ống đứng cấp I cấp van vòi 65 mm (2.5 inch) dành cho lực lượng chữa cháy, đơn vị này tự nối vòi và lăng phun của mình. Ống đứng cấp III cấp cả đầu ra 65 mm (2.5 inch) và 40 mm (1.5 inch), để người trong tòa nhà có thể dập đám cháy mới phát sinh trong khi lực lượng chữa cháy dùng các đầu nối lớn hơn. Cấp II là bố trí chỉ dành cho người trong tòa nhà với đầu ra 40 mm (1.5 inch). Vì cỡ đầu ra quyết định van, khớp nối, vòi và tủ, cấp phải được chốt trước khi bất kỳ hạng mục nào trong số đó được báo giá.'
+	},
+	{
+		question: 'Van vòi trụ chữa cháy trong nhà được định cấp áp suất bao nhiêu?',
+		answer: 'Đầu trụ chữa cháy trong nhà SN65 của chúng tôi là DN65 (2.5 inch), định cấp áp suất làm việc 1.6 MPa (232 PSI) và được thử áp cùng thử chống rò tới 2.4 MPa, thân gang cầu, trục đồng hoặc thép không gỉ và đĩa bịt EPDM. Định cấp đó bao được nhiệm vụ ống đứng trong nhà thông thường. Con số quan trọng lúc bàn giao không phải định cấp của van mà là áp suất mà bài tính thiết kế dự báo tại từng đầu ra — van phải nằm trên mức đó với biên an toàn, và nếu không thì đáp án là giảm áp hoặc chia vùng chứ không phải một van nặng hơn.'
+	},
+	{
+		question: 'Khi nào ống đứng cần van giảm áp?',
+		answer: 'Khi áp suất sẵn có tại đầu ra vượt mức mà tiêu chuẩn thiết kế cho phép ở đầu ra đó, hoặc vượt mức mà vòi và lăng phun có thể thao tác an toàn. Nhà cao tầng là trường hợp bình thường, vì cột áp tĩnh từ bể hoặc bơm tăng theo chiều cao. Quy chuẩn đặt cả mức tối đa và tối thiểu tại đầu ra, và các trị số phụ thuộc tiêu chuẩn cùng bản edition được áp dụng, nên hãy coi chúng là dữ liệu đầu vào từ bài tính thủy lực. Van giảm áp thủy lực 500X của chúng tôi giữ áp suất hạ lưu đặt được trong dải 0.1 MPa đến 1.6 MPa trên các cỡ DN20-DN600, tự vận hành không cần nguồn điện, và đóng đủ chậm để tránh sóng áp do van đóng nhanh tạo ra.'
+	},
+	{
+		question: 'Ống đứng có cần van báo động hay bơm chữa cháy không?',
+		answer: 'Bản thân nó thì không. Ống đứng là một mạng ống có áp hoặc không có áp với các đầu ra vòi, và khác với hệ sprinkler, nó không có chi tiết xả tự động để mở đường nước và khởi động báo động. Phát hiện và báo động đến từ hệ báo cháy của tòa nhà; nước đến từ tuyến chính đô thị, từ bộ bể và bơm, hoặc từ ống đứng thủ công chỉ được cấp qua đầu nối của lực lượng chữa cháy. Ở nơi ống đứng dùng chung ống đứng nhánh hoặc bơm với hệ sprinkler, phía sprinkler mang van báo động ướt và công tắc dòng chảy riêng, và những hạng mục đó được chỉ định theo NFPA 13 chứ không thuộc phạm vi ống đứng.'
+	},
+	{
+		question: 'Làm sao chọn cỡ đầu nối cho lực lượng chữa cháy của ống đứng?',
+		answer: 'Hãy khớp đầu vào với loại khớp nối mà lực lượng chữa cháy địa phương thực sự mang theo, và chọn cỡ đầu ra theo ống đứng. SQD100-1.6 có hai đầu vào DN65 (2.5 inch) có nắp theo kiểu SQS65 hoặc KWS65, một đầu ra mặt bích DN100 (4 inch), định cấp 1.6 MPa và một van điều khiển liền khối, trong thân dài 120 mm — hai xe chữa cháy có thể cùng cấp nước cho một ống đứng một lúc. Nếu đầu vào không khớp khớp nối của lực lượng chữa cháy, đầu nối đó chỉ để trang trí: hãy nêu rõ kiểu trên thư hỏi hàng, như trình bày trong hướng dẫn đầu nối cho lực lượng chữa cháy.'
+	},
+	{
+		question: 'Gói ống đứng nên đi kèm chứng từ gì?',
+		answer: 'Theo từng hạng mục và từng lô: biên bản thử thân và thử đế cho đúng cỡ giao (SN65 của chúng tôi được thử tới 2.4 MPa; van bướm tín hiệu được thử điển hình theo GB/T 13927 và EN 12266-1), công bố vật liệu thân, trục, đế và khớp nối, bản vẽ bố trí chung cùng bản vẽ kích thước đầu vào/đầu ra, xác nhận tiêu chuẩn khớp nối theo thị trường đích, và danh mục phụ tùng cùng vật tư tiêu hao gồm long đền, khớp nối và gioăng lăng phun. Ở nơi dự án yêu cầu thiết bị có chứng nhận, phải nêu rõ và xác minh đơn vị giữ chứng nhận, đúng mẫu và số chứng nhận trước khi nghiệm thu.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'indoor-fire-hydrant-head-sn65', name: 'Đầu trụ chữa cháy trong nhà SN65', img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg', desc: 'DN65, làm việc 1.6 MPa, thử 2.4 MPa, kiểu rãnh hoặc mặt bích' },
+	{ slug: 'fire-hydrant-cabinet', name: 'Tủ trụ chữa cháy trong nhà', img: '/assets/products/fire-hydrant-cabinet.webp', desc: 'Tủ thép 800 x 650 x 240 mm, lắp nổi hoặc âm tường' },
+	{ slug: 'fire-hose-reel-jpso8-19', name: 'Bộ cuộn vòi chữa cháy JPS0.8-19', img: '/assets/products/fire-hose-reel-jpso8-19.jpg', desc: 'Vòi 19 mm dài 20-30 m, 0.8-1.0 MPa, tầm phun từ 6 m trở lên' },
+	{ slug: 'sqd100-1-6-fire-pump-adapter', name: 'Đầu nối kép SQD100-1.6', img: '/assets/products/sqd100-1-6-fire-pump-adapter.webp', desc: 'Hai đầu vào DN65, đầu ra mặt bích DN100, 1.6 MPa' }
+];
+---
+
+<Layout
+	title="Ống đứng chữa cháy: cấp I, II và III"
+	description="So sánh ống đứng cấp I, II, III: cỡ đầu ra, van vòi, tủ, giảm áp, khớp nối FDC, van điều khiển có giám sát và dòng RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Cấp ống đứng chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ ống đứng và vòi</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cấp của hệ ống đứng: chỉ định gói van vòi cho cấp I, II và III</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: ống đứng là một tuyến chính dẫn nước theo phương đứng bên trong tòa nhà với các đầu ra vòi đặt cách quãng, và cấp — I, II hay III — quyết định cỡ đầu ra, van, khớp nối, vòi và tủ mà bạn sẽ mua. Người mua mất tiền ở phạm vi này khi báo giá một van ống đứng rồi quên rằng mỗi đầu ra là một cụm lắp, rằng cách cấp nước (tự động, bán tự động hay thủ công) làm thay đổi tuyến ống, và rằng áp suất ở tầng trên cùng và tầng dưới cùng không bao giờ giống nhau. Hướng dẫn này đi qua các cấp, cụm đầu ra, quản lý áp suất, giám sát và những dòng chính xác cần ghi vào thư hỏi hàng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-a-standpipe-system-is" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Hệ ống đứng chữa cháy là gì — và chỗ hồ sơ thầu bị mất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ ống đứng chữa cháy là một mạng ống thẳng đứng bên trong tòa nhà, được lắp các đầu nối vòi cách quãng để nước sẵn có ở mọi tầng. Nó không phải hệ sprinkler và cũng không phải tuyến chính trụ chữa cháy ngoài trời, mặc dù một dự án thường có cả ba. Sprinkler xả tự động tại đầu phun; trụ chữa cháy ngoài trời cho lực lượng chữa cháy lấy nước từ tuyến chính đô thị hoặc tuyến sân bãi. Ống đứng là điểm phân phối trong tòa nhà: một lính cứu hỏa hoặc một người trong tòa nhà mở van trên một tầng, nối vòi và chữa cháy từ bên trong.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Sự phân biệt này quan trọng về thương mại vì ba phạm vi được định giá và lập chứng từ khác nhau. Hồ sơ thầu ống đứng hiếm khi hỏng ở ống đứng. Nó hỏng ở bốn điểm mà người mua thường chỉ định thiếu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cấp.</strong> Cấp chốt cỡ đầu ra — 65 mm (2.5 inch) hay 40 mm (1.5 inch) — và do đó chốt ren van, khớp nối, đường kính vòi và lăng phun.</li>
+				<li><strong>Cách cấp nước.</strong> Tự động, bán tự động hay thủ công quyết định việc ống có thường xuyên chứa nước hay không và việc đầu nối cho lực lượng chữa cháy có phải nguồn nước duy nhất hay không.</li>
+				<li><strong>Cụm đầu ra.</strong> Mỗi chiếu nghỉ là một van cộng tủ cộng vòi cộng lăng phun cộng bộ khớp nối, không phải một dòng hàng đơn lẻ.</li>
+				<li><strong>Áp suất tại các tầng biên.</strong> Tầng trệt chịu áp tĩnh lớn nhất; tầng trên cùng chịu áp dư nhỏ nhất. Cả hai thường nằm ngoài dải thoải mái của cùng một loại van.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Ở nơi dự án còn có mạng trụ chữa cháy ngoài trời, hai phạm vi chia sẻ chứng nhận thử nghiệm và tiêu chuẩn kết nối nhưng gần như không chia sẻ gì khác — <a href="/vi/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn trụ chữa cháy</a> bao quát phần ngoài trời, và danh mục hệ trụ chữa cháy gộp cả hai họ sản phẩm.</p>
+
+			<h2 id="class-i-vs-class-ii-vs-class-iii" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Ống đứng cấp I, cấp II và cấp III</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ống đứng được phân cấp theo cỡ đầu nối vòi mà nó cấp, và do đó theo ai được dự kiến sử dụng. Cấp là quyết định thiết kế của kỹ sư phòng cháy chữa cháy và được cơ quan có thẩm quyền xác nhận; người mua thừa hưởng nó. Trong thực hành Bắc Mỹ, tài liệu điều chỉnh là NFPA 14, tiêu chuẩn hệ ống đứng và vòi, với NFPA 25 tiếp quản sau khi hệ thống được bàn giao — sự phân chia giữa các tài liệu NFPA được ánh xạ trong hướng dẫn tiêu chuẩn NFPA. Chọn sai cấp thì các van giao đến không nhận được loại vòi mà tòa nhà được trang bị.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung kiểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấp I</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấp II</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấp III</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cỡ đầu ra vòi</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ 65 mm (2.5 in)</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ 40 mm (1.5 in)</td>
+							<td class="px-4 py-3 text-gray-700">65 mm (2.5 in) và 40 mm (1.5 in)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Người vận hành dự kiến</td>
+							<td class="px-4 py-3 text-gray-700">Lực lượng chữa cháy với vòi và lăng phun riêng</td>
+							<td class="px-4 py-3 text-gray-700">Người trong tòa nhà, đã hoặc chưa qua huấn luyện</td>
+							<td class="px-4 py-3 text-gray-700">Cả hai, tại cùng một chiếu nghỉ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Giao diện van</td>
+							<td class="px-4 py-3 text-gray-700">Đầu ra DN65 — đầu trụ chữa cháy trong nhà SN65 của chúng tôi đúng nhiệm vụ này</td>
+							<td class="px-4 py-3 text-gray-700">Đầu ra DN40/DN50, thường có vòi nối sẵn</td>
+							<td class="px-4 py-3 text-gray-700">Van DN65 cộng một nhánh thu nhỏ 40 mm hoặc một đầu ra thứ hai</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòi để tại chỗ</td>
+							<td class="px-4 py-3 text-gray-700">Thường không có, hoặc một giá/cuộn vòi 65 mm</td>
+							<td class="px-4 py-3 text-gray-700">Vòi nối thường trực, thường trên cuộn</td>
+							<td class="px-4 py-3 text-gray-700">Cả hai: cuộn cho người trong nhà, tuyến 65 mm riêng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Công trình điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Nhà máy công nghiệp, hầm đỗ xe, tầng hầm thương mại lớn</td>
+							<td class="px-4 py-3 text-gray-700">Công trình thấp và trung tầng có bảo vệ cho người trong nhà</td>
+							<td class="px-4 py-3 text-gray-700">Cao ốc thương mại, khách sạn, tòa nhà đa chức năng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Rủi ro khi mua</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu khớp nối không khớp với lực lượng chữa cháy địa phương</td>
+							<td class="px-4 py-3 text-gray-700">Cỡ đầu vào cuộn vòi và kích thước tủ bị chốt muộn</td>
+							<td class="px-4 py-3 text-gray-700">Hai họ đầu ra phải lập chứng từ và dự trữ cho mỗi tầng</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Bạn cũng sẽ gặp các tham chiếu tới ống đứng cấp IV trong những bản chỉ định cũ và trong một số tiêu chuẩn công nghiệp, nghĩa là một hệ 65 mm có thêm các đầu nối lớn (100 mm / 4 inch) cho đội chữa cháy công nghiệp. Ở nơi điều đó xuất hiện trong hồ sơ thầu, hãy coi đó là một phạm vi riêng: đầu ra, đường kính vòi và họ khớp nối đều khác một chiếu nghỉ cấp III, và nó thường được cấp từ tuyến chính sân bãi chứ không từ ống đứng của tòa nhà.</p>
+			<p class="text-gray-700 leading-relaxed">Phần dành cho người trong tòa nhà của một hệ cấp III là chỗ <a href="/vi/products/fire-hose-reel-jpso8-19/" class="text-brand-blue font-semibold hover:underline">bộ cuộn vòi JPS0.8-19</a> nằm: vòi 19 mm trên giá xoay 180 độ với các chiều dài 20, 25 hoặc 30 m, làm việc ở 0.8-1.0 MPa với tầm phun ít nhất 6 m, dựa trên cơ sở thiết kế cuộn vòi GB15090 / XF180. Cơ sở thiết kế châu Âu và Trung Quốc cho cùng thiết bị là EN 671 và GB 14561, đó là cách <a href="/vi/products/fire-hose-reel/" class="text-brand-blue font-semibold hover:underline">cuộn vòi chữa cháy cố định</a> của chúng tôi được chỉ định, với vòi 19 mm hoặc 25 mm và đầu vào 1 inch BSP, NPT hoặc GOST. <a href="/vi/guides/fire-hose-reel-cabinet-guide/" class="text-brand-blue font-semibold hover:underline">Hướng dẫn cuộn vòi và tủ chữa cháy</a> bao quát việc chọn đó một cách chi tiết.</p>
+
+			<h2 id="automatic-semi-automatic-and-manual" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Cấp nước tự động, bán tự động và thủ công</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trục phân loại thứ hai không nói về đầu ra — nó nói về nơi nước đang chờ. Cùng một đầu ra cấp I có thể nằm trên ba nguồn cấp hoàn toàn khác nhau, và bảng kê vật tư thay đổi theo từng loại.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Ống đứng tự động.</strong> Nối thường trực với một nguồn cấp duy trì áp suất — tuyến chính đô thị, bộ bể có áp và bơm, hoặc bể trọng lực. Mở van là có nước. Loại này cần nguồn cấp có giám sát, một van một chiều để chặn chảy ngược vào tòa nhà, và một ống đứng thiết kế cho áp suất liên tục.</li>
+				<li><strong>Ống đứng bán tự động.</strong> Bình thường đã có áp nhưng nguồn cấp được bố trí để một máy bơm hoặc nguồn thứ hai khởi động hay hòa vào khi có nhu cầu. Bố trí giữ áp và tín hiệu khởi động là các hạng mục chỉ định, không phải van.</li>
+				<li><strong>Ống đứng thủ công (khô).</strong> Không có nguồn nước thường trực. Ống rỗng cho tới khi lực lượng chữa cháy bơm vào qua đầu nối dành cho họ. Toàn bộ phạm vi thu lại thành tuyến ống, các đầu ra, một FDC và một bố trí chống chảy ngược — đó chính là lý do ống đứng thủ công rẻ nhất khi xây và dễ bị chỉ định sai nhất.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Một ống đứng khô ở khí hậu lạnh cần khả năng xả mà không ai đặt hàng: đoạn giữa FDC và đầu ra trên cùng phải xả cạn được, nếu không đợt sương giá đầu tiên sẽ để lại một ống đứng bị bít. Ở nơi hệ thống thực sự ướt và có áp liên tục, chống đóng băng không phải mối lo — búa nước và quá áp mới là, và những vấn đề đó được xử lý trong hướng dẫn bảo vệ chống búa nước.</p>
+			<p class="text-gray-700 leading-relaxed">Ở nơi ống đứng dùng chung ống nhánh với sprinkler hoặc với tuyến chính chữa cháy chung của tòa nhà, phía sprinkler vẫn giữ van báo động và thiết bị phát hiện dòng chảy riêng kể cả khi phía ống đứng không có. Hướng dẫn van hệ sprinkler trình bày ranh giới đó; sai lầm cần tránh là báo giá một cụm van báo động cho hai hệ thống được điều chỉnh bởi hai tài liệu khác nhau.</p>
+
+			<h2 id="outlet-assembly-valve-cabinet-hose-nozzle" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Cụm đầu ra: van, tủ, vòi và lăng phun</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đặt đầu ra như một cụm và việc lắp đặt chỉ còn là siết bu lông. Đặt nó thành năm dòng hàng riêng lẻ từ ba nguồn và các chỗ không khớp sẽ hiện ra tại công trường: một ren van mà khớp nối vòi không vặn vào được, một tủ thiếu 40 mm chiều sâu cho cuộn vòi bên trong, một lăng phun không cho qua lưu lượng mà thiết kế giả định.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van là <a href="/vi/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">đầu trụ chữa cháy trong nhà SN65</a> trong phần lớn công việc cấp I và cấp III: đầu ra DN65 (2.5 inch) với ren G2 1/2, áp suất làm việc 1.6 MPa (232 PSI), thử tới 2.4 MPa, thân gang cầu với trục đồng hoặc thép không gỉ và đĩa bịt EPDM, cung cấp với đầu vào kiểu rãnh hoặc mặt bích để bắt vào ống đứng kiểu rãnh hay kiểu mặt bích. Đây là giao diện quyết định mọi thứ phía sau, vì khớp nối trên vòi phải khớp với khớp nối trên van.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="min-w-full divide-y divide-gray-200 border border-gray-200 rounded-lg overflow-hidden">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chi tiết đầu ra</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chỉ định trong catalogue</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cần xác nhận trước khi đặt hàng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van vòi</td>
+							<td class="px-4 py-3 text-gray-700">SN65: DN65, làm việc 1.6 MPa / thử 2.4 MPa, kiểu rãnh hoặc mặt bích, ren đầu ra G2 1/2</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu đầu vào và tiêu chuẩn khoan của ống đứng; vị trí lắp nổi hay âm tường</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tủ</td>
+							<td class="px-4 py-3 text-gray-700">Tủ trụ chữa cháy trong nhà 800 x 650 x 240 mm, thép cán nguội 1.0-1.5 mm, cửa kính cường lực, lắp nổi hoặc âm tường</td>
+							<td class="px-4 py-3 text-gray-700">Chiều sâu âm tường khả dụng; cỡ tủ kết hợp bình chữa cháy hoặc hai cuộn vòi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòi (cuộn cho người trong nhà)</td>
+							<td class="px-4 py-3 text-gray-700">JPS0.8-19: đường kính trong 19 mm, 20/25/30 m, 0.8-1.0 MPa, tầm phun từ 6 m trở lên</td>
+							<td class="px-4 py-3 text-gray-700">Ren đầu vào cuộn (1 inch BSP / NPT / GOST) và hướng xoay</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòi (tuyến cho lực lượng chữa cháy)</td>
+							<td class="px-4 py-3 text-gray-700">Vòi lót cao su DN25-DN80 ở 0.8/1.0/1.3 MPa, chịu nổ gấp 3 lần áp làm việc, cuộn 20/25/30 m, -20°C đến +60°C</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu khớp nối: Storz, GOST, kiểu ngàm nhanh hoặc NPT, khớp với van</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bộ chuyển đổi khớp nối</td>
+							<td class="px-4 py-3 text-gray-700">Dòng HS DN50/DN65, ren trong 2.5 inch, 1.6 MPa, nhôm anod hóa cứng, GB12514</td>
+							<td class="px-4 py-3 text-gray-700">Đầu nào là đực trên trụ và đầu nào trên vòi; số lượng bộ dự phòng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lăng phun</td>
+							<td class="px-4 py-3 text-gray-700">Tay cầm súng QLD6.0/8III-B: đầu vào 1.5 / 2 / 2.5 inch, 150-500 LPM, từ tia đặc đến sương rộng</td>
+							<td class="px-4 py-3 text-gray-700">Lưu lượng tại áp suất dư thiết kế, không phải mức tối đa lăng phun cho qua được</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Mỗi hạng mục trong số đó là một quyết định về tiêu chuẩn khớp nối. <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">Bộ chuyển đổi khớp nối bằng nhôm dòng HS</a> chuẩn hóa các mối nối trụ-với-vòi và vòi-với-lăng phun, và nếu thị trường của bạn dùng kiểu khác thì cùng logic áp dụng cho Storz hoặc BS336 — hướng dẫn tiêu chuẩn khớp nối so sánh chúng, và <a href="/vi/guides/fire-hose-buying-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn vòi trải phẳng</a> bao quát cấu tạo vòi phía sau <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">dòng model 8-65</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Một điểm thực tế giúp tránh phải đặt lại hàng: hãy nêu cỡ đầu vào lăng phun và kiểu khớp nối trong cùng một câu trên thư hỏi hàng. Một lăng phun 2.5 inch bắt vào vòi 65 mm bằng một bộ chuyển đổi mà không ai chỉ định là vướng mắc phổ biến nhất của ống đứng tại công trường.</p>
+
+			<h2 id="pressure-management-at-the-outlet" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Quản lý áp suất tại đầu ra</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ống đứng là một cột nước cao, nên áp suất tại đầu ra thấp nhất là áp suất lớn nhất trong tòa nhà và áp suất tại đầu ra trên cùng khi có dòng chảy là nhỏ nhất. Mọi tiêu chuẩn thiết kế xử lý điều này bằng một mức tối đa ở một đầu và một mức tối thiểu ở đầu kia; các trị số dịch theo tiêu chuẩn, theo edition mà cơ quan có thẩm quyền đã áp dụng, và theo phân cấp công trình. Đó là lý do không bao giờ nên yêu cầu nhà cung cấp "cho con số thông thường" — con số đến từ bài tính thủy lực của bạn, và việc của nhà cung cấp là chứng minh thiết bị nằm trong đó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Điều bạn có thể mua từ nhà sản xuất là phương tiện kiểm soát nó. <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">Van giảm áp thủy lực 500X</a> của chúng tôi là loại tự vận hành: một pilot thủy lực cảm nhận áp suất hạ lưu và điều chỉnh van chính, nên nó giữ một áp suất đặt điều chỉnh được từ 0.1 MPa đến 1.6 MPa mà không cần bất kỳ nguồn điện nào trong mạch. Các cỡ từ DN20 đến DN600 với thân PN10, PN16 và PN25 bằng gang cầu QT450-10, màng EPDM gia cường nylon và pilot đồng thau rèn. Hai tính chất quan trọng trên tuyến chính chữa cháy: van đóng chậm và êm, nên nó không cộng thêm sóng áp mà nó được đặt vào để hấp thụ, và nó không phụ thuộc nguồn điện mà một đám cháy có thể cắt mất.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng thiết bị đó cũng phục vụ phía nước sinh hoạt của một dự án hỗn hợp, và đó thường là nơi người mua gặp nó lần đầu — hướng dẫn van giảm áp giải thích mạch pilot, quy trình đặt và khác biệt giữa van giảm áp, van điều khiển mức và van phao.</p>
+			<p class="text-gray-700 leading-relaxed">Ở nơi tòa nhà quá cao cho một chế độ áp suất, đáp án là chia vùng chứ không phải một van lớn hơn: chia ống đứng thành vùng thấp và vùng cao với ống đứng nhánh riêng và giảm áp riêng, và lưu ý việc chia đó làm thay đổi vị trí đầu ra, bảng kê tủ và số lượng FDC. Hãy đưa ranh giới vùng lên bản vẽ trước khi bất kỳ ai báo giá một đầu ra.</p>
+
+			<h2 id="control-valves-supervision-and-risers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Van điều khiển, giám sát và ống đứng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van nguy hiểm nhất trong một hệ ống đứng là van không ai nhìn tới. Van cô lập trên ống đứng có thể bị một người thợ làm việc phía sau đóng lại, và tòa nhà vẫn trông như hoàn chỉnh cho tới ngày đầu ra được mở. Quy chuẩn trả lời điều này bằng cách yêu cầu một van có chỉ báo — van công bố vị trí của nó — và yêu cầu vị trí đó phải được giám sát.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai thiết bị đảm nhiệm nhiệm vụ này. <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa OS&amp;Y đệm đàn hồi</a> cho thấy vị trí bằng cơ khí: trục nhô lên khỏi giá khi mở và hạ xuống thấy rõ khi đóng, trong các thân đầu rãnh cỡ 2 đến 10 inch (DN50-DN250) bằng gang cầu với đế EPDM. Ở nơi van nằm ngoài tầm nhìn, một <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">van bướm tín hiệu</a> làm cùng việc đó bằng điện: một công tắc vi mô chống nước báo mở hoặc đóng về tủ, DN50-DN300 ở PN16 trong thân wafer đủ nhỏ cho một tủ ống đứng chật, thử điển hình theo GB/T 13927 và EN 12266-1. Hướng dẫn van cửa OS&amp;Y và hướng dẫn các loại van điều khiển trình bày nơi mỗi loại được chấp nhận.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanh chân ống đứng bạn thường còn cần một van một chiều để chặn ống đứng xả ngược hoặc cấp cho một nhu cầu không chữa cháy, các van xả chính và xả phụ cho phép làm rỗng hệ thống khi cải tạo, các đầu nối thử cho kỳ kiểm định hằng năm, và đồng hồ áp ở trên cùng và dưới cùng để câu chuyện áp suất đọc được mà không cần thêm dụng cụ. Nếu tòa nhà có bơm chữa cháy, bố trí phòng bơm — đường xả áp, vòng thử chạy không tải, đầu thử — là một phạm vi riêng và được bao quát trong hướng dẫn van phòng bơm chữa cháy và hướng dẫn đầu hút bơm và bể nước.</p>
+			<p class="text-gray-700 leading-relaxed">Các đầu nối cuối thuộc cùng thư hỏi hàng với van. Ống đứng kiểu rãnh, đầu vào mặt bích và tiêu chuẩn khoan trộn lẫn là chủ đề của hướng dẫn van kiểu rãnh và bảng so sánh tiêu chuẩn mặt bích; cả hai nhóm không khớp đều dừng công việc tại buổi nghiệm thu công trường.</p>
+
+			<h2 id="fire-department-connection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Đầu nối cho lực lượng chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Với một ống đứng thủ công, đầu nối cho lực lượng chữa cháy là toàn bộ nguồn nước; với một ống đứng tự động, nó là phương án dự phòng cho phép hai xe đẩy nhiều nước vào ống đứng hơn mức tòa nhà có thể lấy ra. Dù theo cách nào, nó là một giao diện khớp nối với lực lượng chữa cháy địa phương, và nó bị chỉ định sai thường xuyên hơn bất kỳ hạng mục nào khác trong phạm vi này.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/sqd100-1-6-fire-pump-adapter/" class="text-brand-blue font-semibold hover:underline">Đầu nối kép SQD100-1.6</a> là cấu hình chúng tôi cung cấp nhiều nhất cho nhiệm vụ này: hai đầu vào DN65 (2.5 inch) có nắp theo kiểu SQS65 hoặc KWS65, một đầu ra mặt bích DN100 (4 inch) vào tuyến chính của tòa nhà, định cấp 1.6 MPa, một van điều khiển liền khối có tay quay, thân gang cầu sơn tĩnh điện dài 120 mm gọn và cáp an toàn bọc thép trên các nắp. Hai đầu vào nghĩa là hai xe có thể gộp lưu lượng vào một ống đứng, đó là lý do kiểu đầu nối kép được chỉ định thay vì một đầu vào đơn.</p>
+			<p class="text-gray-700 leading-relaxed">Kiểu đầu vào không phải sở thích — đó là tính tương thích. SQS65 theo kiểu quốc tế của lực lượng chữa cháy và KWS65 theo kiểu Đức; thực hành của Anh và Khối Thịnh vượng chung dùng ren BS336, còn Storz chiếm ưu thế ở phần lớn châu Âu và châu Á. Hãy nêu rõ kiểu mà lực lượng chữa cháy của bạn dùng, và xem hướng dẫn đầu nối cho lực lượng chữa cháy để biết chi tiết đầu vào, nắp và van một chiều. Danh mục đầu nối bơm chữa cháy của chúng tôi liệt kê các phần cứng đầu vào liên quan.</p>
+
+			<h2 id="quantifying-a-standpipe-package" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Bóc khối lượng gói ống đứng cho một tòa nhà</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nhà cung cấp không thể quyết định vị trí đầu ra — đó là việc thiết kế. Điều nhà cung cấp có thể làm là báo giá một gói hoàn chỉnh, nhất quán nội tại, nếu bảng kê được đưa đúng hình dạng. Hãy làm phạm vi theo thứ tự này:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cấp và cách cấp nước theo từng ống đứng.</strong> Cấp I, II hay III; tự động, bán tự động hay thủ công. Các ống đứng khác nhau trong cùng một tòa nhà có thể khác nhau.</li>
+				<li><strong>Bảng kê đầu ra.</strong> Mỗi chiếu nghỉ một dòng: tầng, kiểu và cỡ van, kiểu tủ (lắp nổi hay âm tường), vòi hoặc cuộn, lăng phun, kiểu khớp nối. Đây là tài liệu tiêu diệt các chỗ không khớp.</li>
+				<li><strong>Kiểm tầm với của vòi.</strong> Vòi cuộn có các chiều dài 20, 25 và 30 m; vòi cho lực lượng chữa cháy có cuộn 20, 25 và 30 m. Hãy xác nhận mỗi tầng thực sự được phủ trước khi chốt số lượng đầu ra.</li>
+				<li><strong>Van ống đứng và van nhánh.</strong> Mỗi ống đứng một van có chỉ báo và có giám sát, cộng các van khu vực ở nơi bố trí cho phép cô lập mà không phải ngừng cả một tầng.</li>
+				<li><strong>Đường kính và cấp của ống đứng.</strong> Từ bài tính thủy lực, kèm tiêu chuẩn khoan hoặc kiểu rãnh được nêu; cấp van phải bằng hoặc lớn hơn áp suất làm việc của hệ thống, và SN65 cùng họ OS&amp;Y ở đây là thiết bị 1.6 MPa.</li>
+				<li><strong>Vật tư tiêu hao và phụ tùng.</strong> Long đền, đế khớp nối, gioăng lăng phun, bộ chuyển đổi dự phòng — rẻ trên đơn hàng, đắt khi thành một ca cấp cứu bằng đường hàng không.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Mua đầu ra, tủ, vòi, lăng phun, khớp nối, van ống đứng và FDC trên một đơn hàng là nơi lợi ích thương mại nằm: một tiêu chuẩn khớp nối được áp dụng cho toàn bộ, một bộ chứng từ thử nghiệm bao trọn gói, và một bên chịu trách nhiệm về một chi tiết thiếu. Cùng logic đó áp dụng cho phạm vi sprinkler được trình bày từng dòng trong hướng dẫn bảng kê vật tư hệ sprinkler cho công trình thương mại.</p>
+
+			<h2 id="testing-handover-and-maintenance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Thử nghiệm, bàn giao và bảo trì trong vận hành</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai bài thử khác nhau thường bị nhầm. Nhà máy chứng minh cái van: SN65 được thử áp và thử chống rò tới 2.4 MPa, và van bướm tín hiệu của chúng tôi có hồ sơ thử điển hình theo GB/T 13927 và EN 12266-1 với biên bản từng lô theo yêu cầu. Công trường chứng minh hệ thống: tuyến ống đã dựng được thử áp thủy tĩnh ở áp suất mà chỉ định của bạn nêu, các đầu ra được thao tác, các van xả được mở, van một chiều của FDC được chứng minh và áp suất dư được đọc tại đầu ra xa nhất. Ngôn ngữ báo cáo cho phía nhà máy — thân, đế, đế phụ, thời gian giữ, độ rò cho phép — được giải thích trong hướng dẫn thử nghiệm API 598.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong vận hành, tần suất của mọi công việc đến từ tài liệu kiểm tra, thử nghiệm và bảo trì được nêu trong hợp đồng của bạn — NFPA 25 với công việc theo tiêu chuẩn Hoa Kỳ, các tiêu chuẩn quốc gia hoặc châu Âu tương đương ở nơi khác, với edition được áp dụng phải xác nhận chứ không giả định. Điều phổ quát là: đầu ra ống đứng được mở, van được xác nhận ở vị trí mở, tủ được kiểm xem có đúng vòi và lăng phun mà nó phải chứa, và kết quả được ghi lại. Những người quản lý tòa nhà không bao giờ mở một đầu ra sẽ phát hiện tình trạng của nó vào đúng ngày không nên.</p>
+			<p class="text-gray-700 leading-relaxed">Với người mua, hồ sơ bàn giao chính là tài sản: bảng kê đầu ra hoàn công, chứng nhận thử nghiệm theo lô, công bố vật liệu, xác nhận tiêu chuẩn khớp nối và biên bản chạy thử. Cách xác minh tám điểm với một nhà sản xuất và hồ sơ của họ trước khi trao thầu nằm trong danh mục kiểm tra nguồn hàng, và ở nơi hồ sơ thầu yêu cầu thiết bị có chứng nhận, hướng dẫn van chứng nhận UL giải thích những gì phải được xác minh và do ai. Các tài liệu điều chỉnh phía sau toàn bộ phạm vi được ánh xạ trong hướng dẫn tiêu chuẩn NFPA.</p>
+
+			<h2 id="standpipe-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Danh mục RFQ cho hệ ống đứng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đưa những dòng này vào thư hỏi hàng và các báo giá bạn nhận được sẽ so sánh được. Bỏ đi thì mỗi nhà cung cấp lấp chỗ trống bằng mặc định của mình và bạn so sánh bốn hệ thống khác nhau.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cấp và cách cấp nước.</strong> Cấp I / II / III theo từng ống đứng, và tự động, bán tự động hay thủ công — nêu rõ ống đứng có thường xuyên chứa nước hay không.</li>
+				<li><strong>Bảng kê đầu ra.</strong> Số lượng mỗi tầng, DN và ren của van, kiểu tủ và cách lắp (nổi hay âm tường), cuộn hay vòi, lăng phun.</li>
+				<li><strong>Tiêu chuẩn khớp nối.</strong> Một kiểu được nêu tên cho trụ, vòi và lăng phun — Storz, SQS65, KWS65, BS336, GOST, NPT hoặc HS — cộng bộ chuyển đổi nếu hai kiểu phải cùng tồn tại.</li>
+				<li><strong>Chỉ định vòi.</strong> Đường kính, áp suất làm việc, chiều dài mỗi cuộn hoặc trên cuộn, lớp lót và áo vòi, khớp nối lắp sẵn hay để rời.</li>
+				<li><strong>Dữ liệu áp suất.</strong> Áp suất tĩnh và áp suất dư tại đầu ra thấp nhất và cao nhất, và việc giảm áp thuộc phạm vi của bạn hay của chúng tôi.</li>
+				<li><strong>Điều khiển và giám sát.</strong> Kiểu van có chỉ báo theo từng ống đứng, việc có yêu cầu báo vị trí về tủ hay không, van một chiều, van xả và đầu nối thử.</li>
+				<li><strong>Đầu nối cho lực lượng chữa cháy.</strong> Kiểu và số lượng đầu vào, cỡ đầu ra và kiểu mặt bích, và loại khớp nối của lực lượng chữa cháy địa phương mà bạn đang khớp theo.</li>
+				<li><strong>Tiêu chuẩn và chứng từ.</strong> Tiêu chuẩn và edition điều chỉnh, biên bản thử thân và đế theo lô, công bố vật liệu, bản vẽ kích thước, và đơn vị giữ chứng nhận nếu yêu cầu chứng nhận.</li>
+				<li><strong>Đóng gói và phụ tùng.</strong> Bảo vệ tủ khi lưu kho công trường, bộ long đền và gioăng, bộ khớp nối dự phòng, ngôn ngữ ghi nhãn và nhãn.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hãy gửi bảng kê đầu ra kể cả khi còn tạm thời. Một nhà cung cấp báo giá theo một bảng kê thật sẽ chỉ ra chỗ không nhất quán — một đầu ra 40 mm cho người trong nhà nằm sau một van chỉ 65 mm, một tủ quá nông cho loại vòi đã chỉ định — và việc chỉ ra đó đáng giá hơn khoản chênh lệch giá mà nó giúp bạn tiết kiệm.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định gói đầu ra ống đứng cho một tòa nhà?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cấp ống đứng, bảng kê đầu ra, tiêu chuẩn khớp nối mà lực lượng chữa cháy của bạn dùng, cùng áp suất tĩnh và áp suất dư tại đầu ra thấp nhất và cao nhất — kỹ sư của chúng tôi kiểm bộ van, tủ, vòi và lăng phun theo đó và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Standpipe%20Hose%20Valve%20%26%20Cabinet%20Package" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20b%C3%A1o%20gi%C3%A1%20van%20v%C3%B2i%20%E1%BB%91ng%20%C4%91%E1%BB%A9ng%2C%20t%E1%BB%A7%20v%C3%A0%20b%E1%BB%99%20v%C3%B2i" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

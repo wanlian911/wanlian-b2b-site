@@ -1,0 +1,276 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-a-smart-fire-hydrant-actually-is', label: '1. Trụ chữa cháy thông minh thực chất là gì' },
+	{ id: 'what-the-sensor-set-can-and-cannot-tell-you', label: '2. Bộ cảm biến nói được gì và không nói được gì' },
+	{ id: 'instrumented-hydrant-vs-flow-meter-vs-manual-round', label: '3. Trụ có cảm biến, đồng hồ lưu lượng và tuần tra thủ công' },
+	{ id: 'choose-the-hydrant-before-the-electronics', label: '4. Chọn trụ trước khi chọn thiết bị điện tử' },
+	{ id: 'power-link-quality-and-what-drives-battery-life', label: '5. Nguồn, chất lượng kết nối và yếu tố quyết định tuổi thọ pin' },
+	{ id: 'siting-commissioning-and-pilot-design', label: '6. Bố trí vị trí, chạy thử và thiết kế giai đoạn thí điểm' },
+	{ id: 'maintenance-calibration-and-alarm-triage', label: '7. Bảo trì, hiệu chuẩn và phân loại cảnh báo' },
+	{ id: 'rfq-checklist-for-a-smart-hydrant-scope', label: '8. Danh mục RFQ cho phạm vi trụ thông minh' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Trụ chữa cháy thông minh thực sự đo những gì?',
+		answer: 'Trên thiết bị SS100/65-1.6ZN, bộ cảm biến được giới hạn có chủ đích: áp suất nước trong tuyến, trạng thái van mở hay đóng, và độ nghiêng cộng rung, thứ ghi nhận một cú xe đâm hoặc có người trèo lên thân trụ. Lưu lượng được báo ở nơi thiết kế có đồng hồ đo, và cùng bộ điều khiển đó phát cảnh báo khi có sử dụng nước trái phép, van mở bất thường hoặc va chạm. Dữ liệu rời khỏi trụ qua một kết nối di động - NB-IoT, LTE-M hoặc GPRS - nên thứ tới được nền tảng của bạn là một bản ghi có dấu thời gian cho mỗi thiết bị, không phải video trực tiếp hay dạng sóng áp suất. Bất cứ thứ gì ngoài danh sách đó, ví dụ chất lượng nước hay lưu lượng đo tại đầu ra, đều cần một thiết bị riêng, và cách trung thực để lập phạm vi là nói rõ mỗi thiết bị trả lời câu hỏi nào.'
+	},
+	{
+		question: 'Có phải thay những trụ đang chạy tốt để có giám sát không?',
+		answer: 'Không, và phần lớn chương trình hợp lý không cố làm vậy. Một mạng trụ thường có hai bài toán khác nhau: lưu lượng chưa biết tại nguồn và tại ranh giới, và tình trạng cùng việc dùng sai chưa được kiểm chứng tại từng trụ trên phố. Đo bài toán thứ nhất là việc của tuyến ống tại trạm bơm hoặc ranh giới vùng, nơi một đồng hồ lưu lượng điện từ mặt bích (DN10 - DN2000, cấp chính xác 0.5 hoặc 1.0 phần trăm, ngõ ra 4-20 mA và xung, RS485 Modbus) cho bạn một con số đáng tin để tính tiền và xử lý thất thoát với chi phí trên mỗi mét khối chỉ bằng một phần nhỏ. Trụ có cảm biến trả lời câu hỏi thứ hai, nên hãy triển khai ở nơi trộm cắp, va chạm hoặc thân trụ đóng băng thực sự làm bạn tốn tiền, và để các trụ rủi ro thấp ở dạng thường.'
+	},
+	{
+		question: 'Pin dùng được bao lâu, và điều gì xảy ra khi pin hỏng?',
+		answer: 'Trụ thông minh được xây quanh một pin lithium có tuổi thọ thiết kế năm năm, với tùy chọn hỗ trợ năng lượng mặt trời cho các vị trí xa hoặc bị che bóng, nơi bạn không muốn cử đội tới. Tuổi thọ thiết kế không phải bảo hành năm năm trong lòng đất của bạn: chu kỳ báo cáo, số lượng cảnh báo, chất lượng kết nối và nhiệt độ mùa đông đều làm con số đó dịch chuyển, và một thiết bị đang dò tìm cell yếu tiêu tốn nhiều hơn hẳn một thiết bị ngồi trên kết nối tốt. Hãy coi pin như một hạng mục bảo trì có kế hoạch giống như xả trụ, hỏi nhà cung cấp tuổi thọ báo giá giả định chu kỳ và kiểu kết nối nào, và yêu cầu cảnh báo pin yếu trên nền tảng để một thiết bị chết vẫn hiện ra thay vì im lặng. Một trụ ngừng báo cáo trông giống hệt một trụ không ai dùng.'
+	},
+	{
+		question: 'Thiết bị có nói chuyện được với SCADA hay nền tảng đô thị thông minh hiện có không?',
+		answer: 'Thiết bị truyền dữ liệu di động tiêu chuẩn có thể được chuyển tiếp tới một nền tảng SCADA hoặc đô thị thông minh, với định dạng dữ liệu và logic cảnh báo được xác nhận trong bước đặc tả dự án - đó là câu trả lời chính xác, và nó cũng là dòng quyết định giai đoạn một của bạn có chạy được hay không. Đừng chấp nhận nó như một lời hứa tương lai. Hãy hỏi trong thư hỏi hàng danh sách thanh ghi hoặc tag, định dạng và cách mã hóa payload, chu kỳ uplink, phương thức xác thực thiết bị, và hoặc một API có tài liệu hoặc một bản đồ chủ đề MQTT, rồi để đơn vị tích hợp của bạn xác nhận bằng văn bản rằng họ đăng ký, giải mã và đặt cảnh báo trên các trường đó trước đơn hàng sản xuất đầu tiên. Nếu đội nền tảng của bạn không thể thử cho tới khi hàng về, hãy mua một thiết bị mẫu cho mục đích đó.'
+	},
+	{
+		question: 'Tiêu chuẩn nào điều chỉnh trụ, và nó có bao phần điện tử không?',
+		answer: 'Hai câu trả lời riêng. Thân trụ của SS100ZN được chế tạo theo GB 4452-2011 bằng gang cầu QT450, với đầu dò nước bằng thép không gỉ 316 và capsule ABS chống va đập đạt IP68, còn khớp nối đầu ra của chúng tôi theo KWS hoặc BS 336 tùy thị trường đích; tài liệu thử điển hình và chứng nhận có sẵn theo yêu cầu. Tiêu chuẩn trụ chữa cháy bao phần sản phẩm thủy lực và cơ khí - thân trụ, đầu ra, độ bền, thoát nước - chứ không bao một bộ phát vô tuyến có pin nằm trong capsule chống thời tiết. Vì vậy hãy hỏi cụ thể cảm biến áp suất được đặc tả theo gì (dải chính xác, khả năng sống sót quá áp, tương thích môi chất), IP68 nghĩa là gì trong phép thử của nhà cung cấp (độ sâu và thời gian), và cái gì đã thực sự được thử điển hình so với chỉ lắp ráp. Xem hướng dẫn tiêu chuẩn van trụ chữa cháy để biết cách truy một thiết bị về đúng tiêu chuẩn điều chỉnh nó.'
+	},
+	{
+		question: 'Giai đoạn đầu nên rộng đến đâu?',
+		answer: 'Hãy chọn quy mô giai đoạn một theo quyết định bạn đang cố đưa ra, không theo dòng ngân sách. Một thí điểm hữu ích bao được ba hoặc bốn kiểu hỏng bạn cho là sẽ khác nhau: những tuyến phố có lịch sử dùng nước trái phép nặng nhất, một hai vị trí hậu quả cao như bãi kho hoặc kho nhiên liệu, một đoạn dễ đóng băng nơi nghi ngờ thoát nước thân trụ, và một nhóm đối chứng gồm các trụ thường không có thiết bị để bạn phân biệt được một cảnh báo là lỗi mạng hay lỗi thiết bị. Hãy ghi nhận bốn đến tám tuần số liệu nền trước khi hành động dựa trên bất cứ điều gì. Sau đó quyết định triển khai rộng từ tần suất sự kiện đo được và thời gian đội phải bỏ ra cho mỗi sự kiện, một con số bảo vệ được trong đề xuất vốn. Hướng dẫn nâng cấp tuyến cấp nước chữa cháy đô thị chỉ cách cùng logic đó gói trụ thường, van và vòi trong một đơn hàng.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'iot-smart-ground-fire-hydrant-ss100zn', name: 'Trụ chữa cháy thông minh SS100/65-1.6ZN', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'NB-IoT / LTE-M / GPRS, nghiêng + áp suất + trạng thái van, capsule IP68' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi SS100/65', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'DN100, làm việc 1.6 MPa, thân khô tự xả chống đóng băng' },
+	{ slug: 'anti-collision-pressure-regulating-outdoor-hydrant-ssft100', name: 'Trụ chữa cháy chống va SSFT100/65', img: '/assets/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100.webp', desc: 'Bu lông cắt tự đóng, ổn định áp suất, PN16, GB 4452' },
+	{ slug: 'smart-electromagnetic-flow-meter', name: 'Đồng hồ lưu lượng điện từ', img: '/assets/products/smart-electromagnetic-flow-meter.webp', desc: 'DN10 - DN2000, cấp 0.5/1.0, 4-20 mA, RS485 Modbus' }
+];
+---
+
+<Layout
+	title="Trụ chữa cháy IoT: chọn thiết bị và kết nối"
+	description="Giám sát trụ chữa cháy bằng IoT: bộ cảm biến, kết nối NB-IoT, tuổi thọ pin, chọn vị trí, thiết kế thí điểm và các dòng RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Giám sát trụ chữa cháy thông minh</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ trụ chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Giám sát trụ chữa cháy thông minh: cách đặc tả trụ IoT cho mạng chữa cháy đô thị và công nghiệp</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: một trụ có cảm biến trả lời ba câu hỏi mà không sổ sách giấy nào trả lời được - thân trụ có áp không, có ai đã mở nó không, và có thứ gì đâm vào nó không. <a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy thông minh SS100/65-1.6ZN</a> báo trạng thái van, áp suất tuyến, độ nghiêng và rung, cùng cảnh báo dùng nước trái phép, qua <strong>NB-IoT, LTE-M hoặc GPRS</strong>, trên pin lithium có tuổi thọ thiết kế năm năm và tùy chọn hỗ trợ năng lượng mặt trời. Điều quyết định dữ liệu đó có đáng với giá mua không phải danh sách cảm biến. Đó là trụ nền mà bạn đặt thiết bị điện tử lên, chất lượng kết nối tại đúng cái hố đó, chu kỳ báo cáo mà bạn có thể trả giá pin cho nó, và việc đội nền tảng của bạn có giải mã được payload trước giai đoạn một hay không. Cả bốn nội dung dưới đây, kèm các dòng RFQ để đặc tả.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-a-smart-fire-hydrant-actually-is" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Trụ chữa cháy thông minh thực chất là gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bỏ lớp tiếp thị đi thì thiết bị là một trụ gang cầu bình thường với một capsule đo nhỏ bắt vào phần đầu. Phần thủy lực không đổi: thân của <a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">trụ thông minh</a> chế tạo theo <strong>GB 4452-2011</strong> bằng gang cầu QT450, với trục dưới và đế van bằng thép không gỉ hoặc đồng, đúng họ mà <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ nổi SS100/65</a> thông thường thuộc về. Điều đã thay đổi là trụ tự báo tình trạng của mình thay vì chờ ai đó đi tới với cờ lê và bảng ghi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Payload báo cáo trên thiết bị của chúng tôi là bốn tín hiệu cộng một trạng thái cảnh báo. Một cảm biến áp suất trên thân trụ cho biết trụ đó hiện có áp cấp hay không. Một ngõ vào trạng thái van cho biết van chính đã bị vặn hay chưa. Một cảm biến nghiêng và rung cho biết có thứ gì đâm vào cột trụ hoặc kéo nó đi không. Một đầu dò nước bằng thép không gỉ 316 hỗ trợ việc phát hiện dùng nước trái phép - lý do thực sự khiến các đơn vị vận hành đô thị mua loại này: một lần mở không được phép, một cuộn vòi để chảy, hoặc một đấu nối không ai ghi nhận. Mọi thứ được chuyển tiếp không dây qua mạng di động - NB-IoT, LTE-M hoặc GPRS - không cần đi dây ngoài, và đó là lý do việc cải tạo trên trụ cũ khả thi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy hiểu nó thay thế cái gì. Một sổ đăng ký thông thường ghi trụ ở đâu, lưu lượng danh nghĩa bao nhiêu, và lần cuối ai đó vận hành thử là khi nào. Không mục nào trong đó là tín hiệu trực tiếp, và mục nào cũng cũ đi. Một đơn vị chỉ dùng sổ đăng ký đang phát hiện vấn đề áp suất đúng lúc đội chữa cháy phát hiện ra chúng, và phát hiện va chạm khi lòng đường đã ngập nước. Trụ có cảm biến đưa cả hai sự kiện vào nhật ký cảnh báo của chính bạn, thường sớm hơn người khác vài phút. Nếu câu hỏi vận hành thay vào đó là mạng đang chuyển bao nhiêu nước, đó là bài toán đo đếm và được trả lời tốt hơn, rẻ hơn tại nguồn - <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">đồng hồ lưu lượng điện từ</a> bao DN10 - DN2000 ở cấp chính xác 0.5 hoặc 1.0 phần trăm với ngõ ra 4-20 mA và xung.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Vị trí của nó trong họ sản phẩm.</strong> Dải trụ của chúng tôi gồm <a href="/vi/products/indoor-fire-hydrant-head-sn65/">van trong nhà SN65</a> đặt trong tủ gắn tường, các đơn vị thân khô nổi cho phố lạnh, <a href="/vi/products/underground-fire-hydrant-sa/">trụ ngầm dòng SA</a> lắp ngang mặt đất, và kiểu tự đóng chống va SSFT100/65. Chỉ biến thể nổi SS100ZN mang sẵn capsule cảm biến, nên một phạm vi giám sát thường là đơn hàng hỗn hợp: thiết bị có cảm biến ở nơi có sự kiện, thiết bị thường ở mọi nơi khác, và đo đếm tại các ranh giới. Trang hệ thống trụ chữa cháy gom cả dải, và <a href="/vi/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn trụ chữa cháy</a> trình bày quyết định chọn đơn vị nền theo đúng giá trị của nó.</p>
+
+			<h2 id="what-the-sensor-set-can-and-cannot-tell-you" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Bộ cảm biến nói được gì và không nói được gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mua sai loại sản phẩm này hầu như luôn là chuyện kỳ vọng một tín hiệu mà phần cứng không tạo ra. Hãy đặt kỳ vọng thật chính xác, rồi viết nó vào đặc tả.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Áp suất.</strong> Giám sát áp suất thân trụ liên tục là tín hiệu có giá trị vận hành cao nhất và cũng tinh tế nhất. Một giá trị bằng không lúc 03:00 đêm Chủ nhật nghĩa là một van cách ly phía trên đã đóng, tuyến chính đang ngừng để thi công, hoặc cảm biến đã trôi - và ba khả năng đó trông giống hệt nhau trong nhật ký cảnh báo trừ khi bạn cũng có trạng thái SCADA của đoạn phía trên. Hãy quyết định trước khi đặt hàng dải áp nào sẽ kích cảnh báo, và cửa sổ chặn cảnh báo nào áp dụng khi có công tác theo kế hoạch. Cũng cần xác nhận với nhà cung cấp dải chính xác và khả năng chịu quá áp của cảm biến: bản thân trụ được định mức làm việc 1.6 MPa với áp thử 2.4 MPa trên SS100/65 thông thường, và một bộ truyền chọn không theo tiêu chí cụ thể nào sẽ là chi tiết bạn phải thay đầu tiên.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Trạng thái van và dùng nước không được phép.</strong> Đây là cảnh báo trả tiền cho dự án về mặt thất thoát nước, vì một trụ mở để chảy qua đêm là hàng nghìn lít mà không ai thấy. Giá trị của nó phụ thuộc hoàn toàn vào lịch trực xử lý cảnh báo của bạn: một cảnh báo lúc 02:15 mà không có ai được phân công hành động sẽ thành một dòng ghi giấy vào buổi sáng. Trước khi triển khai, hãy thống nhất ai nhận cảnh báo, họ kiểm tra gì, và một lần điều động nhầm được ghi nhận thế nào. <a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">Trụ chống va SSFT100/65</a> xử lý cùng rủi ro đó bằng cơ khí thay vì điện tử - hai bu lông cắt đã hiệu chuẩn cho van trong đóng lại khi bị đâm, nên một trụ bị đâm sẽ ngắt thay vì làm ngập phố, và sửa chữa chỉ là hai bu lông mới thay vì xả cả tuyến chính.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Nghiêng và rung.</strong> Hữu ích như bằng chứng và như tác nhân kích hoạt một lần kiểm tra, yếu như một phép đo. Một cú đâm của xe tải nặng và một chiếc kẹp giàn giáo rơi từ ba mét có thể trông giống nhau. Hãy dùng nó để điều động, không phải để phán xử, và giữ lại sự kiện gốc kèm dấu thời gian nếu sau này bạn cần chứng minh với một nhà thầu rằng tuần nào thiết bị của họ đâm vào cột trụ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Những gì nó không làm.</strong> Nó không phải đồng hồ lưu lượng tại đầu ra. Nó không phải cảm biến chất lượng nước. Nó sẽ không cho bạn biết đường xả dưới đáy thân khô đã bị bùn lấp cho tới khi thân trụ đóng băng, đó là lý do các đoạn dễ đóng băng vẫn cần chương trình vận hành thử và kiểm tra thoát nước bằng tay bất kể có telemetry. Và nó không thay lớp công tắc dòng chảy bên trong một tòa nhà: một <a href="/vi/products/water-flow-indicator-zsjz/">công tắc dòng chảy ZSJZ</a> kiểu cánh (DN50 - DN200, 1.2 hoặc 1.6 MPa, kích ở giữa 15 và 37.5 L/min, tiếp điểm chuyển mạch DC24V / 3A, trễ điều chỉnh 2-60 giây) là thiết bị khởi tạo cảnh báo trên một nhánh sprinkler, một việc khác trên một hệ khác. Hướng dẫn công tắc dòng chảy trình bày rõ sự phân biệt đó.</p>
+
+			<h2 id="instrumented-hydrant-vs-flow-meter-vs-manual-round" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Trụ có cảm biến, đồng hồ lưu lượng và tuần tra thủ công</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba phương pháp trả lời những câu hỏi chồng lấn với chi phí đơn vị rất khác nhau. Hầu hết mạng thu được giá trị từ telemetry cuối cùng vẫn chạy cả ba, phân bổ theo nơi mỗi phương pháp mạnh nhất.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Trụ có cảm biến</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đồng hồ lưu lượng điện từ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tuần tra / thử thủ công</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Câu hỏi nó trả lời</td>
+							<td class="px-4 py-3 text-gray-700">Trụ cụ thể này hiện có áp, đang mở hay vừa bị đâm?</td>
+							<td class="px-4 py-3 text-gray-700">Bao nhiêu nước đang đi qua điểm này của mạng?</td>
+							<td class="px-4 py-3 text-gray-700">Hôm nay thiết bị có dùng được và tiếp cận được không?</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Kiểu tín hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Áp suất, trạng thái van, nghiêng/rung, cảnh báo trộm, dấu thời gian sự kiện</td>
+							<td class="px-4 py-3 text-gray-700">Lưu lượng liên tục, cấp chính xác 0.5 hoặc 1.0 phần trăm, xung và 4-20 mA</td>
+							<td class="px-4 py-3 text-gray-700">Một ảnh chụp tại thời điểm đến, không có gì ở giữa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đường dữ liệu</td>
+							<td class="px-4 py-3 text-gray-700">Di động không dây - NB-IoT, LTE-M hoặc GPRS - không đi dây hiện trường</td>
+							<td class="px-4 py-3 text-gray-700">Có dây hoặc ghi tại đồng hồ, RS485 Modbus vào hệ thống cục bộ</td>
+							<td class="px-4 py-3 text-gray-700">Ghi giấy hoặc nhập app do kỹ thuật viên thực hiện</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Công việc nguồn tại hiện trường</td>
+							<td class="px-4 py-3 text-gray-700">Không - pin lithium, tuổi thọ thiết kế năm năm, hỗ trợ mặt trời tùy chọn</td>
+							<td class="px-4 py-3 text-gray-700">Điện lưới hoặc pin tại hầm, cộng tuyến cáp tín hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Không</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Yếu tố chi phí</td>
+							<td class="px-4 py-3 text-gray-700">Số lượng thiết bị, vì mỗi trụ là một bộ phát và một pin</td>
+							<td class="px-4 py-3 text-gray-700">Hầm, van cách ly và cải tạo tuyến ống tại một điểm</td>
+							<td class="px-4 py-3 text-gray-700">Thời gian đội, lặp lại mãi mãi và tăng theo quy mô mạng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Điểm mù</td>
+							<td class="px-4 py-3 text-gray-700">Lưu lượng đầu ra, chất lượng nước, đường xả bị bùn lấp nhưng chưa đóng băng</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ chất lỏng dẫn điện; không nói trụ nào đã dùng nước</td>
+							<td class="px-4 py-3 text-gray-700">Mọi thứ giữa hai lần đến, kể cả đêm một trụ mở chảy hết</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đọc bảng này như một quy tắc phân bổ chứ không phải một bảng xếp hạng. Câu hỏi về tổng lượng thuộc về một đồng hồ tại ranh giới. Câu hỏi về sự kiện của từng thiết bị thuộc về trụ có cảm biến, và chỉ ở những thiết bị nơi một sự kiện là tốn kém. Tình trạng vật lý - còn nắp, khoảng trống không bị chắn, thoát nước còn chạy, mặt bích chân không gỉ - thuộc về một con người, theo chu kỳ, bất kể bạn chi bao nhiêu cho điện tử. Những người mua bỏ tuần tra thủ công vì đã có telemetry thường đưa nó trở lại trong vòng một năm.</p>
+			<p class="text-gray-700 leading-relaxed">Một hệ quả đáng định giá sớm: telemetry thay đổi việc đội phải làm, không phải việc có cần đội hay không. Một cảnh báo áp suất tại một trụ mà các trụ lân cận không cùng tụt là lỗi cục bộ và cần một lần đến; cả một tuyến cấp cùng tụt là sự kiện mạng và cần một mức leo thang khác. Hãy mã hóa logic đó vào nền tảng trong lúc chạy thử, nếu không mùa đông đầu tiên sẽ tạo ra những lần điều động dạy cho người vận hành cách bỏ qua hệ thống.</p>
+
+			<h2 id="choose-the-hydrant-before-the-electronics" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn trụ trước khi chọn thiết bị điện tử</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sai lầm tốn kém nhất trong loại sản phẩm này là đặc tả một thiết bị đo rồi phát hiện đơn vị nền không phù hợp với tuyến phố. Hỏng capsule cảm biến là một phiếu hỗ trợ; một trụ không lái xe qua được, hoặc đóng băng, hoặc làm ngập lòng đường khi bị đâm, là công trình dân dụng. Hãy quyết định nhiệm vụ cơ khí trước theo khí hậu, mức phơi nhiễm va chạm và tiêu chuẩn khớp nối, rồi thêm telemetry trên biến thể phù hợp.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Trụ nền</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nơi phù hợp</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc tả then chốt</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Telemetry thay đổi điều gì</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900"><a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">SS100/65 nổi</a></td>
+							<td class="px-4 py-3 text-gray-700">Phố khí hậu lạnh, bãi, vành đai kho nơi tầm nhìn quan trọng</td>
+							<td class="px-4 py-3 text-gray-700">DN100, làm việc 1.6 MPa, thử 2.4 MPa, 2 x 65 mm cộng 1 x 100 mm đầu ra, thân khô tự xả</td>
+							<td class="px-4 py-3 text-gray-700">Không cần - cùng hình học thân trụ, nên đội xe hỗn hợp vẫn đồng nhất về hình thức</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900"><a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">SS100/65-1.6ZN IoT thông minh</a></td>
+							<td class="px-4 py-3 text-gray-700">Hành lang dễ mất nước, vị trí hậu quả cao, bất kỳ trụ nào bạn cần bằng chứng</td>
+							<td class="px-4 py-3 text-gray-700">Thân GB 4452-2011, QT450, capsule ABS IP68, đầu dò SS316, NB-IoT / LTE-M / GPRS</td>
+							<td class="px-4 py-3 text-gray-700">Đây là biến thể có cảm biến; xác nhận hố khô và kết nối di động là thật</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900"><a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">SSFT100/65 chống va</a></td>
+							<td class="px-4 py-3 text-gray-700">Vị trí sát lề có xe chạy, góc cua hẹp, khu bốc xếp</td>
+							<td class="px-4 py-3 text-gray-700">DN100 / DN150, PN16, bu lông cắt đã hiệu chuẩn, ổn định áp tích hợp, thử tới 2.4 MPa theo GB 4452</td>
+							<td class="px-4 py-3 text-gray-700">Cảnh báo nghiêng/rung củng cố một cú đâm và cho biết bu lông có thực sự bị cắt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900"><a href="/vi/products/underground-fire-hydrant-sa/" class="text-brand-blue font-semibold hover:underline">Dòng SA ngầm</a></td>
+							<td class="px-4 py-3 text-gray-700">Vùng lạnh và nơi một cột trụ nhô lên là nguy hiểm</td>
+							<td class="px-4 py-3 text-gray-700">Đầu vào DN100 / DN150, 2 x KWS65 (tùy chọn 65 + 80 mm), PN16, chiều cao lắp 0.71 - 0.92 m</td>
+							<td class="px-4 py-3 text-gray-700">Telemetry khó hơn dưới mặt đất - tiếp cận nắp, hầm ẩm và ngân sách kết nối đều phải kiểm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900"><a href="/vi/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">Van trong nhà SN65</a></td>
+							<td class="px-4 py-3 text-gray-700">Tủ gắn tường bên trong công trình thương mại và công nghiệp</td>
+							<td class="px-4 py-3 text-gray-700">DN65, làm việc 1.6 MPa, thử 2.4 MPa, kiểu rãnh hoặc mặt bích, ren G2 1/2</td>
+							<td class="px-4 py-3 text-gray-700">Tủ trong nhà thường dùng thiết bị báo động và dòng chảy thay thế; hệ khác, logic khác</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai quyết định cơ khí chi phối và cả hai đều không liên quan dữ liệu. <strong>Chống đóng băng:</strong> các đơn vị nổi giữ thân trụ khô sau khi đóng bằng cách xả phần nằm trên đường băng, nên một trụ không xả được không phải bài toán giám sát mà là bài toán thay thế - xem hướng dẫn trụ chữa cháy chống đông và chống va. <strong>Tiêu chuẩn khớp nối:</strong> đầu ra theo KWS hoặc BS 336 tùy thị trường đích, và một trụ mà đội chữa cháy địa phương không đấu được thì vô dụng bất kể nó báo gì. SSFT100 dùng 2 x KWS65 cộng một đầu ra DN100; dòng SA ngầm dùng 2 x KWS65 với tùy chọn 65 + 80 mm. Hãy đối chiếu với dụng cụ đội chữa cháy của bạn thực sự dùng, không đối chiếu với chú thích trên bản vẽ.</p>
+			<p class="text-gray-700 leading-relaxed">Thiết bị cách ly và đấu nối nên nằm trong cùng đơn hàng, vì rủi ro tiến độ nằm ở đó. Một <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/">van cửa mặt bích đế đàn hồi Z41X</a> (DN50 - DN700, PN10 / PN16, nêm bọc EPDM toàn phần, phủ epoxy không độc cả trong lẫn ngoài) là thứ cho phép bạn đưa một trụ ra khỏi tuyến để thi công mà không phải xả cả tuyến cấp. Ở nơi phạm vi gồm cả phía tòa nhà, <a href="/vi/products/sqd100-1-6-fire-pump-adapter/">đầu nối bơm chữa cháy SQD100-1.6</a> - hai đầu vào DN65 kiểu SQS65 hoặc KWS65, đầu ra mặt bích DN100, 1.6 MPa, dài 120 mm - là giao diện với đội chữa cháy, và kiểu đầu vào của nó cần cùng phép kiểm khớp nối như đầu ra trụ. Nền tảng tiêu chuẩn và thử nghiệm cho toàn bộ nằm trong <a href="/vi/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn tiêu chuẩn van trụ chữa cháy</a> và, với dự án theo tiêu chuẩn Mỹ, bài so sánh AWWA C502/C503 với EN 14461.</p>
+
+			<h2 id="power-link-quality-and-what-drives-battery-life" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Nguồn, chất lượng kết nối và yếu tố quyết định tuổi thọ pin</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lý do một trụ di động có thể cải tạo ở bất kỳ quy mô nào là không có cáp phải kéo. Cùng sự thật đó làm việc đặc tả trở nên tinh tế: pin và bộ phát chính là sản phẩm, và cả hai đang được yêu cầu tồn tại nhiều năm trong một hầm ẩm, không sưởi, chôn dưới đất với không lần bảo trì nào được lên lịch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Chọn kết nối là quyết định của mạng, không phải của thiết bị.</strong> Thiết bị hỗ trợ NB-IoT, LTE-M và GPRS. Nói đại khái, NB-IoT và LTE-M là các lựa chọn công suất thấp dành cho payload nhỏ, không thường xuyên và xuyên sâu trong nhà hoặc dưới mặt đất, còn GPRS là phương án dự phòng cũ mà nhiều đơn vị giữ để liên tục vùng phủ. Công nghệ nào thực sự dùng được tại các hố của bạn là câu hỏi dành cho nhà mạng - hãy hỏi nhà cung cấp di động của bạn băng tần và công nghệ nào đang hoạt động tại đúng các quận đó, và xác nhận module có thể được đặt cấu hình cho công nghệ đó. Hai mạng trụ cách nhau một trăm kilômét có thể cần hai câu trả lời khác nhau.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Tuổi thọ pin là hàm của việc bạn yêu cầu thiết bị gửi gì.</strong> Tuổi thọ thiết kế năm năm giả định một chu kỳ, không phải một dòng liên tục. Mỗi lần truyền thêm trong ngày đều tốn nguồn, mỗi cảnh báo tốn hơn một lần đọc định kỳ, và một module không tìm được cell sẽ phát lại cho tới khi bỏ cuộc. Điều cuối đó là kẻ giết người thầm lặng: một trụ ở điểm phủ sóng yếu có thể tiêu hết pin trong vài tháng mà không báo được gì hữu ích. Trước một đơn hàng sản xuất, hãy khảo sát tín hiệu thật tại một mẫu đại diện các hố - không phải tại kho, không phải tại một tuyến phố thuận tiện - và đặt chu kỳ báo cáo theo từng vùng thay vì toàn cục.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Môi trường và tiếp cận.</strong> Module IoT nằm trong một capsule ABS gia cường chống va đập đạt IP68, với đầu dò nước bằng thép không gỉ 316. IP68 là một điều kiện thử, nên hãy hỏi nhà cung cấp độ sâu và thời gian thực sự đã chứng minh, và hỏi capsule được mở thế nào để thay pin mà không phá mức kín. Ở nơi hố thường xuyên ẩm hoặc một thiết bị bị khuất sau bờ vỉa ngập nước, tùy chọn hỗ trợ mặt trời chỉ hữu ích nếu tấm pin thấy ánh sáng - trên một tuyến phố nhiều cây trưởng thành, đó là câu trả lời của khảo sát hiện trường, không phải của catalogue.</p>
+			<p class="text-gray-700 leading-relaxed">Hệ quả thực tế cho việc mua hàng: thay pin là một chuyến xe, một giấy phép, một đội và một trụ ngừng phục vụ. Hãy mô hình hóa nó trong mười năm cho toàn bộ đội trụ dự kiến và nó có thể vượt giá mua phần điện tử. Thường đáng trả thêm để kéo dài chu kỳ báo cáo và thêm cảnh báo pin yếu, hơn là mua một lịch truyền dày hơn mà không ai có thời gian duy trì.</p>
+
+			<h2 id="siting-commissioning-and-pilot-design" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Bố trí vị trí, chạy thử và thiết kế giai đoạn thí điểm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chọn trụ cho một đơn hàng thông thường bị chi phối bởi độ phủ và lưu lượng. Trong một phạm vi giám sát, lịch sử sự kiện mới là yếu tố chi phối, và giai đoạn đầu nên tập trung ở nơi một sự kiện là tốn kém thay vì rải đều khắp quận cho có hình thức.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Các điểm dùng sai đã biết.</strong> Báo cáo đấu nối trái phép trong quá khứ, người bán hàng rong, các điểm lấy nước lẽ ra không tồn tại. Những nơi này cho cảnh báo trộm một tập sự kiện thật để chứng minh chính nó.</li>
+				<li><strong>Vị trí hậu quả cao.</strong> Bãi kho, kho nhiên liệu và hóa chất, kho lạnh, bất kỳ nơi nào mất một trụ nghĩa là mất một khiếu nại tài sản - giá trị tài sản cố định tự nó biện minh cho chi phí đơn vị.</li>
+				<li><strong>Vị trí sát lề có xe qua lại.</strong> Hãy gắn cảm biến cho các vị trí này song song hoặc thay cho <a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/">các đơn vị chống va SSFT100</a>; dữ liệu nghiêng và trạng thái van cho bạn biết một cú đâm đã xảy ra kể cả khi bu lông cắt làm việc âm thầm.</li>
+				<li><strong>Đoạn dễ đóng băng.</strong> Ở nơi nghi ngờ thoát nước thân trụ, các triệu chứng do áp suất và nhiệt độ cộng một lần kiểm tra mùa đông tốt hơn việc phát hiện một thân trụ nứt vào mùa xuân.</li>
+				<li><strong>Một nhóm đối chứng.</strong> Bao gồm các trụ tương đương không có điện tử để mọi thay đổi bạn quan sát được có thể quy cho thiết bị thay vì quy cho mùa.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Chạy thử là nơi loại sản phẩm này hoặc chạy được, hoặc thành một thí điểm bị xếp xó.</strong> Với mỗi thiết bị, hồ sơ tối thiểu hợp lý là: mẫu trụ nền đã lắp và cấp áp của nó; kiểu khớp nối đã lắp; tình trạng hố và có nước đọng trong đó không; cường độ tín hiệu đo tại nắp đóng; chu kỳ báo cáo đã cấu hình; giá trị áp suất so với một đồng hồ chuẩn tại cùng thời điểm; kiểm chứng trạng thái van bằng cách vận hành thử trụ thật; kiểm chứng nghiêng bằng một lần nghiêng có kiểm soát; và định danh thiết bị được ánh xạ vào GIS hoặc hồ sơ tài sản để một cảnh báo chỉ đúng vị trí cho đội. Bất cứ điều gì không được kiểm chứng trong chạy thử sẽ do đội chữa cháy phát hiện thay. Cùng kỷ luật đó ở dạng thông thường được trình bày trong hướng dẫn nâng cấp tuyến cấp nước chữa cháy đô thị.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy chạy giai đoạn số liệu nền trước khi báo cáo bất cứ điều gì lên trên. Bốn đến tám tuần dữ liệu áp suất và sự kiện trên toàn thí điểm, gồm ít nhất một lần thử lưu lượng theo kế hoạch, cho bạn một phân bố hành vi bình thường bảo vệ được, một tần suất cảnh báo trên mỗi thiết bị mỗi tháng, và một tỷ lệ dương tính giả. Ba con số đó là thứ chuyển một thí điểm thành một chương trình vốn - và, nếu chúng kém, là thứ cho bạn dừng lại với chi phí thấp. Với người mua có chương trình bao cả phía tòa nhà, hướng dẫn tiêu chuẩn van trụ chữa cháy và hướng dẫn tiêu chuẩn NFPA giải thích đặc tả nên viện dẫn những phép nghiệm thu nào.</p>
+
+			<h2 id="maintenance-calibration-and-alarm-triage" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Bảo trì, hiệu chuẩn và phân loại cảnh báo</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một trụ có cảm biến thừa hưởng toàn bộ nghĩa vụ bảo trì của một trụ thông thường và thêm một chuỗi đo lường bị trôi. Đừng để telemetry trở thành lý do không ai vận hành thử van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Giữ nguyên chương trình cơ khí.</strong> Mở một trụ định kỳ đưa van chính rời khỏi đế, làm sạch cặn, kiểm chứng đường xả thực sự làm rỗng thân trụ, và chứng minh đội chữa cháy đấu nối được. Telemetry áp suất có thể củng cố rằng một lần thử đã diễn ra, nhưng nó không thể làm phép thử đó. Trên các kiểu thân khô nổi, đường thoát nước là thứ hỏng âm thầm; trên dòng SA ngầm là nắp, thoát nước và khoảng trống tiếp cận. Hãy ghi cả lần vận hành thử và lần kiểm tra thoát nước theo cùng mã tài sản mà nền tảng dùng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Hiệu chuẩn kênh áp suất theo một lịch có bằng chứng.</strong> Một cảm biến đã trôi thấp 0.15 MPa sẽ không kích cảnh báo áp thấp cho tới khi mạng có vấn đề thật, và sẽ không kích gì cả nếu độ trôi đi lên. Cách làm thực tế rẻ và không cần dụng cụ đặc biệt: mỗi lần đến hiện trường, đọc một đồng hồ chuẩn tại cùng điểm và ghi cả hai con số. Ở nơi bạn cũng cần số lượng - để phân vùng đo thất thoát hoặc để hoàn trả cho nhà thầu - hãy đo tại ranh giới bằng <a href="/vi/products/smart-electromagnetic-flow-meter/">đồng hồ lưu lượng điện từ</a>, thiết bị mà phép đo không có chi tiết cản trong lòng ống và không bị ảnh hưởng bởi khối lượng riêng hay độ nhớt, và báo qua 4-20 mA, xung hoặc RS485 Modbus vào hệ ghi hiện có của bạn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Viết quy tắc phân loại cảnh báo trước khi vận hành.</strong> Một phiên bản đầu dùng được thì ngắn: áp thấp tại một thiết bị trong khi các trụ lân cận bình thường, hoặc một sự kiện van mở hay nghiêng, trở thành một lần kiểm tra theo lịch trong một cửa sổ đã thống nhất. Áp thấp đồng thời trên các thiết bị của cùng một tuyến cấp trở thành leo thang mạng cho đơn vị vận hành van, không phải một lần điều động trụ. Một cảnh báo lặp lại từ một thiết bị mà mọi lần kiểm tra đều xóa trở thành phiếu lỗi thiết bị. Bất cứ thứ gì không có người phụ trách và không có giới hạn thời gian sẽ bị bỏ qua trong vòng một quý, và khi đó thí điểm sẽ bị đánh giá là thất bại vì những lý do không liên quan gì tới phần cứng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Vật tư dự phòng và hồ sơ.</strong> Hãy đặt vật tư tiêu hao cùng lúc với thiết bị, không phải sau lần hỏng đầu tiên: gioăng capsule dự phòng, bu lông cắt cho các vị trí chống va, nắp bịt kèm xích, và bộ gioăng cho các van cách ly. Giữ một dòng cho mỗi tài sản gồm mẫu, trụ nền, kiểu khớp nối, chu kỳ đã cấu hình, lần so đồng hồ chuẩn gần nhất và ngày vận hành thử gần nhất. Một bảng đó là thứ làm một đội trụ năm năm tuổi vẫn hỗ trợ được, và cũng là tài liệu mọi kiểm toán viên hay nhà bảo hiểm trong tương lai sẽ hỏi. Các điểm kiểm chứng phía nhà cung cấp giữ cho vật tư dự phòng trung thực - hồ sơ lô, chứng chỉ vật liệu, tài liệu thử - được liệt kê trong danh mục kiểm tra nguồn hàng van B2B.</p>
+
+			<h2 id="rfq-checklist-for-a-smart-hydrant-scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Danh mục RFQ cho phạm vi trụ thông minh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thư hỏi hàng trong loại sản phẩm này thường được báo giá không nhất quán, vì phần lớn người mua đặc tả bộ phát rồi để trụ chung chung. Hãy đưa các dòng này vào và các chào giá trở nên so sánh được theo từng dòng.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Trụ nền trước tiên.</strong> Kiểu (nổi SS100/65, chống va SSFT100/65, ngầm SA, trong nhà SN65), đường kính danh nghĩa DN100 / DN150, áp suất danh nghĩa 1.0 hoặc 1.6 MPa, và áp thử mong đợi trên datasheet.</li>
+				<li><strong>Tiêu chuẩn thân và kiểu khớp nối.</strong> GB 4452 / GB 4452-2011 cho thân, cộng KWS, BS 336, SQS65 hoặc kiểu mà đội chữa cháy của bạn thực sự dùng - nêu theo từng dòng hàng, không theo dự án.</li>
+				<li><strong>Danh sách cảm biến, nói rõ.</strong> Áp suất, trạng thái van, nghiêng/rung, đầu dò nước, và bất kỳ kênh nào bạn muốn mà không có trong danh sách đó. Nêu dải chính xác áp suất và giới hạn quá áp bạn yêu cầu.</li>
+				<li><strong>Cấu hình vô tuyến.</strong> NB-IoT, LTE-M hoặc GPRS, bộ băng tần đơn vị vận hành đích đang chạy, và việc module có thể được cấu hình lại tại hiện trường mà không phải thay capsule hay không.</li>
+				<li><strong>Nguồn.</strong> Hóa học pin và tuổi thọ thiết kế, chu kỳ báo cáo mà tuổi thọ đó giả định, hỗ trợ mặt trời có hoặc không, và cảnh báo pin yếu mà nền tảng sẽ nhận.</li>
+				<li><strong>Chống xâm nhập và vỏ.</strong> Cấp IP kèm độ sâu và thời gian đã thử, vật liệu capsule, và quy trình có tài liệu để thay pin mà không mất mức kín.</li>
+				<li><strong>Gói tích hợp.</strong> Định dạng và cách mã hóa payload, bản đồ tag hoặc thanh ghi, chu kỳ uplink, phương thức xác thực, tài liệu API hoặc MQTT, và một đầu mối được nêu tên sẽ xác nhận ánh xạ với đơn vị tích hợp của bạn.</li>
+				<li><strong>Trách nhiệm nền tảng.</strong> Nêu rõ bạn chỉ mua thiết bị tới đám mây, hay mua cả một bảng điều khiển có quy tắc cảnh báo - và nếu là phương án sau, ai sở hữu việc cấu hình cảnh báo sau bàn giao.</li>
+				<li><strong>Tài liệu và thử nghiệm.</strong> Tài liệu thử điển hình và chứng nhận cho trụ nền theo yêu cầu, hồ sơ thử thủy tĩnh cho cỡ đã giao, chứng chỉ vật liệu cho thân và đầu dò, và mẫu biên bản chạy thử bạn mong nhận lại cho từng thiết bị.</li>
+				<li><strong>Vật tư dự phòng và điều khoản dịch vụ.</strong> Gioăng capsule, bu lông cắt, nắp và xích, bộ gioăng, cộng giá và thời gian giao một capsule thay thế sau thời hạn bảo hành - điện tử hỏng rất lâu sau khi thân trụ lẽ ra đã hỏng.</li>
+				<li><strong>Gói cùng phần còn lại của phạm vi.</strong> Van cách ly, đầu nối bơm và mọi phần đo đếm thường rẻ hơn và ít lỗi hơn trong một đơn hàng: <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/">van cửa Z41X</a>, <a href="/vi/products/sqd100-1-6-fire-pump-adapter/">đầu nối SQD100-1.6</a> và <a href="/vi/products/smart-electromagnetic-flow-meter/">đồng hồ lưu lượng</a> đều thuộc cùng phạm vi cấp nước và chữa cháy, và hướng dẫn bảng kê vật tư hệ sprinkler chỉ cách lập bảng kê đó.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Đọc thêm trên site này: <a href="/vi/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn trụ chữa cháy</a> cho quyết định chọn đơn vị nền, hướng dẫn trụ chữa cháy chống đông và chống va cho các vị trí lạnh và có xe qua lại, hướng dẫn hạ tầng cấp nước và chữa cháy đô thị khu vực Mỹ Latinh cho điều kiện mua hàng tại thị trường đó, và <a href="/vi/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn tiêu chuẩn van trụ chữa cháy</a> để truy từng thiết bị về tiêu chuẩn điều chỉnh nó.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần đặc tả trụ thông minh hay đo đếm mạng?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi cho chúng tôi kiểu trụ, DN và cấp áp, kiểu khớp nối mà đội chữa cháy của bạn dùng, đơn vị vận hành đích và chu kỳ báo cáo bạn cần - kỹ sư của chúng tôi xác nhận bố trí cảm biến và capsule rồi báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=IoT%20Smart%20Fire%20Hydrant%20SS100ZN" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20smart%20fire%20hydrants%20with%20IoT%20monitoring" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
