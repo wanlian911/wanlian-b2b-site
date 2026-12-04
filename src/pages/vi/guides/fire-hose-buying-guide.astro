@@ -1,0 +1,236 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Vòi chữa cháy trải phẳng và cuộn vòi chữa cháy khác nhau ở điểm nào?',
+		answer: 'Vòi chữa cháy trải phẳng là tuyến cấp mềm, gấp phẳng khi rỗng và được lưu trên giá, trên xe hoặc trong tủ cho đến khi triển khai; đây chính là sợi vòi, mua theo mét. Cuộn vòi chữa cháy là một cụm cố định trong nhà, vòi được quấn sẵn trên tang và đấu nối cố định vào nguồn cấp nước — một thiết bị hoàn chỉnh chứ không phải một đoạn vòi. Nếu bạn đang lắp trạm chữa cháy trong nhà, hãy xem hướng dẫn cuộn vòi và tủ chữa cháy của chúng tôi; nếu bạn mua vòi thay thế hoặc vòi cấp với khối lượng lớn, hướng dẫn này phù hợp với bạn.'
+	},
+	{
+		question: 'Vòi chữa cháy trải phẳng có những cỡ nào?',
+		answer: 'Vòi chữa cháy trải phẳng lót cao su PVC của chúng tôi có đường kính trong từ 19 mm đến 400 mm, với cấu hình model 8-65 (cỡ khớp nối tiêu chuẩn 65 mm) là tuyến chữa cháy phổ biến. Chiều dài có thể tùy chỉnh, nên nhà phân phối có thể dự trữ cuộn tiêu chuẩn và cắt hoặc đặt chiều dài riêng theo từng dự án.'
+	},
+	{
+		question: 'Khớp nối nào phù hợp với vòi chữa cháy trải phẳng?',
+		answer: 'Vòi được cung cấp kèm khớp nối vòi chữa cháy bằng nhôm hoặc đồng thau tiêu chuẩn, và bộ chuyển đổi nhôm dòng HS của chúng tôi (DN50/DN65, theo GB12514) nối trụ chữa cháy, vòi và lăng phun bằng ren tự kín. Với hệ theo tiêu chuẩn Đức, chúng tôi cũng cung cấp khớp nối Storz nhôm 2.5" (DN50–DN150, 1.6 MPa). Hãy cho biết thị trường của bạn, chúng tôi sẽ khớp hệ ren — BS336 (Anh và khối Thịnh vượng chung), NIST (Trung Đông), KWS (Đức) hoặc loại khác — ngay trong báo giá.'
+	},
+	{
+		question: 'Vòi chữa cháy trải phẳng có dùng được cho bọt và chuyển nước công nghiệp không?',
+		answer: 'Có. Vòi được chỉ định cho chữa cháy loại A và B, chữa cháy sân bay và chuyển nước công nghiệp, và lớp lót cao su PVC phù hợp với nước sạch cũng như môi chất hỗn hợp bọt. Hãy xác nhận môi chất và áp suất chính xác cho đường kính của bạn với kỹ sư của chúng tôi để thành vòi và khớp nối được chọn đúng cỡ.'
+	},
+	{
+		question: 'Có thể đặt vòi chữa cháy với thương hiệu riêng (OEM) không?',
+		answer: 'Có. Chiều dài, đường kính trong và logo đều có thể tùy chỉnh, và vòi có thể sản xuất theo ngôn ngữ nhãn và dải màu của bạn. Thời gian và số lượng tối thiểu cho OEM được xác nhận trong báo giá — hãy nêu đường kính, chiều dài và khối lượng bạn dự kiến dự trữ.'
+	},
+	{
+		question: 'Nên bảo quản vòi chữa cháy trải phẳng giữa các lần sử dụng thế nào?',
+		answer: 'Hãy làm khô vòi trước khi bảo quản dài hạn, giữ vòi gấp hoặc cuộn phẳng, và bảo vệ khỏi ánh nắng trực tiếp, ôzôn và cạnh sắc. Vòi trải phẳng được thiết kế để gấp phẳng khi đã xả hết nước, nhờ đó thể tích lưu trữ nhỏ hơn nhiều so với vòi lòng tròn. Kiểm tra định kỳ lớp áo dệt xem có mài mòn và khớp nối xem có hỏng ren là quy trình bảo trì thực tế.'
+	}
+];
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'layflat-vs-reel', label: '1. Vòi trải phẳng và cuộn vòi: phân biệt' },
+	{ id: 'hose-construction', label: '2. Cấu tạo vòi: áo vòi, lớp lót và mép hàn kín' },
+	{ id: 'sizing-fire-hose', label: '3. Chọn cỡ: đường kính, chiều dài và ứng dụng' },
+	{ id: 'couplings-standards', label: '4. Khớp nối và tiêu chuẩn kết nối' },
+	{ id: 'nozzles-flow', label: '5. Lăng phun và điều khiển lưu lượng' },
+	{ id: 'factory-checklist', label: '6. Danh mục kiểm tra nhà máy: OEM và chất lượng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy trải phẳng lót cao su PVC (model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Model 8-65, đường kính trong 19–400 mm, áo dệt, chiều dài OEM' },
+	{ slug: 'storz-coupling-2-5inch-aluminum', name: 'Khớp nối chữa cháy Storz bằng nhôm 2.5"', img: '/assets/products/storz-coupling-2-5inch-aluminum.webp', desc: 'Nối nhanh tiêu chuẩn Đức, DN50–DN150, 1.6 MPa' },
+	{ slug: 'adjustable-pistol-grip-fire-nozzle', name: 'Lăng phun chữa cháy tay cầm súng điều chỉnh được', img: '/assets/products/adjustable-pistol-grip-fire-nozzle.jpg', desc: '150–500 LPM, từ dòng thẳng đến dòng sương, đầu vào 1.5"–2.5"' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'Bộ chuyển đổi khớp nối vòi chữa cháy', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'Nhôm dòng HS, DN50/DN65, ren tự kín' }
+];
+---
+
+<Layout
+	title="Mua vòi chữa cháy trải phẳng: cỡ, lớp lót và khớp nối"
+	description="Hướng dẫn mua vòi chữa cháy trải phẳng: cấu tạo áo vòi và lớp lót, cỡ đường kính, khớp nối Storz/BS336/NIST, lăng phun và cung ứng OEM."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Mua vòi chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn phòng cháy chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn mua vòi chữa cháy trải phẳng: cỡ, lớp lót và khớp nối</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Vòi chữa cháy trông như một mặt hàng phổ thông, nhưng quyết định mua hàng nằm ở bốn chi tiết: bạn cần tuyến cấp hay một cụm cuộn vòi hoàn chỉnh, áo vòi và lớp lót được chế tạo thế nào, đường kính và chiều dài nào khớp với nhiệm vụ cấp nước, và thị trường của bạn dùng hệ khớp nối nào. Hướng dẫn này dẫn nhà nhập khẩu và nhà phân phối đi qua từng điểm — và cả những chỗ cần chất vấn bảng thông số của nhà cung cấp.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="layflat-vs-reel" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vòi trải phẳng và cuộn vòi: phân biệt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cách nhanh nhất để chỉ định sai là nhầm sợi vòi với thiết bị. Một <strong>vòi chữa cháy trải phẳng</strong> là một đoạn vòi mềm, gấp phẳng, được đội chữa cháy hoặc người vận hành bơm đấu nối ở cả hai đầu; một <strong>cuộn vòi chữa cháy</strong> là cụm gắn tường với vòi quấn sẵn trên tang, đấu cố định vào nguồn cấp của tòa nhà và sẵn sàng để người chưa qua huấn luyện sử dụng.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc điểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vòi chữa cháy trải phẳng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cuộn vòi và tủ chữa cháy</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bản chất</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến cấp mềm, mua theo chiều dài</td>
+							<td class="px-4 py-3 text-gray-700">Thiết bị tủ cố định có tang cuộn và lăng phun</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đấu nối nước</td>
+							<td class="px-4 py-3 text-gray-700">Nối vào bơm, trụ chữa cháy hoặc manifold khi cần</td>
+							<td class="px-4 py-3 text-gray-700">Đấu cố định vào nguồn cấp của tòa nhà</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lưu trữ</td>
+							<td class="px-4 py-3 text-gray-700">Gấp phẳng; giá, hộc xe, hàng dự trữ</td>
+							<td class="px-4 py-3 text-gray-700">Quấn trên tang trong tủ gắn tường</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Người mua điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Đội chữa cháy, nhà máy, nhà phân phối vòi</td>
+							<td class="px-4 py-3 text-gray-700">Nhà thầu xây dựng và chủ công trình</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Nếu đơn hàng của bạn thực chất là cho trạm chữa cháy trong nhà, gói cuộn vòi và tủ mới là phạm vi đúng — xem <a href="/vi/guides/fire-hose-reel-cabinet-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cuộn vòi và tủ chữa cháy</a>. Hướng dẫn này nói về bản thân sợi vòi: cấu tạo, cỡ, khớp nối và cung ứng.</p>
+
+			<h2 id="hose-construction" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cấu tạo vòi: áo vòi, lớp lót và mép hàn kín</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Vòi chữa cháy trải phẳng là vật liệu tổ hợp: <strong>áo dệt</strong> chịu áp lực và chịu mài mòn; <strong>lớp lót</strong> làm kín lòng vòi và quyết định khả năng tương thích môi chất; còn <strong>mép và hai đầu</strong> quyết định vòi sống được bao lâu trong điều kiện sử dụng khắc nghiệt.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Áo vòi</strong> — hãy tìm áo dệt từ sợi tổng hợp với mật độ dệt dày. Vòi của chúng tôi dùng sợi tổng hợp dệt với lớp lót cao su PVC; chính mật độ dệt giúp chống xước trên bê tông và ngăn vòi bục tại các nếp gấp.</li>
+				<li><strong>Lớp lót</strong> — lớp lót cao su PVC cho lòng vòi nhẵn, tổn thất ma sát thấp và phù hợp với nước sạch cùng môi chất hỗn hợp bọt. Với hóa chất khắc nghiệt hơn, thông số lớp lót phải thay đổi — hãy xác nhận môi chất trước khi đặt hàng thay vì giả định một lớp lót dùng được cho mọi trường hợp.</li>
+				<li><strong>Gia cường mép và góc</strong> — vòi gấp phẳng dễ hỏng nhất ở chỗ gấp và chỗ kẹp đầu. Dệt kín mép và gia cường góc là những đặc điểm ngăn bong lớp đúng tại các vị trí đó; cả hai đều là tiêu chuẩn trong sản xuất của chúng tôi.</li>
+				<li><strong>Xử lý đầu vòi</strong> — khớp nối có thể được lắp sẵn hoặc giao rời tùy đơn hàng; đầu rời phù hợp nhà phân phối tự bấm hoặc kẹp khớp nối tại chỗ, còn đầu lắp tại nhà máy bảo đảm mối nối đã được thử.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Khi so sánh bảng thông số của các nhà cung cấp, hãy hỏi ba câu: vật liệu và mật độ dệt là gì, hợp chất lớp lót là gì, và mép được hàn kín thế nào? Những mô tả chung chung kiểu “vòi cao su” che giấu cả ba câu trả lời.</p>
+
+			<h2 id="sizing-fire-hose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chọn cỡ: đường kính, chiều dài và ứng dụng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đường kính trong quyết định khả năng lưu lượng, chiều dài quyết định tầm với, và chọn sai cặp này nghĩa là hoặc lăng phun thiếu nước, hoặc phải kéo thêm khối lượng thừa. Dải vòi trải phẳng của chúng tôi phủ <strong>đường kính trong từ 19 mm đến 400 mm</strong>, với model 8-65 (cấu hình khớp nối tiêu chuẩn 65 mm) là tuyến chữa cháy chủ lực. Theo kinh nghiệm thực hành chữa cháy:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>19–25 mm</strong> — tuyến lòng nhỏ cho nhiệm vụ nhẹ và một số ứng dụng kiểu cuộn vòi.</li>
+				<li><strong>40–50 mm</strong> — tuyến nhánh nơi đội chữa cháy dùng vòi tay với lưu lượng nhỏ hơn.</li>
+				<li><strong>65 mm (2.5")</strong> — cỡ tuyến tấn công và tuyến cấp tiêu chuẩn cho hầu hết hoạt động chữa cháy trong tòa nhà và công nghiệp, đồng thời là cấu hình của model 8-65.</li>
+				<li><strong>100 mm trở lên</strong> — tuyến tiếp nước và tuyến cấp từ trụ chữa cháy, chuyển lưu lượng lớn trên quãng đường dài, tới 400 mm trong dải sản phẩm của chúng tôi cho nhu cầu chuyển tải khối lượng lớn.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Chiều dài là điểm mà OEM quan trọng nhất: <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">vòi chữa cháy trải phẳng lót cao su PVC</a> của chúng tôi được sản xuất với chiều dài, đường kính và logo tùy chỉnh, và bảng thông số ghi khả năng chịu tải 50–200 kN như thông số độ bền cho kết cấu dệt. Lưu ý khả năng chịu tải là chỉ số kéo và kết cấu, không phải áp suất làm việc — luôn yêu cầu riêng cấp áp suất cho đúng đường kính của bạn, và không bao giờ suy ra nó chỉ từ cấp của khớp nối.</p>
+			<p class="text-gray-700 leading-relaxed">Ứng dụng trong dải sản phẩm là chữa cháy loại A và B, chữa cháy sân bay và chuyển nước công nghiệp — hai đầu của thị trường nơi vòi trải phẳng thay thế các phương án vòi cứng hoặc lòng tròn vì nó gói gọn và triển khai nhanh.</p>
+
+			<h2 id="couplings-standards" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Khớp nối và tiêu chuẩn kết nối</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sai sót xuất khẩu phổ biến nhất là đặt vòi mà không chốt tiêu chuẩn khớp nối, rồi phát hiện ren không khớp với trụ chữa cháy hoặc lăng phun ở nước đến. Kết nối vòi chữa cháy mang tính khu vực, và các họ chính là:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Hệ khớp nối</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khu vực phổ biến</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Sản phẩm Wanlian tương ứng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Storz (nối nhanh)</td>
+							<td class="px-4 py-3 text-gray-700">Đức, châu Âu, phần lớn châu Á</td>
+							<td class="px-4 py-3 text-gray-700">Khớp nối Storz nhôm 2.5", DN50–DN150, 1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">BS336</td>
+							<td class="px-4 py-3 text-gray-700">Thị trường Anh và khối Thịnh vượng chung</td>
+							<td class="px-4 py-3 text-gray-700">Bộ chuyển đổi ren theo dự án</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NIST</td>
+							<td class="px-4 py-3 text-gray-700">Đấu nối trụ chữa cháy khu vực Trung Đông</td>
+							<td class="px-4 py-3 text-gray-700">Bộ chuyển đổi ren theo dự án</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">GB12514 / ren 65 mm</td>
+							<td class="px-4 py-3 text-gray-700">Hệ theo tiêu chuẩn Trung Quốc và trụ 2.5"</td>
+							<td class="px-4 py-3 text-gray-700">Bộ chuyển đổi nhôm dòng HS, DN50/DN65</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Với công trình theo tiêu chuẩn Đức, <a href="/vi/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">khớp nối Storz nhôm 2.5"</a> cung cấp mối nối nhanh, tự kín, định mức 1.6 MPa cho nước sạch và hỗn hợp bọt. Khi vòi phải khớp với đầu ra trụ chữa cháy hoặc lăng phun của hệ khác, <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">bộ chuyển đổi khớp nối nhôm dòng HS</a> (DN50/DN65, ren trong tự kín, 1.6 MPa) làm cầu nối — cũng vì thế dải trụ chữa cháy của chúng tôi có tùy chọn BS336, NIST, KWS và mặt bích theo yêu cầu.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy chỉ định hệ khớp nối ngay trong yêu cầu báo giá, không phải sau khi sản xuất: cắt ren lại trên đầu vòi đã hoàn thiện rất tốn kém và hiếm khi tin cậy bằng khớp nối được khớp sẵn tại nhà máy.</p>
+
+			<h2 id="nozzles-flow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lăng phun và điều khiển lưu lượng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một sợi vòi chỉ hữu ích ngang với lăng phun ở đầu nó. Với vòi tay, lăng phun điều chỉnh được với lưu lượng và kiểu phun thay đổi bao phủ từ dòng tia thẳng (tầm với) đến dòng sương (che nhiệt và dập lửa). <a href="/vi/products/adjustable-pistol-grip-fire-nozzle/" class="text-brand-blue font-semibold hover:underline">Lăng phun chữa cháy tay cầm súng điều chỉnh được</a> của chúng tôi cấp 150–500 LPM với kiểu phun từ dòng thẳng đến dòng sương và lắp được đầu vào 1.5", 2" và 2.5" — khớp với họ tuyến 65 mm trong hướng dẫn này.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai nguyên tắc chọn cỡ giữ bộ thiết bị đồng bộ:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khớp đầu vào lăng phun với khớp nối vòi</strong> — tuyến 2.5" nên kết thúc bằng lăng phun đầu vào 2.5" trừ khi dùng bộ chuyển đổi có chủ đích.</li>
+				<li><strong>Khớp lưu lượng lăng phun với khả năng cấp của vòi</strong> — lăng phun đòi lưu lượng lớn hơn khả năng của đường kính vòi sẽ làm dòng tia yếu và lãng phí năng lượng bơm; hãy nêu lưu lượng dự kiến khi chúng tôi chọn cỡ đường kính vòi.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Nhà phân phối thường dự trữ vòi, khớp nối và lăng phun như một họ SKU để việc thay thế khẩn cấp luôn tương thích — thêm một lý do để gộp gói với một nhà sản xuất.</p>
+
+			<h2 id="factory-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra nhà máy: OEM và chất lượng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi mua vòi chữa cháy trải phẳng từ nhà máy Trung Quốc, hãy xác minh các điểm sau trước khi bắt đầu sản xuất:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Ghi rõ tiêu chuẩn khớp nối bằng văn bản</strong> — Storz, BS336, NIST, KWS hoặc ren 65 mm; xác nhận đầu rời hay lắp tại nhà máy và ai thử mối nối thành phẩm.</li>
+				<li><strong>Yêu cầu cấp áp suất theo từng đường kính</strong> — đừng chấp nhận một mức chung cho cả dải; độ dày thành và kiểu dệt thay đổi theo cỡ lòng vòi.</li>
+				<li><strong>Xác nhận tương thích môi chất</strong> — nước sạch và hỗn hợp bọt là tiêu chuẩn cho lớp lót cao su PVC; hãy nêu rõ mọi môi chất hóa học trước khi đặt hàng.</li>
+				<li><strong>Chốt phạm vi OEM</strong> — chiều dài, đường kính, logo, ngôn ngữ nhãn và dải màu; đưa các mốc duyệt mẫu in vào tiến độ.</li>
+				<li><strong>Yêu cầu bằng chứng chất lượng theo lô</strong> — kiểm tra mật độ dệt, kiểm tra hàn kín mép và thử kéo khớp nối trên đúng lô hàng. Hãy chạy danh mục kiểm tra tìm nguồn van B2B của chúng tôi cho quy trình xác minh nhà máy vốn áp dụng như nhau với nhà cung cấp vòi.</li>
+				<li><strong>Tính cả lưu kho và đóng gói</strong> — vòi trải phẳng được giao ở dạng gấp; xác nhận cách đóng cuộn hoặc pallet và cách xếp container với nhà cung cấp để tránh hư hại trên đường vận chuyển tại các nếp gấp.</li>
+			</ul>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Hướng dẫn liên quan</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">So sánh trực tiếp các nhà cung cấp vòi: Wanlian Fluid và American AVK.</p>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Chưa rõ tiêu chuẩn vòi nào áp dụng cho đơn hàng của bạn? Xem <a href="/vi/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">Tiêu chuẩn trụ chữa cháy, vòi chữa cháy và van giải thích</a>.</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần mua vòi chữa cháy trải phẳng với khối lượng lớn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi đường kính, chiều dài, tiêu chuẩn khớp nối và thị trường đích — đội ngũ của chúng tôi xác nhận cấp áp suất, phương án OEM và thời gian giao hàng trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Layflat%20Fire%20Hose" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20v%C3%B2i%20ch%E1%BB%AFa%20ch%C3%A1y%20tr%E1%BA%A3i%20ph%E1%BA%B3ng%20k%C3%A8m%20kh%E1%BB%9Bp%20n%E1%BB%91i" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

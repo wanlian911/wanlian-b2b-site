@@ -1,0 +1,210 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'the-three-system-types', label: '1. เปรียบเทียบระบบสามประเภท' },
+	{ id: 'choosing-sprinkler-heads', label: '2. การเลือกหัวสปริงเกลอร์' },
+	{ id: 'components-your-bom-needs', label: '3. ชิ้นส่วนที่รายการวัสดุของท่านต้องมี' },
+	{ id: 'compliance-notes', label: '4. หมายเหตุด้านการปฏิบัติตามข้อกำหนด' },
+	{ id: 'procurement-checklist', label: '5. เช็กลิสต์การจัดซื้อ' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'ระบบท่อเปียก ท่อแห้ง หรือพรีแอ็กชัน จะเลือกระบบสปริงเกลอร์แบบใด',
+		answer: 'ระบบท่อเปียกเป็นค่าตั้งต้นสำหรับอาคารที่มีความร้อน ตอบสนองเร็วที่สุดและต้นทุนต่ำที่สุด ระบบท่อแห้งเหมาะกับพื้นที่ไม่มีเครื่องทำความร้อน (อาคารจอดรถ ห้องเย็น) ที่ท่ออาจแข็งตัว ระบบพรีแอ็กชันปกป้องพื้นที่ไวต่อน้ำ (ศูนย์ข้อมูล จดหมายเหตุ พิพิธภัณฑ์) ด้วยการกั้นน้ำไว้จนกว่าสัญญาณอิสระสองสัญญาณจะยืนยันเพลิง ข้อกำหนดอาคารและประเภทความเสี่ยงของท่านเป็นตัวกำหนดข้อกำหนดขั้นต่ำ'
+	},
+	{
+		question: 'ค่า K และระดับอุณหภูมิของหัวสปริงเกลอร์หมายความว่าอย่างไร',
+		answer: 'ค่า K กำหนดปริมาณน้ำที่หัวจ่ายที่แรงดันหนึ่ง โดย K80 และ K115 เป็นค่ามาตรฐานที่ใช้ทั่วไป ระดับอุณหภูมิกำหนดจุดทำงาน (57°C ถึง 141°C กระเปาะแก้วแบบแถบสี) ควรจับคู่ทั้งสองค่ากับความเสี่ยงและความสูงเพดาน หัวแบบตอบสนองเร็ว (กระเปาะ 3 มม.) ตอบสนองเร็วกว่าหัวแบบตอบสนองมาตรฐาน (กระเปาะ 5 มม.)'
+	},
+	{
+		question: 'ชิ้นส่วนระบบสปริงเกลอร์ของ Wanlian ได้รับการรับรอง UL หรือไม่',
+		answer: 'ได้ ในรุ่นที่ได้รับการรับรอง การรับรอง UL หรือ ULC มอบให้โรงงานที่ผลิตรุ่นที่ได้รับการรับรอง ไม่ใช่ผู้จำหน่ายที่เสนอราคา เราจัดหารุ่นนั้นและแจ้งชื่อนิติบุคคลผู้ถือใบรับรองพร้อมสำเนาใบรับรองในใบเสนอราคา วิศวกรของเราจะยืนยันชุดการรับรองที่แน่นอนสำหรับตลาดปลายทางของท่านก่อนเสนอราคา'
+	},
+	{
+		question: 'จัดหารายการวัสดุระบบสปริงเกลอร์ครบชุดได้หรือไม่',
+		answer: 'ได้ ส่งแบบโครงการหรือรายการชิ้นส่วนมาให้เรา แล้วเราจะเสนอราคาหัวสปริงเกลอร์ ข้อต่อยืดหยุ่น วาล์วแจ้งเหตุ อุปกรณ์ตรวจการไหล สเตรนเนอร์ และอุปกรณ์เสริมเป็นชุดเดียว คำสั่งซื้อเดียวจากโรงงานเดียวสำหรับทั้งวงจร พร้อมสเปกที่จับคู่กัน'
+	},
+	{
+		question: 'วาล์วแจ้งเหตุระบบท่อเปียกมีบทบาทอย่างไรในระบบท่อเปียก',
+		answer: 'วาล์วแจ้งเหตุระบบท่อเปียก (เช่น ZSFZ) แยกท่อจ่ายหลักออกจากท่อสปริงเกลอร์ และทำให้กระดิ่งแจ้งเหตุไฮดรอลิกดังเมื่อเริ่มมีการไหล ขณะที่ห้องหน่วงเวลาของวาล์วกรองการแจ้งเหตุเท็จที่เกิดจากแรงดันกระแทก จากนั้นอุปกรณ์ตรวจการไหล (ZSJZ) จะระบุโซนที่ทำงานไปยังแผงแจ้งเหตุ'
+	}
+];
+
+const sprinklerProducts = [
+	{
+		slug: 'glass-bulb-fire-sprinkler-zst',
+		name: 'หัวสปริงเกลอร์กระเปาะแก้ว (ZST)',
+		img: '/assets/05_sprinklers_alarms/sprinkler_p32_head_white.png',
+		desc: 'K=80/115, 57–141°C, แบบแขวน/ตั้ง/ติดข้างผนัง'
+	},
+	{
+		slug: 'wet-alarm-check-valve-zsfz-150',
+		name: 'วาล์วแจ้งเหตุระบบท่อเปียก (ZSFZ)',
+		img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp',
+		desc: 'กระดิ่งแจ้งเหตุ + ห้องหน่วงเวลา, DN100–DN200'
+	},
+	{
+		slug: 'pre-action-alarm-system-zsfy',
+		name: 'ระบบพรีแอ็กชัน (ZSFY)',
+		img: '/assets/products/pre-action-alarm-system-zsfy.jpg',
+		desc: 'ทริกเกอร์สองสัญญาณ ปลอดภัยเมื่อขัดข้อง สำหรับห้องวิกฤต'
+	},
+	{
+		slug: 'water-flow-indicator-zsjz',
+		name: 'อุปกรณ์ตรวจการไหล (ZSJZ)',
+		img: '/assets/products/water-flow-indicator-zsjz.png',
+		desc: 'หน่วงเวลาปรับได้ 2–60 วินาที, DN50–DN200'
+	},
+	{
+		slug: 'deluge-alarm-valve-zsfm',
+		name: 'ชุดวาล์วแจ้งเหตุแบบดีลูจ (ZSFM)',
+		img: '/assets/products/deluge-alarm-valve-zsfm.webp',
+		desc: 'สำหรับระบบดีลูจและระบบสเปรย์น้ำ'
+	}
+];
+---
+
+<Layout
+	locale="th"
+	title="ระบบสปริงเกลอร์: ท่อเปียก ท่อแห้ง หรือพรีแอ็กชัน"
+	description="เปรียบเทียบระบบสปริงเกลอร์ท่อเปียก ท่อแห้ง และพรีแอ็กชัน การเลือกหัวสปริงเกลอร์ตามค่า K อุณหภูมิ และการตอบสนอง พร้อมเช็กลิสต์การจัดซื้อ"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">ระบบสปริงเกลอร์</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือระบบสปริงเกลอร์ดับเพลิง</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">ระบบสปริงเกลอร์ดับเพลิง: ท่อเปียก ท่อแห้ง หรือพรีแอ็กชัน (คู่มือ 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ระบบสปริงเกลอร์มีเป้าหมายเดียวกัน คือส่งน้ำไปยังเพลิงให้เร็ว แต่ท่อระหว่างแหล่งจ่ายน้ำกับหัวสปริงเกลอร์เปลี่ยนทุกอย่างเกี่ยวกับเวลาตอบสนอง ความทนการแข็งตัว และความเสี่ยงจากความเสียหายจากน้ำ คู่มือนี้เปรียบเทียบระบบหลักสามประเภท อธิบายวิธีเลือกหัวสปริงเกลอร์ และระบุชิ้นส่วนที่รายการวัสดุของท่านต้องมีจริง</p>
+
+			<!-- Product strip -->
+			<div class="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
+				{sprinklerProducts.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<h2 id="the-three-system-types" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. เปรียบเทียบระบบสามประเภท</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ประเภท</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หลักการทำงาน</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การใช้งานทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ระบบท่อเปียก</td>
+							<td class="px-4 py-3 text-gray-700">ท่อมีน้ำอยู่ตลอด หัวเปิด → น้ำไหลออกทันที</td>
+							<td class="px-4 py-3 text-gray-700">อาคารพาณิชย์ ที่พักอาศัย และอุตสาหกรรมที่มีเครื่องทำความร้อน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ระบบท่อแห้ง</td>
+							<td class="px-4 py-3 text-gray-700">ท่อบรรจุอากาศ/ไนโตรเจนภายใต้แรงดัน วาล์วท่อแห้งเปิดให้น้ำเข้าท่อเมื่อทำงาน</td>
+							<td class="px-4 py-3 text-gray-700">พื้นที่ไม่มีเครื่องทำความร้อน: อาคารจอดรถ ห้องเย็น พื้นที่รับส่งสินค้า</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">พรีแอ็กชัน</td>
+							<td class="px-4 py-3 text-gray-700">ท่อบรรจุอากาศ ปล่อยน้ำเข้าเฉพาะหลังได้รับสัญญาณอิสระสองสัญญาณ</td>
+							<td class="px-4 py-3 text-gray-700">ศูนย์ข้อมูล จดหมายเหตุ พิพิธภัณฑ์ ห้องคอมพิวเตอร์</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบท่อเปียกตอบสนองเร็วที่สุดและบำรุงรักษาถูกที่สุด จึงเป็นค่าตั้งต้นของข้อกำหนดอาคารทุกแห่งที่พื้นที่มีเครื่องทำความร้อน ระบบท่อแห้งแลกเวลาตอบสนองไม่กี่วินาทีเพื่อแลกกับความทนการแข็งตัว ส่วนระบบพรีแอ็กชันตั้งใจหน่วงการปล่อยน้ำจนกว่าการตรวจจับจะยืนยันเพลิง ซึ่งเป็นการแลกเปลี่ยนที่ถูกต้องในที่ที่การปล่อยน้ำผิดพลาดสร้างความเสียหายพอ ๆ กับตัวเพลิง</p>
+
+			<h2 id="choosing-sprinkler-heads" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. การเลือกหัวสปริงเกลอร์</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวสปริงเกลอร์คือจุดที่ระบบพบกับเพลิง และมีพารามิเตอร์สามข้อที่กำหนดมัน</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ค่า K</strong> — ความสามารถในการจ่ายน้ำ K80 และ K115 ครอบคลุมการใช้งานส่วนใหญ่ ค่า K ที่สูงกว่ารับงานความเสี่ยงที่ท้าทายกว่า <a href="/th/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">ซีรีส์ ZST</a>ของเรามีให้เลือกทั้งสองค่า</li>
+				<li><strong>ระดับอุณหภูมิ</strong> — จุดทำงาน ตั้งแต่ 57°C (แดง) ถึง 141°C (น้ำเงิน) เป็นกระเปาะแก้วแบบแถบสี เพดานในพื้นที่ความเสี่ยงธรรมดาใช้ 68°C ส่วนพื้นที่ที่มีอุปกรณ์เกิดความร้อนต้องใช้ระดับที่สูงกว่า</li>
+				<li><strong>ประเภทการตอบสนอง</strong> — แบบตอบสนองเร็ว (กระเปาะ 3 มม.) ตอบสนองเร็วกว่าและมักเป็นข้อกำหนดสำหรับที่พักอาศัยและพื้นที่ความเสี่ยงเบา ส่วนแบบตอบสนองมาตรฐาน (กระเปาะ 5 มม.) เหมาะกับกลุ่มความเสี่ยงธรรมดาและสูงมาก</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ทิศทางการติดตั้งก็สำคัญ หัวแบบแขวนห้อยอยู่ใต้ท่อ หัวแบบตั้งอยู่เหนือท่อ และหัวแบบติดข้างผนังใช้ปกป้องทางเดินและห้องขนาดเล็ก ควรจับคู่หัวกับโครงสร้างเพดาน ไม่ใช่เพียงภาพในแคตตาล็อก</p>
+
+			<h2 id="components-your-bom-needs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ชิ้นส่วนที่รายการวัสดุของท่านต้องมี</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">นอกจากหัวสปริงเกลอร์ ระบบสปริงเกลอร์ที่สมบูรณ์ยังรวมชุดวาล์วแจ้งเหตุ การตรวจการไหล และอุปกรณ์เสริมเพื่อการปกป้อง</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>วาล์วแจ้งเหตุระบบท่อเปียก</strong> (<a href="/th/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">ZSFZ</a>) — แยกท่อจ่ายออกจากท่อสปริงเกลอร์ ทำให้กระดิ่งไฮดรอลิกดัง และห้องหน่วงเวลากรองการแจ้งเหตุเท็จจากแรงดันกระแทก</li>
+				<li><strong>วาล์วดีลูจ / พรีแอ็กชัน</strong> (<a href="/th/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">ZSFM</a>, <a href="/th/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">ZSFY</a>) — สมองควบคุมสำหรับการกำหนดค่าแบบดีลูจและพรีแอ็กชัน</li>
+				<li><strong>อุปกรณ์ตรวจการไหล</strong> (<a href="/th/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">ZSJZ</a>) — ตรวจจับการไหลในแต่ละโซนและระบุพื้นที่ที่ทำงานไปยังแผงแจ้งเหตุ</li>
+				<li><strong>สเตรนเนอร์ตัววาย</strong> (<a href="/th/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H</a>) — กันสิ่งเจือปนไม่ให้เข้าสู่วาล์วและหัวสปริงเกลอร์ เป็นชิ้นส่วนราคาถูกที่ป้องกันการอุดตันซึ่งมีค่าใช้จ่ายสูง</li>
+			</ul>
+
+			<h2 id="compliance-notes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. หมายเหตุด้านการปฏิบัติตามข้อกำหนด</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">NFPA 13 กำกับการติดตั้งในอเมริกาเหนือและเป็นเอกสารอ้างอิงโดยพฤตินัยในหลายตลาดส่งออก ประเด็นสำคัญที่ทำให้ผู้ซื้อพลาดได้แก่ ชิ้นส่วนที่ได้รับการรับรอง (UL/ULC ในกรณีที่เกี่ยวข้อง) การจำแนกประเภทความเสี่ยงให้ถูกต้องก่อนเลือกความหนาแน่นน้ำ และเอกสาร ควรขอใบรับรองจริงและรายงานการทดสอบรายล็อต ไม่ใช่โลโก้ในแคตตาล็อก หน้า<a href="/th/certificates/" class="text-brand-blue font-semibold hover:underline">ใบรับรอง</a>ของเราเผยแพร่ชุดการรับรอง เราไม่ได้ถือการรับรอง UL หรือ FM ในนามของตนเอง การรับรองมอบให้โรงงานที่ผลิตรุ่นที่ได้รับการรับรอง</p>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. เช็กลิสต์การจัดซื้อ</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>จำแนกประเภทความเสี่ยงของการใช้งาน (เบา / ธรรมดา / สูงมาก) และยืนยันความหนาแน่นน้ำที่ออกแบบ</li>
+				<li>เลือกระบบ ท่อเปียก ท่อแห้ง หรือพรีแอ็กชัน ตามอุณหภูมิอาคารและความไวต่อน้ำ</li>
+				<li>เลือกหัวตามค่า K ระดับอุณหภูมิ ประเภทการตอบสนอง และทิศทางการติดตั้ง</li>
+				<li>ยืนยันว่าการรับรองชิ้นส่วน (UL/ULC) ตรงกับตลาดปลายทาง</li>
+				<li>ขอใบเสนอราคารายการวัสดุชุดเดียวที่ครอบคลุมหัว วาล์ว อุปกรณ์ตรวจการไหล และสเตรนเนอร์</li>
+				<li>ชี้แจง MOQ ระยะเวลาส่งมอบ และอะไหล่ในข้อเสนอทางการค้า</li>
+			</ol>
+
+			<!-- Cross-link to landing page -->
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">สำรวจชิ้นส่วนระบบสปริงเกลอร์ของเรา</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">ดูช่วงชิ้นส่วนทั้งหมด ทั้งหัวสปริงเกลอร์ วาล์วแจ้งเหตุ และอุปกรณ์ตรวจการไหล ได้ในหน้าสินค้าระบบสปริงเกลอร์ดับเพลิง</p>
+			</div>
+
+			<!-- Related guide -->
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">คู่มือที่เกี่ยวข้อง: วาล์วระบบสปริงเกลอร์</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">ต้องการเจาะลึกชุดวาล์ว ทั้ง ZSFZ วาล์วแจ้งเหตุท่อเปียก ZSFM ดีลูจ ZSFY พรีแอ็กชัน และ ZSJZ อุปกรณ์ตรวจการไหล โปรดอ่าน<a href="/th/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">คู่มือวาล์วระบบสปริงเกลอร์</a></p>
+			</div>
+
+			<!-- FAQ Section -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการชิ้นส่วนระบบสปริงเกลอร์อยู่หรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งประเภทอาคารและรายการชิ้นส่วนมาให้เรา เราจะตอบกลับพร้อมใบเสนอราคารายการวัสดุครบชุดภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Fire%20Sprinkler%20Systems" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20fire%20sprinkler%20system%20components" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

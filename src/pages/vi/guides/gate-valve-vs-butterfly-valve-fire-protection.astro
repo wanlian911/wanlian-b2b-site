@@ -1,0 +1,206 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'how-they-work', label: '1. Nguyên lý hoạt động: so sánh nhanh' },
+	{ id: 'head-to-head-gate-vs-butterfly', label: '2. Đối chiếu trực tiếp: van cửa và van bướm' },
+	{ id: 'where-each-valve-belongs', label: '3. Vị trí của từng loại van trong hệ chữa cháy' },
+	{ id: 'signal-valves-dn80', label: '4. Van tín hiệu: chuyên gia cỡ DN80' },
+	{ id: 'purchasing-considerations', label: '5. Lưu ý mua hàng cho khách B2B' },
+	{ id: 'recommendation-summary', label: '6. Tóm tắt khuyến nghị' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Nên dùng van cửa hay van bướm trên tuyến chính chữa cháy?',
+		answer: 'Với tuyến chính chữa cháy cần dòng chảy toàn phần, không cản trở và tổn thất áp suất tối thiểu, van cửa đệm đàn hồi (như Z41X) là lựa chọn thông dụng cho nhiệm vụ cô lập. Van bướm (như D71X) được ưu tiên khi không gian chật, khi cần thao tác một phần tư vòng, hoặc khi khối lượng là yếu tố quan trọng — ví dụ ở cụm van manifold và tuyến nhánh sprinkler. Nhiều dự án dùng cả hai: van cửa cho cô lập tuyến chính và van bướm cho điều khiển nhánh.'
+	},
+	{
+		question: 'Van cửa hay van bướm loại nào rẻ hơn?',
+		answer: 'Ở cùng cỡ danh nghĩa và cấp áp suất, van bướm kiểu wafer thường rẻ hơn van cửa mặt bích 20–40% vì nhẹ hơn, dùng ít vật liệu hơn và thân van đơn giản hơn. Tuy nhiên tổng chi phí lắp đặt còn phụ thuộc mặt bích, bộ truyền động và không gian. Với đường kính lớn (DN200 trở lên), lợi thế chi phí của van bướm tăng lên đáng kể.'
+	},
+	{
+		question: 'Van bướm tín hiệu có tác dụng gì trong hệ sprinkler chữa cháy?',
+		answer: 'Van tín hiệu (như van bướm wafer kiểu rãnh DN80) được gắn công tắc giám sát hoặc công tắc hành trình gửi tín hiệu điện về tủ báo cháy mỗi khi van đóng hoặc đóng một phần. Nhờ đó hệ sprinkler không bao giờ bị cô lập ngoài ý muốn — yêu cầu an toàn bắt buộc trong các công trình kiểu NFPA-13.'
+	},
+	{
+		question: 'Z41X và D71X khác nhau về cấp áp suất thế nào?',
+		answer: 'Van cửa đệm đàn hồi gang cầu Z41X và van bướm wafer D71X đều thường được cung cấp ở PN16 (1.6 MPa), có thêm biến thể PN10. Với nhiệm vụ chữa cháy, PN16 đáp ứng hệ thống đô thị và công nghiệp tiêu chuẩn. Luôn xác nhận áp suất tĩnh lớn nhất của mạng và chỉ định PN25 nếu cần.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const valveProducts = [
+	{
+		slug: 'resilient-seat-flanged-gate-valve-z41x',
+		name: 'Van cửa mặt bích đệm cao su đàn hồi bằng gang cầu (Z41X)',
+		img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp',
+		desc: 'Van cô lập lòng toàn phần, kín tuyệt đối cho tuyến chính chữa cháy'
+	},
+	{
+		slug: 'wafer-type-butterfly-valve-d71x',
+		name: 'Van bướm wafer đệm cao su bằng gang cầu (D71X)',
+		img: '/assets/products/wafer-type-butterfly-valve-d71x.webp',
+		desc: 'Van một phần tư vòng gọn nhẹ cho không gian chật và tuyến nhánh'
+	},
+	{
+		slug: 'signal-grooved-wafer-butterfly-valve-dn80',
+		name: 'Van bướm wafer kiểu rãnh có tín hiệu (DN80-PN16)',
+		img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp',
+		desc: 'Van tín hiệu kiểu rãnh có công tắc giám sát cho hệ sprinkler'
+	},
+	{
+		slug: 'telescopic-resilient-seat-gate-valve-z41x-t',
+		name: 'Van cửa đệm đàn hồi kiểu ống lồng (Z41X-T)',
+		img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp',
+		desc: 'Van cửa ống lồng gọn cho tuyến chữa cháy cần bù giãn nở'
+	}
+];
+---
+
+<Layout
+	title="Van cửa và van bướm cho hệ chữa cháy: chọn loại nào?"
+	description="So sánh van cửa Z41X và van bướm D71X cho hệ chữa cháy: lưu lượng, tổn thất áp suất, không gian, chi phí và cách chọn theo từng vị trí."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van cửa và van bướm</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van công nghiệp</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van cửa và van bướm: chọn loại nào cho hệ chữa cháy?</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Đây là một trong những câu hỏi phổ biến nhất khi mua thiết bị chữa cháy: van cửa hay van bướm? Câu trả lời trung thực là chúng không thể thay thế cho nhau — chúng bổ trợ cho nhau. Mỗi loại có vùng ứng dụng mà nó rõ ràng là lựa chọn đúng, và hầu hết hệ chữa cháy được thiết kế đúng đều dùng cả hai. Hướng dẫn này đưa ra khung quyết định dựa trên lưu lượng, không gian, tốc độ thao tác và chi phí, gắn với các cấu hình van thực tế dùng trên tuyến chính chữa cháy và hệ sprinkler.</p>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{valveProducts.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="how-they-work" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Nguyên lý hoạt động: so sánh nhanh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một <strong>van cửa</strong> dùng nêm trượt vuông góc với đường dòng chảy. Khi mở hoàn toàn, nêm ra khỏi lòng dẫn, để lại một lỗ thông thẳng, toàn phần — đó là lý do van cửa gần như không có tổn thất áp suất. Một <strong>van bướm</strong> dùng đĩa quay trên trục giữa. Đĩa vẫn nằm trong lòng dẫn ngay cả khi mở, tạo tổn thất áp suất nhỏ nhưng đo được, bù lại van chỉ cần một phần tư vòng để thao tác.</p>
+			<p class="text-gray-700 leading-relaxed">Chính khác biệt cơ khí này dẫn tới gần như mọi khác biệt thực tế giữa hai loại.</p>
+
+			<h2 id="head-to-head-gate-vs-butterfly" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Đối chiếu trực tiếp: van cửa và van bướm</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van cửa (Z41X)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van bướm (D71X)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đặc tính dòng chảy</td>
+							<td class="px-4 py-3 text-gray-700">Lòng toàn phần, tổn thất áp suất gần như bằng không</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa nằm trong dòng chảy, tổn thất áp suất nhỏ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tốc độ thao tác</td>
+							<td class="px-4 py-3 text-gray-700">Nhiều vòng (chậm hơn, đặc biệt ở cỡ lớn)</td>
+							<td class="px-4 py-3 text-gray-700">Một phần tư vòng (nhanh, dễ gắn bộ truyền động)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Không gian và khối lượng</td>
+							<td class="px-4 py-3 text-gray-700">Chiều dài mặt đối mặt lớn, nặng ở DN lớn</td>
+							<td class="px-4 py-3 text-gray-700">Thân wafer gọn, nhẹ hơn tới 70%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chi phí (cùng DN/PN)</td>
+							<td class="px-4 py-3 text-gray-700">Chi phí vật liệu và gia công cao hơn</td>
+							<td class="px-4 py-3 text-gray-700">Thường thấp hơn 20–40%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Độ kín</td>
+							<td class="px-4 py-3 text-gray-700">Kín tuyệt đối nhờ đệm đàn hồi</td>
+							<td class="px-4 py-3 text-gray-700">Đệm cao su, kín ở áp suất danh định</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ phù hợp nhất</td>
+							<td class="px-4 py-3 text-gray-700">Cô lập tuyến chính, đóng/mở toàn dòng</td>
+							<td class="px-4 py-3 text-gray-700">Điều khiển nhánh, tiết lưu, không gian chật</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="where-each-valve-belongs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Vị trí của từng loại van trong hệ chữa cháy</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Van cửa cho cô lập tuyến chính</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Trên tuyến chính chữa cháy và tuyến xả của bơm, ưu tiên là cấp lưu lượng lớn nhất với tổn thất ma sát nhỏ nhất. <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Van cửa đệm đàn hồi gang cầu Z41X</a> là van cô lập tiêu chuẩn ở vị trí này: lòng toàn phần, đóng kín tuyệt đối, và lòng dẫn phẳng không cản trở khi mở. Vì các van này ít khi vận hành (chỉ đóng hoặc mở), thao tác nhiều vòng chậm hơn không phải nhược điểm thực tế.</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Van bướm cho tuyến nhánh và không gian chật</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi van được dồn vào phòng ống đứng sprinkler, phòng thiết bị hoặc cụm van manifold, không gian rất đáng giá. <a href="/vi/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">Van bướm wafer D71X</a> lắp giữa hai mặt bích với chiều dài mặt đối mặt và khối lượng chỉ bằng một phần nhỏ van cửa, còn tay gạt một phần tư vòng hoặc hộp số trục vít giúp thao tác và gắn bộ truyền động trở nên đơn giản. Điều đó khiến nó thành lựa chọn mặc định cho điều khiển nhánh sprinkler và cô lập từng khu vực.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Để xem phân tích đầy đủ về các van của hệ sprinkler — báo động ướt, xả ngập và tiền hành động — hãy đọc hướng dẫn van hệ sprinkler chữa cháy của chúng tôi.</p>
+
+			<h2 id="signal-valves-dn80" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Van tín hiệu: chuyên gia cỡ DN80</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ sprinkler theo các quy chuẩn kiểu NFPA-13 yêu cầu van cô lập có giám sát: nếu ai đó đóng van cấp, tủ báo cháy phải biết ngay. <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">Van bướm wafer kiểu rãnh có tín hiệu DN80</a> tích hợp công tắc giám sát hoặc công tắc hành trình với kết nối kiểu rãnh, nên nó bắt vào đường ống bằng khớp nối, báo trạng thái mở/đóng về tủ, mà vẫn giữ lợi thế không gian và chi phí của thiết kế van bướm. Đây là loại van bạn chỉ định khi bản vẽ ghi “van OS&amp;Y hoặc van bướm có giám sát”.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vẫn đang cân nhắc giữa hệ ướt, hệ khô và hệ tiền hành động? <a href="/vi/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">Phần so sánh hệ sprinkler ướt, khô và tiền hành động</a> của chúng tôi giải thích hệ nào phù hợp với hồ sơ rủi ro của từng tòa nhà.</p>
+
+			<h2 id="purchasing-considerations" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lưu ý mua hàng cho khách B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chỉ định vật liệu thân và lớp phủ</strong> — gang cầu QT450 phủ epoxy chống ăn mòn trong hệ chữa cháy ướt; hãy yêu cầu ghi rõ thông số lớp phủ trong báo giá.</li>
+				<li><strong>Khớp cấp áp suất với mạng của bạn</strong> — PN16 là tiêu chuẩn; xác nhận áp suất tĩnh trước khi đặt hàng, dùng PN25 cho khu vực cao tầng.</li>
+				<li><strong>Kiểu kết nối rất quan trọng</strong> — mặt bích cho van cửa, wafer hoặc kiểu rãnh cho van bướm; đối chiếu với sơ đồ đường ống (khớp nối kiểu rãnh tiết kiệm thời gian lắp đặt).</li>
+				<li><strong>Van tín hiệu phải ghi rõ thông số công tắc</strong> — hỏi loại công tắc hành trình và cấp bảo vệ IP để đấu nối với tủ báo cháy của bạn.</li>
+				<li><strong>Yêu cầu báo cáo thử nghiệm</strong> — chứng nhận thử áp thủy tĩnh và thử rò rỉ đế của đúng lô hàng, không phải một mẫu chung.</li>
+				<li><strong>Gộp đơn hàng của bạn</strong> — đặt van cửa, van bướm và van tín hiệu từ một nhà sản xuất có chứng nhận giúp đơn giản hóa hồ sơ chứng nhận và quản lý phụ tùng. Hãy chạy danh mục kiểm tra tìm nguồn van B2B của chúng tôi trước khi cam kết với một nhà cung cấp.</li>
+			</ul>
+
+			<h2 id="recommendation-summary" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Tóm tắt khuyến nghị</h2>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li><strong>Tuyến chính chữa cháy / tuyến xả bơm → van cửa (Z41X)</strong>: toàn dòng, tổn thất tối thiểu, cô lập tin cậy.</li>
+					<li><strong>Tuyến nhánh / phòng ống đứng / manifold → van bướm (D71X)</strong>: gọn, nhẹ, thao tác nhanh.</li>
+					<li><strong>Cô lập có giám sát trong hệ sprinkler → van tín hiệu (DN80)</strong>: tích hợp công tắc giám sát, kiểu rãnh để lắp nhanh.</li>
+					<li>Khi còn nghi ngờ, hãy xác nhận với nhà thiết kế hệ thống — hầu hết dự án cần cả ba.</li>
+				</ul>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần xây dựng gói van cho hệ chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy cho chúng tôi sơ đồ đường ống và cấp áp suất — chúng tôi báo giá van cửa, van bướm và van tín hiệu thành một gói có chứng nhận trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Valve%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%20ch%E1%BB%8Dn%20van%20cho%20h%E1%BB%87%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

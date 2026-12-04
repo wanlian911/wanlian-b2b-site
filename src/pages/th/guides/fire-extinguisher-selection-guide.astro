@@ -1,0 +1,222 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: 6 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'ถังดับเพลิงผงเคมีแห้ง ABC ดับเพลิงประเภทใดได้บ้าง',
+		answer: 'ถังดับเพลิงผงเคมีแห้ง ABC ครอบคลุมเพลิงประเภท A (ไม้ กระดาษ สิ่งทอ) ประเภท B (ของเหลวไวไฟ) ประเภท C (ก๊าซไวไฟ) และประเภท E (ไฟฟ้า) จึงเป็นถังแบบพกพามาตรฐานสำหรับอาคารพาณิชย์และอุตสาหกรรม แต่ไม่ใช่ตัวเลือกที่ถูกต้องสำหรับเพลิงน้ำมันปรุงอาหารประเภท F (ใช้สารเคมีเปียก) หรือเพลิงโลหะประเภท D (ใช้ผงโลหะเฉพาะทาง)'
+	},
+	{
+		question: 'การรับรอง ISO 7165 บนถังดับเพลิงหมายความว่าอย่างไร',
+		answer: 'ISO 7165 เป็นมาตรฐานสากลสำหรับถังดับเพลิงแบบพกพา ครอบคลุมสมรรถนะ โครงสร้าง เครื่องหมาย และการทดสอบ รุ่นผงเคมีแห้ง ABC ขนาด 5 กก. ของเราผลิตตาม ISO 7165 และมีเครื่องหมาย CCCF ด้วย โปรดทราบว่า CCCF เป็นการรับรองภาคบังคับของจีนสำหรับผลิตภัณฑ์ดับเพลิง ซึ่งทำให้ถังผ่านข้อกำหนดสำหรับตลาดจีน แต่ไม่ใช่ใบรับรองการส่งออกด้วยตัวเอง สำหรับการส่งออก ควรขอใบรับรองสำหรับรุ่นและตลาดปลายทางที่แน่นอน'
+	},
+	{
+		question: 'ถังดับเพลิงผงเคมีแห้ง ABC มีขนาดใดบ้าง',
+		answer: 'ถังดับเพลิงผงเคมีแห้ง ABC ของ Wanlian มีน้ำหนักสารดับเพลิงสุทธิ 3 กก. 4 กก. และ 5 กก. โดยมีระยะเวลาฉีดประมาณ 8-15 วินาที และเกจวัดแรงดันแบบแถบสีบนตัวถังเหล็กคาร์บอน รุ่น 5 กก. เป็นสเปกทั่วไปสำหรับสำนักงาน คลังสินค้า และงานติดตั้งเชิงพาณิชย์ ควรยืนยันประเภทความเสี่ยงและพื้นที่ครอบคลุมเมื่อขอใบเสนอราคา'
+	},
+	{
+		question: 'สั่งถังดับเพลิงพร้อมแบรนด์และฉลากของตนเอง (OEM) ได้หรือไม่',
+		answer: 'ได้ เรารองรับ OEM ทั้งสีตัวถัง ฉลากตัวเครื่อง โลโก้ และภาษา และสามารถจับคู่ภาษาบนฉลากกับตลาดปลายทางของท่านได้ ปริมาณขั้นต่ำ การยืนยันต้นแบบฉลาก และระยะเวลาส่งมอบจะยืนยันในใบเสนอราคา โปรดส่งปริมาณเป้าหมายและตลาดของท่านมาให้เราเพื่อเสนอราคาตามการกำหนดค่าที่ถูกต้อง'
+	},
+	{
+		question: 'ถังดับเพลิงผงเคมีแห้งต้องใช้บรรจุภัณฑ์พิเศษสำหรับการขนส่งส่งออกหรือไม่',
+		answer: 'เนื่องจากตัวถังมีแรงดัน ควรยืนยันการจำแนกสินค้าอันตราย (หมายเลข UN) และข้อกำหนดบรรจุภัณฑ์เพื่อการขนส่งกับผู้รับขนส่งของท่านสำหรับรุ่นที่แน่นอน สำหรับการขนส่งจากจีนที่ถูกจำแนกเป็นสินค้าอันตราย ผู้ส่งออกต้องจัดหาใบรับรองการประเมินบรรจุภัณฑ์เพื่อการขนส่งสำหรับสินค้าอันตรายขาออก กรณีบังคับใช้กฎหมายศุลกากรแสดงว่าการขนส่งที่ไม่มีเอกสารนี้สามารถถูกกักและถูกลงโทษได้ เราจะยืนยันข้อกำหนดบรรจุภัณฑ์และเอกสารกับท่านก่อนการผลิต'
+	},
+	{
+		question: 'เมื่อใดควรเลือก CO2 แทนผงเคมีแห้ง ABC',
+		answer: 'ใช้ CO2 ในที่ที่เศษผงเหลือค้างมีค่าใช้จ่ายสูงในการทำความสะอาด เช่น ห้องควบคุม ห้องเซิร์ฟเวอร์ ห้องปฏิบัติการ และตู้สวิตช์ไฟ ผงเคมีแห้ง ABC ให้ความคุ้มค่าโดยรวมดีกว่าสำหรับพื้นที่พาณิชย์ คลังสินค้า และอุตสาหกรรมทั่วไปที่ผสมความเสี่ยงประเภท A/B หากโครงการของท่านมีทั้งสองลักษณะ ชุดทั่วไปจะรวมถังผงเคมีสำหรับพื้นที่เปิดกับถัง CO2 สำหรับห้องอุปกรณ์ที่ไวต่อความเสียหาย'
+	}
+];
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'why-fire-extinguishers', label: '1. ทำไมถังดับเพลิงจึงนำการจัดหาอุปกรณ์ป้องกันอัคคีภัย' },
+	{ id: 'fire-classes-agents', label: '2. ประเภทเพลิงและสารดับเพลิง' },
+	{ id: 'abc-specifications', label: '3. อธิบายสเปกถังดับเพลิงผงเคมีแห้ง ABC' },
+	{ id: 'certification-compliance', label: '4. การรับรองและข้อกำหนดสำหรับการส่งออก' },
+	{ id: 'applications-scenarios', label: '5. ติดตั้งถังดับเพลิงที่ใดบ้าง' },
+	{ id: 'factory-buying-checklist', label: '6. เช็กลิสต์การซื้อจากโรงงาน: OEM MOQ และบรรจุภัณฑ์' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+// Related products (slug matches the Thai product data)
+const products = [
+	{ slug: 'abc-dry-powder-fire-extinguisher-5kg', name: 'ถังดับเพลิงผงเคมีแห้ง ABC 5 กก.', img: '/assets/products/abc-dry-powder-fire-extinguisher-5kg.webp', desc: 'ถังแบบพกพาตาม ISO 7165 ครอบคลุมเพลิง A/B/C/E' },
+	{ slug: 'stainless-steel-fire-extinguisher-box', name: 'ตู้เก็บถังดับเพลิงสแตนเลส', img: '/assets/products/stainless-steel-fire-extinguisher-box.jpg', desc: 'ตู้สแตนเลส 304/201 สำหรับเก็บถังดับเพลิงหรือม้วนสาย' },
+	{ slug: 'metal-fire-extinguisher-box-red', name: 'ตู้เก็บถังดับเพลิงเหล็ก (สีแดง)', img: '/assets/products/metal-fire-extinguisher-box-red.jpg', desc: 'ตู้เคลือบสีฝุ่นพร้อมแผงคู่มือ ขนาดตาม OEM' }
+];
+---
+
+<Layout
+	locale="th"
+	title="คู่มือเลือกถังดับเพลิง: ผงเคมีแห้ง ABC สำหรับงานส่งออก"
+	description="คู่มือเลือกถังดับเพลิงแบบพกพาสำหรับผู้ซื้อ B2B ประเภทเพลิงของถังผงเคมีแห้ง ABC การรับรอง ISO 7165 ขนาด งาน OEM และบรรจุภัณฑ์ส่งออก"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">การเลือกถังดับเพลิง</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มืองานป้องกันอัคคีภัย</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">คู่มือเลือกถังดับเพลิง: ผงเคมีแห้ง ABC สำหรับงาน B2B และส่งออก</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ถังดับเพลิงแบบพกพาคือจุดเข้าที่มีปริมาณมากที่สุดของการจัดหาอุปกรณ์ป้องกันอัคคีภัย แต่ถังผงเคมีแห้ง ABC, CO2, โฟม และน้ำ ใช้แทนกันไม่ได้ คู่มือนี้ช่วยผู้นำเข้า ผู้จำหน่าย และผู้ซื้อโครงการจับคู่ประเภทเพลิงกับสารดับเพลิง ตรวจสอบสเปกที่มีความหมายจริง และจัดเอกสารการรับรองและสินค้าอันตรายให้ถูกต้องก่อนการขนส่งออก</p>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<!-- Product strip -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<!-- Section 1 -->
+			<h2 id="why-fire-extinguishers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ทำไมถังดับเพลิงจึงนำการจัดหาอุปกรณ์ป้องกันอัคคีภัย</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ข้อมูลการค้นหาบนแพลตฟอร์มอุตสาหกรรมเมื่อเดือนสิงหาคม 2026 แสดงว่า<strong>ถังดับเพลิง</strong>เป็นหมวดหมู่ที่ถูกค้นหามากที่สุดในกลุ่มตัวอย่างงานป้องกันอัคคีภัย ประมาณ 19,800 ครั้ง หรือราวหนึ่งในสามของการค้นหาหมวดหมู่ยอดนิยมทั้งหมด โดยรูปแบบพกพาที่เกี่ยวข้อง เช่น แบบสเปรย์และแบบลูกบอล ยังเพิ่มอีกหลายพันครั้ง ดัชนีความสนใจเชิงสัมพัทธ์ของ Google สำหรับคำว่า "fire extinguisher" วัดได้ 80/100 ในเดือนสิงหาคม 2026 หลังจากขึ้นสูงสุดที่ 100 เมื่อต้นปี โดยความสนใจเชิงสัมพัทธ์แข็งแกร่งที่สุดในกาตาร์ สหรัฐอาหรับเอมิเรตส์ ฟิลิปปินส์ สหรัฐอเมริกา และสหราชอาณาจักร</p>
+			<p class="text-gray-700 leading-relaxed">ตัวเลขเหล่านี้มีความหมายอย่างไรกับผู้จัดหา ความต้องการมาจากโหมดการซื้อสามแบบพร้อมกัน คือผู้จำหน่ายที่เติมสต็อก SKU มาตรฐาน ผู้รับเหมาที่ติดตั้งอุปกรณ์ให้อาคารตามข้อกำหนด และผู้จัดการอาคารที่เปลี่ยนถังหมดอายุ การนำเสนอแบบ "อุปกรณ์ดับเพลิง" กว้าง ๆ ทำให้ผู้ซื้อค้าปลีกและผู้ซื้อสายวิศวกรรมกลายเป็นคำถามเดียวที่ไม่ชัดเจน การนำเสนอสารดับเพลิง ความจุ ความครอบคลุมประเภทเพลิง และการรับรองไว้ด้านหน้าคือสิ่งที่ทำให้ผู้ซื้อแต่ละรายเลือกกลุ่มสินค้าที่ถูกต้องได้เอง</p>
+
+			<!-- Section 2 -->
+			<h2 id="fire-classes-agents" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ประเภทเพลิงและสารดับเพลิง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ถังดับเพลิงแบบพกพาทุกใบถูกจัดอันดับตามประเภทเพลิง และสารดับเพลิงต้องตรงกับความเสี่ยง ผงเคมีแห้ง ABC เป็นตัวเลือกอเนกประสงค์มาตรฐาน สารอื่นได้เปรียบเมื่อเศษค้าง การติดไฟซ้ำ หรือเชื้อเพลิงพิเศษเปลี่ยนภาพรวม</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ประเภทเพลิง</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เชื้อเพลิงทั่วไป</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สารดับเพลิงที่ได้ผลที่สุด</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ความเหมาะสมของผง ABC</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท A</td>
+							<td class="px-4 py-3 text-gray-700">ไม้ กระดาษ สิ่งทอ พลาสติก</td>
+							<td class="px-4 py-3 text-gray-700">น้ำ โฟม ผง ABC</td>
+							<td class="px-4 py-3 text-gray-700">ตัวเลือกมาตรฐาน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท B</td>
+							<td class="px-4 py-3 text-gray-700">น้ำมันเบนซิน น้ำมัน สารทำละลาย สี</td>
+							<td class="px-4 py-3 text-gray-700">ผง ABC โฟม CO2</td>
+							<td class="px-4 py-3 text-gray-700">ตัวเลือกมาตรฐาน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท C</td>
+							<td class="px-4 py-3 text-gray-700">โพรเพน บิวเทน มีเทน LPG</td>
+							<td class="px-4 py-3 text-gray-700">ผง ABC (ปิดการจ่ายก๊าซก่อน)</td>
+							<td class="px-4 py-3 text-gray-700">ใช้ได้</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท E</td>
+							<td class="px-4 py-3 text-gray-700">อุปกรณ์ไฟฟ้าที่มีกระแสไฟฟ้า</td>
+							<td class="px-4 py-3 text-gray-700">CO2 ผง ABC (ไม่นำไฟฟ้า)</td>
+							<td class="px-4 py-3 text-gray-700">ใช้ได้ — ระวังเศษผงค้าง</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท F</td>
+							<td class="px-4 py-3 text-gray-700">น้ำมันและไขมันที่ใช้ปรุงอาหาร</td>
+							<td class="px-4 py-3 text-gray-700">สารเคมีเปียก</td>
+							<td class="px-4 py-3 text-gray-700">ไม่แนะนำ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภท D</td>
+							<td class="px-4 py-3 text-gray-700">โลหะที่ติดไฟได้ (Mg, Na)</td>
+							<td class="px-4 py-3 text-gray-700">ผงโลหะเฉพาะทาง</td>
+							<td class="px-4 py-3 text-gray-700">ไม่เหมาะสม</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">สำหรับการใช้งานผสมที่ผู้ซื้อ B2B ส่วนใหญ่จัดหา ทั้งสำนักงาน คลังสินค้า โรงงานย่อย และร้านค้าปลีก สายผลิตภัณฑ์ผงเคมีแห้ง ABC เพียงหนึ่งสายมักครอบคลุมถังแบบพกพา 80% ในรายการวัสดุ โดยสำรอง CO2 ไว้สำหรับห้องไฟฟ้า และโฟมหรือสารเคมีเปียกสำหรับความเสี่ยงเฉพาะทาง</p>
+
+			<!-- Section 3 -->
+			<h2 id="abc-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. อธิบายสเปกถังดับเพลิงผงเคมีแห้ง ABC</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เมื่อได้รับใบเสนอราคา ควรตรวจสอบพารามิเตอร์ห้าข้อนี้ก่อนเปรียบเทียบราคาระหว่างผู้จำหน่าย</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>สารดับเพลิงและความจุ</strong> — ผง ABC ที่มีส่วนผสมหลักเป็นโมโนแอมโมเนียมฟอสเฟตเป็นมาตรฐานอเนกประสงค์ น้ำหนักสารสุทธิ (3 กก. / 4 กก. / 5 กก. ในช่วงสินค้าของเรา) เป็นตัวกำหนดทั้งพื้นที่ครอบคลุมและค่าขนส่ง</li>
+				<li><strong>ปริมาณสารออกฤทธิ์</strong> — ผง ABC ของเรากำหนดไว้ที่สารออกฤทธิ์ 90% ซึ่งมีผลต่อสมรรถนะการดับเพลิงต่อน้ำหนักหนึ่งกิโลกรัม</li>
+				<li><strong>สมรรถนะการฉีด</strong> — คาดว่าจะฉีดได้อย่างมีประสิทธิผลประมาณ 8-15 วินาทีในรุ่น 5 กก. เอกสารสเปกควรระบุค่านี้อย่างชัดเจน ไม่ปล่อยให้ต้องอนุมาน</li>
+				<li><strong>การทำงานแบบแรงดันสะสมและเกจวัด</strong> — สารขับดันและผงถูกเก็บภายใต้แรงดันในถังเดียว เกจแบบแถบสีแสดงว่าถังพร้อมใช้งาน การออกแบบเกจจึงมีผลต่อการตรวจบำรุงรักษา</li>
+				<li><strong>คุณภาพตัวถังและวาล์ว</strong> — ตัวถังเหล็กคาร์บอนเคลือบสีแดงกันการกัดกร่อน ชุดวาล์วทองเหลือง และสายฉีดพร้อมหัวฉีดประกอบเป็นถังที่สมบูรณ์</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/th/products/abc-dry-powder-fire-extinguisher-5kg/" class="text-brand-blue font-semibold hover:underline">ถังดับเพลิงผงเคมีแห้ง ABC ขนาด 5 กก.</a>ของเราผลิตตาม ISO 7165 พร้อมเครื่องหมาย CCCF ครอบคลุมเพลิงประเภท A/B/C/E และมีให้เลือกน้ำหนักสุทธิ 3 กก. / 4 กก. / 5 กก. พร้อมการรับประกันหนึ่งปี สายฉีด เกจวัดแรงดัน และวาล์วทองเหลืองรวมมาเป็นมาตรฐาน</p>
+			<p class="text-gray-700 leading-relaxed">ข้อควรระวังที่ควรบอกต่อให้ลูกค้าของท่าน ผงเคมีแห้งทิ้งเศษค้างที่ทำความสะอาดจากพื้นและเครื่องจักรได้ถูก แต่สร้างความเสียหายต่ออุปกรณ์อิเล็กทรอนิกส์ ซึ่งเป็นเหตุให้แถวประเภท E ในตารางข้างต้นมีข้อเตือนกำกับไว้</p>
+
+			<!-- Section 4 -->
+			<h2 id="certification-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. การรับรองและข้อกำหนดสำหรับการส่งออก</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การรับรองคือจุดที่การจัดหาถังดับเพลิงแบบพกพาแตกต่างจากการซื้อสินค้าทั่วไป เพราะเครื่องหมายต้องตรงกับรุ่นจริง ไม่ใช่แบรนด์หรือซีรีส์</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ISO 7165</strong> — มาตรฐานสากลสำหรับถังดับเพลิงแบบพกพา ครอบคลุมโครงสร้าง สมรรถนะ และการทดสอบ เป็นจุดอ้างอิงของตลาดส่งออกส่วนใหญ่ และระบุไว้บนรุ่น 5 กก. ของเรา</li>
+				<li><strong>CCCF</strong> — การรับรองภาคบังคับของจีนสำหรับผลิตภัณฑ์ดับเพลิง ทำให้ถังผ่านข้อกำหนดสำหรับตลาดจีน แต่<strong>ไม่ใช่</strong>ใบรับรองการส่งออก และความแตกต่างนี้สำคัญเมื่อผู้ซื้อวางแผนขายต่อนอกประเทศจีน</li>
+				<li><strong>การรับรองของตลาดปลายทาง</strong> — สำหรับสหภาพยุโรป ควรตรวจสอบเครื่องหมาย CE เทียบกับมาตรฐานที่ใช้กับรุ่นนั้น ๆ งานในอเมริกาเหนือบางประเภทต้องการถังที่ได้รับการรับรอง UL หรือ ULC ควรขอใบรับรองที่ครอบคลุมรุ่นและชุดวาล์วที่ท่านจะนำเข้าเสมอ และปฏิเสธคำกล่าวอ้างแบบ "ทั้งซีรีส์" ที่กว้างเกินไป</li>
+				<li><strong>เครื่องหมายและภาษา</strong> — รูปสัญลักษณ์การใช้งาน ฉลากประเภทเพลิง และภาษาของฉลากคู่มือ ควรยืนยันสำหรับประเทศปลายทางก่อนการผลิตจำนวนมาก เพราะการติดฉลากใหม่หลังสินค้าถึงมีค่าใช้จ่ายสูง</li>
+				<li><strong>รายงานการทดสอบของล็อตผลิต</strong> — ควรรายงานการทดสอบของล็อตการผลิตจริง ไม่ใช่แม่แบบจากรุ่นอื่น หน้า<a href="/th/certificates/" class="text-brand-blue font-semibold hover:underline">ใบรับรองและข้อกำหนด</a>ของเราแสดงวิธีจัดการเอกสารการรับรองสำหรับช่วงผลิตภัณฑ์ป้องกันอัคคีภัยของเรา</li>
+			</ul>
+
+			<!-- Section 5 -->
+			<h2 id="applications-scenarios" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ติดตั้งถังดับเพลิงที่ใดบ้าง: อาคารพาณิชย์ คลังสินค้า และยานพาหนะ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ถังผง ABC ขนาด 5 กก. ใบเดียวกันให้บริการผู้ใช้ปลายทางที่แตกต่างกันมาก และสเปกเปลี่ยนตามสถานที่</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>อาคารพาณิชย์และสำนักงาน</strong> — ถังผง ABC ขนาด 4-5 กก. ติดผนังใกล้ทางออกและพื้นที่ส่วนกลาง พร้อม CO2 ในห้องไฟฟ้า ตู้ติดผนังช่วยปกป้องถังและทำให้ตรวจสอบได้ง่าย</li>
+				<li><strong>คลังสินค้าและพื้นที่อุตสาหกรรม</strong> — ผง ABC สำหรับความเสี่ยงประเภท A/B ผสม พื้นที่เปิดขนาดใหญ่มักใช้ถังดับเพลิงร่วมกับระบบม้วนสายส่งน้ำ และสำหรับเพดานสูงมากจะใช้ระบบดับเพลิงติดตั้งถาวร โปรดอ่าน<a href="/th/guides/fire-hose-reel-cabinet-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือชุดม้วนสายส่งน้ำและตู้ดับเพลิง</a>ของเราสำหรับฝั่งอุปกรณ์ติดตั้งถาวรของชุดเดียวกัน</li>
+				<li><strong>ยานพาหนะและงานเคลื่อนที่</strong> — ถังขนาดกะทัดรัดสำหรับรถบรรทุก รถโฟคลิฟต์ และห้องเครื่อง ตัวเลือก 3 กก. ของเราเหมาะกับพื้นที่เหล่านี้และเสนอราคาพร้อมอุปกรณ์ยึดได้</li>
+				<li><strong>พื้นที่กลางแจ้งและสภาพกัดกร่อน</strong> — <a href="/th/products/stainless-steel-fire-extinguisher-box/" class="text-brand-blue font-semibold hover:underline">ตู้เก็บถังดับเพลิงสแตนเลส</a> (สแตนเลส 304/201 พร้อมหน้าต่างมองเห็น) ปกป้องถังในสนามบิน พื้นที่ริมทะเล และโรงงานเคมี ส่วน<a href="/th/products/metal-fire-extinguisher-box-red/" class="text-brand-blue font-semibold hover:underline">ตู้เก็บถังดับเพลิงเหล็กสีแดง</a>ที่พิมพ์คู่มือการใช้งานเป็นมาตรฐานภายในอาคารแบบประหยัด</li>
+			</ul>
+
+			<!-- Section 6 -->
+			<h2 id="factory-buying-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์การซื้อจากโรงงาน: OEM MOQ และบรรจุภัณฑ์สินค้าอันตราย</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การซื้อถังดับเพลิงจากโรงงานในจีนเป็นงานด้านเอกสารพอ ๆ กับงานด้านผลิตภัณฑ์ ควรทำเช็กลิสต์นี้ก่อนตัดสินใจ</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ขอบเขต OEM</strong> — สีตัวถัง ฉลากตัวเครื่อง โลโก้ และภาษาบนฉลาก ปรับแต่งได้ ควรยืนยันต้นแบบฉลาก และกำหนดเวลาอนุมัติในแผนการสั่งซื้อ</li>
+				<li><strong>MOQ และระยะเวลาส่งมอบ</strong> — ทั้งสองขึ้นอยู่กับรุ่น ปริมาณ และการกำหนดค่าฉลาก จึงยืนยันในใบเสนอราคา ควรระบุตลาดเป้าหมายและปริมาณต่อปีเพื่อให้ได้ตัวเลขที่สมจริง</li>
+				<li><strong>การจำแนกสินค้าอันตราย</strong> — ถังที่มีแรงดันอาจถูกจำแนกเป็นสินค้าอันตรายในการขนส่ง ควรยืนยันการจำแนกตาม UN และข้อกำหนดบรรจุภัณฑ์สำหรับรุ่นที่แน่นอนกับผู้รับขนส่งก่อนจองระวาง</li>
+				<li><strong>เอกสารส่งออกของจีน</strong> — เมื่อการขนส่งถูกจำแนกเป็นสินค้าอันตราย ผู้ส่งออกจีนต้องจัดหาใบรับรองการประเมินบรรจุภัณฑ์เพื่อการขนส่งสำหรับสินค้าอันตรายขาออก กรณีบังคับใช้กฎหมายศุลกากรแสดงว่าการขนส่งที่ไม่มีเอกสารนี้ถูกกักและถูกลงโทษ ควรขอให้ผู้จำหน่ายยืนยันว่ามีเอกสารนี้แล้ว</li>
+				<li><strong>รวมชุดสินค้า</strong> — การสั่งถังดับเพลิงพร้อมตู้ติดผนัง ชุดม้วนสาย และวาล์วจากผู้ผลิตรายเดียวช่วยให้แฟ้มเอกสารการรับรองและการขนส่งง่ายขึ้น เช็กลิสต์การจัดซื้อวาล์ว B2B ของเราครอบคลุมฝั่งการตรวจสอบโรงงานของขั้นตอนตรวจสอบสถานะเดียวกัน</li>
+			</ul>
+
+			<!-- FAQ Section -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังจัดหาถังดับเพลิงผงเคมีแห้ง ABC อยู่หรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งตลาดเป้าหมาย ปริมาณ และภาษาบนฉลากมาให้เรา ทีมงานจะยืนยันสถานะการรับรอง MOQ และข้อกำหนดบรรจุภัณฑ์สินค้าอันตรายภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=ABC%20Dry%20Powder%20Fire%20Extinguisher" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20ABC%20dry%20powder%20fire%20extinguishers" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,207 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'how-they-work', label: '1. หลักการทำงาน: เปรียบเทียบโดยเร็ว' },
+	{ id: 'head-to-head-gate-vs-butterfly', label: '2. ตารางเทียบชั้น: วาล์วประตูกับวาล์วปีกผีเสื้อ' },
+	{ id: 'where-each-valve-belongs', label: '3. วาล์วแต่ละชนิดอยู่ตรงใดในระบบป้องกันอัคคีภัย' },
+	{ id: 'signal-valves-dn80', label: '4. วาล์วสัญญาณ: ผู้ชำนาญขนาด DN80' },
+	{ id: 'purchasing-considerations', label: '5. ข้อพิจารณาการจัดซื้อสำหรับผู้ซื้อ B2B' },
+	{ id: 'recommendation-summary', label: '6. สรุปข้อแนะนำ' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'ควรใช้วาล์วประตูหรือวาล์วปีกผีเสื้อบนท่อดับเพลิงหลัก',
+		answer: 'สำหรับท่อดับเพลิงหลักที่ต้องการการไหลเต็มขนาดโดยไม่มีสิ่งกีดขวางและแรงดันสูญเสียน้อยที่สุด วาล์วประตูดิสก์หุ้มยาง (เช่น Z41X) เป็นตัวเลือกตามปกติสำหรับหน้าที่ตัดน้ำ ส่วนวาล์วปีกผีเสื้อ (เช่น D71X) เหมาะกว่าเมื่อพื้นที่จำกัด ต้องสั่งงานด้วยการหมุนสี่ส่วนรอบ หรือเมื่อน้ำหนักมีความสำคัญ เช่น ในท่อร่วมวาล์วและท่อแขนงสปริงเกลอร์ หลายโครงการใช้ทั้งสองแบบร่วมกัน คือวาล์วประตูสำหรับตัดน้ำหลักและวาล์วปีกผีเสื้อสำหรับควบคุมท่อแขนง'
+	},
+	{
+		question: 'วาล์วประตูหรือวาล์วปีกผีเสื้อแบบใดราคาถูกกว่า',
+		answer: 'ที่ขนาดระบุและชั้นแรงดันเดียวกัน โดยทั่วไปวาล์วปีกผีเสื้อแบบเวเฟอร์มีราคาถูกกว่าวาล์วประตูแบบหน้าแปลน 20–40% เนื่องจากเบากว่า ใช้วัสดุน้อยกว่า และโครงสร้างตัวเรือนเรียบง่ายกว่า อย่างไรก็ตาม ต้นทุนการติดตั้งรวมยังขึ้นอยู่กับหน้าแปลน ตัวขับ และพื้นที่ สำหรับขนาดใหญ่ (DN200 ขึ้นไป) ข้อได้เปรียบด้านราคาของวาล์วปีกผีเสื้อจะเพิ่มขึ้นอย่างชัดเจน'
+	},
+	{
+		question: 'วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณในระบบสปริงเกลอร์มีไว้เพื่อสิ่งใด',
+		answer: 'วาล์วสัญญาณ (เช่น วาล์วปีกผีเสื้อแบบเวเฟอร์ปลายร่อง DN80) ติดตั้งสวิตช์แจ้งการปิด/จำกัดตำแหน่งที่ส่งสัญญาณไฟฟ้าไปยังแผงแจ้งเหตุเพลิงไหม้ทุกครั้งที่วาล์วปิดหรือปิดไม่สุด เพื่อให้ระบบสปริงเกลอร์ไม่ถูกแยกออกโดยไม่ตั้งใจ ซึ่งเป็นข้อกำหนดความปลอดภัยภาคบังคับในการติดตั้งตามแนว NFPA-13'
+	},
+	{
+		question: 'วาล์ว Z41X กับ D71X ต่างกันอย่างไรในเรื่องชั้นแรงดัน',
+		answer: 'วาล์วประตูดิสก์หุ้มยางเหล็กหล่อเหนียว Z41X และวาล์วปีกผีเสื้อแบบเวเฟอร์ D71X โดยทั่วไปส่งมอบที่ PN16 (1.6 MPa) พร้อมตัวเลือก PN10 สำหรับงานป้องกันอัคคีภัย ชั้น PN16 ครอบคลุมระบบเทศบาลและอุตสาหกรรมมาตรฐาน ควรยืนยันแรงดันสถิตสูงสุดของเครือข่ายและระบุ PN25 หากจำเป็น'
+	}
+];
+
+const valveProducts = [
+	{
+		slug: 'resilient-seat-flanged-gate-valve-z41x',
+		name: 'วาล์วประตูหน้าแปลนดิสก์หุ้มยางเหล็กหล่อเหนียว (Z41X)',
+		img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp',
+		desc: 'วาล์วตัดน้ำช่องทางเต็มขนาด ซีลสนิทไม่หยุด สำหรับท่อดับเพลิงหลัก'
+	},
+	{
+		slug: 'wafer-type-butterfly-valve-d71x',
+		name: 'วาล์วปีกผีเสื้อแบบเวเฟอร์บุยางเหล็กหล่อเหนียว (D71X)',
+		img: '/assets/products/wafer-type-butterfly-valve-d71x.webp',
+		desc: 'วาล์วหมุนสี่ส่วนรอบกะทัดรัด สำหรับพื้นที่จำกัดและท่อแขนง'
+	},
+	{
+		slug: 'signal-grooved-wafer-butterfly-valve-dn80',
+		name: 'วาล์วปีกผีเสื้อแบบร่องพร้อมสวิตช์สัญญาณ (DN80-PN16)',
+		img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp',
+		desc: 'วาล์วสัญญาณปลายร่องพร้อมสวิตช์แจ้งการปิดสำหรับระบบสปริงเกลอร์'
+	},
+	{
+		slug: 'telescopic-resilient-seat-gate-valve-z41x-t',
+		name: 'วาล์วประตูดิสก์หุ้มยางแบบยืดหด (Z41X-T)',
+		img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp',
+		desc: 'วาล์วประตูยืดหดกะทัดรัดสำหรับท่อดับเพลิงที่ต้องชดเชยการขยายตัว'
+	}
+];
+---
+
+<Layout
+	locale="th"
+	title="วาล์วประตูกับวาล์วปีกผีเสื้อ: เลือกแบบใดในงานดับเพลิง"
+	description="เปรียบเทียบวาล์วประตู Z41X กับวาล์วปีกผีเสื้อ D71X ในงานป้องกันอัคคีภัย ด้านอัตราการไหล แรงดันสูญเสีย ต้นทุน และวาล์วสัญญาณ DN80"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">วาล์วประตูกับวาล์วปีกผีเสื้อ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือวาล์วอุตสาหกรรม</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">วาล์วประตูกับวาล์วปีกผีเสื้อ: แบบใดเหมาะกับระบบป้องกันอัคคีภัย</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">นี่คือหนึ่งในคำถามที่พบบ่อยที่สุดในการจัดซื้ออุปกรณ์ป้องกันอัคคีภัย: วาล์วประตูหรือวาล์วปีกผีเสื้อ คำตอบตรงไปตรงมาคือทั้งสองแบบใช้แทนกันไม่ได้ แต่เสริมกันและกัน แต่ละแบบมีพื้นที่ที่ชัดเจนว่าเป็นตัวเลือกที่ถูกต้อง และระบบป้องกันอัคคีภัยที่ออกแบบอย่างถูกต้องส่วนใหญ่ใช้ทั้งสองแบบ คู่มือนี้ให้กรอบการตัดสินใจจากอัตราการไหล พื้นที่ ความเร็วในการสั่งงาน และต้นทุน โดยอ้างอิงการกำหนดค่าวาล์วที่ใช้จริงในท่อดับเพลิงหลักและระบบสปริงเกลอร์</p>
+
+			<!-- Product strip -->
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{valveProducts.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<h2 id="how-they-work" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. หลักการทำงาน: เปรียบเทียบโดยเร็ว</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>วาล์วประตู</strong>ใช้ลิ้นวาล์วรูปลิ่มที่เลื่อนตั้งฉากกับเส้นทางการไหล เมื่อเปิดเต็มที่ ลิ้นวาล์วจะออกจากช่องทางน้ำทั้งหมด เหลือช่องเปิดตรงทะลุเต็มขนาด ซึ่งเป็นเหตุให้วาล์วประตูมีแรงดันสูญเสียน้อยมากจนแทบไม่มี <strong>วาล์วปีกผีเสื้อ</strong>ใช้จานหมุนบนเพลากลาง จานยังอยู่ในช่องทางน้ำแม้เปิดอยู่ ทำให้เกิดแรงดันสูญเสียเล็กน้อยแต่วัดได้ ข้อดีคือสั่งงานด้วยการหมุนเพียงสี่ส่วนรอบ</p>
+			<p class="text-gray-700 leading-relaxed">ความแตกต่างทางกลเพียงข้อเดียวนี้เป็นตัวกำหนดความแตกต่างในทางปฏิบัติแทบทั้งหมดระหว่างวาล์วทั้งสอง</p>
+
+			<h2 id="head-to-head-gate-vs-butterfly" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ตารางเทียบชั้น: วาล์วประตูกับวาล์วปีกผีเสื้อ</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เกณฑ์</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วาล์วประตู (Z41X)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วาล์วปีกผีเสื้อ (D71X)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ลักษณะการไหล</td>
+							<td class="px-4 py-3 text-gray-700">ช่องทางน้ำเต็มขนาด แรงดันสูญเสียเกือบเป็นศูนย์</td>
+							<td class="px-4 py-3 text-gray-700">จานอยู่ในเส้นทางการไหล แรงดันสูญเสียเล็กน้อย</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ความเร็วในการสั่งงาน</td>
+							<td class="px-4 py-3 text-gray-700">หมุนหลายรอบ (ช้ากว่า โดยเฉพาะขนาดใหญ่)</td>
+							<td class="px-4 py-3 text-gray-700">หมุนสี่ส่วนรอบ (เร็ว สั่งงานด้วยตัวขับได้ง่าย)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">พื้นที่และน้ำหนัก</td>
+							<td class="px-4 py-3 text-gray-700">ระยะหน้าแปลนถึงหน้าแปลนยาว น้ำหนักมากในขนาด DN ใหญ่</td>
+							<td class="px-4 py-3 text-gray-700">ตัวเรือนเวเฟอร์กะทัดรัด เบากว่าได้ถึง 70%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ต้นทุน (DN/PN เดียวกัน)</td>
+							<td class="px-4 py-3 text-gray-700">ค่าวัสดุและงานกลึงสูงกว่า</td>
+							<td class="px-4 py-3 text-gray-700">ต่ำกว่าโดยทั่วไป 20–40%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">การซีล</td>
+							<td class="px-4 py-3 text-gray-700">ปิดสนิทไม่มีการหยุดเมื่อใช้ดิสก์หุ้มยาง</td>
+							<td class="px-4 py-3 text-gray-700">บุยาง ซีลแน่นที่แรงดันพิกัด</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">งานที่เหมาะที่สุด</td>
+							<td class="px-4 py-3 text-gray-700">ตัดน้ำหลัก เปิด/ปิดที่อัตราการไหลเต็ม</td>
+							<td class="px-4 py-3 text-gray-700">ควบคุมท่อแขนง ปรับปริมาณการไหล พื้นที่จำกัด</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="where-each-valve-belongs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. วาล์วแต่ละชนิดอยู่ตรงใดในระบบป้องกันอัคคีภัย</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">วาล์วประตูสำหรับตัดน้ำหลัก</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">บนท่อดับเพลิงหลักและท่อจ่ายของปั๊ม สิ่งที่สำคัญที่สุดคือการส่งน้ำในอัตราสูงสุดโดยมีการสูญเสียจากแรงเสียดทานน้อยที่สุด <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูดิสก์หุ้มยาง Z41X เหล็กหล่อเหนียว</a> เป็นวาล์วตัดน้ำมาตรฐานในตำแหน่งนี้: ช่องทางน้ำเต็มขนาด ปิดสนิทไม่มีการหยุด และช่องทางน้ำเรียบไม่มีสิ่งกีดขวางเมื่อเปิด เนื่องจากวาล์วเหล่านี้ใช้งานไม่บ่อย (เปิด/ปิดเท่านั้น) การหมุนหลายรอบที่ช้ากว่าจึงไม่ใช่ข้อเสียในทางปฏิบัติ</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">วาล์วปีกผีเสื้อสำหรับท่อแขนงและพื้นที่จำกัด</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">ในห้องท่อตั้งสปริงเกลอร์ ห้องเครื่อง หรือท่อร่วมวาล์วที่วาล์วถูกอัดรวมกันไว้ พื้นที่คือต้นทุน <a href="/th/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">วาล์วปีกผีเสื้อแบบเวเฟอร์ D71X</a> ติดตั้งระหว่างหน้าแปลนสองหน้า ด้วยความยาวระหว่างหน้าแปลนและน้ำหนักเพียงเศษเสี้ยวของวาล์วประตู และคันบังคับแบบหมุนสี่ส่วนรอบหรือชุดเฟืองหนอนทำให้การสั่งงานและการติดตั้งตัวขับทำได้ง่าย จึงเป็นตัวเลือกเริ่มต้นสำหรับควบคุมท่อแขนงสปริงเกลอร์และการตัดน้ำเป็นโซน</p>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับคำอธิบายชุดวาล์วระบบสปริงเกลอร์อย่างครบถ้วน ทั้งวาล์วแจ้งเหตุระบบท่อเปียก ดีลูจ และพรีแอ็กชัน โปรดอ่านคู่มือวาล์วระบบสปริงเกลอร์ของเรา</p>
+
+			<h2 id="signal-valves-dn80" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. วาล์วสัญญาณ: ผู้ชำนาญขนาด DN80</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบสปริงเกลอร์ภายใต้ข้อกำหนดแนว NFPA-13 ต้องมีวาล์วตัดน้ำที่ตรวจสอบสถานะได้ หากมีผู้ปิดวาล์วจ่ายน้ำ แผงแจ้งเหตุเพลิงไหม้ต้องรู้ทันที <a href="/th/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">วาล์วปีกผีเสื้อแบบเวเฟอร์ปลายร่องพร้อมสัญญาณ DN80</a> รวมสวิตช์แจ้งการปิด/จำกัดตำแหน่งเข้ากับการเชื่อมต่อแบบร่อง จึงยึดเข้ากับท่อด้วยข้อต่อ รายงานสถานะเปิด/ปิดไปยังแผง และยังให้ข้อได้เปรียบด้านพื้นที่และต้นทุนของการออกแบบปีกผีเสื้อ นี่คือวาล์วที่ท่านระบุเมื่อแบบเขียนว่า "OS&amp;Y หรือวาล์วปีกผีเสื้อที่ตรวจสอบสถานะได้"</p>
+			<p class="text-gray-700 leading-relaxed mb-4">ยังตัดสินใจไม่ได้ระหว่างระบบท่อเปียก ท่อแห้ง หรือพรีแอ็กชันใช่หรือไม่ <a href="/th/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">การเปรียบเทียบระบบสปริงเกลอร์ท่อเปียก ท่อแห้ง และพรีแอ็กชัน</a>ของเราอธิบายว่าระบบใดเหมาะกับลักษณะความเสี่ยงของอาคารแบบใด</p>
+
+			<h2 id="purchasing-considerations" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ข้อพิจารณาการจัดซื้อสำหรับผู้ซื้อ B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ระบุวัสดุตัวเรือนและการเคลือบ</strong> — เหล็กหล่อเหนียว QT450 เคลือบอีพ็อกซีทนการกัดกร่อนในระบบดับเพลิงเปียก ควรขอสเปกการเคลือบไว้ในใบเสนอราคา</li>
+				<li><strong>จับคู่ชั้นแรงดันกับเครือข่ายของท่าน</strong> — PN16 เป็นมาตรฐาน ควรยืนยันแรงดันสถิตก่อนสั่งซื้อ และใช้ PN25 สำหรับโซนอาคารสูง</li>
+				<li><strong>รูปแบบการเชื่อมต่อมีผล</strong> — หน้าแปลนสำหรับวาล์วประตู เวเฟอร์หรือร่องสำหรับวาล์วปีกผีเสื้อ ควรยืนยันกับตารางท่อของท่าน (ข้อต่อแบบร่องช่วยลดเวลาติดตั้ง)</li>
+				<li><strong>วาล์วสัญญาณต้องระบุสเปกสวิตช์</strong> — ควรสอบถามชนิดสวิตช์จำกัดตำแหน่งและระดับการป้องกัน IP เพื่อเชื่อมต่อกับแผงแจ้งเหตุของท่าน</li>
+				<li><strong>ขอรายงานการทดสอบ</strong> — ใบรับรองการทดสอบแรงดันตัวเรือนและการรั่วซึมของเบาะวาล์วของล็อตผลิตจริง ไม่ใช่แม่แบบทั่วไป</li>
+				<li><strong>รวมคำสั่งซื้อให้เป็นชุดเดียว</strong> — การสั่งวาล์วประตู วาล์วปีกผีเสื้อ และวาล์วสัญญาณจากผู้ผลิตที่ได้รับการรับรองรายเดียวช่วยให้เอกสารรับรองและการจัดการอะไหล่ง่ายขึ้น ควรทำเช็กลิสต์การจัดซื้อวาล์ว B2B ก่อนตัดสินใจเลือกผู้จำหน่าย</li>
+			</ul>
+
+			<h2 id="recommendation-summary" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. สรุปข้อแนะนำ</h2>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li><strong>ท่อดับเพลิงหลัก / ท่อจ่ายปั๊ม → วาล์วประตู (Z41X)</strong>: ไหลเต็มอัตรา สูญเสียน้อย ตัดน้ำเชื่อถือได้</li>
+					<li><strong>ท่อแขนง / ห้องท่อตั้ง / ท่อร่วมวาล์ว → วาล์วปีกผีเสื้อ (D71X)</strong>: กะทัดรัด เบา สั่งงานเร็ว</li>
+					<li><strong>การตัดน้ำที่ตรวจสอบสถานะในระบบสปริงเกลอร์ → วาล์วสัญญาณ (DN80)</strong>: มีสวิตช์แจ้งการปิดในตัว ปลายร่องติดตั้งเร็ว</li>
+					<li>เมื่อไม่แน่ใจ ควรยืนยันกับผู้ออกแบบระบบ โครงการส่วนใหญ่ต้องใช้ทั้งสามแบบ</li>
+				</ul>
+			</div>
+
+			<!-- FAQ Section -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังประกอบชุดวาล์วสำหรับระบบดับเพลิงอยู่หรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">แจ้งตารางท่อและชั้นแรงดันของท่าน เราจะเสนอราคาวาล์วประตู วาล์วปีกผีเสื้อ และวาล์วสัญญาณเป็นชุดที่ได้รับการรับรองชุดเดียวภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Valve%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20help%20selecting%20valves%20for%20a%20fire%20system" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

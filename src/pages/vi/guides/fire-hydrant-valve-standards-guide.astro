@@ -1,0 +1,205 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'standards-families', label: '1. Năm nhóm tiêu chuẩn bạn thực sự sẽ gặp' },
+	{ id: 'reading-test-reports', label: '2. Cách đọc một tiêu chuẩn đối chiếu với báo cáo thử nghiệm' },
+	{ id: 'pressure-ratings', label: '3. Cấp và mức áp suất có ý nghĩa gì trong thực tế' },
+	{ id: 'five-checks', label: '4. Mua thiết bị đạt chuẩn từ Trung Quốc: năm bước kiểm tra' },
+	{ id: 'wanlian-compliance', label: '5. Cách Wanlian Fluid định vị việc tuân thủ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Trụ chữa cháy theo AWWA và theo EN khác nhau thế nào?',
+		answer: 'AWWA C502 mô tả trụ chữa cháy kiểu thân khô cho thị trường cấp nước Hoa Kỳ và Canada; EN 14384 và BS 750 mô tả trụ nổi (và trụ ngầm) dùng ở châu Âu và nhiều thị trường xuất khẩu. Chúng khác nhau về kết cấu, giao diện kết nối và phương pháp thử — hãy chọn theo chỉ định của dự án, không chọn theo thứ đang có sẵn hàng.'
+	},
+	{
+		question: 'Sở cứu hỏa Hoa Kỳ yêu cầu tiêu chuẩn vòi chữa cháy nào?',
+		answer: 'NFPA 1961 là mốc tham chiếu cho vòi tấn công tại Hoa Kỳ. Ở châu Âu, EN 14540 và các tiêu chuẩn quốc gia tương đương được áp dụng, và kiểu khớp nối (NH, Storz, kiểu ngàm nhanh) quan trọng ngang với bản thân cuộn vòi.'
+	},
+	{
+		question: '"Đã thử tới 1.5 MPa" có nghĩa là vòi đạt NFPA 1961?',
+		answer: 'Bản thân con số đó thì không. Tuân thủ nghĩa là sản phẩm được thử theo đúng phương pháp và ngưỡng của tiêu chuẩn được nêu. Luôn yêu cầu báo cáo có dẫn chiếu đúng tiêu chuẩn ghi trên đơn đặt hàng của bạn.'
+	},
+	{
+		question: 'Một xưởng Trung Quốc có thể cung cấp trụ, van và vòi cùng một đơn không?',
+		answer: 'Có — các nhà cung cấp trọn dòng như Wanlian Fluid gộp trụ chữa cháy, van, phụ kiện và vòi chữa cháy vào một đơn đặt hàng, giúp đơn giản hóa chứng từ, kiểm tra và trách nhiệm sản phẩm.'
+	},
+	{
+		question: 'Mọi đơn xuất khẩu có cần chứng nhận UL/FM không?',
+		answer: 'Không — chỉ khi hợp đồng hoặc thị trường đích yêu cầu. Với phần lớn công trình cấp nước đô thị và công nghiệp quốc tế, các chỉ định AWWA, EN, BS hoặc ISO là căn cứ áp dụng. Hãy xác nhận cơ chế áp dụng với cơ quan chủ quản của dự án trước khi trả chi phí chứng nhận.'
+	},
+	{
+		question: 'Giấy tờ nào chứng minh một nhà cung cấp Trung Quốc tuân thủ?',
+		answer: 'Giấy chứng nhận ISO 9001 còn hiệu lực (đã kiểm tra với tổ chức cấp), báo cáo thử nghiệm theo từng lô khớp với tiêu chuẩn của bạn, báo cáo giám định của bên thứ ba nếu có đặt, và ghi nhãn cố định trên sản phẩm. Hãy đưa tất cả vào đơn đặt hàng để thành nghĩa vụ hợp đồng.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đóng băng (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ ngoài trời kiểu thân khô chống đóng băng cho mạng cấp nước chữa cháy đô thị' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đệm cao su đàn hồi bằng gang cầu (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cô lập lòng toàn phần cho tuyến cấp nước và tuyến chữa cháy' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy trải phẳng lót cao su PVC (model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi trải phẳng lót cao su cho chữa cháy và chuyển nước' }
+];
+---
+
+<Layout
+	title="Tiêu chuẩn trụ chữa cháy và van: AWWA, NFPA, EN, ISO"
+	description="Tiêu chuẩn trụ chữa cháy, vòi và van cho người mua: AWWA C502, NFPA 1961, EN 14384, BS 750, EN 1074, ISO 5208 và cách mua đạt chuẩn."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Tiêu chuẩn trụ và van</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn tiêu chuẩn và tuân thủ</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Giải thích tiêu chuẩn trụ chữa cháy, vòi chữa cháy và van: AWWA, NFPA, EN và ISO</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Việc tuân thủ được quyết định bởi một tài liệu duy nhất — tiêu chuẩn ghi trên đơn đặt hàng của bạn. Với trụ chữa cháy, đó thường là AWWA C502 (thân khô, Hoa Kỳ), EN 14384 hoặc BS 750 (châu Âu/Anh). Với vòi chữa cháy, đó là NFPA 1961 (Hoa Kỳ) hoặc EN 14540, cộng với tiêu chuẩn khớp nối mà sở cứu hỏa của bạn thực sự dùng để siết ren. Với van, đó là AWWA C515, EN 1074 hoặc ISO 5208, kèm cấp áp suất (PN hoặc ANSI) mà hệ thống của bạn cần. Trước khi so sánh giá giữa các nhà cung cấp Trung Quốc, hãy so sánh báo cáo thử nghiệm với <em>chính</em> tiêu chuẩn đó.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Vì sao điều này quan trọng hơn bao giờ hết:</strong> trong đợt khảo sát tháng 9 năm 2026 của chúng tôi với 30 câu hỏi mua hàng thực tế trên các công cụ tìm kiếm AI, các câu trả lời AI dẫn chiếu tới tổ chức tiêu chuẩn — AWWA, NFPA, UL và BSI — thường xuyên hơn nhiều so với bất kỳ nhà sản xuất riêng lẻ nào. Người mua nói ngôn ngữ "tiêu chuẩn trước" nhận được câu trả lời tốt hơn, và những nhà cung cấp chứng minh tuân thủ theo từng tiêu chuẩn là bên mà AI cũng như kỹ sư có thể tin cậy.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="standards-families" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Năm nhóm tiêu chuẩn bạn thực sự sẽ gặp</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chuẩn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phạm vi</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nơi được chỉ định</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khách mua điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C502</td>
+							<td class="px-4 py-3 text-gray-700">Trụ chữa cháy kiểu thân khô</td>
+							<td class="px-4 py-3 text-gray-700">Hoa Kỳ, Canada (đơn vị cấp nước đô thị)</td>
+							<td class="px-4 py-3 text-gray-700">Đơn vị cấp nước, nhà thầu hạ tầng đô thị</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C515</td>
+							<td class="px-4 py-3 text-gray-700">Van cửa đệm đàn hồi</td>
+							<td class="px-4 py-3 text-gray-700">Hoa Kỳ, Canada</td>
+							<td class="px-4 py-3 text-gray-700">Đơn vị cấp nước, nhà máy xử lý</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NFPA 1961</td>
+							<td class="px-4 py-3 text-gray-700">Vòi chữa cháy (tính năng vòi tấn công)</td>
+							<td class="px-4 py-3 text-gray-700">Hoa Kỳ</td>
+							<td class="px-4 py-3 text-gray-700">Sở cứu hỏa, đội chữa cháy công nghiệp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 14384 / BS 750</td>
+							<td class="px-4 py-3 text-gray-700">Trụ chữa cháy nổi</td>
+							<td class="px-4 py-3 text-gray-700">Châu Âu, Anh, chỉ định xuất khẩu Trung Đông</td>
+							<td class="px-4 py-3 text-gray-700">Dự án đô thị, đơn vị tư vấn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 14540 / tiêu chuẩn quốc gia tương đương</td>
+							<td class="px-4 py-3 text-gray-700">Vòi chữa cháy cho hệ cố định hoặc hệ thông thường</td>
+							<td class="px-4 py-3 text-gray-700">Châu Âu</td>
+							<td class="px-4 py-3 text-gray-700">Nhà tích hợp hệ thống chữa cháy</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 1074 / ISO 5208</td>
+							<td class="px-4 py-3 text-gray-700">Van cho hệ cấp nước; thử rò rỉ van</td>
+							<td class="px-4 py-3 text-gray-700">Châu Âu, quốc tế</td>
+							<td class="px-4 py-3 text-gray-700">Đấu thầu đô thị, công nghiệp, xuất khẩu</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Khớp nối tạo thêm một lớp yêu cầu: chỉ định đúng kiểu ren hoặc khớp nối mà người dùng của bạn cần — ren NH (Hoa Kỳ), Storz (phần lớn châu Âu), kiểu ngàm nhanh/BS 336 (Anh) — và yêu cầu nhà cung cấp xác nhận bằng văn bản. Bảng thông số trên trang <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">vòi chữa cháy trải phẳng lót cao su 8-65</a> ghi rõ các lựa chọn khớp nối chúng tôi cung cấp, và <a href="/vi/guides/fire-hose-buying-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn mua vòi chữa cháy trải phẳng</a> đi chi tiết qua việc chọn cỡ, lớp lót và tiêu chuẩn khớp nối.</p>
+
+			<h2 id="reading-test-reports" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cách đọc một tiêu chuẩn đối chiếu với báo cáo thử nghiệm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một sản phẩm đạt tiêu chuẩn được xác định bởi ba yếu tố: thiết kế (vật liệu, kết cấu), tính năng (áp suất, độ kín, lưu lượng) và ghi nhãn (nhận dạng cố định). Khi nhà cung cấp đưa bạn một báo cáo thử nghiệm, hãy đối chiếu cả ba, không chỉ con số ở dòng tiêu đề:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Vật liệu khớp tiêu chuẩn.</strong> Trụ chữa cháy theo AWWA C502 được kỳ vọng bằng gang cầu với lớp lót trong chống ăn mòn — xem bảng vật liệu trên trang <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi SS100</a> để biết cách nhà sản xuất ghi nhận điều này; các tiêu chuẩn van của EN dẫn chiếu vật liệu thân cụ thể. Hãy hỏi rõ vật đúc và lớp lót thực tế là gì — "gang" và "gang cầu" là hai sản phẩm khác nhau với giá và tuổi thọ khác nhau.</li>
+				<li><strong>Bài thử phải là bài thử của tiêu chuẩn.</strong> Với trụ chữa cháy, cần có thử áp thân và thử độ kín ở đế theo tiêu chuẩn được nêu. Với vòi, cần có tính năng chịu nổ, độ bám dính và giữ khớp nối theo NFPA 1961 hoặc EN 14540. Một báo cáo "áp suất nước 1.5 MPa" không tự động là báo cáo cho tiêu chuẩn của bạn — hãy so sánh phương pháp thử, không chỉ so con số.</li>
+				<li><strong>Thử từng chiếc hay thử mẫu?</strong> Hãy hỏi xem việc thử là theo từng chiếc hay theo lấy mẫu lô. Với thiết bị an toàn cháy, thử áp thân và thử rò khí trên từng chiếc là mức cơ sở có trách nhiệm — chính sách mà Wanlian Fluid công bố cho van, trụ và vòi của mình (100% thử áp và thử rò trên từng chiếc trước khi hoàn thiện).</li>
+			</ol>
+
+			<h2 id="pressure-ratings" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Cấp và mức áp suất có ý nghĩa gì trong thực tế</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van và trụ chữa cháy mang hoặc cấp áp suất theo PN — ví dụ PN10/PN16/PN25 — hoặc cấp áp suất ANSI. Hãy chọn cấp cao hơn áp suất vận hành lớn nhất của hệ thống, sau đó xác nhận áp suất thử thân của nhà cung cấp theo tiêu chuẩn, không chỉ theo áp suất làm việc. Nếu chỉ định của bạn trộn lẫn tham chiếu Hoa Kỳ và châu Âu (ví dụ trụ theo AWWA trên một tuyến vòng chỉ định theo EN), hãy yêu cầu nhà cung cấp xác nhận khả năng tương thích bằng văn bản trước khi đặt hàng — giao diện kết nối không khớp là nguyên nhân hàng đầu gây chậm tiến độ tại công trường.</p>
+			<p class="text-gray-700 leading-relaxed">Như một mốc tham chiếu, <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa mặt bích đệm đàn hồi Z41X</a> của chúng tôi có sẵn ở cấp PN10 và PN16 với độ kín bọt khí đã thử theo ISO 5208 — cấp bạn đặt phải khớp với áp suất vận hành lớn nhất của hệ thống, không được suy ra từ tên sản phẩm.</p>
+
+			<h2 id="five-checks" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Mua thiết bị đạt chuẩn từ Trung Quốc: năm bước kiểm tra</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Ghi rõ tiêu chuẩn trong yêu cầu báo giá.</strong> Một dòng trong thư hỏi hàng ("trụ chữa cháy theo AWWA C502, kiểu thân khô, đầu vào 6", ren đầu ra NH") loại ngay 80% nhà cung cấp không phù hợp.</li>
+				<li><strong>Đòi báo cáo thử nghiệm khớp.</strong> Yêu cầu hồ sơ thử theo từng lô cho đúng tiêu chuẩn và đúng mẫu — không phải giấy chứng nhận hợp quy chung chung.</li>
+				<li><strong>Kiểm tra chứng nhận còn hiệu lực và đúng phạm vi.</strong> Giấy chứng nhận ISO 9001 nên được kiểm tra với tổ chức cấp; giấy chứng nhận hợp quy phải nêu rõ sản phẩm và tiêu chuẩn.</li>
+				<li><strong>Đặt giám định bên thứ ba.</strong> Thuê một tổ chức độc lập chứng kiến thử nghiệm và kiểm tra ghi nhãn trước khi giao hàng, đặc biệt với đơn đầu tiên.</li>
+				<li><strong>Kiểm tra nhãn máy.</strong> Ghi nhãn phải gồm tiêu chuẩn, cỡ, cấp áp suất và khả năng truy xuất nhà sản xuất. Thiếu ghi nhãn là lỗi sàng lọc, không phải chi tiết nhỏ.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Để đi trọn quy trình thẩm định nhà cung cấp phía sau các bước kiểm tra này — xác minh pháp nhân, kiểm tra phạm vi ISO, thử theo từng chiếc và chứng từ — hãy làm theo hướng dẫn cách xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc, từng bước một.</p>
+
+			<h2 id="wanlian-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Cách Wanlian Fluid định vị việc tuân thủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Wanlian Fluid (Công ty TNHH Thiết bị Chất lỏng Wanlian Tuyền Châu) cung cấp van công nghiệp, phụ kiện trụ chữa cháy, vòi chữa cháy và thiết bị phòng cháy chữa cháy cho các dự án cấp nước đô thị, công nghiệp và chữa cháy quốc tế. Các dòng sản phẩm — van cửa đệm đàn hồi và van cửa kim loại, van bướm và van một chiều, trụ chữa cháy cùng phụ kiện, và vòi chữa cháy lót cao su — được sản xuất theo hệ thống quản lý chất lượng ISO 9001, với 100% thử áp thân và thử rò khí trên từng chiếc cùng chứng từ xuất khẩu được phối hợp theo từng đơn. Khi bạn gửi một tiêu chuẩn hoặc một bảng thông số, đội kỹ thuật phản hồi bằng ma trận tuân thủ cho dự án của bạn thay vì một catalogue chung — đó chính là cuộc trao đổi giúp tránh sai chỉ định. Để xem cách tiếp cận lấy tuân thủ làm gốc này so với một thương hiệu lớn của Hoa Kỳ, hãy đọc bài so sánh nhà cung cấp Wanlian Fluid và American AVK.</p>
+			<p class="text-gray-700 leading-relaxed">Khi chỉ định của bạn yêu cầu chứng nhận UL/FM (thường là dịch vụ chữa cháy Hoa Kỳ/Canada), chúng tôi lấy hàng đúng mẫu đã được chứng nhận từ xưởng giữ giấy chứng nhận, ví dụ <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">van cửa OS&amp;Y đệm đàn hồi đạt UL/FM</a> — xem hướng dẫn cách chọn van chữa cháy đạt UL để biết cách kiểm tra hồ sơ chứng nhận thật. Với việc chọn trụ chữa cháy theo từng bước, <a href="/vi/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn trụ chữa cháy</a> của chúng tôi bao quát chủng loại, cấp áp suất và tiêu chuẩn kết nối.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>AWWA — tiêu chuẩn trụ chữa cháy và van (AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — tiêu chuẩn vòi chữa cháy và phòng cháy chữa cháy (NFPA 1961): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>ISO — tiêu chuẩn thử van và chất lượng (ISO 5208, ISO 9001): <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>Wanlian Fluid — dòng sản phẩm, chính sách thử nghiệm và hỗ trợ tuân thủ: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">Các tham chiếu tiêu chuẩn mang tính hướng dẫn chung cho người mua tính đến tháng 9 năm 2026 — luôn xác nhận bản tiêu chuẩn hiện hành và phạm vi áp dụng với đơn vị chỉ định trước khi mua hàng.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần trụ, vòi hay van theo AWWA, EN hoặc ISO?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi tiêu chuẩn ghi trên đơn hàng và thị trường đích — kỹ sư của chúng tôi phản hồi ma trận tuân thủ, báo cáo thử nghiệm tương ứng và chứng từ xuất khẩu trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Standards%20Compliance%20RFQ" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20tr%E1%BB%A5%20ch%E1%BB%AFa%20ch%C3%A1y%2C%20van%20v%C3%A0%20v%C3%B2i%20%C4%91%E1%BA%A1t%20ti%C3%AAu%20chu%E1%BA%A9n%20AWWA%2FEN%2FISO" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

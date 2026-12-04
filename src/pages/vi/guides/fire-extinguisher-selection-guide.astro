@@ -1,0 +1,212 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'why-fire-extinguishers', label: '1. Vì sao bình chữa cháy dẫn đầu nguồn hàng' },
+	{ id: 'fire-classes-agents', label: '2. Phân loại đám cháy và chất chữa cháy' },
+	{ id: 'abc-specifications', label: '3. Thông số bình bột khô ABC' },
+	{ id: 'certification-compliance', label: '4. Chứng nhận và tuân thủ cho xuất khẩu' },
+	{ id: 'applications-scenarios', label: '5. Vị trí lắp đặt bình chữa cháy' },
+	{ id: 'factory-buying-checklist', label: '6. Danh mục mua hàng tại xưởng: OEM, MOQ, đóng gói' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Bình bột khô ABC dập được những loại đám cháy nào?',
+		answer: 'Bình bột khô ABC xử lý được đám cháy loại A (gỗ, giấy, vải sợi), loại B (chất lỏng dễ cháy), loại C (khí dễ cháy) và loại E (điện), nên đây là bình xách tay mặc định cho công trình thương mại và công nghiệp. Bình này không phù hợp với đám cháy dầu mỡ loại F (dùng bột hóa chất ướt) hay đám cháy kim loại loại D (dùng bột kim loại chuyên dụng).'
+	},
+	{
+		question: 'Chứng nhận ISO 7165 trên bình chữa cháy có ý nghĩa gì?',
+		answer: 'ISO 7165 là tiêu chuẩn quốc tế cho bình chữa cháy xách tay, bao gồm tính năng, kết cấu, ghi nhãn và thử nghiệm. Mẫu bột khô ABC 5kg của chúng tôi được sản xuất theo ISO 7165 và còn mang CCCF. Cần lưu ý CCCF là chứng nhận hợp quy bắt buộc của Trung Quốc cho sản phẩm phòng cháy, chỉ có giá trị cho thị trường Trung Quốc và tự nó không phải chứng nhận xuất khẩu. Khi xuất khẩu, hãy yêu cầu chứng nhận cho đúng mẫu và đúng thị trường đích.'
+	},
+	{
+		question: 'Bình bột khô ABC có những cỡ nào?',
+		answer: 'Bình bột khô ABC Wanlian có các mức khối lượng bột thực 3kg, 4kg và 5kg, thời gian phun xả khoảng 8–15 giây, có đồng hồ áp màu trên thân bình thép carbon. Bình 5kg là quy cách phổ biến cho văn phòng, nhà kho và công trình thương mại; hãy xác nhận cấp nguy hiểm và diện tích bảo vệ khi yêu cầu báo giá.'
+	},
+	{
+		question: 'Tôi có thể đặt bình chữa cháy mang thương hiệu riêng (OEM) không?',
+		answer: 'Có. Chúng tôi nhận OEM về màu thân bình, nhãn thân, logo và ngôn ngữ, có thể khớp ngôn ngữ nhãn với thị trường đích. MOQ, xác nhận artwork và thời gian giao hàng sẽ được xác nhận trong báo giá — hãy gửi sản lượng dự kiến và thị trường để chúng tôi báo đúng cấu hình.'
+	},
+	{
+		question: 'Bình bột khô có cần đóng gói đặc biệt khi vận chuyển xuất khẩu?',
+		answer: 'Vì thân bình chịu áp, hãy xác nhận phân loại hàng nguy hiểm (số UN) và yêu cầu bao bì vận tải cho đúng mẫu với đơn vị giao nhận. Với lô hàng từ Trung Quốc bị phân loại là hàng nguy hiểm, nhà xuất khẩu phải cung cấp giấy chứng nhận giám định bao bì vận tải hàng nguy hiểm xuất khẩu; các vụ xử lý của hải quan cho thấy lô hàng thiếu giấy này có thể bị giữ và xử phạt. Chúng tôi xác nhận yêu cầu đóng gói và chứng từ với bạn trước khi sản xuất.'
+	},
+	{
+		question: 'Khi nào nên chọn CO2 thay vì bột khô ABC?',
+		answer: 'Dùng CO2 ở nơi cặn bột gây tốn kém khi vệ sinh: phòng điều khiển, phòng máy chủ, phòng thí nghiệm và tủ điện. Bột khô ABC là lựa chọn cân bằng giá trị hơn cho khu vực thương mại, nhà kho và công nghiệp thông thường có cả nguy cơ loại A và loại B. Nếu dự án có cả hai loại khu vực, gói điển hình kết hợp bình bột cho khu vực mở và bình CO2 cho phòng thiết bị nhạy cảm.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'abc-dry-powder-fire-extinguisher-5kg', name: 'Bình chữa cháy bột khô ABC (5 kg)', img: '/assets/products/abc-dry-powder-fire-extinguisher-5kg.webp', desc: 'Bình xách tay theo ISO 7165, dập đám cháy loại A/B/C/E' },
+	{ slug: 'stainless-steel-fire-extinguisher-box', name: 'Tủ bình chữa cháy thép không gỉ', img: '/assets/products/stainless-steel-fire-extinguisher-box.jpg', desc: 'Tủ SS304/201 đựng bình chữa cháy hoặc cuộn vòi' },
+	{ slug: 'metal-fire-extinguisher-box-red', name: 'Tủ bình chữa cháy kim loại (đỏ)', img: '/assets/products/metal-fire-extinguisher-box-red.jpg', desc: 'Tủ sơn tĩnh điện có bảng hướng dẫn, nhiều cỡ OEM' }
+];
+---
+
+<Layout
+	title="Hướng dẫn chọn bình chữa cháy bột khô ABC cho dự án B2B"
+	description="Chọn bình chữa cháy cho khách B2B: phân loại đám cháy A/B/C/E/F/D, thông số bình bột khô ABC, chứng nhận ISO 7165, CCCF, OEM và đóng gói xuất khẩu."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn bình chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn phòng cháy chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn chọn bình chữa cháy: bột khô ABC cho dự án B2B và xuất khẩu</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Bình chữa cháy xách tay là điểm vào có sản lượng lớn nhất trong nguồn hàng phòng cháy chữa cháy — nhưng bột khô ABC, CO2, bọt và bình nước không thể thay thế cho nhau. Hướng dẫn này giúp nhà nhập khẩu, nhà phân phối và khách mua theo dự án ghép đúng loại đám cháy với chất chữa cháy, kiểm tra những thông số thực sự quan trọng, và hoàn tất chứng nhận cùng giấy tờ hàng nguy hiểm trước khi lô hàng rời xưởng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-fire-extinguishers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao bình chữa cháy dẫn đầu nguồn hàng phòng cháy chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Dữ liệu tìm kiếm trên nền tảng ngành tháng 8 năm 2026 cho thấy <strong>bình chữa cháy</strong> là ngành hàng được tìm nhiều nhất trong mẫu khảo sát phòng cháy chữa cháy — khoảng 19,800 lượt tìm, tương đương khoảng một phần ba tổng lượt tìm của các ngành hàng dẫn đầu — cộng thêm hàng nghìn lượt cho các dạng xách tay liên quan như bình bình xịt và bình dạng cầu. Chỉ số quan tâm tương đối của Google cho từ khóa "bình chữa cháy" đạt 80/100 trong tháng 8 năm 2026 sau khi đạt đỉnh 100 hồi đầu năm, với mức quan tâm tương đối mạnh nhất ở Qatar, UAE, Philippines, Hoa Kỳ và Anh.</p>
+			<p class="text-gray-700 leading-relaxed">Những con số đó thực sự nói gì với nhà cung cấp: nhu cầu đến từ ba kiểu mua cùng lúc — nhà phân phối nhập lại các mã chuẩn, nhà thầu lắp đặt công trình theo chỉ định, và quản lý tòa nhà thay bình hết hạn. Một lời chào hàng chung chung kiểu "thiết bị chữa cháy" làm nhòa khách bán lẻ và khách kỹ thuật thành một yêu cầu mơ hồ. Trình bày rõ chất chữa cháy, dung lượng, phạm vi loại đám cháy và chứng nhận ngay từ đầu là cách để mỗi khách tự chọn đúng nhóm sản phẩm.</p>
+
+			<h2 id="fire-classes-agents" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Phân loại đám cháy và chất chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mỗi bình xách tay được định cấp theo loại đám cháy, và chất chữa cháy phải khớp với nguy cơ. Bột khô ABC là lựa chọn đa dụng mặc định; các chất khác thắng thế khi cặn bột, nguy cơ cháy lại hoặc nhiên liệu đặc biệt làm thay đổi bài toán.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Loại đám cháy</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhiên liệu điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chất chữa cháy hiệu quả nhất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bột khô ABC có phù hợp</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại A</td>
+							<td class="px-4 py-3 text-gray-700">Gỗ, giấy, vải sợi, nhựa</td>
+							<td class="px-4 py-3 text-gray-700">Nước, bọt, bột ABC</td>
+							<td class="px-4 py-3 text-gray-700">Lựa chọn tiêu chuẩn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại B</td>
+							<td class="px-4 py-3 text-gray-700">Xăng, dầu, dung môi, sơn</td>
+							<td class="px-4 py-3 text-gray-700">Bột ABC, bọt, CO2</td>
+							<td class="px-4 py-3 text-gray-700">Lựa chọn tiêu chuẩn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại C</td>
+							<td class="px-4 py-3 text-gray-700">Propane, butane, methane, LPG</td>
+							<td class="px-4 py-3 text-gray-700">Bột ABC (phải khóa nguồn cấp trước)</td>
+							<td class="px-4 py-3 text-gray-700">Phù hợp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại E</td>
+							<td class="px-4 py-3 text-gray-700">Thiết bị điện đang có điện</td>
+							<td class="px-4 py-3 text-gray-700">CO2, bột ABC (không dẫn điện)</td>
+							<td class="px-4 py-3 text-gray-700">Phù hợp — lưu ý cặn bột</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại F</td>
+							<td class="px-4 py-3 text-gray-700">Dầu mỡ dùng trong nấu ăn</td>
+							<td class="px-4 py-3 text-gray-700">Bột hóa chất ướt</td>
+							<td class="px-4 py-3 text-gray-700">Không khuyến nghị</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Loại D</td>
+							<td class="px-4 py-3 text-gray-700">Kim loại dễ cháy (Mg, Na)</td>
+							<td class="px-4 py-3 text-gray-700">Bột kim loại chuyên dụng</td>
+							<td class="px-4 py-3 text-gray-700">Không phù hợp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Với các công trình hỗn hợp mà phần lớn khách B2B cung cấp — văn phòng, nhà kho, xưởng, bán lẻ — một dòng bột khô ABC thường phủ 80% số bình xách tay trong bảng kê vật tư, còn CO2 dành cho phòng điện và bọt hoặc hóa chất ướt cho các nguy cơ chuyên biệt.</p>
+
+			<h2 id="abc-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Thông số bình bột khô ABC</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi nhận báo giá, hãy kiểm tra năm thông số sau trước khi so sánh giá giữa các nhà cung cấp:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chất chữa cháy và dung lượng</strong> — bột ABC gốc monoammonium phosphate là chuẩn đa dụng; khối lượng bột thực (3kg / 4kg / 5kg trong dòng sản phẩm của chúng tôi) quyết định cả độ phủ lẫn chi phí vận chuyển.</li>
+				<li><strong>Hàm lượng hoạt chất</strong> — bột ABC của chúng tôi được chỉ định 90% hàm lượng hoạt chất, yếu tố ảnh hưởng trực tiếp tới hiệu quả dập cháy trên mỗi kilôgam.</li>
+				<li><strong>Khả năng phun xả</strong> — bình 5kg cho khoảng 8–15 giây phun xả hiệu quả; bảng thông số phải ghi rõ con số này thay vì để người mua tự suy đoán.</li>
+				<li><strong>Kiểu chứa áp và đồng hồ áp</strong> — khí đẩy và bột được giữ dưới áp trong cùng một thân bình; đồng hồ áp mã màu cho biết bình còn dùng được, nên thiết kế đồng hồ có ý nghĩa với việc kiểm tra bảo dưỡng.</li>
+				<li><strong>Chất lượng thân bình và van</strong> — thân thép carbon sơn đỏ chống ăn mòn, cụm van đồng thau, cùng ống phun có vòi phun tạo nên một bình hoàn chỉnh.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/abc-dry-powder-fire-extinguisher-5kg/" class="text-brand-blue font-semibold hover:underline">Bình chữa cháy bột khô ABC 5kg</a> của chúng tôi được sản xuất theo ISO 7165, có ghi nhãn CCCF, dập được đám cháy loại A/B/C/E, và có các mức khối lượng bột thực 3kg / 4kg / 5kg với bảo hành một năm. Ống phun, đồng hồ áp và van đồng thau được bao gồm trong cấu hình tiêu chuẩn.</p>
+			<p class="text-gray-700 leading-relaxed">Một lưu ý trung thực nên chuyển tới khách của bạn: bột khô để lại cặn, vệ sinh trên sàn và máy móc thì rẻ nhưng gây hại cho thiết bị điện tử — chính vì vậy dòng Loại E trong bảng trên được ghi kèm cảnh báo.</p>
+
+			<h2 id="certification-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chứng nhận và tuân thủ cho xuất khẩu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chứng nhận là điểm khác biệt giữa mua bình chữa cháy và mua hàng hóa thông thường, vì nhãn chứng nhận phải khớp đúng mẫu sản phẩm — không phải khớp thương hiệu hay dòng sản phẩm.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ISO 7165</strong> — tiêu chuẩn quốc tế cho bình chữa cháy xách tay, bao gồm kết cấu, tính năng và thử nghiệm. Đây là mốc tham chiếu cho phần lớn thị trường xuất khẩu và được ghi trên mẫu 5kg của chúng tôi.</li>
+				<li><strong>CCCF</strong> — chứng nhận hợp quy bắt buộc của Trung Quốc cho sản phẩm phòng cháy. Chứng nhận này chỉ có giá trị cho thị trường Trung Quốc; nó <strong>không</strong> phải chứng nhận xuất khẩu, và sự khác biệt này rất quan trọng khi khách có kế hoạch bán lại ngoài Trung Quốc.</li>
+				<li><strong>Chứng nhận theo thị trường đích</strong> — với EU, hãy kiểm tra dấu CE theo tiêu chuẩn áp dụng cho đúng mẫu; một số ứng dụng Bắc Mỹ yêu cầu bình có chứng nhận UL hoặc ULC. Luôn yêu cầu nhà sản xuất cung cấp chứng nhận bao đúng mẫu và tổ hợp van bạn định nhập, và từ chối các khẳng định chung chung kiểu "áp dụng cho cả dòng".</li>
+				<li><strong>Ghi nhãn và ngôn ngữ</strong> — ký hiệu vận hành, nhãn loại đám cháy và ngôn ngữ của nhãn hướng dẫn phải được xác nhận cho quốc gia đích trước khi sản xuất hàng loạt, vì dán lại nhãn sau khi hàng về rất tốn kém.</li>
+				<li><strong>Báo cáo thử nghiệm theo lô</strong> — yêu cầu báo cáo thử nghiệm của đúng lô sản xuất, không phải mẫu báo cáo của mẫu khác. Trang <a href="/vi/certificates/" class="text-brand-blue font-semibold hover:underline">chứng nhận và tuân thủ</a> của chúng tôi trình bày cách xử lý hồ sơ chứng nhận cho dòng phòng cháy chữa cháy.</li>
+			</ul>
+
+			<h2 id="applications-scenarios" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Vị trí lắp đặt bình chữa cháy: công trình, nhà kho và phương tiện</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng một bình bột khô ABC 5kg phục vụ những nhóm người dùng cuối rất khác nhau, và quy cách thay đổi theo địa điểm:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cao ốc thương mại và văn phòng</strong> — bình bột khô ABC 4-5kg treo tường gần lối thoát và khu vực chung, kèm CO2 trong phòng điện. Tủ treo tường bảo vệ bình và giúp việc kiểm tra thuận tiện.</li>
+				<li><strong>Nhà kho và sàn công nghiệp</strong> — bột ABC cho nguy cơ hỗn hợp loại A và loại B; khu vực mở rộng thường kết hợp bình chữa cháy với hệ cuộn vòi, và với trần rất cao thì dùng hệ chữa cháy cố định. Xem <a href="/vi/guides/fire-hose-reel-cabinet-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn cuộn vòi và tủ chữa cháy</a> cho phần thiết bị cố định của cùng một gói.</li>
+				<li><strong>Phương tiện và thiết bị di động</strong> — bình cỡ nhỏ cho xe tải, xe nâng và phòng máy; lựa chọn 3kg của chúng tôi phù hợp các không gian này và có thể báo giá kèm phụ kiện treo.</li>
+				<li><strong>Môi trường ngoài trời và ăn mòn</strong> — <a href="/vi/products/stainless-steel-fire-extinguisher-box/" class="text-brand-blue font-semibold hover:underline">tủ bình chữa cháy thép không gỉ</a> (SS304/201 có cửa kính quan sát) bảo vệ bình tại sân bay, công trình ven biển và nhà máy hóa chất, còn <a href="/vi/products/metal-fire-extinguisher-box-red/" class="text-brand-blue font-semibold hover:underline">tủ bình chữa cháy kim loại màu đỏ</a> có in sẵn hướng dẫn vận hành là chuẩn tiết kiệm cho trong nhà.</li>
+			</ul>
+
+			<h2 id="factory-buying-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục mua hàng tại xưởng: OEM, MOQ và đóng gói hàng nguy hiểm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mua bình chữa cháy từ xưởng Trung Quốc là một bài tập về chứng từ nhiều như về sản phẩm. Hãy chạy danh mục kiểm tra này trước khi chốt đơn:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Phạm vi OEM</strong> — màu thân bình, nhãn thân, logo và ngôn ngữ nhãn đều có thể tùy chỉnh; xác nhận artwork và thời điểm duyệt vào tiến độ đơn hàng.</li>
+				<li><strong>MOQ và thời gian giao hàng</strong> — cả hai phụ thuộc mẫu, số lượng và cấu hình nhãn nên được xác nhận trong báo giá; nêu rõ thị trường đích và sản lượng năm để nhận con số thực tế.</li>
+				<li><strong>Phân loại hàng nguy hiểm</strong> — thân bình chịu áp có thể bị phân loại là hàng nguy hiểm khi vận chuyển. Xác nhận phân loại UN và yêu cầu bao bì cho đúng mẫu với đơn vị giao nhận trước khi đặt chỗ.</li>
+				<li><strong>Chứng từ xuất khẩu của Trung Quốc</strong> — khi lô hàng bị phân loại là hàng nguy hiểm, nhà xuất khẩu Trung Quốc phải cung cấp giấy chứng nhận giám định bao bì vận tải hàng nguy hiểm xuất khẩu; các vụ xử lý của hải quan cho thấy lô hàng thiếu giấy này bị giữ và xử phạt. Yêu cầu nhà cung cấp xác nhận đã có chứng từ này.</li>
+				<li><strong>Gộp chung một gói hàng</strong> — đặt bình chữa cháy cùng tủ treo tường, cuộn vòi và van từ một nhà sản xuất giúp đơn giản hóa hồ sơ chứng nhận và cước vận tải. Danh mục kiểm tra nguồn hàng van B2B của chúng tôi bao quát phần xác minh xưởng của cùng quy trình thẩm định đó.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần nguồn bình chữa cháy bột khô ABC?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi thị trường đích, số lượng và ngôn ngữ nhãn — đội ngũ của chúng tôi xác nhận tình trạng chứng nhận, MOQ và yêu cầu đóng gói hàng nguy hiểm trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=ABC%20Dry%20Powder%20Fire%20Extinguisher" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20b%C3%ACnh%20ch%E1%BB%AFa%20ch%C3%A1y%20b%E1%BB%99t%20kh%C3%B4%20ABC" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,190 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'manual-monitors-ps', label: '1. Súng phun điều khiển tay (dòng PS): người vận hành làm chủ' },
+	{ id: 'auto-tracking-monitors-zdms', label: '2. Súng phun tự động bám theo (ZDMS): phản ứng tự chủ' },
+	{ id: 'head-to-head-comparison', label: '3. Đối chiếu trực tiếp' },
+	{ id: 'sizing-and-installation', label: '4. Chọn cỡ và lắp đặt: những điểm cốt lõi' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Súng phun nước chữa cháy điều khiển tay và loại tự động bám theo khác nhau thế nào?',
+		answer: 'Súng phun nước chữa cháy điều khiển tay (dòng PS) do lính cứu hỏa tại chỗ ngắm và vận hành, trực tiếp trên bệ xoay hoặc qua tay quay điều khiển từ xa. Súng tự động bám theo (dòng ZDMS) liên tục quét khu vực bảo vệ bằng đầu dò lửa hồng ngoại/UV, tự động xoay về phía đám cháy và dập lửa mà không cần người thao tác — yếu tố then chốt với không gian lớn khi đám cháy phải bị đánh trúng trong vài giây.'
+	},
+	{
+		question: 'Súng phun chữa cháy tự động bám theo (ZDMS) được yêu cầu ở đâu?',
+		answer: 'Súng tự động bám theo thường được chỉ định cho không gian lớn trong nhà có trần cao, nơi việc phát hiện và đáp ứng cháy phải tự động: sảnh triển lãm, giếng trời, nhà kho, nhà chứa máy bay và xưởng công nghiệp. Chiều cao trần và diện tích sàn quyết định số lượng súng và vùng phủ của từng súng.'
+	},
+	{
+		question: 'Tầm phun hiệu quả của súng phun nước chữa cháy là bao nhiêu?',
+		answer: 'Tầm phun hiệu quả phụ thuộc lưu lượng và cấu hình vòi phun. Súng điều khiển tay dòng PS thường cho 20–60 L/s với tầm phun 30–70 mét; súng tự động bám theo ZDMS thường được chọn cỡ 20–40 L/s cho phạm vi trong nhà với thời gian đáp ứng dưới 30 giây. Thiết kế chữa cháy của bạn nên chọn cỡ súng từ mật độ nước yêu cầu và diện tích phủ.'
+	},
+	{
+		question: 'Súng phun nước chữa cháy có dùng được với bọt không?',
+		answer: 'Có. Phần lớn súng dòng PS hỗ trợ phun nước hoặc phun bọt bằng cách chuyển chế độ vòi phun, đó là lý do loại này phổ biến ở cảng dầu khí và bãi bồn chứa. Nếu dự kiến dùng bọt, hãy nêu rõ trong yêu cầu để súng được cấu hình đúng giao diện pha bọt.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const monitorProducts = [
+	{
+		slug: 'manual-fire-water-cannon-ps',
+		name: 'Súng phun nước chữa cháy điều khiển tay (dòng PS)',
+		img: '/assets/products/manual-fire-water-cannon-ps.webp',
+		desc: 'Súng phun lưu lượng lớn cho nước hoặc bọt, tầm phun 30-70 m'
+	},
+	{
+		slug: 'auto-tracking-jet-suppression-cannon-zdms',
+		name: 'Súng phun chữa cháy tự động bám theo đám cháy (dòng ZDMS)',
+		img: '/assets/06_extinguishing_cannons/cannon_p45.webp',
+		desc: 'Súng quét IR/UV, tự phát hiện và tự dập cháy'
+	}
+];
+---
+
+<Layout
+	title="Chọn súng phun nước chữa cháy: tay hay tự động ZDMS"
+	description="So sánh súng phun nước chữa cháy điều khiển tay dòng PS và loại tự động bám đám cháy ZDMS: tầm phun, lưu lượng, phát hiện và chi phí."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn súng phun nước chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn thiết bị chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn súng phun nước chữa cháy: điều khiển tay hay tự động bám theo (ZDMS)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Súng phun nước chữa cháy — còn gọi là súng phun nước dạng tháp — tạo ra dòng nước tập trung, lưu lượng lớn, tầm xa. Có hai triết lý vận hành hoàn toàn khác nhau: <strong>súng điều khiển tay</strong> do người vận hành ngắm, và <strong>súng tự động bám theo</strong> tự phát hiện, tự ngắm và tự dập cháy. Chọn loại nào là bài toán giữa thời gian đáp ứng, mức nguy hiểm của công trình và ngân sách. Hướng dẫn này phân tích từng bước quyết định đó.</p>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+				{monitorProducts.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-40 object-contain bg-white p-3" />
+						<div class="p-4">
+							<p class="text-sm font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-xs text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="manual-monitors-ps" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Súng phun điều khiển tay (dòng PS): người vận hành làm chủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/manual-fire-water-cannon-ps/" class="text-brand-blue font-semibold hover:underline">Súng phun nước chữa cháy điều khiển tay dòng PS</a> là phương tiện chủ lực của chữa cháy công nghiệp: một bệ xoay cố định cho 20–60 L/s với tầm phun tới 70 mét, chuyển được giữa tia đặc và tia sương, dùng được với nước hoặc bọt. Vận hành trực tiếp bằng tay quay hoặc bệ xoay, hoặc điều khiển từ xa bởi người vận hành theo dõi hiện trường.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Phù hợp ở đâu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cảng dầu khí, bãi bồn chứa và giàn xuất nhập</strong> — súng dùng được bọt với các điểm bảo vệ cố định.</li>
+				<li><strong>Sân bãi ngoài trời và khu vực công nghệ</strong> nơi người vận hành có thể tiếp cận an toàn tới súng hoặc tới vị trí điều khiển từ xa.</li>
+				<li><strong>Hỗ trợ làm mát và xả ngập</strong> khi các dòng phun tay có định hướng bổ trợ cho hệ thống tự động.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Đánh đổi rất đơn giản: súng điều khiển tay chỉ nhanh bằng người vận hành của nó. Nếu không ai tiếp cận được vị trí điều khiển một cách an toàn khi cháy, súng có thể sẽ không được khai hỏa.</p>
+
+			<h2 id="auto-tracking-monitors-zdms" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Súng phun tự động bám theo (ZDMS): phản ứng tự chủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">Súng phun chữa cháy tự động bám theo ZDMS</a> loại bỏ con người khỏi vòng phản ứng. Đầu dò lửa hồng ngoại/UV hai dải quét liên tục không gian bảo vệ; khi xác nhận được dấu hiệu ngọn lửa, súng xoay về phía đám cháy, mở van và dập lửa — thường trong vòng 30 giây kể từ lúc bén lửa, suốt ngày đêm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Phù hợp ở đâu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Không gian lớn trong nhà có trần cao</strong> — sảnh triển lãm, giếng trời, nhà kho, xưởng, nhà chứa máy bay.</li>
+				<li><strong>Công trình nơi đám cháy có thể lan nhanh hơn khả năng đáp ứng của nhân sự</strong>.</li>
+				<li><strong>Nguy cơ ban đêm hoặc không có người trực</strong> — hệ thống luôn trong trạng thái giám sát.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Vì súng ZDMS được chọn cỡ theo vùng phủ và chiều cao trần, thiết kế phải ánh xạ trường nhìn của đầu dò và mật độ nước trên toàn bộ khu vực. Đó là lý do hỗ trợ kỹ thuật của nhà cung cấp quan trọng ngang với phần cứng.</p>
+
+			<h2 id="head-to-head-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Đối chiếu trực tiếp</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điều khiển tay (PS)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tự động bám theo (ZDMS)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đáp ứng</td>
+							<td class="px-4 py-3 text-gray-700">Phụ thuộc khả năng tiếp cận và phản xạ của người vận hành</td>
+							<td class="px-4 py-3 text-gray-700">Tự chủ, thường &lt;30 giây kể từ lúc bén lửa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lưu lượng / tầm phun</td>
+							<td class="px-4 py-3 text-gray-700">20–60 L/s, 30–70 m</td>
+							<td class="px-4 py-3 text-gray-700">20–40 L/s, phủ trong nhà theo vùng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phát hiện</td>
+							<td class="px-4 py-3 text-gray-700">Không có (do người vận hành định hướng)</td>
+							<td class="px-4 py-3 text-gray-700">Quét IR/UV hai dải</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Môi chất</td>
+							<td class="px-4 py-3 text-gray-700">Nước hoặc bọt (chuyển chế độ được)</td>
+							<td class="px-4 py-3 text-gray-700">Nước; bọt tùy cấu hình</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ứng dụng điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Bãi bồn chứa, sân bãi, khu vực công nghệ</td>
+							<td class="px-4 py-3 text-gray-700">Giếng trời, nhà kho, sảnh lớn, xưởng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chi phí</td>
+							<td class="px-4 py-3 text-gray-700">Chi phí phần cứng thấp hơn</td>
+							<td class="px-4 py-3 text-gray-700">Cao hơn; đã gồm phần phát hiện và điều khiển</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="sizing-and-installation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ và lắp đặt: những điểm cốt lõi</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Thủy lực trước tiên</strong> — nhu cầu lưu lượng của súng (L/s) và áp suất dư yêu cầu phải được xác nhận với máy bơm và mạng ống trước khi chọn súng.</li>
+				<li><strong>Ánh xạ vùng phủ với ZDMS</strong> — trường nhìn của đầu dò, chiều cao trần và mật độ nước quyết định số lượng và vị trí súng; yêu cầu nhà cung cấp cung cấp bản vẽ bố trí.</li>
+				<li><strong>Tương thích bọt</strong> — với bãi bồn chứa, xác nhận vòi phun và giao diện pha bọt của súng cho chế độ dùng bọt.</li>
+				<li><strong>Quy trình nghiệm thu</strong> — thống nhất trong hợp đồng một bài thử nghiệm chạy thử (tầm phun và thời gian đáp ứng) với nhà cung cấp.</li>
+			</ul>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Hướng dẫn liên quan: quyết định mua hàng</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Cần phân biệt điều khiển cố định, điều khiển từ xa và điều khiển thông minh — và chọn cỡ lưu lượng, tầm phun cho công trình? Đọc <a href="/vi/guides/fire-water-cannon-buying-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn mua súng phun nước chữa cháy</a>.</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chọn cỡ hệ súng phun cho công trình?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi loại công trình, diện tích bảo vệ và chiều cao trần — kỹ sư của chúng tôi phản hồi bố trí súng và giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Water%20Monitor" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%20ch%E1%BB%8Dn%20s%C3%BAng%20phun%20n%C6%B0%E1%BB%9Bc%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

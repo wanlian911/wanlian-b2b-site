@@ -1,0 +1,207 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'standards-families', label: '1. ห้ากลุ่มมาตรฐานที่ท่านจะพบจริง' },
+	{ id: 'reading-test-reports', label: '2. วิธีอ่านมาตรฐานเทียบกับรายงานการทดสอบ' },
+	{ id: 'pressure-ratings', label: '3. ชั้นแรงดันและพิกัดแรงดันหมายถึงอะไรในทางปฏิบัติ' },
+	{ id: 'five-checks', label: '4. การซื้ออุปกรณ์ที่สอดคล้องข้อกำหนดจากจีน: ห้าข้อตรวจ' },
+	{ id: 'wanlian-compliance', label: '5. Wanlian Fluid วางตำแหน่งด้านการปฏิบัติตามข้อกำหนดอย่างไร' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' },
+	{ id: 'sources', label: 'แหล่งอ้างอิง' }
+];
+
+const faq = [
+	{
+		question: 'หัวจ่ายน้ำดับเพลิงตาม AWWA กับ EN ต่างกันอย่างไร',
+		answer: 'AWWA C502 อธิบายหัวจ่ายน้ำดับเพลิงแบบท่อแห้งสำหรับตลาดสาธารณูปโภคในสหรัฐอเมริกาและแคนาดา ส่วน EN 14384 และ BS 750 อธิบายหัวจ่ายน้ำดับเพลิงแบบเสา (และแบบใต้ดิน) ที่ใช้ทั่วยุโรปและอีกหลายตลาดส่งออก ทั้งสองต่างกันในด้านการออกแบบ อินเทอร์เฟซ และวิธีทดสอบ ควรเลือกตามข้อกำหนดของโครงการ ไม่ใช่ตามความพร้อมของสินค้า'
+	},
+	{
+		question: 'หน่วยดับเพลิงในสหรัฐอเมริกากำหนดมาตรฐานสายส่งน้ำดับเพลิงใด',
+		answer: 'NFPA 1961 เป็นมาตรฐานอ้างอิงสำหรับสายจู่โจมในสหรัฐอเมริกา ในยุโรปใช้ EN 14540 และมาตรฐานเทียบเท่าระดับประเทศ และชนิดข้อต่อ (NH, Storz, ต่อเร็ว) สำคัญพอ ๆ กับตัวสาย'
+	},
+	{
+		question: 'คำว่า "ทดสอบที่ 1.5 MPa" หมายความว่าสายผ่าน NFPA 1961 หรือไม่',
+		answer: 'ไม่ใช่ด้วยตัวเอง การปฏิบัติตามข้อกำหนดหมายถึงผลิตภัณฑ์ถูกทดสอบตามวิธีและเกณฑ์ของมาตรฐานที่ระบุ ควรขอรายงานที่อ้างอิงมาตรฐานที่ระบุไว้ในใบสั่งซื้อของท่านเสมอ'
+	},
+	{
+		question: 'โรงงานในจีนแห่งเดียวจัดหาหัวจ่ายน้ำดับเพลิง วาล์ว และสายได้พร้อมกันหรือไม่',
+		answer: 'ได้ ผู้จัดหาแบบครบสายผลิตภัณฑ์อย่าง Wanlian Fluid รวมหัวจ่ายน้ำดับเพลิง วาล์ว ชิ้นส่วน และสายส่งน้ำดับเพลิงไว้ในใบสั่งซื้อเดียว ซึ่งทำให้เอกสาร การตรวจสอบ และความรับผิดชอบง่ายขึ้น'
+	},
+	{
+		question: 'จำเป็นต้องมีการรับรอง UL/FM สำหรับทุกคำสั่งซื้อส่งออกหรือไม่',
+		answer: 'ไม่จำเป็น จำเป็นเฉพาะเมื่อสัญญาหรือตลาดปลายทางของท่านกำหนด สำหรับงานเทศบาลและอุตสาหกรรมระหว่างประเทศส่วนใหญ่ ข้อกำหนด AWWA, EN, BS หรือ ISO เป็นตัวกำกับ ควรยืนยันระบอบที่ใช้กับหน่วยงานเจ้าของสัญญาก่อนจ่ายเงินเพื่อการรับรอง'
+	},
+	{
+		question: 'เอกสารใดพิสูจน์การปฏิบัติตามข้อกำหนดของผู้จัดหาจากจีน',
+		answer: 'ใบรับรอง ISO 9001 ที่ยังใช้ได้ (ตรวจสอบกับผู้ออกใบรับรอง) รายงานการทดสอบรายล็อตที่ตรงกับมาตรฐานของท่าน รายงานการตรวจสอบโดยบุคคลที่สามหากสั่งซื้อ และเครื่องหมายถาวรบนผลิตภัณฑ์ ควรระบุทั้งหมดไว้ในใบสั่งซื้อเพื่อให้มีผลผูกพันตามสัญญา'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'หัวจ่ายน้ำดับเพลิงเหนือดินกันการแข็งตัว (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'หัวจ่ายน้ำดับเพลิงกลางแจ้งแบบท่อแห้งกันการแข็งตัว สำหรับเครือข่ายดับเพลิงเทศบาล' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'วาล์วประตูหน้าแปลนดิสก์หุ้มยางเหล็กหล่อเหนียว (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'วาล์วตัดน้ำช่องทางเต็มขนาดสำหรับท่อประปาหลักและท่อดับเพลิง' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'สายส่งน้ำดับเพลิงแบบแบนบุยาง PVC (รุ่น 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'สายแบบแบนบุยางสำหรับงานดับเพลิงและงานถ่ายน้ำ' }
+];
+---
+
+<Layout
+	locale="th"
+	title="มาตรฐานหัวจ่ายน้ำดับเพลิงและวาล์ว: AWWA, NFPA, EN, ISO"
+	description="คู่มือผู้ซื้อมาตรฐานหัวจ่ายน้ำดับเพลิง สายส่งน้ำ และวาล์ว: AWWA C502, NFPA 1961, EN 14384, BS 750, EN 1074, ISO 5208 และวิธีซื้ออย่างสอดคล้องจากจีน"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือมาตรฐาน</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือมาตรฐานและข้อกำหนด</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">อธิบายมาตรฐานหัวจ่ายน้ำดับเพลิง สายส่งน้ำ และวาล์ว: AWWA, NFPA, EN และ ISO</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">การปฏิบัติตามข้อกำหนดถูกตัดสินด้วยเอกสารหนึ่งฉบับ คือมาตรฐานที่ระบุในใบสั่งซื้อของท่าน สำหรับหัวจ่ายน้ำดับเพลิงมักเป็น AWWA C502 (แบบท่อแห้งของสหรัฐฯ) EN 14384 หรือ BS 750 (ยุโรป/สหราชอาณาจักร) สำหรับสายส่งน้ำดับเพลิงคือ NFPA 1961 (สหรัฐฯ) หรือ EN 14540 บวกกับมาตรฐานข้อต่อที่หน่วยดับเพลิงของท่านใช้เกลียวจริง สำหรับวาล์วคือ AWWA C515, EN 1074 หรือ ISO 5208 พร้อมชั้นแรงดัน (PN หรือ ANSI) ที่ระบบของท่านต้องการ ก่อนเปรียบเทียบราคาระหว่างผู้จำหน่ายจีน ควรเปรียบเทียบรายงานการทดสอบกับ<em>มาตรฐานนั้น</em></p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">เหตุใดเรื่องนี้จึงสำคัญกว่าที่เคย:</strong> ในการติดตามคำถามจัดซื้อจริง 30 ข้อผ่านการค้นหาด้วย AI เมื่อเดือนกันยายน 2026 คำตอบจาก AI อ้างอิงองค์กรมาตรฐาน คือ AWWA, NFPA, UL และ BSI บ่อยกว่าผู้ผลิตรายใดรายหนึ่งมาก ผู้ซื้อที่พูดภาษา "มาตรฐานก่อน" ได้คำตอบที่ดีกว่า และผู้จัดหาที่จัดทำเอกสารการปฏิบัติตามข้อกำหนดทีละมาตรฐานคือผู้ที่ AI และวิศวกรไว้วางใจได้</p>
+			</div>
+
+			<!-- Product strip -->
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<h2 id="standards-families" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ห้ากลุ่มมาตรฐานที่ท่านจะพบจริง</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">มาตรฐาน</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ครอบคลุมสิ่งใด</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ระบุใช้ที่ใด</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ผู้ซื้อทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C502</td>
+							<td class="px-4 py-3 text-gray-700">หัวจ่ายน้ำดับเพลิงแบบท่อแห้ง</td>
+							<td class="px-4 py-3 text-gray-700">สหรัฐอเมริกา แคนาดา (สาธารณูปโภคเทศบาล)</td>
+							<td class="px-4 py-3 text-gray-700">การประปาเทศบาล ผู้รับเหมางานเทศบาล</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C515</td>
+							<td class="px-4 py-3 text-gray-700">วาล์วประตูดิสก์หุ้มยาง</td>
+							<td class="px-4 py-3 text-gray-700">สหรัฐอเมริกา แคนาดา</td>
+							<td class="px-4 py-3 text-gray-700">การประปา โรงบำบัดน้ำ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NFPA 1961</td>
+							<td class="px-4 py-3 text-gray-700">สายส่งน้ำดับเพลิง (สมรรถนะสายจู่โจม)</td>
+							<td class="px-4 py-3 text-gray-700">สหรัฐอเมริกา</td>
+							<td class="px-4 py-3 text-gray-700">หน่วยดับเพลิง ทีมดับเพลิงอุตสาหกรรม</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 14384 / BS 750</td>
+							<td class="px-4 py-3 text-gray-700">หัวจ่ายน้ำดับเพลิงแบบเสา</td>
+							<td class="px-4 py-3 text-gray-700">ยุโรป สหราชอาณาจักร ข้อกำหนดส่งออกตะวันออกกลาง</td>
+							<td class="px-4 py-3 text-gray-700">โครงการเทศบาล ที่ปรึกษา</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 14540 / มาตรฐานเทียบเท่าระดับประเทศ</td>
+							<td class="px-4 py-3 text-gray-700">สายส่งน้ำดับเพลิงสำหรับระบบติดตั้งถาวรหรือทั่วไป</td>
+							<td class="px-4 py-3 text-gray-700">ยุโรป</td>
+							<td class="px-4 py-3 text-gray-700">ผู้ติดตั้งระบบป้องกันอัคคีภัย</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 1074 / ISO 5208</td>
+							<td class="px-4 py-3 text-gray-700">วาล์วสำหรับการจ่ายน้ำ และการทดสอบการรั่วซึมของวาล์ว</td>
+							<td class="px-4 py-3 text-gray-700">ยุโรป ระหว่างประเทศ</td>
+							<td class="px-4 py-3 text-gray-700">งานเทศบาล อุตสาหกรรม ประมูลส่งออก</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ข้อต่อเพิ่มอีกชั้นหนึ่ง ควรระบุชนิดเกลียวหรือข้อต่อที่ผู้ใช้ของท่านต้องการ เช่น เกลียว NH (สหรัฐฯ) Storz (ยุโรปส่วนใหญ่) ต่อเร็ว/BS 336 (สหราชอาณาจักร) และให้ผู้จำหน่ายยืนยันเป็นลายลักษณ์อักษร เอกสารสเปกในหน้า<a href="/th/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">สายส่งน้ำดับเพลิงแบบแบนบุยาง 8-65</a>ของเราระบุตัวเลือกข้อต่อที่เราจัดหา และ<a href="/th/guides/fire-hose-buying-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือซื้อสายส่งน้ำดับเพลิงแบบแบน</a>ของเราอธิบายการเลือกขนาด ชั้นบุยาง และมาตรฐานข้อต่ออย่างละเอียด</p>
+
+			<h2 id="reading-test-reports" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. วิธีอ่านมาตรฐานเทียบกับรายงานการทดสอบ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ผลิตภัณฑ์ที่สอดคล้องมาตรฐานถูกกำหนดด้วยสามสิ่ง คือการออกแบบ (วัสดุ โครงสร้าง) สมรรถนะ (แรงดัน การรั่วซึม อัตราการไหล) และเครื่องหมาย (การระบุตัวตนถาวร) เมื่อผู้จำหน่ายส่งรายงานการทดสอบมาให้ ควรตรวจทั้งสามด้าน ไม่ใช่เพียงตัวเลขพาดหัว</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>วัสดุตรงกับมาตรฐาน</strong> หัวจ่ายน้ำดับเพลิงตาม AWWA C502 คาดหวังให้เป็นเหล็กหล่อเหนียวพร้อมชั้นบุภายในกันการกัดกร่อน ดูตารางวัสดุในหน้า<a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำดับเพลิงเหนือดิน SS100</a>ของเราเพื่อดูว่าผู้ผลิตจัดทำเอกสารเรื่องนี้อย่างไร มาตรฐานวาล์ว EN อ้างอิงวัสดุตัวเรือนที่เฉพาะเจาะจง ควรถามว่าแท้จริงแล้วงานหล่อและชั้นบุคือวัสดุใด เพราะ "เหล็กหล่อ" กับ "เหล็กหล่อเหนียว" เป็นผลิตภัณฑ์ต่างกัน ราคาและอายุใช้งานต่างกัน</li>
+				<li><strong>การทดสอบเป็นวิธีของมาตรฐานนั้น</strong> สำหรับหัวจ่ายน้ำดับเพลิง คาดหวังการทดสอบแรงดันตัวเรือนและการทดสอบเบาะวาล์ว/การรั่วซึมตามมาตรฐานที่ระบุ สำหรับสายส่งน้ำ คาดหวังสมรรถนะการแตก การยึดติด และการยึดข้อต่อตาม NFPA 1961 หรือ EN 14540 รายงานที่ระบุ "แรงดันน้ำ 1.5 MPa" ไม่ใช่รายงานสำหรับมาตรฐานของท่านโดยอัตโนมัติ ควรเปรียบเทียบวิธีทดสอบ ไม่ใช่ตัวเลข</li>
+				<li><strong>ทดสอบทุกชิ้นหรือสุ่มตัวอย่าง</strong> ควรถามว่าการทดสอบทำทุกชิ้นหรือสุ่มตามล็อต สำหรับอุปกรณ์ความปลอดภัยจากอัคคีภัย การทดสอบแรงดันตัวเรือนและการรั่วซึมของอากาศทุกชิ้นคือพื้นฐานที่รับผิดชอบ ซึ่งเป็นนโยบายที่ Wanlian Fluid ระบุไว้สำหรับวาล์ว หัวจ่ายน้ำดับเพลิง และสายของบริษัท (ทดสอบแรงดันและการรั่วซึม 100% ทุกชิ้นก่อนขั้นตอนตกแต่ง)</li>
+			</ol>
+
+			<h2 id="pressure-ratings" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ชั้นแรงดันและพิกัดแรงดันหมายถึงอะไรในทางปฏิบัติ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วและหัวจ่ายน้ำดับเพลิงมีชั้นแรงดันแบบ PN (เช่น PN10/PN16/PN25) หรือชั้นแรงดันแบบ ANSI ควรเลือกชั้นที่สูงกว่าแรงดันใช้งานสูงสุดของระบบ แล้วยืนยันแรงดันทดสอบตัวเรือนของผู้จำหน่ายเทียบกับมาตรฐาน ไม่ใช่เพียงแรงดันใช้งาน หากข้อกำหนดของท่านผสมการอ้างอิงแบบสหรัฐฯ กับยุโรป (เช่น หัวจ่ายน้ำดับเพลิง AWWA บนท่อวงแหวนที่กำหนดตาม EN) ควรให้ผู้จำหน่ายยืนยันความเข้ากันได้เป็นลายลักษณ์อักษรก่อนสั่งซื้อ เพราะอินเทอร์เฟซที่ไม่ตรงกันเป็นสาเหตุสำคัญของความล่าช้าในหน้างาน</p>
+			<p class="text-gray-700 leading-relaxed">เป็นจุดอ้างอิง <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูหน้าแปลนดิสก์หุ้มยาง Z41X</a>ของเรามีสต็อกในชั้น PN10 และ PN16 พร้อมการซีลสนิทไม่หยุดที่ทดสอบตาม ISO 5208 ชั้นที่ท่านสั่งต้องจับคู่กับแรงดันใช้งานสูงสุดของระบบ ไม่ใช่คาดเดาจากชื่อผลิตภัณฑ์</p>
+
+			<h2 id="five-checks" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. การซื้ออุปกรณ์ที่สอดคล้องข้อกำหนดจากจีน: ห้าข้อตรวจ</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ระบุชื่อมาตรฐานในใบขอราคา</strong> เพียงบรรทัดเดียวในคำถามของคุณ ("หัวจ่ายน้ำดับเพลิงตาม AWWA C502 แบบท่อแห้ง ทางเข้า 6" เกลียวทางออก NH") กรองผู้จำหน่ายที่ไม่เหมาะสมได้ 80% ทันที</li>
+				<li><strong>เรียกร้องรายงานการทดสอบที่ตรงกัน</strong> ควรขอบันทึกการทดสอบรายล็อตสำหรับมาตรฐานและรุ่นที่แน่นอน ไม่ใช่ใบรับรองความสอดคล้องแบบกว้าง</li>
+				<li><strong>ตรวจสอบว่าใบรับรองยังใช้ได้และอยู่ในขอบเขต</strong> ใบรับรอง ISO 9001 ควรตรวจกับหน่วยงานผู้ออก และใบรับรองความสอดคล้องควรระบุชื่อผลิตภัณฑ์และมาตรฐาน</li>
+				<li><strong>สั่งให้มีการตรวจสอบโดยบุคคลที่สาม</strong> ควรให้หน่วยงานอิสระร่วมเป็นสักขีพยานการทดสอบและตรวจเครื่องหมายก่อนขนส่ง โดยเฉพาะคำสั่งซื้อครั้งแรก</li>
+				<li><strong>ตรวจแผ่นป้ายชื่อ</strong> เครื่องหมายควรระบุมาตรฐาน ขนาด ชั้นแรงดัน และการสอบย้อนกลับถึงผู้ผลิต การขาดเครื่องหมายถือเป็นความล้มเหลวในการคัดกรอง ไม่ใช่รายละเอียดเล็กน้อย</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">สำหรับกระบวนการตรวจสอบผู้ขายอย่างครบถ้วนเบื้องหลังข้อตรวจเหล่านี้ ทั้งการตรวจสอบนิติบุคคล การตรวจขอบเขต ISO การทดสอบทุกชิ้น และเอกสาร ควรทำตามคู่มือวิธีตรวจสอบผู้จัดหาวาล์วและอุปกรณ์ดับเพลิงจากจีนทีละขั้นตอน</p>
+
+			<h2 id="wanlian-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Wanlian Fluid วางตำแหน่งด้านการปฏิบัติตามข้อกำหนดอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Wanlian Fluid (Quanzhou Wanlian Fluid Equipment Co., Ltd.) จัดหาวาล์วอุตสาหกรรม ชิ้นส่วนหัวจ่ายน้ำดับเพลิง สายส่งน้ำดับเพลิง และอุปกรณ์ป้องกันอัคคีภัยสำหรับโครงการเทศบาล อุตสาหกรรม และดับเพลิงระหว่างประเทศ สายผลิตภัณฑ์ของบริษัท ทั้งวาล์วประตูดิสก์หุ้มยางและดิสก์โลหะ วาล์วปีกผีเสื้อและวาล์วกันกลับ หัวจ่ายน้ำดับเพลิงและชิ้นส่วน และสายส่งน้ำดับเพลิงบุยาง ผลิตภายใต้ระบบบริหารคุณภาพ ISO 9001 พร้อมการทดสอบแรงดันตัวเรือนและการรั่วซึมของอากาศ 100% ทุกชิ้น และประสานเอกสารส่งออกตามแต่ละคำสั่งซื้อ เมื่อท่านส่งมาตรฐานหรือเอกสารสเปกมา ทีมวิศวกรจะตอบกลับด้วยตารางความสอดคล้องสำหรับโครงการของท่าน ไม่ใช่โบรชัวร์ทั่วไป ซึ่งเป็นการสนทนาที่ป้องกันความล้มเหลวด้านข้อกำหนด หากต้องการเห็นว่าวิธีคิดที่ยึดการปฏิบัติตามข้อกำหนดก่อนนี้เทียบกับแบรนด์ชั้นนำจากสหรัฐฯ อย่างไร โปรดอ่านการเปรียบเทียบผู้จัดหา Wanlian Fluid กับ American AVK ของเรา</p>
+			<p class="text-gray-700 leading-relaxed">เมื่อข้อกำหนดของท่านเรียกร้องการรับรอง UL/FM (โดยทั่วไปคืองานป้องกันอัคคีภัยในสหรัฐฯ/แคนาดา) เราจัดหารุ่นที่ได้รับการรับรองจากโรงงานที่ถือใบรับรอง เช่น <a href="/th/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">วาล์วประตู OS&amp;Y ดิสก์หุ้มยางที่ได้รับการรับรอง UL/FM</a> ดูวิธีตรวจสอบบันทึกการรับรองของแท้ได้ในคู่มือวิธีเลือกวาล์วดับเพลิงที่ได้รับการรับรอง UL สำหรับการเลือกหัวจ่ายน้ำดับเพลิงทีละขั้นตอน <a href="/th/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">คู่มือการเลือกหัวจ่ายน้ำดับเพลิง</a>ของเราครอบคลุมประเภท ชั้นแรงดัน และมาตรฐานการเชื่อมต่อ</p>
+
+			<!-- FAQ Section -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Sources -->
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">แหล่งอ้างอิง</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>AWWA — มาตรฐานหัวจ่ายน้ำดับเพลิงและวาล์ว (AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — มาตรฐานสายส่งน้ำดับเพลิงและงานป้องกันอัคคีภัย (NFPA 1961): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>ISO — มาตรฐานการทดสอบวาล์วและคุณภาพ (ISO 5208, ISO 9001): <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>Wanlian Fluid — สายผลิตภัณฑ์ นโยบายการทดสอบ และการสนับสนุนด้านข้อกำหนด: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">ข้อมูลอ้างอิงมาตรฐานนี้เป็นคำแนะนำผู้ซื้อทั่วไป ณ เดือนกันยายน 2026 ควรยืนยันฉบับปัจจุบันและความเหมาะสมกับการใช้งานกับผู้กำหนดสเปกของท่านก่อนการจัดซื้อ</p>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังกำหนดสเปกหัวจ่ายน้ำดับเพลิง สาย หรือวาล์วตาม AWWA, EN หรือ ISO อยู่หรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งมาตรฐานในใบสั่งซื้อและประเทศปลายทางมาให้เรา ทีมวิศวกรจะตอบกลับพร้อมตารางความสอดคล้อง รายงานการทดสอบที่ตรงกัน และเอกสารส่งออกภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Standards%20Compliance%20RFQ" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20AWWA%2FEN%2FISO%20compliant%20hydrants%2C%20valves%20and%20hose%20for%20my%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,207 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'the-three-system-types', label: '1. So sánh ba kiểu hệ thống' },
+	{ id: 'choosing-sprinkler-heads', label: '2. Chọn đầu phun sprinkler' },
+	{ id: 'components-your-bom-needs', label: '3. Những linh kiện bảng kê vật tư cần có' },
+	{ id: 'compliance-notes', label: '4. Ghi chú về tuân thủ' },
+	{ id: 'procurement-checklist', label: '5. Danh mục kiểm tra khi mua hàng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Hệ ướt, hệ khô hay tiền hành động — chọn thế nào?',
+		answer: 'Hệ ướt là mặc định cho công trình có sưởi: đáp ứng nhanh nhất, chi phí thấp nhất. Hệ khô phù hợp không gian không sưởi (hầm đỗ xe, kho lạnh) nơi đường ống có thể đóng băng. Hệ tiền hành động bảo vệ khu vực nhạy cảm với nước (trung tâm dữ liệu, kho lưu trữ, bảo tàng) bằng cách giữ nước lại cho tới khi hai tín hiệu độc lập xác nhận có cháy. Quy chuẩn xây dựng và cấp nguy hiểm của công trình quyết định mức yêu cầu tối thiểu.'
+	},
+	{
+		question: 'Hệ số K và cấp nhiệt độ của đầu phun có ý nghĩa gì?',
+		answer: 'Hệ số K xác định lượng nước đầu phun xả ra ở một mức áp suất cho trước — K80 và K115 là các chuẩn phổ biến. Cấp nhiệt độ quy định điểm kích hoạt (57°C đến 141°C, bầu thủy tinh mã màu). Phải khớp cả hai với cấp nguy hiểm và chiều cao trần; đầu phun đáp ứng nhanh (bầu 3mm) phản ứng nhanh hơn loại đáp ứng tiêu chuẩn (bầu 5mm).'
+	},
+	{
+		question: 'Linh kiện sprinkler của Wanlian có chứng nhận UL không?',
+		answer: 'Có — với những mẫu đã được chứng nhận. Chứng nhận UL hoặc ULC được cấp cho nhà máy sản xuất đúng mẫu được chứng nhận, không cấp cho nhà cung cấp đang báo giá mẫu đó. Chúng tôi lấy hàng đúng mẫu đã chứng nhận và cung cấp tên pháp lý của đơn vị giữ chứng nhận cùng bản sao chứng nhận khi báo giá. Kỹ sư của chúng tôi xác nhận đúng bộ chứng nhận cần thiết cho thị trường đích trước khi báo giá.'
+	},
+	{
+		question: 'Có thể cung cấp trọn bộ bảng kê vật tư hệ sprinkler không?',
+		answer: 'Có. Hãy gửi bản vẽ dự án hoặc danh mục linh kiện, chúng tôi báo giá đầu phun, ống nối mềm, van báo động, công tắc dòng chảy, bộ lọc và phụ kiện như một gói duy nhất — một đơn hàng tại xưởng cho toàn bộ tuyến vòng, với thông số đã khớp nhau.'
+	},
+	{
+		question: 'Van báo động trong hệ ướt có vai trò gì?',
+		answer: 'Van báo động ướt (ví dụ ZSFZ) tách tuyến cấp nước khỏi đường ống sprinkler và rung chuông báo động thủy lực khi có dòng chảy, trong khi buồng trễ của van lọc báo động giả do dao động áp suất. Công tắc dòng chảy (ZSJZ) sau đó xác định chính xác khu vực đã kích hoạt và gửi về tủ báo cháy.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const sprinklerProducts = [
+	{
+		slug: 'glass-bulb-fire-sprinkler-zst',
+		name: 'Đầu phun sprinkler bầu thủy tinh (dòng ZST)',
+		img: '/assets/05_sprinklers_alarms/sprinkler_p32_head_white.png',
+		desc: 'K=80/115, 57–141°C, kiểu treo/đứng/tường'
+	},
+	{
+		slug: 'wet-alarm-check-valve-zsfz-150',
+		name: 'Van báo động ướt ZSFZ 150',
+		img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp',
+		desc: 'Chuông báo động + buồng trễ, DN100–DN200'
+	},
+	{
+		slug: 'pre-action-alarm-system-zsfy',
+		name: 'Hệ van báo động tiền hành động (dòng ZSFY)',
+		img: '/assets/products/pre-action-alarm-system-zsfy.jpg',
+		desc: 'Kích hoạt kép, an toàn cho phòng quan trọng'
+	},
+	{
+		slug: 'water-flow-indicator-zsjz',
+		name: 'Công tắc dòng chảy kiểu cánh (dòng ZSJZ)',
+		img: '/assets/products/water-flow-indicator-zsjz.png',
+		desc: 'Trễ điều chỉnh 2–60s, DN50–DN200'
+	},
+	{
+		slug: 'deluge-alarm-valve-zsfm',
+		name: 'Cụm van báo động xả ngập (dòng ZSFM)',
+		img: '/assets/products/deluge-alarm-valve-zsfm.webp',
+		desc: 'Cho hệ xả ngập và hệ phun sương'
+	}
+];
+---
+
+<Layout
+	title="Hệ sprinkler chữa cháy: ướt, khô hay tiền hành động? 2026"
+	description="So sánh hệ sprinkler ướt, khô và tiền hành động: chọn đầu phun theo hệ số K, nhiệt độ, kiểu đáp ứng, cùng bộ linh kiện và danh mục tuân thủ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hệ sprinkler chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ sprinkler chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hệ sprinkler chữa cháy: ướt, khô hay tiền hành động?</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Các hệ sprinkler có chung một mục tiêu — đưa nước tới đám cháy thật nhanh — nhưng đường ống giữa nguồn cấp nước và đầu phun thay đổi toàn bộ thời gian đáp ứng, khả năng chống đóng băng và nguy cơ hư hại do nước. Hướng dẫn này so sánh ba kiểu hệ thống chính, giải thích cách chọn đầu phun, và liệt kê những linh kiện mà bảng kê vật tư của bạn thực sự cần.</p>
+
+			<div class="mt-8 grid grid-cols-2 lg:grid-cols-5 gap-4">
+				{sprinklerProducts.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="the-three-system-types" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. So sánh ba kiểu hệ thống</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểu hệ thống</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nguyên lý hoạt động</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ứng dụng điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hệ ướt</td>
+							<td class="px-4 py-3 text-gray-700">Đường ống luôn đầy nước; đầu phun mở → nước xả ngay</td>
+							<td class="px-4 py-3 text-gray-700">Công trình thương mại, dân dụng và công nghiệp có sưởi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hệ khô</td>
+							<td class="px-4 py-3 text-gray-700">Đường ống chứa khí/nitơ có áp; van khô mở đường nước khi kích hoạt</td>
+							<td class="px-4 py-3 text-gray-700">Không gian không sưởi: hầm đỗ xe, kho lạnh, bến bốc xếp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tiền hành động</td>
+							<td class="px-4 py-3 text-gray-700">Đường ống chứa khí; nước chỉ vào sau hai tín hiệu độc lập</td>
+							<td class="px-4 py-3 text-gray-700">Trung tâm dữ liệu, kho lưu trữ, bảo tàng, phòng máy tính</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ ướt đáp ứng nhanh nhất và chi phí bảo trì thấp nhất, đó là lý do quy chuẩn xây dựng lấy hệ ướt làm mặc định ở mọi nơi có sưởi. Hệ khô đánh đổi vài giây đáp ứng để lấy khả năng chống đóng băng. Hệ tiền hành động chủ động trì hoãn việc xả nước cho tới khi hệ thống phát hiện xác nhận có cháy — sự đánh đổi đúng ở nơi một lần xả nhầm gây hư hại ngang với chính đám cháy.</p>
+
+			<h2 id="choosing-sprinkler-heads" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Chọn đầu phun sprinkler</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu phun là nơi hệ thống gặp đám cháy, và ba thông số quyết định nó:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Hệ số K</strong> — khả năng xả nước. K80 và K115 phủ phần lớn công trình; hệ số K cao hơn dùng cho nguy cơ thách thức cao. Dòng <a href="/vi/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">ZST</a> của chúng tôi có cả hai lựa chọn.</li>
+				<li><strong>Cấp nhiệt độ</strong> — điểm kích hoạt, từ 57°C (đỏ) đến 141°C (xanh dương), bầu thủy tinh mã màu. Trần khu vực nguy cơ thông thường dùng 68°C; khu vực có thiết bị sinh nhiệt cần cấp cao hơn.</li>
+				<li><strong>Kiểu đáp ứng</strong> — loại đáp ứng nhanh (bầu 3mm) phản ứng nhanh hơn và thường được yêu cầu cho công trình dân dụng và nguy cơ nhẹ; loại đáp ứng tiêu chuẩn (bầu 5mm) phù hợp nhóm nguy cơ thông thường và nguy cơ cao.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hướng lắp cũng quan trọng: đầu phun treo nằm dưới ống, đầu phun đứng nằm trên ống, còn đầu phun kiểu tường bảo vệ hành lang và phòng nhỏ. Hãy chọn đầu phun theo kết cấu trần, không chỉ theo ảnh trong catalogue.</p>
+
+			<h2 id="components-your-bom-needs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Những linh kiện bảng kê vật tư cần có</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ngoài đầu phun, một hệ sprinkler hoàn chỉnh còn gồm cụm van báo động, thiết bị phát hiện dòng chảy và phụ kiện bảo vệ:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Van báo động ướt</strong> (<a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">ZSFZ</a>) — tách tuyến cấp khỏi đường ống sprinkler, rung chuông báo động thủy lực, và buồng trễ của van lọc báo động giả do dao động áp suất.</li>
+				<li><strong>Van xả ngập / tiền hành động</strong> (<a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">ZSFM</a>, <a href="/vi/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">ZSFY</a>) — bộ não điều khiển cho cấu hình xả ngập và tiền hành động.</li>
+				<li><strong>Công tắc dòng chảy</strong> (<a href="/vi/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">ZSJZ</a>) — phát hiện dòng chảy trên từng khu vực và xác định vùng đã kích hoạt cho tủ báo cháy.</li>
+				<li><strong>Bộ lọc Y</strong> (<a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H</a>) — giữ hạt cặn khỏi van và đầu phun; một linh kiện rẻ tiền giúp tránh tắc nghẽn tốn kém.</li>
+			</ul>
+
+			<h2 id="compliance-notes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Ghi chú về tuân thủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">NFPA 13 điều chỉnh việc lắp đặt tại Bắc Mỹ và là tài liệu tham chiếu trên thực tế ở nhiều thị trường xuất khẩu. Những điểm thường khiến người mua bị động: linh kiện phải được chứng nhận (chứng nhận UL/ULC khi áp dụng), phân cấp nguy hiểm phải đúng trước khi chọn mật độ phun, và chứng từ — hãy yêu cầu chứng nhận thực tế cùng báo cáo thử nghiệm theo lô, không phải logo in trong catalogue. Trang <a href="/vi/certificates/" class="text-brand-blue font-semibold hover:underline">chứng nhận</a> của chúng tôi công bố bộ hồ sơ chứng nhận. Chúng tôi không đứng tên giữ chứng nhận UL hay FM — chứng nhận được cấp cho nhà máy sản xuất đúng mẫu được chứng nhận.</p>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Danh mục kiểm tra khi mua hàng</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Phân cấp nguy hiểm của công trình (nhẹ / thông thường / cao) và xác nhận mật độ thiết kế.</li>
+				<li>Chọn kiểu hệ thống: ướt, khô hay tiền hành động dựa trên nhiệt độ công trình và mức nhạy cảm với nước.</li>
+				<li>Chọn đầu phun theo hệ số K, cấp nhiệt độ, kiểu đáp ứng và hướng lắp.</li>
+				<li>Xác nhận chứng nhận linh kiện (UL/ULC) khớp với thị trường đích.</li>
+				<li>Yêu cầu một báo giá trọn bộ bảng kê vật tư gồm đầu phun, van, công tắc dòng chảy và bộ lọc.</li>
+				<li>Làm rõ MOQ, thời gian giao hàng và phụ tùng dự phòng trong chào thương mại.</li>
+			</ol>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Xem các linh kiện hệ sprinkler của chúng tôi</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Xem trọn dòng linh kiện — đầu phun, van báo động, công tắc dòng chảy — trong danh mục thiết bị sprinkler chữa cháy của chúng tôi.</p>
+			</div>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Hướng dẫn liên quan: van cho hệ sprinkler</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Cần đi sâu vào các cụm van — ZSFZ báo động ướt, ZSFM xả ngập, ZSFY tiền hành động và công tắc dòng chảy ZSJZ? Đọc <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van điều khiển hệ sprinkler</a>.</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần linh kiện hệ sprinkler chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi loại công trình và danh mục linh kiện — chúng tôi phản hồi báo giá trọn bộ bảng kê vật tư trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Sprinkler%20Systems" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20linh%20ki%E1%BB%87n%20h%E1%BB%87%20sprinkler%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
