@@ -1,0 +1,181 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: 5 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'วาล์วควบคุมระบบสปริงเกลอร์ต้องได้รับการรับรอง UL หรือ FM หรือไม่',
+		answer: 'สำหรับโครงการในอเมริกาเหนือส่วนใหญ่และอีกหลายโครงการระหว่างประเทศ วาล์วควบคุมสปริงเกลอร์ต้องได้รับการรับรองสำหรับงานป้องกันอัคคีภัย ในกรณีที่โครงการของท่านกำหนด เราจัดหาวาล์วประตู วาล์วปีกผีเสื้อ วาล์วกันกลับ วาล์วดีลูจ และวาล์วพรีแอ็กชันที่ได้รับการรับรองจากโรงงานที่ถือการรับรองนั้น และแจ้งชื่อโรงงานพร้อมรุ่นที่ได้รับการรับรองในใบเสนอราคา ควรยืนยันการรับรองที่ข้อกำหนดและตลาดปลายทางต้องการก่อนสั่งซื้อ'
+	},
+	{
+		question: 'วาล์วประตู OS&Y ต่างจากวาล์วประตูก้านไม่ยกสำหรับระบบสปริงเกลอร์อย่างไร',
+		answer: 'วาล์วประตู OS&Y (Outside Screw and Yoke) มีก้านวาล์วแบบยก ตำแหน่งของก้านจึงบอกด้วยสายตาว่าวาล์วเปิดหรือปิด ส่วนดีไซน์ก้านไม่ยกจะซ่อนก้านวาล์วและต้องมีตัวบ่งชี้ตำแหน่งแยกต่างหาก วาล์วประตู OS&Y ที่ได้รับการรับรอง UL/FM ซึ่งเราจัดหาจากโรงงานที่ถือใบรับรอง มีตัวบ่งชี้ก้านยกพร้อมปลายแบบร่องเพื่อการเชื่อมต่อเชิงกลที่รวดเร็ว'
+	},
+	{
+		question: 'ทำไมวาล์วประจำโซนสปริงเกลอร์จึงต้องมีสวิตช์แจ้งการปิด',
+		answer: 'สวิตช์แจ้งการปิดหรือสวิตช์จำกัดตำแหน่งจะส่งสัญญาณไฟฟ้าไปยังแผงแจ้งเหตุเพลิงไหม้ทุกครั้งที่วาล์วปิดหรือปิดไม่สุด เพื่อไม่ให้ระบบสปริงเกลอร์ถูกแยกออกโดยไม่ตั้งใจ ซึ่งเป็นข้อกำหนดความปลอดภัยภาคบังคับในการติดตั้งตามแนว NFPA-13 วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณอย่างรุ่นเวเฟอร์แบบร่อง DN80 ของเรามีสวิตช์นี้เป็นอุปกรณ์มาตรฐานในตัว'
+	},
+	{
+		question: 'วาล์วแจ้งเหตุระบบท่อเปียกติดตั้งที่ตำแหน่งใด',
+		answer: 'วาล์วแจ้งเหตุระบบท่อเปียก ZSFZ ติดตั้งที่ท่อตั้งสปริงเกลอร์ของระบบท่อเปียก วาล์วรักษาแรงดันในท่อภายใต้สภาวะปกติ และเมื่อน้ำไหลไปยังหัวสปริงเกลอร์ วาล์วจะเปิดบานลิ้น ทำให้กระดิ่งแจ้งเหตุไฮดรอลิกดังและกระตุ้นสวิตช์แรงดัน ห้องหน่วงเวลาที่รวมอยู่ในชุดช่วยป้องกันการแจ้งเหตุเท็จจากแรงดันกระแทกชั่วขณะ'
+	},
+	{
+		question: 'วาล์วควบคุมสปริงเกลอร์ของ Wanlian ครอบคลุมขนาดเท่าใด',
+		answer: 'วาล์วประตู OS&Y ที่ได้รับการรับรอง UL/FM ซึ่งเราจัดหาครอบคลุม 2" ถึง 10" (DN50-DN250) พร้อมปลายแบบร่อง วาล์วปีกผีเสื้อแบบร่องพร้อมสวิตช์สัญญาณครอบคลุม DN50-DN300 ที่ PN16 และวาล์วแจ้งเหตุระบบท่อเปียกมีให้เลือกในขนาด DN100, DN150 และ DN200 ที่ 1.6 MPa ควรยืนยันขนาดท่อตั้งและขนาดโซนของท่านเมื่อขอใบเสนอราคา'
+	}
+];
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'what-control-valves-do', label: '1. วาล์วควบคุมสปริงเกลอร์ทำหน้าที่อะไร' },
+	{ id: 'osy-gate-valves', label: '2. วาล์วประตู OS&Y: ตัดน้ำหลักพร้อมตรวจสอบสถานะ' },
+	{ id: 'signal-butterfly-valves', label: '3. วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณสำหรับโซน' },
+	{ id: 'check-and-alarm-valves', label: '4. วาล์วกันกลับและวาล์วแจ้งเหตุ' },
+	{ id: 'control-valve-comparison', label: '5. ตารางเปรียบเทียบวาล์วควบคุม' },
+	{ id: 'specification-checklist', label: '6. วิธีกำหนดสเปก: เช็กลิสต์ B2B' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+// Related products (slug matches the Thai product data)
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'วาล์วประตู OS&Y ดิสก์หุ้มยาง (แบบร่อง)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'วาล์วประตูก้านยก 2"-10" ปลายท่อแบบร่อง' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'วาล์วปีกผีเสื้อแบบร่องพร้อมสวิตช์สัญญาณ', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp', desc: 'DN80 PN16 พร้อมสวิตช์แจ้งการปิดในตัว' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'วาล์วแจ้งเหตุระบบท่อเปียก ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'วาล์วแจ้งเหตุ DN100-DN200 พร้อมห้องหน่วงเวลา' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'ชุดวาล์วแจ้งเหตุแบบดีลูจ (ZSFM)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'วาล์วควบคุมระบบชนิดไดอะแฟรม DN50-DN300' },
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'ระบบวาล์วแจ้งเหตุพรีแอ็กชัน (ZSFY)', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'ทริกเกอร์สองสัญญาณ ปลอดภัยเมื่อขัดข้อง สำหรับห้องที่ไวต่อน้ำ' }
+];
+---
+
+<Layout
+	locale="th"
+	title="ประเภทวาล์วควบคุมสปริงเกลอร์: OS&Y, ปีกผีเสื้อ, กันกลับ"
+	description="อธิบายวาล์วควบคุมระบบสปริงเกลอร์แต่ละประเภท วาล์วประตู OS&Y วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณ และวาล์วกันกลับ พร้อมวิธีกำหนดสเปกและการรับรอง UL/FM"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">วาล์วควบคุมสปริงเกลอร์</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มืองานป้องกันอัคคีภัย</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">ประเภทวาล์วควบคุมระบบสปริงเกลอร์: OS&amp;Y ปีกผีเสื้อ และวาล์วกันกลับ</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ระบบสปริงเกลอร์จะเชื่อถือได้เพียงเท่าวาล์วควบคุมของระบบ สรุปสั้น ๆ คือ ใช้วาล์วประตู OS&amp;Y ที่ตรวจสอบสถานะได้สำหรับตัดน้ำหลัก วาล์วปีกผีเสื้อที่ตรวจสอบสถานะได้สำหรับควบคุมโซน วาล์วกันกลับภายในชุดวาล์วแจ้งเหตุ และวาล์วดีลูจหรือพรีแอ็กชันในพื้นที่ที่ระบบต้องแห้งอยู่จนกว่าจะมีสัญญาณเพลิง คู่มือนี้อธิบายวาล์วควบคุมระบบสปริงเกลอร์แต่ละประเภทและวิธีกำหนดสเปกอย่างถูกต้อง</p>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-control-valves-do" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. วาล์วควบคุมสปริงเกลอร์ทำหน้าที่อะไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วควบคุมอยู่ระหว่างระบบจ่ายน้ำกับหัวสปริงเกลอร์ วาล์วเหล่านี้แยกส่วนต่าง ๆ ของระบบออกเพื่อการบำรุงรักษา กั้นน้ำไว้จนกว่าจะต้องใช้ และที่สำคัญคือต้อง<strong>รายงานสถานะเปิด/ปิดของตนเอง</strong> เพื่อไม่ให้ใครสามารถปิดระบบป้องกันอัคคีภัยลงได้โดยไม่ตั้งใจ ข้อกำหนดการตรวจสอบสถานะนี้เองที่ทำให้วาล์วประเภทด้านล่างใช้แทนวาล์วอุตสาหกรรมทั่วไปไม่ได้</p>
+			<p class="text-gray-700 leading-relaxed">เมื่อค้นหาคำว่า "วาล์วควบคุมระบบสปริงเกลอร์" โดยทั่วไปท่านกำลังมองหาหนึ่งในสี่อย่าง คือ วาล์วประตู OS&amp;Y สำหรับสายจ่ายหลัก วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณสำหรับควบคุมโซน ชุดวาล์วกันกลับ/วาล์วแจ้งเหตุที่ท่อตั้ง หรือวาล์วดีลูจ/พรีแอ็กชันสำหรับระบบอันตรายพิเศษ หากต้องการดูชุดวาล์วระบบท่อเปียก ดีลูจ และพรีแอ็กชันอย่างละเอียด มีคำอธิบายครบถ้วนในคู่มือวาล์วระบบสปริงเกลอร์</p>
+
+			<h2 id="osy-gate-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. วาล์วประตู OS&Y: ตัดน้ำหลักพร้อมตรวจสอบสถานะ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วประตู OS&amp;Y (Outside Screw and Yoke) เป็นวาล์วควบคุมหลักแบบคลาสสิกของท่อตั้งสปริงเกลอร์และท่อดับเพลิงหลัก เนื่องจากก้านวาล์วแบบเกลียวอยู่ภายนอกฝา ก้านวาล์วจึงยกขึ้นอย่างเห็นได้ชัดเมื่อวาล์วเปิด ผู้ที่เดินผ่านสามารถเห็นได้ว่าวาล์วเปิดอยู่หรือไม่ และสวิตช์ตรวจสอบบนโครงวายจะรายงานตำแหน่งไปยังแผงแจ้งเหตุเพลิงไหม้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับงานป้องกันอัคคีภัย วาล์วควรมีการรับรองที่ได้รับการยอมรับ <a href="/th/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">วาล์วประตู OS&amp;Y ดิสก์หุ้มยางที่ได้รับการรับรอง UL/FM</a> ซึ่งเราจัดหาจากโรงงานที่ถือใบรับรอง จัดส่งพร้อมปลายแบบร่องตั้งแต่ 2" ถึง 10" (DN50-DN250) ตัวเรือนเหล็กหล่อเหนียว พร้อมตัวบ่งชี้ก้านยกและดิสก์หุ้มยาง EPDM สำหรับการปิดที่ไม่มีการหยด ในกรณีที่โครงการกำหนดให้ใช้การเชื่อมต่อแบบหน้าแปลน <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูหน้าแปลนดิสก์หุ้มยาง Z41X</a> เหล็กหล่อเหนียวเป็นทางเลือกแบบช่องทางเดินน้ำเต็มขนาดตามปกติสำหรับการตัดน้ำหลัก</p>
+			<p class="text-gray-700 leading-relaxed">หลักปฏิบัติทั่วไป วาล์วประตูเปิดและปิดช้า (หมุนหลายรอบ) และให้แรงดันสูญเสียเกือบเป็นศูนย์เมื่อเปิดเต็มที่ จึงเหมาะกับวาล์วที่ใช้งานไม่บ่อยแต่ต้องไม่จำกัดการไหล</p>
+
+			<h2 id="signal-butterfly-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณสำหรับโซน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ในห้องท่อตั้ง ห้องเครื่อง หรือท่อร่วมวาล์วที่ต้องติดตั้งวาล์วจำนวนมาก พื้นที่คือต้นทุน วาล์วปีกผีเสื้อติดตั้งด้วยความยาวระหว่างหน้าแปลนและน้ำหนักเพียงเศษเสี้ยวของวาล์วประตู และการหมุนเพียงสี่ส่วนรอบทำให้สั่งงานได้ง่าย ข้อจำกัดคือวาล์วปีกผีเสื้อทั่วไปไม่บอกตำแหน่งทั้งทางสายตาและทางไฟฟ้า การควบคุมโซนสปริงเกลอร์จึงใช้<strong>วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณ</strong>ที่มีสวิตช์แจ้งการปิด/จำกัดตำแหน่งในตัว</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/th/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">วาล์วปีกผีเสื้อแบบร่องพร้อมสวิตช์สัญญาณ DN80</a> ของเราเป็นตัวอย่างทั่วไป คือ DN80 PN16 ตัววาล์วเหล็กหล่อเหนียว QT450 ชุดเฟืองหนอน และไมโครสวิตช์กันน้ำที่รายงานสถานะเปิด/ปิดไปยังแผงแจ้งเหตุ การเชื่อมต่อแบบร่องทำให้ยึดเข้ากับท่อด้วยข้อต่อแทนหน้าแปลน ช่วยลดเวลาติดตั้งในท่อแขนงสปริงเกลอร์</p>
+			<p class="text-gray-700 leading-relaxed">เมื่อแบบระบุว่าเป็น "วาล์วปีกผีเสื้อที่ตรวจสอบสถานะได้" ข้อกำหนดของสวิตช์แจ้งการปิดมีความสำคัญ ควรสอบถามชนิดสวิตช์จำกัดตำแหน่งและระดับการป้องกัน IP เพื่อให้เชื่อมต่อกับแผงแจ้งเหตุของท่านได้อย่างราบรื่น</p>
+
+			<h2 id="check-and-alarm-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. วาล์วกันกลับและวาล์วแจ้งเหตุ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ท่อตั้งระบบท่อเปียกปกติถูกกั้นแรงดันไว้ด้วย<strong>วาล์วแจ้งเหตุระบบท่อเปียก</strong> <a href="/th/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">วาล์วแจ้งเหตุระบบท่อเปียก ZSFZ-150</a> เก็บน้ำไว้ในท่อของระบบ และทันทีที่หัวสปริงเกลอร์เปิด การไหลจะยกบานลิ้น กระตุ้นกระดิ่งแจ้งเหตุไฮดรอลิกและสวิตช์แรงดัน ห้องหน่วงเวลาของวาล์วดูดซับแรงดันกระแทกชั่วขณะ เพื่อไม่ให้การแจ้งเหตุถูกกระตุ้นจากการแกว่งของแรงดันจ่ายตามปกติ ขนาดของ ZSFZ มี DN100/DN150/DN200 ที่ 1.6 MPa</p>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับระบบที่ต้องแห้งอยู่จนกว่าจะยืนยันเพลิงไหม้ เช่น อาคารอันตรายสูงหรือห้องที่ไวต่อน้ำ วาล์วควบคุมเองจะกลายเป็น<strong>วาล์วดีลูจหรือพรีแอ็กชัน</strong> <a href="/th/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">ชุดวาล์วแจ้งเหตุแบบดีลูจ ZSFM</a> กั้นน้ำจ่ายไว้ด้วยแรงดันในห้องไดอะแฟรมและเปิดทันทีเมื่อมีสัญญาณตรวจจับ เพื่อปล่อยน้ำไปยังหัวฉีดที่เปิดอยู่ทุกหัว ขณะที่ระบบพรีแอ็กชัน ZSFY ต้องได้รับสัญญาณอิสระสองสัญญาณก่อนจึงจะปล่อยน้ำเข้าท่อ</p>
+			<p class="text-gray-700 leading-relaxed">วาล์วกันกลับชนิดลูกบอลยังปรากฏในระบบปั๊มและการจ่ายน้ำที่ต้องป้องกันการไหลย้อนกลับ ส่วนการทำงานร่วมกันของหน้าที่ตัดน้ำและการกันการไหลย้อนกลับบนท่อดับเพลิงหลักอธิบายไว้ในการเปรียบเทียบวาล์วประตูกับวาล์วปีกผีเสื้อ</p>
+
+			<h2 id="control-valve-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ตารางเปรียบเทียบวาล์วควบคุม</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ประเภทวาล์ว</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หน้าที่หลัก</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การตรวจสอบตำแหน่ง</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ตำแหน่งติดตั้งทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วประตู OS&Y</td>
+							<td class="px-4 py-3 text-gray-700">ตัดการจ่ายน้ำหลัก</td>
+							<td class="px-4 py-3 text-gray-700">ก้านยก + สวิตช์ตรวจสอบ</td>
+							<td class="px-4 py-3 text-gray-700">ท่อตั้ง ท่อดับเพลิงหลัก ท่อจ่ายปั๊ม</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วปีกผีเสื้อพร้อมสวิตช์สัญญาณ</td>
+							<td class="px-4 py-3 text-gray-700">ควบคุมโซน/ชั้น</td>
+							<td class="px-4 py-3 text-gray-700">สวิตช์แจ้งการปิดในตัว</td>
+							<td class="px-4 py-3 text-gray-700">ท่อแขนง ห้องท่อตั้ง ท่อร่วมวาล์ว</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วแจ้งเหตุระบบท่อเปียก</td>
+							<td class="px-4 py-3 text-gray-700">กั้นแรงดันและแจ้งเหตุเมื่อมีการไหล</td>
+							<td class="px-4 py-3 text-gray-700">บานลิ้น + กระดิ่ง + สวิตช์แรงดัน</td>
+							<td class="px-4 py-3 text-gray-700">ท่อตั้งระบบท่อเปียก</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วดีลูจ / พรีแอ็กชัน</td>
+							<td class="px-4 py-3 text-gray-700">ควบคุมระบบสำหรับโซนท่อแห้ง</td>
+							<td class="px-4 py-3 text-gray-700">สั่งงานด้วยสัญญาณตรวจจับ</td>
+							<td class="px-4 py-3 text-gray-700">โซนอันตรายสูง/ไวต่อน้ำ</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">โครงการส่วนใหญ่ต้องใช้ทั้งสี่ประเภท คำถามจึงไม่ใช่ "ประตูหรือปีกผีเสื้อ" แต่เป็น "วาล์วใดสำหรับตำแหน่งใด"</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. วิธีกำหนดสเปก: เช็กลิสต์ B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ยืนยันข้อกำหนดการรับรองก่อน</strong> UL/ULC หรือ FM เป็นข้อบังคับสำหรับโครงการในอเมริกาเหนือส่วนใหญ่ ควรจับคู่การรับรองกับตลาดปลายทางและประเภทวาล์วก่อนเปรียบเทียบราคา</li>
+				<li><strong>จับคู่ชั้นแรงดัน</strong> PN16 (1.6 MPa) เป็นมาตรฐานของวาล์วควบคุมสปริงเกลอร์ ควรยืนยันแรงดันสถิตสูงสุดของเครือข่ายและระบุ PN25 หากจำเป็น</li>
+				<li><strong>เลือกรูปแบบการเชื่อมต่อให้ตรงกับตารางท่อ</strong> ปลายแบบร่องช่วยลดเวลาติดตั้งในท่อเหล็ก ส่วนหน้าแปลนเหมาะกับโครงการที่กำหนดรอบหน้าแปลนไว้แล้ว</li>
+				<li><strong>ระบุสเปกสวิตช์แจ้งการปิดให้ชัดเจน</strong> ชนิดสวิตช์ แรงดันไฟฟ้า และระดับการป้องกัน IP ต้องเชื่อมต่อกับแผงแจ้งเหตุเพลิงไหม้ของท่านได้</li>
+				<li><strong>ขอรายงานการทดสอบของล็อตการผลิต</strong> เป็นใบรับรองการทดสอบแรงดันตัวเรือนและเบาะวาล์วของล็อตผลิตจริง ไม่ใช่แม่แบบทั่วไป</li>
+				<li><strong>รวมชุดวาล์วให้เป็นชุดเดียว</strong> การสั่งวาล์ว OS&amp;Y วาล์วปีกผีเสื้อ และวาล์วแจ้งเหตุจากผู้ผลิตเดียวช่วยให้เอกสารรับรองง่ายขึ้น ควรตรวจสอบผู้จำหน่ายด้วยเช็กลิสต์การจัดซื้อวาล์ว B2B ก่อนตัดสินใจ</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังกำหนดชุดวาล์วควบคุมสปริงเกลอร์อยู่หรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งขนาดท่อตั้ง รูปแบบการเชื่อมต่อ และการรับรองที่ต้องการมาให้เรา ทีมวิศวกรจะตอบกลับพร้อมเอกสารข้อมูลเทคนิคและใบเสนอราคาภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Sprinkler%20Control%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20sprinkler%20control%20valves%20(OS%26Y%2Fbutterfly%2Fcheck)" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

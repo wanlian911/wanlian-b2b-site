@@ -1,0 +1,224 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: 5 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'เมื่อใดที่กฎหมายกำหนดให้ต้องมีวาล์วป้องกันน้ำไหลย้อนกลับ',
+		answer: 'ทุกครั้งที่ระบบที่ใช้ของเหลวซึ่งไม่ใช้น้ำดื่มเชื่อมต่อกับระบบจ่ายน้ำดื่ม จุดที่มักเป็นข้อบังคับ ได้แก่ จุดเชื่อมต่อระบบสปริงเกลอร์และท่อตั้ง ระบบชลประทาน ท่อเติมน้ำหม้อไอน้ำ หอระบายความร้อน และน้ำกระบวนการอุตสาหกรรม หน่วยงานส่วนใหญ่ใช้ข้อกำหนดควบคุมจุดเชื่อมต่อข้ามระบบตาม AWWA M14, EN 1717 หรือประมวลกฎหมายระบบท่อของประเทศ ควรยืนยันกับหน่วยงานประปาท้องถิ่นว่าจุดเชื่อมต่อของท่านอยู่ในชั้นอันตรายใด'
+	},
+	{
+		question: 'วาล์วกันกลับคู่ต่างจากชุดลดแรงดัน (RPZ) อย่างไร',
+		answer: 'ชุดวาล์วกันกลับคู่ (DCVA) เช่น HS41X ประกอบด้วยวาล์วกันกลับอิสระสองตัวและห้องระบายน้ำตรงกลาง เป็นตัวเลือกมาตรฐานสำหรับงานป้องกันอัคคีภัยและจุดเชื่อมต่อที่มีอันตรายระดับต่ำถึงปานกลาง ส่วนชุด RPZ เพิ่มวาล์วระบายแรงดันที่จะระบายน้ำออกหากแรงดันในโซนลดลง ป้องกันการดูดย้อนกลับของสารปนเปื้อนอันตรายสูง จึงเป็นข้อกำหนดสำหรับจุดเชื่อมต่อข้ามระบบที่เกี่ยวข้องกับน้ำเสีย สารเคมี และอันตรายสูงอื่น ๆ และต้องทดสอบเป็นประจำทุกปี'
+	},
+	{
+		question: 'วาล์วป้องกันน้ำไหลย้อนกลับทำให้เกิดแรงดันสูญเสียในท่อดับเพลิงหรือไม่',
+		answer: 'ใช่ อุปกรณ์ป้องกันน้ำไหลย้อนกลับทุกชนิดเพิ่มแรงดันสูญเสีย ชุดวาล์วกันกลับคู่ที่ออกแบบดีมักเพิ่มแรงดันสูญเสีย 0.5–1.5 bar ที่อัตราการไหลออกแบบ ปั๊มดับเพลิงและการคำนวณไฮดรอลิกต้องรวมค่านี้ไว้ด้วย มิฉะนั้นหัวสปริงเกลอร์ด้านท้ายอาจไปไม่ถึงแรงดันเหลือที่ต้องการ แจ้งอัตราการไหลของท่านมา แล้วเราจะจัดส่งเส้นโค้งแรงดันสูญเสียของ HS41X ในขนาดที่ท่านใช้'
+	},
+	{
+		question: 'ติดตั้ง HS41X ในแนวนอนหรือแนวดิ่งได้หรือไม่',
+		answer: 'วาล์วป้องกันน้ำไหลย้อนกลับแบบกันกลับคู่ HS41X ออกแบบสำหรับติดตั้งในแนวนอนตามทิศทางการไหลที่ทำเครื่องหมายไว้บนตัวเรือน โดยให้ห้องระบายน้ำตรงกลางอยู่ด้านล่าง สำหรับท่อตั้งในแนวดิ่ง ควรยืนยันทิศทางการติดตั้งกับวิศวกรของเรา เพราะบางขนาดสามารถติดตั้งในแนวดิ่งโดยให้น้ำไหลขึ้นได้เมื่อการจัดวางท่อระบายภายในเอื้ออำนวย'
+	},
+	{
+		question: 'ต้องทดสอบวาล์วป้องกันน้ำไหลย้อนกลับบ่อยเพียงใด',
+		answer: 'ช่วงเวลาทดสอบโดยทั่วไปคือปีละครั้งสำหรับชุดวาล์วกันกลับคู่และอุปกรณ์ RPZ ในระบบพาณิชย์ และถี่ขึ้น (ทุกไตรมาสถึงทุกครึ่งปี) สำหรับจุดเชื่อมต่ออันตรายสูงหรือในพื้นที่ที่กฎหมายท้องถิ่นกำหนด ชุดทดสอบจะตรวจว่าวาล์วกันกลับทั้งสองตัวกันแรงดันได้ที่ 1.0 bar โดยไม่มีการรั่ว และห้องระบายน้ำตรงกลางระบายได้ถูกต้อง'
+	}
+];
+
+// Related products (slug matches the Thai product data)
+const products = [
+	{ slug: 'anti-pollution-backflow-preventer-hs41x', name: 'วาล์วป้องกันน้ำไหลย้อนกลับกันการปนเปื้อน HS41X', img: '/assets/products/anti-pollution-backflow-preventer-hs41x.webp', desc: 'วาล์วกันกลับคู่พร้อมห้องระบายน้ำอัตโนมัติ' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'วาล์วลดแรงดันไฮดรอลิก 500X', img: '/assets/products/adjustable-pressure-reducing-valve-500x.webp', desc: 'ควบคุมแรงดันด้วยวาล์วนำร่อง ไม่ต้องใช้พลังงานภายนอก' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'วาล์วควบคุมระดับน้ำ F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'ควบคุมระดับน้ำด้วยลูกลอยนำร่องสำหรับอ่างเก็บน้ำและถัง' },
+	{ slug: 'groove-solenoid-control-gate-valve-gkzf1', name: 'วาล์วประตูควบคุมโซลินอยด์ GKZF-1', img: '/assets/products/groove-solenoid-control-gate-valve-gkzf1.jpg', desc: 'วาล์วแบบร่องสั่งงานด้วยไฟฟ้าสำหรับเครือข่ายอัตโนมัติ' }
+];
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'why-backflow', label: '1. ทำไมการป้องกันน้ำไหลย้อนกลับจึงสำคัญ' },
+	{ id: 'hazard-classes', label: '2. ชั้นอันตรายและประเภทอุปกรณ์' },
+	{ id: 'double-check', label: '3. วาล์วกันกลับคู่ HS41X ทำงานอย่างไร' },
+	{ id: 'fire-main', label: '4. การไหลย้อนกลับในท่อดับเพลิงหลัก' },
+	{ id: 'sizing', label: '5. การเลือกขนาดและแรงดันสูญเสีย' },
+	{ id: 'specs-compare', label: '6. HS41X เทียบกับวาล์วควบคุมไฮดรอลิก' },
+	{ id: 'testing', label: '7. การทดสอบ บำรุงรักษา และการรับรอง' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+---
+
+<Layout
+	locale="th"
+	title="คู่มือป้องกันน้ำไหลย้อนกลับ: วาล์วกันกลับคู่และ HS41X"
+	description="การป้องกันน้ำไหลย้อนกลับในระบบน้ำดื่มและระบบดับเพลิง: ชั้นอันตราย วาล์วกันกลับคู่ หลักการ HS41X การเลือกขนาด แรงดันสูญเสีย และการทดสอบ"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">การป้องกันน้ำไหลย้อนกลับ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มืออุปกรณ์ความปลอดภัยระบบไฮดรอลิก</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">การป้องกันน้ำไหลย้อนกลับในระบบดับเพลิงและระบบน้ำดื่ม</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">เหตุการณ์น้ำไหลย้อนกลับที่ปนเปื้อนเพียงครั้งเดียวสามารถทำให้ระบบจ่ายน้ำของเทศบาลหยุดชะงัก ทำให้ถังสำรองน้ำดับเพลิงปนเปื้อน หรือทำให้การรับรองคุณภาพน้ำดื่มของอาคารทั้งหลังสิ้นผล วาล์วป้องกันน้ำไหลย้อนกลับติดตั้งอยู่ ณ จุดที่ระบบซึ่งไม่ใช้น้ำดื่ม เช่น ท่อหลักสปริงเกลอร์ ระบบชลประทาน หม้อไอน้ำ และท่อกระบวนการ เชื่อมต่อกับน้ำดื่ม คู่มือนี้จะอธิบายชั้นอันตราย การทำงานของวาล์วกันกลับคู่ และวิธีเลือกขนาดรวมถึงกำหนดอุปกรณ์ที่เหมาะกับโครงการของท่าน</p>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-backflow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ทำไมการป้องกันน้ำไหลย้อนกลับจึงสำคัญ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การไหลย้อนกลับเกิดขึ้นเมื่อแรงดันในระบบที่ใช้น้ำไม่สะอาดสูงกว่าแรงดันจ่าย (แรงดันย้อน) หรือเมื่อท่อจ่ายหลักสูญเสียแรงดันและดูดน้ำไหลย้อนกลับ (การดูดย้อนกลับ) ในอาคารที่ใช้ทั้งน้ำดื่มและระบบสปริงเกลอร์ร่วมกัน ท่อหลักสปริงเกลอร์ถือเป็นจุดเชื่อมต่อข้ามระบบถาวร เพราะมีน้ำนิ่ง เศษการกัดกร่อน และไบโอฟิล์มอยู่ในท่อดับเพลิง และแรงดันชั่วขณะใด ๆ ก็สามารถดันน้ำเหล่านั้นเข้าสู่ระบบน้ำดื่มได้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">หน่วยงานกำกับดูแลทั่วโลกถือเรื่องนี้เป็นปัญหาสาธารณสุข ไม่ใช่เรื่องความชอบด้านอุปกรณ์ แนวปฏิบัติในยุโรป (EN 1717) จำแนกของเหลวตามความเสี่ยงการปนเปื้อนและกำหนดอุปกรณ์ป้องกันให้สอดคล้องกัน แนวปฏิบัติในอเมริกาเหนือใช้การควบคุมจุดเชื่อมต่อข้ามระบบตาม AWWA M14 ร่วมกับประมวลกฎหมายระบบท่อท้องถิ่น ส่วนจีนใช้ GB 50084 (สปริงเกลอร์) และ GB 17051 ควบคู่กับข้อกำหนดการจ่ายน้ำท้องถิ่น ในเกือบทุกกรอบกฎหมาย จุดเชื่อมต่อของงานป้องกันอัคคีภัยกับน้ำดื่มต้องมีอย่างน้อย<strong>ชุดวาล์วกันกลับคู่</strong> และบ่อยครั้งต้องใช้อุปกรณ์ลดแรงดันโซนสำหรับชั้นอันตรายที่สูงกว่า</p>
+
+			<h2 id="hazard-classes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ชั้นอันตรายและประเภทอุปกรณ์</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">อุปกรณ์ป้องกันเลือกจากชั้นอันตรายของระบบที่เชื่อมต่อ ตารางด้านล่างสรุปชั้นอันตรายที่พบบ่อยและอุปกรณ์ที่มักได้รับการยอมรับ</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ชั้นอันตราย</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">จุดเชื่อมต่อทั่วไป</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">อุปกรณ์ทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ต่ำ (Fluid 2)</td>
+							<td class="px-4 py-3 text-gray-700">น้ำเย็น ไม่เป็นพิษ ไม่มีความเสี่ยงต่อสุขภาพ</td>
+							<td class="px-4 py-3 text-gray-700">วาล์วกันกลับตัวเดียว / ช่องว่างอากาศ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ปานกลาง (Fluid 3)</td>
+							<td class="px-4 py-3 text-gray-700">ท่อหลักสปริงเกลอร์ ท่อน้ำร้อน ระบบน้ำเทา</td>
+							<td class="px-4 py-3 text-gray-700">ชุดวาล์วกันกลับคู่ (HS41X) / DCVA</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">สูง (Fluid 4)</td>
+							<td class="px-4 py-3 text-gray-700">สารเคมี น้ำเสีย ของเหลวกระบวนการอุตสาหกรรม</td>
+							<td class="px-4 py-3 text-gray-700">ชุดลดแรงดันโซน (RPZ)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">สูงมาก (Fluid 5)</td>
+							<td class="px-4 py-3 text-gray-700">ตัวกลางที่ก่อโรคหรือมีกัมมันตภาพรังสี</td>
+							<td class="px-4 py-3 text-gray-700">การแยกด้วยช่องว่างอากาศ (ไม่มีอุปกรณ์กลไก)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">จุดเชื่อมต่อของงานป้องกันอัคคีภัยเกือบทั้งหมดอยู่ในชั้นอันตรายปานกลาง (Fluid 3) ด้วยเหตุนี้ <a href="/th/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">วาล์วป้องกันน้ำไหลย้อนกลับกันการปนเปื้อน HS41X</a> ซึ่งเป็นชุดวาล์วกันกลับคู่ที่มีห้องระบายน้ำตรงกลาง จึงเป็นอุปกรณ์หลักในงานนี้</p>
+
+			<h2 id="double-check" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. วาล์วกันกลับคู่ HS41X ทำงานอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">HS41X ประกอบด้วยวาล์วกันกลับอิสระสองตัวต่ออนุกรมกันโดยมีห้องระบายน้ำอยู่ตรงกลาง ในการไหลปกติ น้ำผ่านวาล์วกันกลับทั้งสองตัวและห้องตรงกลางยังแห้ง หากแรงดันจ่ายลดต่ำกว่าแรงดันด้านท้าย วาล์วกันกลับทั้งสองตัวจะปิด ถ้าวาล์วกันกลับตัวแรกเกิดการรั่ว ห้องตรงกลางจะเติมน้ำและวาล์วระบายน้ำอัตโนมัติตรงกลางจะเปิดสู่บรรยากาศ ระบายน้ำที่ปนเปื้อนออกมาให้เห็นได้ชัด เป็นดีไซน์แบบ "รั่วก่อนเสียหาย" อันเป็นเอกลักษณ์ที่ทำให้ชุดวาล์วกันกลับคู่ทดสอบได้และเชื่อถือได้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">จุดสำคัญด้านโครงสร้างของ HS41X-16 จาก Wanlian ได้แก่ ตัวเรือนเหล็กหล่อเหนียว (QT450) เคลือบอีพ็อกซี่สำหรับสภาพแวดล้อมของงานประปาและอุตสาหกรรม เบาะวาล์วหุ้มยาง EPDM เพื่อการปิดที่แน่นหนา และชิ้นส่วนภายในวาล์วกันกลับกับกลไกระบายน้ำเป็นสแตนเลส 304 ขนาดมีให้เลือกตั้งแต่ DN50 ถึง DN600 ในชั้นแรงดัน PN10 / PN16 / PN25 ครอบคลุมจุดเชื่อมต่อของอาคารและงานสาธารณูปโภคส่วนใหญ่</p>
+
+			<h2 id="fire-main" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. การไหลย้อนกลับในท่อดับเพลิงหลัก</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบสปริงเกลอร์หรือระบบท่อตั้งที่เชื่อมต่อกับท่อน้ำดื่มหลักเป็นตัวอย่างมาตรฐานของจุดเชื่อมต่อข้ามระบบชั้นอันตรายปานกลาง เพราะท่อดับเพลิงปกตินิ่งอยู่ มีผลิตภัณฑ์จากการกัดกร่อนปนอยู่ และอาจมีน้ำนิ่งค้างอยู่หลายปีระหว่างการทดสอบแต่ละครั้ง วาล์วป้องกันน้ำไหลย้อนกลับติดตั้งที่จุดเชื่อมต่อระบบดับเพลิง ก่อนทางดูดของปั๊มดับเพลิงหรือก่อนท่อตั้งของระบบ</p>
+			<p class="text-gray-700 leading-relaxed mb-4">มีสองประเด็นการออกแบบที่สำคัญในระบบดับเพลิง</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>งบแรงดันสูญเสีย</strong> อุปกรณ์นี้อยู่ในแนวทางดูดของปั๊มดับเพลิงหรือจุดแยกระบบใช้น้ำกับระบบดับเพลิง แรงดันสูญเสียจึงต้องรวมอยู่ในการคำนวณไฮดรอลิก ดีไซน์วาล์วกันกลับคู่ที่สูญเสียน้อยจะรักษาค่าไว้ที่ประมาณ 0.5–1.0 bar ที่อัตราการไหลออกแบบ</li>
+				<li><strong>แรงดันของระบบ</strong> สำหรับท่อตั้งที่จ่ายโดยปั๊มดับเพลิง ต้องยืนยันว่าแรงดันจ่ายของปั๊มอยู่ในช่วงแรงดันใช้งานที่กำหนดของอุปกรณ์ (HS41X: PN16 หรือ PN25) การเลือกขนาดจากหมายเลข DN อย่างเดียวไม่เพียงพอ ต้องตรวจอัตราการไหลและแรงดันสูญเสียไปพร้อมกัน</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ในกรณีที่เครือข่ายเดียวกันต้องบริหารแรงดันด้วย เช่น ระบบสปริงเกลอร์ที่จ่ายจากถังและมีปั๊มเสริม อุปกรณ์ป้องกันน้ำไหลย้อนกลับจะทำงานก่อนวาล์วควบคุมไฮดรอลิกอื่น เช่น <a href="/th/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">วาล์วลดแรงดัน 500X</a> ซึ่งปกป้องอุปกรณ์ด้านท้ายจากการรับแรงดันเกิน ขณะที่ชุดวาล์วกันกลับปกป้องระบบจ่ายน้ำ</p>
+
+			<h2 id="sizing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. การเลือกขนาดและแรงดันสูญเสีย</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เลือกขนาดวาล์วป้องกันน้ำไหลย้อนกลับจาก<strong>ความเร็วการไหลและแรงดันสูญเสีย</strong> ไม่ใช่จากขนาดท่อเพียงอย่างเดียว อุปกรณ์ต้องรองรับอัตราการไหลในกรณีเลวร้ายที่สุด สำหรับจุดเชื่อมต่อระบบดับเพลิงคืออัตราการไหลสูงสุดของหัวสปริงเกลอร์ชุดเดียวที่ใหญ่ที่สุดหรืออัตราการไหลของหัวจ่ายน้ำดับเพลิง และสำหรับจุดเชื่อมต่อของอาคารคือผลรวมของความต้องการใช้น้ำและความต้องการดับเพลิงที่เกิดขึ้นพร้อมกัน การเลือกใหญ่เกินไปเพิ่มความเสี่ยงที่วาล์วกันกลับจะทำงานไม่เสถียรและมีเสียงดังเมื่ออัตราการไหลต่ำ ส่วนการเลือกเล็กเกินไปทำให้ระบบขาดน้ำเมื่อมีความต้องการใช้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">เช็กลิสต์การเลือก</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>กำหนดอัตราการไหลออกแบบสูงสุด (L/s หรือ m³/h) และแรงดันเหลือที่ต้องการด้านท้าย</li>
+				<li>ยืนยันชั้นอันตรายและประเภทอุปกรณ์ที่หน่วยงานท้องถิ่นกำหนด</li>
+				<li>เลือกขนาด DN ที่ทำให้ความเร็วการไหลผ่านชุดอุปกรณ์ต่ำกว่าประมาณ 2.5 m/s ที่อัตราการไหลออกแบบ</li>
+				<li>ขอเส้นโค้งแรงดันสูญเสียของขนาดนั้นและนำค่าแรงดันสูญเสียไปรวมในการคำนวณไฮดรอลิก</li>
+				<li>ยืนยันประเภทการเชื่อมต่อ (หน้าแปลน/แบบร่อง) วัสดุให้เหมาะกับตัวกลาง และข้อกำหนดการทดสอบโดยหน่วยงานที่สาม (หากมี)</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Wanlian ผลิต HS41X พร้อมปลายแบบหน้าแปลนหรือแบบร่อง และจัดเตรียมเส้นโค้งอัตราการไหลเทียบแรงดันสูญเสียสำหรับขนาดที่ท่านระบุได้ ขอให้วิศวกรของเราตรวจการคำนวณไฮดรอลิกร่วมกับท่านก่อนสั่งซื้อ</p>
+
+			<h2 id="specs-compare" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. HS41X เทียบกับวาล์วควบคุมไฮดรอลิกอื่น</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การป้องกันน้ำไหลย้อนกลับเป็นเพียงหน้าที่หนึ่งในกลุ่มวาล์วควบคุมไฮดรอลิกที่กว้างกว่า อุปกรณ์เหล่านี้มักถูกกำหนดให้อยู่ในห้องวาล์วเดียวกัน จึงควรแยกบทบาทให้ชัด</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วาล์ว</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หน้าที่</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ตำแหน่งติดตั้งทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วป้องกันน้ำไหลย้อนกลับ HS41X</td>
+							<td class="px-4 py-3 text-gray-700">กั้นการไหลย้อนกลับของสารปนเปื้อน วาล์วกันกลับคู่ + ห้องระบายน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">จุดเชื่อมต่อระบบจ่ายน้ำ / ทางเข้าท่อดับเพลิงหลัก</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วลดแรงดัน 500X</td>
+							<td class="px-4 py-3 text-gray-700">รักษาแรงดันด้านท้ายให้คงที่</td>
+							<td class="px-4 py-3 text-gray-700">หลังมาตรวัดน้ำ / ท่อจ่ายของโซน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วควบคุมระดับน้ำ F745X</td>
+							<td class="px-4 py-3 text-gray-700">รักษาระดับน้ำในถังและอ่างเก็บน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">ทางเข้าถัง ถังบนดาดฟ้า และอ่างเก็บน้ำ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วควบคุมโซลินอยด์ GKZF-1</td>
+							<td class="px-4 py-3 text-gray-700">เปิด-ปิดระยะไกลด้วย DC24V/AC220V</td>
+							<td class="px-4 py-3 text-gray-700">ท่อหลักและวาล์วโซนในระบบอัตโนมัติ</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ในห้องปั๊มทั่วไปจะเห็นอุปกรณ์เหล่านี้เรียงตามลำดับ วาล์วป้องกันน้ำไหลย้อนกลับที่ทางเข้าระบบ วาล์วลดแรงดันด้านท้ายสำหรับโซนแรงดัน วาล์วควบคุมระดับน้ำที่ท่อเติมถัง และวาล์วโซลินอยด์ในส่วนที่เครือข่ายทำงานอัตโนมัติ การกำหนดให้เป็นชุดเดียวจากผู้ผลิตเดียวอย่าง Wanlian ช่วยหลีกเลี่ยงปัญหาความเข้ากันได้ระหว่างวาล์วนำร่อง ชุดอุปกรณ์ประกอบ และชั้นแรงดัน</p>
+
+			<h2 id="testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. การทดสอบ บำรุงรักษา และการรับรอง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วป้องกันน้ำไหลย้อนกลับจะปกป้องได้ก็ต่อเมื่อยังทำงานอยู่ มาตรฐานส่วนใหญ่จึงกำหนดให้ทดสอบเป็นระยะโดยผู้ทดสอบที่ได้รับการรับรอง สำหรับชุดวาล์วกันกลับคู่ การทดสอบมาตรฐานจะตรวจว่าวาล์วกันกลับทั้งสองตัวกั้นแรงดันได้อย่างน้อย 1.0 bar โดยไม่มีการรั่ว และห้องระบายน้ำตรงกลางทำงานได้ ช่วงเวลาทั่วไปคือปีละครั้งสำหรับงานติดตั้งเชิงพาณิชย์ และถี่ขึ้นในพื้นที่ที่หน่วยงานประปาท้องถิ่นกำหนด</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>เข้าถึงอุปกรณ์ได้สะดวก</strong> ก๊อกทดสอบและห้องระบายน้ำต้องเข้าถึงได้เพื่อต่อชุดทดสอบ</li>
+				<li><strong>ตรวจการระบายน้ำ</strong> หากห้องตรงกลางมีน้ำหยดออกต่อเนื่อง แสดงว่าวาล์วกันกลับตัวใดตัวหนึ่งรั่ว ต้องซ่อมก่อนการทดสอบครั้งถัดไป</li>
+				<li><strong>ป้องกันการแข็งตัว</strong> การติดตั้งภายนอกในภูมิอากาศหนาวต้องมีฉนวนหุ้มหรือตู้ทำความร้อน เพราะน้ำแข็งภายในอาจทำให้ตัวเรือนและซีลแตก</li>
+				<li><strong>สำรองซีลไว้เสมอ</strong> ชุดเบาะวาล์ว EPDM และชุดวาล์วกันกลับเป็นอะไหล่สิ้นเปลือง ควรเก็บไว้ในสต็อกเพื่อลดเวลาหยุดชะงัก</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Wanlian จัดเตรียมรูปแบบก๊อกทดสอบ ปลายแบบหน้าแปลนหรือแบบร่อง และชุดซีลสำรองไว้ในคำสั่งซื้อแรกได้ HS41X ทุกชุดผ่านการทดสอบแรงดัน 100% ก่อนส่งมอบตาม GB/T13927 พร้อมรายงานผลการทดสอบแยกตามล็อตการผลิต</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการให้กำหนดสเปกวาล์วป้องกันน้ำไหลย้อนกลับสำหรับเครือข่ายของท่านหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งขนาด DN ชั้นแรงดัน ประเภทการเชื่อมต่อ และอัตราการไหลออกแบบมาให้เรา ทีมวิศวกรจะตอบกลับพร้อมเส้นโค้งแรงดันสูญเสีย เอกสารข้อมูลเทคนิค และใบเสนอราคาภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Backflow%20Prevention%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20help%20selecting%20a%20backflow%20preventer" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

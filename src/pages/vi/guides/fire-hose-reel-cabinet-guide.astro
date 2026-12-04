@@ -1,0 +1,194 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Cuộn vòi chữa cháy và tủ chữa cháy khác nhau ở điểm nào?',
+		answer: 'Cuộn vòi chữa cháy (như JPS0.8-19) là một cụm chữa cháy bán tự động được đấu nối cố định: một tang cuộn có vòi trải phẳng mềm lấy nước trực tiếp từ nguồn cấp của tòa nhà. Tủ chữa cháy là vỏ bao che chứa cuộn vòi, van chữa cháy, vòi và lăng phun — hoặc, với tủ bọt (PSG30), là một cụm pha bọt độc lập. Nhiều dự án chỉ định tủ chữa cháy chứa cả van chữa cháy SN65 và cuộn vòi.'
+	},
+	{
+		question: 'Nên chỉ định chiều dài và đường kính vòi là bao nhiêu?',
+		answer: 'Cuộn vòi trong nhà thường được cấp kèm 20 m, 25 m hoặc 30 m vòi trải phẳng 19 mm (3/4"). Chiều dài yêu cầu do bán kính phủ của trạm cuộn vòi quyết định — quy chuẩn xây dựng thường yêu cầu mọi điểm của diện tích sàn đều nằm trong tầm với của cuộn vòi (ví dụ trong 6 m tính từ tầm phun của lăng phun). Hãy xác nhận quy chuẩn đang áp dụng (NFPA 14, EN 671, GB 15090 / XF180) cho thị trường của bạn.'
+	},
+	{
+		question: 'Khi nào nên chọn tủ bọt chữa cháy thay cho cuộn vòi nước?',
+		answer: 'Các cụm bọt (PSG30 với 3% AFFF) được chỉ định ở nơi dự kiến có cháy chất lỏng dễ cháy loại B: kho chứa nhiên liệu, nhà máy hóa chất, xưởng sơn, phòng máy biến áp và bãi đỗ xe. Nước không hiệu quả với chất lỏng đang cháy; bọt nở thấp phủ kín bề mặt và dập tắt đám cháy. Với công trình thương mại thông thường chỉ có tải cháy loại A, một cuộn vòi nước tiêu chuẩn là đủ và rẻ hơn.'
+	},
+	{
+		question: 'Cuộn vòi cần áp suất bao nhiêu để vận hành?',
+		answer: 'Cuộn vòi JPS0.8-19 vận hành ở 0.8–1.0 MPa với tầm phun của dòng tia ít nhất 6 mét. Nguồn cấp của tòa nhà hoặc bơm chữa cháy phải bảo đảm áp suất này tại đầu vào cuộn vòi khi có nhu cầu. Nếu nguồn cấp chỉ vừa đủ, hãy thêm bơm tăng áp hoặc xác nhận áp suất tại lăng phun bằng tính toán thủy lực — một cuộn vòi không đạt 6 m là không đạt quy chuẩn.'
+	},
+	{
+		question: 'Cuộn vòi và tủ có sẵn cấu hình tương thích cho xuất khẩu không?',
+		answer: 'Có. Wanlian sản xuất cuộn vòi với chiều dài vòi 20/25/30 m, lăng phun bằng đồng thau hoặc hợp kim, giá treo tường xoay, và tủ có giao diện van chữa cháy tương thích (khớp nối SN65 hoặc BS336 qua bộ chuyển đổi dòng HS). Hãy nêu tiêu chuẩn thị trường của bạn, chúng tôi sẽ khớp kiểu kết nối và bộ hồ sơ tài liệu.'
+	}
+];
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'role', label: 'Vai trò của cuộn vòi và tủ chữa cháy' },
+	{ id: 'reel-vs-cabinet', label: 'Cuộn vòi và tủ chữa cháy: định nghĩa' },
+	{ id: 'hose-specs', label: 'Chiều dài, đường kính và áp suất của vòi' },
+	{ id: 'nozzle', label: 'Các loại lăng phun và chế độ dòng tia' },
+	{ id: 'foam', label: 'Tủ bọt cho đám cháy loại B' },
+	{ id: 'materials', label: 'Vật liệu và khả năng chống ăn mòn' },
+	{ id: 'compliance', label: 'Quy chuẩn, thử nghiệm và lưu ý xuất khẩu' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'fire-hose-reel-jpso8-19', name: 'Bộ cuộn vòi chữa cháy JPS0.8-19', img: '/assets/products/fire-hose-reel-jpso8-19.jpg', desc: 'Tang thép carbon, vòi PVC 20–30 m, lăng phun đồng thau' },
+	{ slug: 'foam-fire-hydrant-cabinet-psg30', name: 'Tủ chữa cháy bọt PSG30', img: '/assets/06_extinguishing_cannons/cannon_p42.webp', desc: 'Cụm bọt AFFF 3% liền khối cho đám cháy loại B' },
+	{ slug: 'indoor-fire-hydrant-head-sn65', name: 'Van chữa cháy trong nhà SN65', img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg', desc: 'Van chữa cháy gang cầu PN16 dùng cho tủ chữa cháy' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'Bộ chuyển đổi khớp nối vòi HS', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'Khớp nối nhôm cho đấu nối trụ chữa cháy – vòi – lăng phun' }
+];
+---
+
+<Layout
+	title="Cuộn vòi và tủ chữa cháy: hướng dẫn chọn JPS0.8-19"
+	description="Cách chọn cuộn vòi và tủ chữa cháy: chiều dài vòi, chế độ lăng phun, bọt cho đám cháy loại B, vật liệu và tiêu chuẩn EN 671, NFPA 14."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Cuộn vòi và tủ chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn thiết bị chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn chọn cuộn vòi và tủ chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Cuộn vòi và tủ chữa cháy là thiết bị mà người trong tòa nhà thực sự dùng trong những phút đầu của đám cháy — trước khi đội chữa cháy đến. Thiết bị phải đủ đơn giản cho nhân viên chưa qua huấn luyện, đủ bền để chờ nhiều năm, và được chỉ định để tạo ra dòng tia cần thiết ở áp suất yêu cầu. Hướng dẫn này đi qua thông số vòi, chế độ lăng phun, lựa chọn bọt, vật liệu và các quy chuẩn chi phối.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="role" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vai trò của cuộn vòi và tủ chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cuộn vòi chữa cháy cho người chưa qua huấn luyện khả năng chữa cháy bằng nguồn nước cố định: mở van, kéo vòi ra là có ngay một dòng nước. Đây là tuyến phòng thủ đầu tiên cho đám cháy mới phát sinh trong các tòa nhà thương mại, khách sạn, văn phòng và công nghiệp, bổ trợ cho sprinkler tự động — hệ thống xử lý việc dập cháy trong khi mọi người sơ tán. Tủ chữa cháy tổ chức thiết bị — van chữa cháy, vòi, cuộn vòi, lăng phun — thành một cụm dễ nhận biết và dễ tiếp cận mà cả thanh tra lẫn người sử dụng đều có thể tin cậy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với mua hàng B2B, các câu hỏi thực tế là: quy chuẩn yêu cầu độ phủ nào, áp suất nguồn cấp hiện có là bao nhiêu, và trên công trình có những loại đám cháy nào. Ba câu trả lời đó quyết định bản chỉ định dưới đây.</p>
+
+			<h2 id="reel-vs-cabinet" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cuộn vòi và tủ chữa cháy: định nghĩa</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cụm thiết bị</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thành phần</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ứng dụng điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bộ cuộn vòi (JPS0.8-19)</td>
+							<td class="px-4 py-3 text-gray-700">Giá treo xoay, tang cuộn, vòi trải phẳng, lăng phun</td>
+							<td class="px-4 py-3 text-gray-700">Trạm độc lập, đã đấu nối nguồn nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tủ chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Van SN65 + cuộn vòi/vòi + lăng phun trong vỏ tủ</td>
+							<td class="px-4 py-3 text-gray-700">Trạm chữa cháy trong nhà tiêu chuẩn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tủ bọt (PSG30)</td>
+							<td class="px-4 py-3 text-gray-700">Bình chứa bọt + bộ pha bọt + cuộn vòi + lăng phun bọt</td>
+							<td class="px-4 py-3 text-gray-700">Khu vực có cháy chất lỏng loại B</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed"><a href="/vi/products/fire-hose-reel-jpso8-19/" class="text-brand-blue font-semibold hover:underline">Bộ cuộn vòi JPS0.8-19</a> là thành phần cốt lõi; <a href="/vi/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">van chữa cháy trong nhà SN65</a> là giao diện van cấp nước từ ống đứng cho cuộn vòi, còn <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">bộ chuyển đổi khớp nối HS</a> chuẩn hóa các mối nối vòi–trụ chữa cháy và vòi–lăng phun.</p>
+
+			<h2 id="hose-specs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chiều dài, đường kính và áp suất của vòi</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba con số xác định một cuộn vòi: chiều dài vòi, đường kính trong và áp suất làm việc.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chiều dài (20 / 25 / 30 m).</strong> Do bán kính phủ quyết định. Các quy chuẩn như EN 671-1 yêu cầu mọi điểm của khu vực được bảo vệ nằm trong tầm với của cuộn vòi, thường được hiểu là chiều dài vòi cộng tầm phun danh định của lăng phun. Vòi dài hơn làm tăng tổn thất ma sát, nên tính toán áp suất phải đi theo chiều dài.</li>
+				<li><strong>Đường kính (19 mm / 3/4").</strong> Đây là đường kính tiêu chuẩn của cuộn vòi trong nhà. Đường kính lớn hơn cho lưu lượng lớn hơn nhưng vòi nặng hơn và khó kéo đối với người sử dụng; 19 mm cân bằng giữa tầm với và tính dễ dùng cho đám cháy loại A mới phát sinh.</li>
+				<li><strong>Áp suất (0.8–1.0 MPa).</strong> JPS0.8-19 vận hành ở 0.8–1.0 MPa với tầm phun của dòng tia ít nhất 6 m. Hãy xác nhận áp suất tại đầu vào cuộn vòi từ ống đứng hoặc nguồn cấp khi có nhu cầu đồng thời — lỗi phổ biến là chỉ định cuộn vòi mà chưa từng chạy tính toán thủy lực.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Với dự án xuất khẩu, hãy chỉ định tiêu chuẩn vòi (EN 694 cho châu Âu, NFPA 1962 cho Bắc Mỹ, GB 15090 / XF180 cho chứng nhận tại Trung Quốc) để bộ hồ sơ tài liệu khớp với thị trường của bạn.</p>
+
+			<h2 id="nozzle" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Các loại lăng phun và chế độ dòng tia</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lăng phun là giao diện người dùng — nó quyết định liệu người sử dụng có thể dập được đám cháy hay không. Lăng phun của cuộn vòi hỗ trợ hai chế độ:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Dòng tia thẳng.</strong> Tầm với tối đa để tấn công đám cháy từ khoảng cách xa. Tầm với tối thiểu theo yêu cầu thường là 6 m ở áp suất danh định.</li>
+				<li><strong>Dòng sương/phun.</strong> Hình nón rộng để che chắn cho người thao tác, làm mát khu vực và làm ướt bề mặt. Chế độ phun tiêu thụ nhiều không khí hơn và kém hiệu quả ở khoảng cách xa, nên người thao tác chuyển chế độ theo tình huống.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Vật liệu rất quan trọng: lăng phun đồng thau chống ăn mòn và giữ được hình dạng; lăng phun hợp kim đúc nhẹ hơn nhưng cần chỉ định lớp anod hóa cho môi trường ẩm hoặc ven biển. JPS0.8-19 được cấp kèm lăng phun phun đồng thau/hợp kim hỗ trợ cả hai chế độ, có tay khóa để ngắt dòng nước ngay tại lăng phun.</p>
+
+			<h2 id="foam" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Tủ bọt cho đám cháy loại B</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nước không thể dập tắt chất lỏng đang cháy: nước làm đám cháy lan rộng. Ở nơi có nguy cơ loại B — kho nhiên liệu, khu công nghệ hóa chất, phòng máy biến áp, kho sơn và dung môi, bãi đỗ xe — quy chuẩn yêu cầu dùng bọt. <a href="/vi/products/foam-fire-hydrant-cabinet-psg30/" class="text-brand-blue font-semibold hover:underline">Tủ chữa cháy bọt PSG30</a> gom toàn bộ hệ thống vào một cụm gắn tường: bình chứa chất tạo bọt, bộ pha bọt 3% AFFF, cuộn vòi và lăng phun bọt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi cuộn vòi được mở, bộ pha bọt hút chất tạo bọt vào dòng nước với tỷ lệ 3%, tạo ra bọt nở thấp có tỷ lệ nở ít nhất 4.5:1 và tầm phun 6 m trở lên. Bọt nở thấp phủ kín bề mặt chất lỏng đang cháy, cắt ôxy và hơi — hiệu quả với đám cháy nhiên liệu, hóa chất và dung môi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Lưu ý khi chỉ định tủ bọt:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Loại bọt.</strong> AFFF (bọt tạo màng nước) là tiêu chuẩn cho nguy cơ hydrocacbon hỗn hợp; hãy xác nhận cấp chất tạo bọt (AR-AFFF cho dung môi phân cực) với tư vấn viên phòng cháy.</li>
+				<li><strong>Dung tích.</strong> Chọn thể tích bình theo thời gian xả dự kiến — kiểm tra quy chuẩn địa phương về thời gian chạy tối thiểu ở lưu lượng danh định.</li>
+				<li><strong>Áp suất đầu vào.</strong> PSG30 làm việc ở 0.5–0.8 MPa; nguồn cấp phải duy trì được áp suất này trong suốt quá trình xả.</li>
+			</ul>
+
+			<h2 id="materials" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Vật liệu và khả năng chống ăn mòn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thiết bị ở trạng thái chờ có thể tồn tại nhiều năm trong hành lang ẩm, phòng lò hơi và nhà máy ven biển. Chọn vật liệu là một quyết định về chi phí vòng đời:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Tang cuộn và giá treo.</strong> Thép carbon cán nguội phủ bột màu đỏ chống ăn mòn (JPS0.8-19) — kinh tế và đúng chuẩn quy định; chỉ định thép không gỉ cho môi trường biển hoặc hóa chất.</li>
+				<li><strong>Vòi.</strong> Hỗn hợp NBR/PVC với lớp gia cường polyester đan nhiều sợi chống gập và chống mài mòn; xác nhận độ ổn định UV nếu cuộn vòi ở nơi có nắng trực tiếp.</li>
+				<li><strong>Lăng phun và bộ pha bọt.</strong> Đồng thau cho khả năng chống ăn mòn và định lượng chính xác; bộ pha bọt PSG30 bằng đồng thau đặc với thân chống ăn mòn.</li>
+				<li><strong>Vỏ tủ.</strong> Thép phủ bột là tiêu chuẩn; mặt kính hoặc mặt thép không gỉ được dùng ở sảnh có yêu cầu kiến trúc. Luôn chỉ định kiểu tiếp cận bằng kính dễ vỡ hoặc có khóa phù hợp với yêu cầu của lực lượng chữa cháy địa phương.</li>
+			</ul>
+
+			<h2 id="compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Quy chuẩn, thử nghiệm và lưu ý xuất khẩu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sự phù hợp của cuộn vòi và tủ chữa cháy thường được kiểm chứng bằng: thử áp cho cụm lắp ráp, thử tầm phun và lưu lượng ở áp suất danh định, và kiểm tra vật liệu cùng lớp phủ. Các tiêu chuẩn liên quan gồm EN 671 (châu Âu), NFPA 14 (Bắc Mỹ, hệ thống ống đứng và vòi), GB 15090 và XF180 (Trung Quốc), cùng BS 5306 cho thực hành tại Anh.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Danh mục kiểm tra xuất khẩu:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Xác nhận tiêu chuẩn khớp nối vòi cho thị trường của bạn — bộ chuyển đổi dòng HS đáp ứng các khớp nối quốc tế phổ biến (BS336, NIST, KWS) và có thể giao kèm đơn hàng.</li>
+				<li>Yêu cầu báo cáo thử áp theo lô cho cuộn vòi và tủ.</li>
+				<li>Kiểm tra kiểu tiếp cận cửa tủ và biển chỉ dẫn có khớp với yêu cầu của lực lượng chữa cháy địa phương.</li>
+				<li>Với cụm bọt, xác nhận loại chất tạo bọt và cách xử lý hạn dùng — chất tạo bọt AFFF có hạn bảo quản và phải được thay đúng kỳ hạn.</li>
+				<li>Làm rõ phụ tùng thay thế (lăng phun, vòi, gioăng, van thử) và thời gian giao hàng trước khi đặt hàng.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Wanlian thử từng cuộn vòi và từng tủ trước khi giao, đồng thời cung cấp bộ hồ sơ — báo cáo thử áp, chứng chỉ vật liệu và hướng dẫn vận hành — đi kèm container.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần cuộn vòi hoặc tủ chữa cháy cho công trình của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi diện tích cần phủ, áp suất nguồn cấp và các loại đám cháy — kỹ sư của chúng tôi phản hồi bằng khuyến nghị bố trí cuộn vòi/tủ và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Hose%20Reel%20%26%20Cabinet%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%20ch%E1%BB%8Dn%20cu%E1%BB%99n%20v%C3%B2i%20v%C3%A0%20t%E1%BB%A7%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,197 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Van một chiều bi trượt HQ41X hoạt động như thế nào?',
+		answer: 'HQ41X dùng một viên bi thép bọc cao su làm bộ phận đóng. Khi dòng chảy đi theo chiều thuận, viên bi lăn lên trên các gờ dẫn hướng bên trong và mở toàn bộ lòng van; khi dòng chảy dừng hoặc đảo chiều, viên bi lăn về đế van để đóng kín hoàn toàn. Vì bi lăn thay vì đập vào bản lề, van đóng êm, không gây búa nước và tổn thất áp suất thấp hơn van một chiều kiểu swing cùng cỡ.'
+	},
+	{
+		question: 'Van một chiều bi trượt HQ41X và bi cầu HQ44X khác nhau ở điểm nào?',
+		answer: 'Van một chiều bi trượt HQ41X có dải DN50–DN350 ở 1.0/1.6 MPa, bi bằng lõi thép carbon bọc kín hoàn toàn bằng NBR, lăn trên các gờ dẫn hướng cầu liền khối; đây là lựa chọn tiêu chuẩn cho nước thải và thoát nước. Van một chiều bi cầu HQ44X có dải DN50–DN400 ở PN16 với thân gang cầu (QT450-10) và bi gang đúc lưu hóa EPDM, cho lòng dẫn toàn phần không tắc, lưu lượng khởi động thấp và đóng êm không va đập trên tuyến lưu lượng lớn.'
+	},
+	{
+		question: 'Vì sao nên chọn van một chiều kiểu bi thay cho van một chiều kiểu swing?',
+		answer: 'Van một chiều kiểu bi được thiết kế với lòng van toàn phần và một viên bi bọc cao su lăn. So với kiểu swing, HQ41X được thiết kế để có tổn thất cột áp thấp hơn khoảng 50%, bi bọc cao su ngăn tắc, và đóng êm không gây búa nước. Van bi còn lắp được cả theo phương ngang lẫn phương đứng, điều mà van swing thường không làm được.'
+	},
+	{
+		question: 'Van một chiều có ngăn được búa nước không?',
+		answer: 'Van một chiều chống va đập loại bỏ một nguyên nhân gây búa nước: đĩa van bản lề của kiểu swing có thể đập vào đế khi dòng đảo chiều đột ngột, tạo xung áp lan dọc tuyến. Các van một chiều kiểu bi như HQ41X và HQ44X đóng êm thay vì va đập. Với mạng bơm, hãy kết hợp chúng với van thủy lực đóng chậm và thiết bị chống xoáy hút EN12845 ở đầu hút của bơm để kiểm soát xung áp khi khởi động và khi bơm dừng.'
+	},
+	{
+		question: 'Van một chiều nên lắp ở những vị trí nào?',
+		answer: 'Các vị trí điển hình là tuyến xả của bơm (ngăn dòng chảy ngược làm quay ngược bơm), tuyến cống thải và thoát nước đô thị, ống đứng của bơm chìm khi cần lắp thẳng đứng, và mạng sprinkler chữa cháy — nơi van báo động ướt như ZSFZ-150 kiêm luôn vai trò bộ kích hoạt báo động dòng chảy. Tại các điểm đấu nối chéo với nước sinh hoạt, thiết bị chống chảy ngược chống ô nhiễm HS41X tạo hàng rào hai van một chiều theo yêu cầu kiểm soát chảy ngược.'
+	},
+	{
+		question: 'Khi mua van một chiều cần yêu cầu tiêu chuẩn thử và hồ sơ gì?',
+		answer: 'Hãy xác nhận tiêu chuẩn thử thân và thử đế đang áp dụng cho cả lô hàng — HQ44X được thử theo GB/T13927. Yêu cầu báo cáo thử áp thân và thử đế của lô cùng chứng chỉ vật liệu cho thân van và lõi bi, đồng thời ghi rõ DN, cấp áp suất, nhiệt độ làm việc và hướng lắp trong yêu cầu báo giá để báo giá khớp với điều kiện vận hành thực tế.'
+	}
+];
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'what-is-a-check-valve', label: '1. Van một chiều là gì?' },
+	{ id: 'check-valve-types-overview', label: '2. Tổng quan các loại van một chiều' },
+	{ id: 'sliding-ball-vs-swing-check', label: '3. Bi trượt so với van một chiều kiểu swing' },
+	{ id: 'water-hammer-prevention', label: '4. Búa nước và thiết kế chống va đập' },
+	{ id: 'where-check-valves-installed', label: '5. Vị trí lắp đặt van một chiều' },
+	{ id: 'check-valve-specification-checklist', label: '6. Danh mục kiểm tra thông số B2B' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Van một chiều bi cầu (HQ44X-16)', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'DN50–DN400 PN16, gang cầu, đóng êm không va đập' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ 150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Van một chiều báo động sprinkler DN100/150/200' },
+	{ slug: 'anti-pollution-backflow-preventer-hs41x', name: 'Thiết bị chống chảy ngược chống ô nhiễm (HS41X-16)', img: '/assets/products/anti-pollution-backflow-preventer-hs41x.webp', desc: 'Hai van một chiều nối tiếp và van xả cho nước sinh hoạt' }
+];
+---
+
+<Layout
+	title="Phân loại và chọn van một chiều: bi trượt so với swing"
+	description="So sánh van một chiều kiểu swing, bi trượt HQ41X và bi cầu HQ44X: tổn thất cột áp, búa nước, hướng lắp đặt và danh mục kiểm tra thông số B2B."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Phân loại van một chiều</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van công nghiệp</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Phân loại và chọn van một chiều: bi trượt so với kiểu swing</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Nói ngắn gọn: van một chiều cho nước chảy theo một hướng và tự đóng khi dòng đảo chiều — không cần người vận hành hay nguồn năng lượng. Khi ứng dụng là nước thải, thoát nước hoặc mạng bơm, các van một chiều kiểu bi như bi trượt HQ41X và bi cầu HQ44X đóng êm, không va đập, nhờ đó tránh được búa nước mà van một chiều kiểu swing có thể gây ra. Hướng dẫn này so sánh các loại phổ biến và chỉ rõ những gì cần ghi trong yêu cầu kỹ thuật.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-is-a-check-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van một chiều là gì?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van một chiều là van tự động một chiều. Chính dòng môi chất mở bộ phận đóng; khi dòng dừng hoặc có xu hướng đảo chiều, bộ phận đóng quay về đế và van đóng lại. Không có tay quay, bộ truyền động hay đấu nối điện — van một chiều bảo vệ bơm, đồng hồ đo và mạng đường ống khỏi dòng chảy ngược, giữ tuyến luôn đầy sau khi ngừng cấp và ngăn chất nhiễm bẩn chảy ngược vào nguồn nước sạch.</p>
+			<p class="text-gray-700 leading-relaxed">Hai yếu tố phân biệt một van một chiều tốt với một van kém là <strong>tổn thất áp suất</strong> (van tiêu hao bao nhiêu năng lượng bơm khi đang mở) và <strong>hành vi đóng</strong> (van đập sầm và gây búa nước, hay đóng êm). Cả hai đều do cơ cấu đóng quyết định — vì thế việc chọn loại van rất quan trọng.</p>
+
+			<h2 id="check-valve-types-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Tổng quan các loại van một chiều</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van một chiều kiểu swing</strong> dùng đĩa van bản lề mở ra theo dòng thuận và rơi về đế khi dòng dừng. Kết cấu đơn giản, giá thấp, nhưng hành trình của đĩa dài — khi dòng đảo chiều đột ngột, đĩa có thể đập vào đế, và với môi chất bẩn bản lề có thể bị kẹt hoặc đĩa bị treo ở trạng thái mở.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van một chiều kiểu nâng (lift)</strong> dùng piston hoặc bi có lò xo nâng khỏi đế. Van đóng nhanh hơn và phù hợp với môi chất sạch, áp suất cao hơn, nhưng lòng dẫn bị thu hẹp nên tổn thất áp suất lớn hơn và van dễ tắc trong môi trường nước thải.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van một chiều kiểu wafer (hai bản)</strong> gọn nhẹ, lắp giữa hai mặt bích, với hai bản có lò xo. Nhẹ và rẻ cho tuyến chữa cháy và HVAC, nhưng các bản làm tăng tổn thất cột áp và lò xo có thể mỏi khi bơm chạy liên tục.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Van một chiều kiểu bi</strong> thay bản lề hoặc lò xo bằng một viên bi bọc cao su lăn. Bi nâng khỏi lòng van theo dòng thuận và lăn về đế khi dòng dừng — hành trình ngắn, có dẫn hướng, đóng êm và chống tắc. <a href="/vi/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">Van một chiều bi cầu HQ44X</a> (DN50–DN400, gang cầu, không va đập) là thiết kế kiểu bi trong dòng sản phẩm Wanlian.</p>
+
+			<h2 id="sliding-ball-vs-swing-check" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Bi trượt so với van một chiều kiểu swing</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van kiểu swing</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bi trượt HQ41X</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bi cầu HQ44X</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bộ phận đóng</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa van bản lề</td>
+							<td class="px-4 py-3 text-gray-700">Bi bọc cao su trên gờ dẫn hướng bên trong</td>
+							<td class="px-4 py-3 text-gray-700">Bi cầu lăn bọc cao su</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tổn thất cột áp</td>
+							<td class="px-4 py-3 text-gray-700">Mức chuẩn</td>
+							<td class="px-4 py-3 text-gray-700">Lòng toàn phần, thấp hơn khoảng 50% so với kiểu swing</td>
+							<td class="px-4 py-3 text-gray-700">Lòng dẫn toàn phần không tắc</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hành vi đóng</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa có thể đập khi đảo chiều nhanh</td>
+							<td class="px-4 py-3 text-gray-700">Đóng êm, không búa nước</td>
+							<td class="px-4 py-3 text-gray-700">Êm, không va đập, lưu lượng khởi động thấp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khả năng chống tắc</td>
+							<td class="px-4 py-3 text-gray-700">Bản lề có thể kẹt với môi chất bẩn</td>
+							<td class="px-4 py-3 text-gray-700">Bi ngăn tắc</td>
+							<td class="px-4 py-3 text-gray-700">Lòng toàn phần chống bít</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lắp đặt</td>
+							<td class="px-4 py-3 text-gray-700">Thường lắp ngang</td>
+							<td class="px-4 py-3 text-gray-700">Ngang hoặc đứng</td>
+							<td class="px-4 py-3 text-gray-700">Ngang hoặc đứng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ứng dụng điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến nước sạch</td>
+							<td class="px-4 py-3 text-gray-700">Nước thải, thoát nước, bơm chìm</td>
+							<td class="px-4 py-3 text-gray-700">Nước lưu lượng lớn, mạng bơm</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Cả hai thiết kế kiểu bi đều dùng lõi kim loại bọc cao su: bi HQ41X là thép carbon bọc kín bằng NBR, còn bi HQ44X là lõi gang đúc lưu hóa hoàn toàn bằng EPDM. Cao su đế và gioăng kín là EPDM hoặc NBR, nhiệt độ làm việc từ 0°C đến 80°C trong toàn dải tiêu chuẩn.</p>
+
+			<h2 id="water-hammer-prevention" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Búa nước và thiết kế chống va đập</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Búa nước xảy ra khi một cột nước đang chuyển động bị chặn đột ngột — bơm mất điện, van đóng nhanh, hoặc van một chiều đập sầm. Động năng của nước biến thành xung áp có thể làm vỡ ống, hỏng bơm và làm lệch chuẩn thiết bị đo. Trên tuyến xả dài, xung áp có thể cao gấp nhiều lần áp suất làm việc.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van một chiều kiểu swing là nguồn va đập kinh điển: khi bơm dừng, dòng thuận sụp xuống và chiếc đĩa nặng rơi ngược qua cột nước đang giảm tốc, đập vào đế rồi tạo sóng áp về phía hạ lưu. Van một chiều kiểu bi loại bỏ hoàn toàn bản lề — viên bi lăn theo dòng, xuống êm và áp vào đế mà không va chạm. Vì thế HQ41X và HQ44X được mô tả là van một chiều đóng êm, không gây búa nước.</p>
+			<p class="text-gray-700 leading-relaxed">Để kiểm soát xung áp toàn diện trên mạng bơm, hãy dùng van một chiều cùng với van điều khiển thủy lực đóng chậm và thiết bị chống xoáy hút EN12845 ở đầu hút của bơm, để cả quá trình khởi động lẫn khi bơm dừng đều nằm trong giới hạn an toàn.</p>
+
+			<h2 id="where-check-valves-installed" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Vị trí lắp đặt van một chiều</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Tuyến xả của bơm.</strong> Mỗi bơm cần một van một chiều ở phía hạ lưu để khi bơm dừng, nước không thể chảy ngược làm cánh bơm quay ngược — nguyên nhân phổ biến khiến bơm hỏng sớm. Van bi có tổn thất cột áp thấp còn giúp tiết kiệm năng lượng khi bơm chạy liên tục.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Tuyến cống thải và thoát nước.</strong> Nước thải thô mang theo chất rắn, nên đĩa bản lề hoặc cơ cấu lò xo có thể bị kẹt. HQ41X được thiết kế đúng cho điều kiện này — bi lăn bọc cao su ngăn tắc, van rất phù hợp cho nước thải, thoát nước đô thị và mạng bơm chìm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Hệ sprinkler chữa cháy.</strong> Van một chiều có nhiệm vụ riêng trong mạng sprinkler: <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">van báo động ướt ZSFZ</a> giữ nước trong tuyến của hệ thống, rồi khi một đầu phun mở ra và nước chảy, dòng nước nâng đĩa van và kích hoạt chuông báo động thủy lực cùng công tắc áp suất — một van một chiều đồng thời là bộ kích hoạt báo động dòng chảy. Về toàn cảnh các van điều khiển trong hệ sprinkler, xem <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">hướng dẫn các loại van điều khiển hệ sprinkler chữa cháy</a>.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Điểm đấu nối chéo với nước sinh hoạt.</strong> Khi nước bể chứa, nước tưới hoặc nước công nghệ có khả năng chảy ngược vào tuyến nước uống, một van một chiều duy nhất không đủ bảo vệ. <a href="/vi/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">Thiết bị chống chảy ngược chống ô nhiễm HS41X</a> dùng hai van một chiều nối tiếp nhau cùng một van xả tự động ở giữa — cấu hình theo yêu cầu kiểm soát đấu nối chéo thực sự, được trình bày chi tiết trong <a href="/vi/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống chảy ngược</a>.</p>
+
+			<h2 id="check-valve-specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra thông số B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xác định môi chất</strong> — nước sạch, nước thải có chất rắn, hay nước chữa cháy? Chất rắn và xơ chỉ ra van một chiều kiểu bi; tuyến sạch áp suất cao có thể dùng kiểu nâng hoặc kiểu swing.</li>
+				<li><strong>Chốt kích thước và áp suất</strong> — HQ41X phủ DN50–DN350 ở 1.0/1.6 MPa; HQ44X phủ DN50–DN400 ở PN16. Ghi rõ DN và tiêu chuẩn mặt bích (GB, ANSI, DIN) trong yêu cầu báo giá.</li>
+				<li><strong>Kiểm tra hướng lắp đặt</strong> — xác nhận tuyến ống là ngang hay đứng; HQ41X và HQ44X nhận cả hai, điều mà van swing thường không làm được.</li>
+				<li><strong>Chọn vật liệu bi và thân theo chất lượng nước</strong> — bi thép carbon bọc NBR (HQ41X) hoặc bi gang đúc lưu hóa EPDM (HQ44X), với thân gang xám (HT200), gang cầu (QT450) hoặc gang cầu (QT450-10); dải nhiệt độ làm việc từ 0°C đến 80°C.</li>
+				<li><strong>Hỏi rõ hành vi đóng</strong> — nếu tuyến thường xuyên có bơm dừng hoặc đóng van nhanh, hãy chỉ định thiết kế đóng êm, không va đập để tránh búa nước.</li>
+				<li><strong>Yêu cầu bằng chứng thử nghiệm</strong> — báo cáo thử áp thân và thử đế của đúng lô hàng (HQ44X được thử theo GB/T13927), chứng chỉ vật liệu theo yêu cầu, và chạy danh mục kiểm tra tìm nguồn van B2B của chúng tôi trước khi cam kết với một nhà sản xuất.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van một chiều cho tuyến nước, nước thải hay chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Cho chúng tôi biết DN, cấp áp suất, môi chất và hướng lắp đặt — kỹ sư của chúng tôi xác nhận đúng loại van một chiều kiểu bi và gửi báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Check%20Valve%20HQ41X" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20van%20m%E1%BB%99t%20chi%E1%BB%81u%20cho%20tuy%E1%BA%BFn%20n%C6%B0%E1%BB%9Bc%20v%C3%A0%20n%C6%B0%E1%BB%9Bc%20th%E1%BA%A3i" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

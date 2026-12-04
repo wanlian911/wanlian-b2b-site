@@ -1,0 +1,189 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'do-you-need-a-water-cannon', label: '1. ท่านต้องการปืนฉีดน้ำจริงหรือไม่' },
+	{ id: 'fixed-remote-or-auto-tracking', label: '2. แบบคงที่ ระยะไกล หรือติดตามอัตโนมัติ' },
+	{ id: 'sizing-flow-and-range', label: '3. การกำหนดอัตราการไหลและระยะยิง' },
+	{ id: 'control-and-integration', label: '4. การควบคุมและการเชื่อมต่อระบบ' },
+	{ id: 'procurement-checklist', label: '5. เช็กลิสต์การจัดซื้อ' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+// FAQ: 5 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'เมื่อใดจึงต้องใช้ปืนฉีดน้ำดับเพลิงแทนสปริงเกลอร์มาตรฐาน',
+		answer: 'ปืนฉีดน้ำเหมาะกับพื้นที่เปิดโล่งขนาดใหญ่หรือพื้นที่เพดานสูงที่การติดตั้งสปริงเกลอร์ทำได้ยากในทางปฏิบัติ เช่น พื้นที่กระบวนการปิโตรเคมี ฟาร์มถังน้ำมันและ LNG ท่าเทียบเรือขนถ่าย โรงเก็บเครื่องบิน และคลังสินค้าขนาดใหญ่ ปืนฉีดน้ำจ่ายลำน้ำอัตราการไหลสูงที่รวมเป็นลำได้ไกล 50–110 เมตร ควบคุมด้วยมือ ระยะไกล หรืออัตโนมัติ'
+	},
+	{
+		question: 'ต้องใช้อัตราการไหลและระยะยิงเท่าใด',
+		answer: 'อัตราการไหลขึ้นกับอันตรายของพื้นที่ อัตรา 5–30 L/s เหมาะกับการปกป้องคลังสินค้าและโถงสูง ส่วน 30–200 L/s สำหรับฟาร์มถังและหน่วยกระบวนการ ระยะยิงขึ้นกับแรงดันทางเข้า โดยทั่วไป 50–110 m ที่อัตราการไหลพิกัด ส่งผังพื้นที่ของท่านมา แล้ววิศวกรของเราจะกำหนดขนาดรุ่นให้'
+	},
+	{
+		question: 'ปืนฉีดน้ำแบบควบคุมระยะไกลหรือแบบติดตามอัตโนมัติ ควรเลือกแบบใด',
+		answer: 'หากมีผู้ปฏิบัติงานอยู่ประจำ รุ่นควบคุมระยะไกลให้ความยืดหยุ่นในการสั่งงานด้วยมือจากระยะปลอดภัย ส่วนพื้นที่ที่ไม่มีคนดูแลหรือมีความเสี่ยงตลอด 24/7 ปืนฉีดน้ำแบบติดตามอัตโนมัติที่ตรวจจับด้วย IR/UV จะตรวจจับ เล็ง และฉีดน้ำได้ภายใน 30 วินาทีโดยไม่ต้องมีคนสั่งการ'
+	},
+	{
+		question: 'ปืนฉีดน้ำใช้กับโฟมได้หรือไม่',
+		answer: 'ได้ ซีรีส์ PS ของเรารองรับทั้งน้ำและโฟม และสามารถเชื่อมต่อระบบผสมโฟมสำหรับอันตรายประเภท B (ของเหลวไวไฟ) ได้ ตู้ดับเพลิงโฟม PSG30 เป็นทางเลือกแบบชุดสำเร็จรูปสำหรับความเสี่ยงจากเชื้อเพลิงและสารเคมีในขนาดเล็ก'
+	},
+	{
+		question: 'ท่านจัดส่งปืนฉีดน้ำพร้อมระบบครบชุด ทั้งวาล์ว ข้อต่อ และปั๊ม หรือไม่',
+		answer: 'ใช่ เราผลิตปืนฉีดน้ำในสายการผลิตของเราเอง และจัดส่งพร้อมวาล์ว ข้อต่อ หัวจ่ายน้ำ และอุปกรณ์ประกอบที่จับคู่กันสำหรับวงจรดับเพลิงครบชุด คำสั่งซื้อของท่านจึงมาถึงเป็นชุดจากโรงงานเดียว'
+	}
+];
+
+// Related products (slug matches the Thai product data; images stay as in the English source)
+const cannonProducts = [
+	{
+		slug: 'auto-tracking-jet-suppression-cannon-zdms',
+		name: 'ปืนฉีดน้ำติดตามอัตโนมัติ (ZDMS)',
+		img: '/assets/06_extinguishing_cannons/cannon_p45.webp',
+		desc: 'ตรวจจับด้วย IR/UV, 5–150 L/s'
+	},
+	{
+		slug: 'manual-fire-water-cannon-ps',
+		name: 'ปืนฉีดน้ำดับเพลิงแบบมือ (PS)',
+		img: '/assets/products/manual-fire-water-cannon-ps.webp',
+		desc: '20–200 L/s ระยะยิงสูงสุด 110 m'
+	},
+	{
+		slug: 'foam-fire-hydrant-cabinet-psg30',
+		name: 'ตู้โฟม (PSG30)',
+		img: '/assets/06_extinguishing_cannons/cannon_p42.webp',
+		desc: 'AFFF 3% สำหรับเพลิงเชื้อเพลิงและสารเคมี'
+	}
+];
+---
+
+<Layout
+	locale="th"
+	title="คู่มือซื้อปืนฉีดน้ำดับเพลิง: แบบคงที่ ระยะไกล หรืออัจฉริยะ"
+	description="วิธีเลือกปืนฉีดน้ำดับเพลิง: แบบติดตั้งคงที่ ควบคุมระยะไกล หรือติดตามอัตโนมัติ การกำหนดอัตราการไหลและระยะยิง โหมดควบคุม และความเข้ากันได้กับโฟม"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">ปืนฉีดน้ำดับเพลิง</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือระบบดับเพลิงอุตสาหกรรม</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">คู่มือการซื้อปืนฉีดน้ำดับเพลิง: แบบคงที่ ระยะไกล หรืออัจฉริยะ (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ปืนฉีดน้ำดับเพลิงคืออุปกรณ์จ่ายน้ำอัตราการไหลสูงที่ยิงลำน้ำรวมได้ไกล 50–110 เมตร เป็นเครื่องมือดับเพลิงที่เลือกใช้สำหรับโรงงานปิโตรเคมี ฟาร์มถังน้ำมัน ท่าเทียบเรือ และคลังสินค้าขนาดใหญ่ที่สปริงเกลอร์ไปไม่ถึง การตัดสินใจซื้อจึงขึ้นกับคำถามสี่ข้อ คือติดตั้งคงที่หรือควบคุมได้ อัตราการไหลเท่าใด ระยะยิงเท่าใด และต้องคิดและตัดสินใจได้เองหรือไม่ คู่มือนี้จะพาผ่านทีละข้อ</p>
+
+			<div class="mt-8 grid grid-cols-2 lg:grid-cols-3 gap-4">
+				{cannonProducts.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<h2 id="do-you-need-a-water-cannon" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ท่านต้องการปืนฉีดน้ำจริงหรือไม่</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ปืนฉีดน้ำคุ้มค่ากับการลงทุนในสามสถานการณ์ คือ <strong>พื้นที่เปิดโล่งขนาดใหญ่</strong> (คลังสินค้า โถงสูง โรงเก็บเครื่องบิน) ที่สปริงเกลอร์แบบติดตั้งถาวรต้องใช้ความหนาแน่นของหัวสปริงเกลอร์สูงจนไม่เกิดประโยชน์ในทางปฏิบัติ, <strong>อันตรายกลางแจ้ง</strong> (ฟาร์มถัง ชานขนถ่าย หน่วยกระบวนการ) ที่ไม่มีเพดานให้ติดตั้งสปริงเกลอร์ และ <strong>ความเสี่ยงมูลค่าสูง</strong> ที่การดับเพลิงแบบรวดเร็วและรวมศูนย์ได้ผลดีกว่าความเสียหายจากน้ำที่กระจายเป็นบริเวณกว้าง หากพื้นที่ของท่านเป็นอาคารปิดที่การใช้งานมาตรฐาน ระบบสปริงเกลอร์น่าจะเป็นคำตอบที่เหมาะกว่า</p>
+
+			<h2 id="fixed-remote-or-auto-tracking" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. แบบคงที่ ระยะไกล หรือติดตามอัตโนมัติ</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ประเภท</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วิธีการทำงาน</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เหมาะกับ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">แบบติดตั้งคงที่</td>
+							<td class="px-4 py-3 text-gray-700">เล็งด้วยคันบังคับมือ ชุดเฟืองล็อกตัวเองยึดตำแหน่งไว้</td>
+							<td class="px-4 py-3 text-gray-700">พื้นที่ที่มีผู้ปฏิบัติงานประจำ ประหยัดงบประมาณ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">แบบควบคุมระยะไกล</td>
+							<td class="px-4 py-3 text-gray-700">ควบคุมแบบมีสายหรือไร้สายจากระยะปลอดภัย หมุนได้ 360°</td>
+							<td class="px-4 py-3 text-gray-700">อันตรายที่อยู่ใกล้เกินกว่าจะสั่งงานด้วยมือ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">แบบติดตามอัตโนมัติ</td>
+							<td class="px-4 py-3 text-gray-700">ตรวจจับเปลวไฟด้วย IR/UV เล็งและฉีดน้ำอัตโนมัติภายในประมาณ 30 วินาที</td>
+							<td class="px-4 py-3 text-gray-700">พื้นที่ไม่มีคนดูแล ความเสี่ยงตลอด 24/7 ต้องการตอบสนองเร็ว</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/th/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">ปืนฉีดน้ำติดตามอัตโนมัติ ZDMS</a> ผสานเซนเซอร์อินฟราเรดและอัลตราไวโอเลตเพื่อยืนยันว่าเป็นเปลวไฟจริงก่อนทำงาน ช่วยลดการทำงานผิดพลาด และรองรับการสั่งงานด้วยมือจากคอมพิวเตอร์ แอปมือถือ หรือตู้ควบคุมส่วนกลาง ส่วน<a href="/th/products/manual-fire-water-cannon-ps/" class="text-brand-blue font-semibold hover:underline">ซีรีส์ PS แบบมือ</a>ยังคงเป็นอุปกรณ์หลักที่เชื่อถือได้และต้นทุนต่ำในพื้นที่ที่มีผู้ปฏิบัติงาน</p>
+
+			<h2 id="sizing-flow-and-range" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. การกำหนดอัตราการไหลและระยะยิง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ตัวเลขสองค่ากำหนดความสามารถของปืนฉีดน้ำ คือ <strong>อัตราการไหล</strong> (L/s) และ <strong>ระยะยิง</strong> (m) อัตราการไหลกำหนดจากอันตรายของพื้นที่และการคำนวณความต้องการน้ำดับเพลิง ส่วนระยะยิงกำหนดจากแรงดันทางเข้าและการออกแบบหัวฉีด</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>คลังสินค้าและโถงสูง</strong> ปืนฉีดน้ำ 5–30 L/s รัศมีการตรวจการณ์ 40–65 m ซึ่งเป็นช่วงที่ ZDMS เหมาะที่สุด</li>
+				<li><strong>ฟาร์มถังและหน่วยกระบวนการ</strong> 30–200 L/s พร้อมระยะยิงถึง 110 m ซึ่งเป็นช่วงของซีรีส์ PS</li>
+				<li><strong>อันตรายจากโฟม</strong> กำหนดระบบผสมโฟมหรือชุดสำเร็จรูปอย่าง<a href="/th/products/foam-fire-hydrant-cabinet-psg30/" class="text-brand-blue font-semibold hover:underline">ตู้ดับเพลิงโฟม PSG30</a>สำหรับความเสี่ยงประเภท B</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">หลักปฏิบัติทั่วไป หากท่านกำหนดอัตราการไหลได้ไม่มั่นใจ ให้ส่งผังพื้นที่และความต้องการน้ำดับเพลิงให้ผู้จัดจำหน่าย เพราะรุ่นที่ถูกต้องมาจากอันตรายของพื้นที่ ไม่ใช่จากหน้าแคตตาล็อก</p>
+
+			<h2 id="control-and-integration" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. การควบคุมและการเชื่อมต่อระบบ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ปืนฉีดน้ำแบบติดตามอัตโนมัติจะมีประโยชน์เพียงเท่าการเชื่อมต่อระบบของมัน ควรเชื่อมต่อกับแผงแจ้งเหตุเพลิงไหม้ และต้องทดสอบเส้นทางการสั่งงานด้วยมือ (ตู้ควบคุมท้องถิ่นหรือสถานีระยะไกล) ร่วมกับผู้ปฏิบัติงานของท่าน ควรตรวจสอบอินเทอร์เฟซการสื่อสาร ระดับการป้องกันการระเบิดหากปืนฉีดน้ำอยู่ในพื้นที่ที่มีการจำแนกชั้นอันตราย (มีให้เลือก Exde II BT4 Gb) และระดับการป้องกัน IP สำหรับการติดตั้งกลางแจ้ง</p>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. เช็กลิสต์การจัดซื้อ</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>กำหนดอันตรายของพื้นที่และความต้องการน้ำดับเพลิง แล้วยืนยันอัตราการไหลและระยะยิงกับผู้จัดจำหน่าย</li>
+				<li>เลือกโหมดควบคุม ได้แก่ แบบคงที่ ระยะไกล หรือติดตามอัตโนมัติ ให้เหมาะกับจำนวนผู้ปฏิบัติงานและเวลาตอบสนองที่ต้องการ</li>
+				<li>ยืนยันความเข้ากันได้ของตัวกลาง (ใช้น้ำอย่างเดียว หรือมีระบบผสมโฟม)</li>
+				<li>ตรวจระดับการป้องกันการระเบิดและระดับ IP ให้เหมาะกับสภาพการติดตั้ง</li>
+				<li>ขอชุดวงจรดับเพลิงครบชุด ทั้งปืนฉีดน้ำ วาล์ว ข้อต่อ และหัวจ่ายน้ำ เป็นรายการวัสดุชุดเดียวจากโรงงานเดียว</li>
+				<li>ชี้แจง MOQ ระยะเวลาผลิต การสนับสนุนการติดตั้ง และอะไหล่ไว้ในข้อเสนอทางการค้า</li>
+			</ol>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">สำรวจกลุ่มปืนฉีดน้ำดับเพลิงของเรา</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">เปรียบเทียบรุ่นแบบคงที่ ระยะไกล และอัจฉริยะพร้อมข้อกำหนดเต็มรูปแบบได้ในหน้าปืนฉีดน้ำดับเพลิง</p>
+			</div>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">คู่มือที่เกี่ยวข้อง: แบบมือเทียบกับติดตามอัตโนมัติ</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">ต้องการการเปรียบเทียบทางเทคนิคแบบเทียบเคียงระหว่างอุปกรณ์จ่ายน้ำแบบมือ (PS) และแบบติดตามอัตโนมัติ (ZDMS) หรือไม่ โปรดดูคู่มือการเลือกอุปกรณ์จ่ายน้ำดับเพลิง</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการปืนฉีดน้ำดับเพลิงสำหรับพื้นที่ของท่านหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งผังพื้นที่ ระยะยิงที่ต้องการ และอัตราการไหลมาให้เรา ทีมวิศวกรจะแนะนำรุ่นที่เหมาะสมและตอบกลับพร้อมใบเสนอราคาฉบับเต็มภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Fire%20Water%20Cannon" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20fire%20water%20cannon" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

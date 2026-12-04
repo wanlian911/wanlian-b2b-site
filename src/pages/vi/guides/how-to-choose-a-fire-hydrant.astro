@@ -1,0 +1,216 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'understand-your-requirement', label: '1. Hiểu yêu cầu về trụ chữa cháy trước tiên' },
+	{ id: 'hydrant-types-explained', label: '2. Các loại trụ chữa cháy' },
+	{ id: 'key-specifications', label: '3. Thông số chính cần so sánh' },
+	{ id: 'certification-compliance', label: '4. Chứng nhận và tuân thủ' },
+	{ id: 'common-mistakes', label: '5. Những sai sót thường gặp khi chọn trụ' },
+	{ id: 'factory-checklist', label: '6. Danh mục kiểm tra nhà máy trước khi đặt hàng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Trụ chữa cháy trong nhà và ngoài nhà khác nhau ở điểm nào?',
+		answer: 'Trụ chữa cháy trong nhà (như đầu van SN65) đấu nối vào hệ ống đứng và hệ vòi bên trong tòa nhà, cấp nước cho vòi chữa cháy tại các trạm trên từng tầng. Trụ chữa cháy ngoài nhà (như trụ nổi SS100) được lắp trên tuyến chính cấp nước đô thị hoặc công nghiệp và cấp nước cho xe chữa cháy cùng các hoạt động chữa cháy bên ngoài. Hai loại phục vụ các điểm phân phối khác nhau và không thể thay thế cho nhau.'
+	},
+	{
+		question: 'Trụ chữa cháy đô thị nên có cấp áp suất bao nhiêu?',
+		answer: 'Trụ chữa cháy đô thị tiêu chuẩn có cấp PN16 (1.6 MPa), đáp ứng phần lớn mạng cấp nước đô thị và công nghiệp. Các khu cao tầng hoặc khu công nghiệp có nhu cầu lớn có thể cần trụ PN25 với lưu lượng đã được kiểm chứng. Luôn xác nhận áp suất tĩnh và áp suất dư của mạng cấp trước khi chọn cấp áp suất.'
+	},
+	{
+		question: 'Trụ chữa cháy Wanlian có chứng nhận UL hoặc FM không?',
+		answer: 'Tùy model và thị trường đích, có — nhưng hãy kiểm tra ai là đơn vị giữ từng hồ sơ. ISO 9001 là chứng nhận do chính Wanlian Fluid giữ. Chứng nhận UL và FM được cấp cho nhà máy sản xuất model được liệt kê, và phê duyệt LPCB cũng theo cách đó. Khi bản chỉ định yêu cầu chứng nhận, chúng tôi nhập đúng model đó và cung cấp tên pháp lý của đơn vị giữ chứng nhận cùng bản sao chứng nhận trong báo giá. Hãy liên hệ đội kinh doanh với bản chỉ định dự án và khu vực đích để chúng tôi khớp đúng bộ chứng nhận.'
+	},
+	{
+		question: 'Kiểu kết nối tiêu chuẩn cho trụ chữa cháy xuất khẩu là gì?',
+		answer: 'Các kiểu đầu ra phổ biến gồm khớp nối nhanh BS336 (Anh và khối Thịnh vượng chung), ren NIST (Trung Đông), KWS (Đức) và các phương án mặt bích linh hoạt. Wanlian có thể cung cấp trụ SS100/65 và SSFT100/65 với kiểu kết nối theo thị trường của bạn, phụ kiện có thể giao trong cùng lô hàng.'
+	},
+	{
+		question: 'MOQ và thời gian giao hàng cho đơn trụ chữa cháy bán buôn là bao nhiêu?',
+		answer: 'MOQ tiêu chuẩn thường là 20 chiếc mỗi model với các cỡ có sẵn, thời gian sản xuất 15–30 ngày tùy số lượng và yêu cầu tùy chỉnh. Có thể đặt hàng mẫu để thử nghiệm và phê duyệt trước khi giao. Kỹ sư kinh doanh sẽ xác nhận thời gian giao chính xác theo khối lượng đơn hàng của bạn.'
+	}
+];
+
+// Related products (slug must exist in products.vi.ts)
+const hydrantProducts = [
+	{
+		slug: 'indoor-fire-hydrant-head-sn65',
+		name: 'Van chữa cháy trong nhà SN65',
+		img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg',
+		desc: 'Van gang cầu PN16 cho hệ ống đứng trong nhà'
+	},
+	{
+		slug: 'overground-fire-hydrant-ss100',
+		name: 'Trụ chữa cháy nổi chống đóng băng (SS100/65)',
+		img: '/assets/products/overground-fire-hydrant-ss100.webp',
+		desc: 'Trụ ngoài trời chống đóng băng cho mạng đô thị vùng lạnh'
+	},
+	{
+		slug: 'anti-collision-pressure-regulating-outdoor-hydrant-ssft100',
+		name: 'Trụ chữa cháy chống va đập điều chỉnh áp suất (SSFT100/65)',
+		img: '/assets/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100.webp',
+		desc: 'Thân tự ngắt kèm điều chỉnh áp suất cho khu vực có xe qua lại'
+	},
+	{
+		slug: 'iot-smart-ground-fire-hydrant-ss100zn',
+		name: 'Trụ chữa cháy thông minh IoT (SS100/65-1.6ZN)',
+		img: '/assets/products/overground-fire-hydrant-ss100.webp',
+		desc: 'Giám sát áp suất, độ nghiêng và chống lấy nước trộm theo thời gian thực'
+	}
+];
+---
+
+<Layout
+	title="Cách chọn trụ chữa cháy cho dự án đô thị và công nghiệp"
+	description="Hướng dẫn chọn trụ chữa cháy: so sánh SN65 trong nhà với SS100/SSFT100 ngoài trời, cấp PN16/PN25, kết nối BS336/NIST và chứng nhận UL/FM."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn trụ chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn thiết bị chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cách chọn trụ chữa cháy cho dự án đô thị và công nghiệp (hướng dẫn 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Trụ chữa cháy là tài sản cố định sẽ nằm trong mạng lưới của bạn 10–20 năm — và chỉ hữu ích vào đúng ngày nó phải hoạt động. Chọn sai loại, sai cấp áp suất hoặc sai tiêu chuẩn kết nối đồng nghĩa phải thay một chi tiết đã chôn dưới đất trong tình huống khẩn cấp, hoặc tệ hơn, một trụ chữa cháy không thể cấp nước khi lực lượng chữa cháy đến. Hướng dẫn này đi qua sáu quyết định mà mọi đội mua hàng phải đưa ra, kèm tham chiếu các cấu hình sản phẩm thực tế hiện có.</p>
+
+			<div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+				{hydrantProducts.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="understand-your-requirement" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Hiểu yêu cầu về trụ chữa cháy trước tiên</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trước khi so sánh các model, hãy trả lời bốn câu hỏi cùng cơ quan phòng cháy hoặc tư vấn thiết kế của bạn:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Trụ sẽ được lắp ở đâu?</strong> Hệ ống đứng trong nhà, tuyến chính đô thị ngoài trời hay sân công nghiệp — mỗi nơi cần một loại khác nhau.</li>
+				<li><strong>Lưu lượng và áp suất thiết kế là bao nhiêu?</strong> Lưu lượng chữa cháy thường bắt đầu từ 15–30 L/s cho mỗi trụ; hãy xác nhận áp suất dư mà mạng có thể duy trì.</li>
+				<li><strong>Tiêu chuẩn nào chi phối dự án của bạn?</strong> NFPA 24/291, BS 750, GB 4452 hoặc quy chuẩn đô thị địa phương quy định cỡ đầu ra, khoảng cách và quy tắc thử nghiệm.</li>
+				<li><strong>Khí hậu thế nào?</strong> Mùa đông có băng giá cần thiết kế chống đóng băng hoặc kiểu thân khô.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Trả lời đúng bốn câu hỏi này sẽ loại bỏ phần lớn sai sót dưới đây ngay trước khi bạn mở catalogue.</p>
+
+			<h2 id="hydrant-types-explained" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Các loại trụ chữa cháy</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Trụ chữa cháy trong nhà (hệ ống đứng)</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu van trụ chữa cháy trong nhà đấu nối vào ống đứng thẳng và cấp nước cho các trạm vòi trên từng tầng. <a href="/vi/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">Van chữa cháy trong nhà SN65</a> là giao diện tiêu chuẩn: thân gang cầu cấp PN16, đầu vào kiểu rãnh hoặc mặt bích và đầu ra 65 mm để nối vòi. Với nhà cao tầng và nhà công nghiệp, van thường được ghép với cuộn vòi chữa cháy và hệ bơm.</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Trụ chữa cháy nổi ngoài nhà (đô thị và công nghiệp)</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ chữa cháy ngoài nhà lấy nước từ tuyến chính và cấp cho xe chữa cháy. Hai cấu hình chiếm ưu thế: <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi SS100/65</a> cho mạng đô thị và sân công nghiệp tiêu chuẩn, và biến thể chống va đập. Nếu trụ nằm trong làn xe hoặc lối đi của kho nơi có xe vận hành, <a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy tự đóng chống va đập SSFT100</a> bổ sung hai cơ cấu an toàn: thân tự ngắt sạch khi bị va (giữ nguyên tuyến ống ngầm) và bộ điều chỉnh áp suất bảo vệ vòi phía hạ lưu khỏi quá áp.</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Trụ chữa cháy thông minh cho mạng số hóa</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Với các đơn vị cấp nước đô thị đang hiện đại hóa mạng lưới, <a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy thông minh IoT SS100ZN</a> tích hợp cảm biến đo áp suất, độ nghiêng và phát hiện lấy nước trái phép theo thời gian thực, truyền dữ liệu về nền tảng SCADA. Đây vẫn là trụ cơ khí như cũ với thêm một lớp giám sát — hữu ích khi hồ sơ mời thầu yêu cầu khả năng quan sát trạng thái từ xa.</p>
+
+			<h2 id="key-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Thông số chính cần so sánh</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thông số</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cần kiểm tra gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giá trị điển hình cho trụ xuất khẩu</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cỡ danh nghĩa (DN)</td>
+							<td class="px-4 py-3 text-gray-700">Đường kính đầu vào và đầu ra khớp với tuyến chính và vòi</td>
+							<td class="px-4 py-3 text-gray-700">DN100/65 (SS100) hoặc DN65 (SN65)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp suất (PN)</td>
+							<td class="px-4 py-3 text-gray-700">Phải lớn hơn áp suất tĩnh lớn nhất của mạng</td>
+							<td class="px-4 py-3 text-gray-700">PN16 (1.6 MPa) tiêu chuẩn; PN25 cho vùng áp suất cao</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vật liệu thân</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu chống va đập; kiểm tra lớp phủ chống ăn mòn</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450 phủ epoxy hoặc phủ bột</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Kiểu kết nối</td>
+							<td class="px-4 py-3 text-gray-700">Phải khớp khớp nối của lực lượng chữa cháy địa phương</td>
+							<td class="px-4 py-3 text-gray-700">BS336, NIST, KWS, kiểu rãnh hoặc mặt bích</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tính năng đặc biệt</td>
+							<td class="px-4 py-3 text-gray-700">Chống đóng băng, tự ngắt khi va, điều chỉnh áp suất, IoT</td>
+							<td class="px-4 py-3 text-gray-700">Theo yêu cầu dự án</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="certification-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chứng nhận và tuân thủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ chữa cháy là thiết bị an toàn tính mạng — chứng nhận không phải tùy chọn ở hầu hết thị trường. Hãy yêu cầu nhà cung cấp chứng nhận phù hợp với thị trường đích: <strong>UL / FM</strong> cho Bắc Mỹ, <strong>CE</strong> cho châu Âu, <strong>LPCB</strong> cho dự án Anh và khối Thịnh vượng chung, và <strong>ISO 9001</strong> làm hệ thống chất lượng nền tảng. Hãy xem chính các chứng chỉ, không chỉ logo trên catalogue. Bộ chứng nhận của Wanlian được công bố trên <a href="/vi/certificates/" class="text-brand-blue font-semibold hover:underline">trang chứng nhận</a>, và kỹ sư của chúng tôi sẽ xác nhận tiêu chuẩn nào áp dụng cho hồ sơ mời thầu của bạn trước khi báo giá. Chúng tôi không đứng tên giữ chứng nhận UL hay FM — chứng nhận được cấp cho nhà máy sản xuất model được liệt kê.</p>
+
+			<h2 id="common-mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Những sai sót thường gặp khi chọn trụ</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Sai tiêu chuẩn kết nối</strong> — một trụ không nhận được khớp nối của lực lượng chữa cháy địa phương còn tệ hơn không có trụ. Hãy xác nhận tiêu chuẩn khớp nối trước khi đặt hàng.</li>
+				<li><strong>Bỏ qua áp suất dư</strong> — áp suất tĩnh không cho biết trụ cấp được bao nhiêu khi ba đầu ra mở cùng lúc.</li>
+				<li><strong>Lắp trụ không chống đóng băng ở vùng băng giá</strong> — hư hại thân trụ do băng là nguyên nhân hàng đầu khiến trụ hỏng ở vùng lạnh.</li>
+				<li><strong>Chọn trụ tiêu chuẩn cho khu vực có va chạm</strong> — xe tải đâm làm cong trục van ngầm; thiết kế tự ngắt bảo vệ mạng lưới.</li>
+				<li><strong>Bỏ qua phần phụ tùng thay thế</strong> — xác nhận khả năng cung cấp bộ sửa chữa (gioăng, trục van, khớp nối) ngay khi đặt hàng, không phải sau khi nghiệm thu.</li>
+			</ul>
+
+			<h2 id="factory-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra nhà máy trước khi đặt hàng</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Yêu cầu bản sao chứng chỉ (UL/FM/CE/ISO) liên quan đến thị trường của bạn — hãy kiểm chứng, không chỉ thu thập.</li>
+				<li>Đề nghị báo cáo thử áp thủy tĩnh của đúng lô hàng, không phải một chứng nhận thử chung.</li>
+				<li>Xác nhận tiêu chuẩn khớp nối với cơ quan phòng cháy <em>trước khi</em> ký đơn đặt hàng.</li>
+				<li>Với trụ thông minh, yêu cầu đặc tả giao diện dữ liệu (modbus/SCADA) và một thiết bị mẫu để thử tích hợp.</li>
+				<li>Làm rõ MOQ, thời gian giao hàng, đóng gói cho vận tải biển và khả năng cung cấp phụ tùng trong cùng một báo giá thương mại.</li>
+				<li>Giữ lại một mẫu trước khi giao để tự kiểm tra và lưu ảnh thử nghiệm.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Một nhà cung cấp đáng tin cậy nên trả lời đủ sáu điểm bằng văn bản trong một ngày làm việc. Nếu báo giá mơ hồ về chứng nhận hoặc báo cáo thử nghiệm, hãy coi đó là dấu hiệu cảnh báo.</p>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Hướng dẫn liên quan: Wanlian Fluid và American AVK</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Đang cân nhắc giữa một thương hiệu Hoa Kỳ lâu năm và một nhà sản xuất tại Trung Quốc? Hãy đọc phần so sánh song song của chúng tôi: Wanlian Fluid và American AVK — nhà cung cấp trụ chữa cháy và van nào phù hợp với dự án 2026 của bạn?</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định trụ chữa cháy cho công trình của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi DN/PN, tiêu chuẩn kết nối và chứng nhận mục tiêu — kỹ sư của chúng tôi phản hồi bằng datasheet kỹ thuật đầy đủ và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Hydrant%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%20ch%E1%BB%8Dn%20tr%E1%BB%A5%20ch%E1%BB%AFa%20ch%C3%A1y" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,216 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'understand-your-requirement', label: '1. เข้าใจความต้องการหัวจ่ายน้ำก่อน' },
+	{ id: 'hydrant-types-explained', label: '2. ประเภทหัวจ่ายน้ำดับเพลิง' },
+	{ id: 'key-specifications', label: '3. ข้อกำหนดสำคัญที่ต้องเปรียบเทียบ' },
+	{ id: 'certification-compliance', label: '4. การรับรองและความสอดคล้อง' },
+	{ id: 'common-mistakes', label: '5. ข้อผิดพลาดที่พบบ่อยในการเลือก' },
+	{ id: 'factory-checklist', label: '6. เช็กลิสต์ก่อนสั่งซื้อจากโรงงาน' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+// FAQ: 5 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'หัวจ่ายน้ำดับเพลิงภายในอาคารกับภายนอกอาคารต่างกันอย่างไร',
+		answer: 'หัวจ่ายน้ำภายในอาคาร (เช่น หัวจ่าย SN65) เชื่อมต่อกับระบบท่อตั้งและสายส่งน้ำภายในอาคาร เพื่อจ่ายน้ำให้สายดับเพลิงตามจุดประจำชั้นที่กำหนด ส่วนหัวจ่ายน้ำภายนอกอาคาร (เช่น หัวจ่ายเหนือดิน SS100) ติดตั้งบนท่อประปาของเทศบาลหรือท่ออุตสาหกรรม และจ่ายน้ำให้รถดับเพลิงและการปฏิบัติงานดับเพลิงภายนอก ทั้งสองแบบให้บริการจุดจ่ายที่แตกต่างกันและใช้แทนกันไม่ได้'
+	},
+	{
+		question: 'หัวจ่ายน้ำดับเพลิงของเทศบาลควรมีชั้นแรงดันเท่าใด',
+		answer: 'หัวจ่ายน้ำของเทศบาลมาตรฐานมีชั้นแรงดัน PN16 (1.6 MPa) ซึ่งครอบคลุมเครือข่ายจ่ายน้ำในเมืองและโรงงานอุตสาหกรรมส่วนใหญ่ เขตอาคารสูงหรือเขตอุตสาหกรรมที่มีความต้องการใช้น้ำสูงอาจต้องใช้หัวจ่ายน้ำ PN25 ที่ยืนยันความสามารถในการไหลได้ ควรยืนยันแรงดันสถิตและแรงดันเหลือของเครือข่ายจ่ายน้ำก่อนเลือกชั้นแรงดันเสมอ'
+	},
+	{
+		question: 'หัวจ่ายน้ำของ Wanlian มีการรับรอง UL หรือ FM หรือไม่',
+		answer: 'ขึ้นอยู่กับรุ่นและตลาดปลายทาง มี แต่ต้องตรวจสอบว่าใครเป็นผู้ถือการรับรองแต่ละรายการ ISO 9001 เป็นใบรับรองที่ Wanlian Fluid ถือเอง ส่วนการขึ้นทะเบียน UL และ FM มอบให้โรงงานที่ผลิตรุ่นที่ขึ้นทะเบียน และการรับรอง LPCB ก็มีหลักการเดียวกัน ในกรณีที่ข้อกำหนดของท่านต้องการการขึ้นทะเบียน เราจะจัดหารุ่นนั้นและแจ้งชื่อนิติบุคคลผู้ถือใบรับรองพร้อมสำเนาใบรับรองในใบเสนอราคา ควรติดต่อทีมขายพร้อมข้อกำหนดโครงการและภูมิภาคปลายทาง เพื่อให้เราจัดชุดการรับรองได้ถูกต้อง'
+	},
+	{
+		question: 'หัวจ่ายน้ำดับเพลิงสำหรับส่งออกใช้ข้อต่อประเภทใดเป็นมาตรฐาน',
+		answer: 'ข้อต่อทางออกที่พบบ่อยได้แก่ ข้อต่อเร็ว BS336 (สหราชอาณาจักร/เครือจักรภพ) เกลียว NIST (ตะวันออกกลาง) KWS (เยอรมนี) และตัวเลือกหน้าแปลนแบบยืดหยุ่น Wanlian จัดส่งหัวจ่ายน้ำ SS100/65 และ SSFT100/65 พร้อมข้อต่อประเภทที่กำหนดสำหรับตลาดของท่าน และสามารถจัดส่งอุปกรณ์ประกอบไปพร้อมกันในล็อตเดียวกันได้'
+	},
+	{
+		question: 'ปริมาณสั่งซื้อขั้นต่ำ (MOQ) และระยะเวลาผลิตสำหรับการสั่งซื้อหัวจ่ายน้ำจำนวนมากคือเท่าใด',
+		answer: 'MOQ มาตรฐานโดยทั่วไปอยู่ที่ 20 ชุดต่อรุ่นสำหรับขนาดที่มีในสต็อก โดยมีระยะเวลาผลิต 15–30 วัน ขึ้นอยู่กับจำนวนและการปรับแต่ง สามารถสั่งซื้อตัวอย่างเพื่อทดสอบและอนุมัติก่อนส่งมอบได้ วิศวกรขายของท่านจะแจ้งระยะเวลาที่แน่นอนตามปริมาณคำสั่งซื้อของท่าน'
+	}
+];
+
+// Related products (slug matches the Thai product data; images stay as in the English source)
+const hydrantProducts = [
+	{
+		slug: 'indoor-fire-hydrant-head-sn65',
+		name: 'หัวจ่ายน้ำดับเพลิงภายในอาคาร SN65',
+		img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg',
+		desc: 'หัวจ่ายน้ำในอาคาร PN16 เหล็กหล่อเหนียวสำหรับระบบท่อตั้ง'
+	},
+	{
+		slug: 'overground-fire-hydrant-ss100',
+		name: 'หัวจ่ายน้ำดับเพลิงเหนือดินกันการแข็งตัว (SS100/65)',
+		img: '/assets/products/overground-fire-hydrant-ss100.webp',
+		desc: 'หัวจ่ายน้ำเหนือดินกันการแข็งตัวสำหรับเครือข่ายเทศบาลในเขตหนาว'
+	},
+	{
+		slug: 'anti-collision-pressure-regulating-outdoor-hydrant-ssft100',
+		name: 'หัวจ่ายน้ำดับเพลิงกันรถชนพร้อมชุดปรับแรงดัน (SSFT100/65)',
+		img: '/assets/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100.webp',
+		desc: 'ตัวเรือนตัดขาดเมื่อถูกชนพร้อมชุดปรับแรงดันสำหรับพื้นที่จราจร'
+	},
+	{
+		slug: 'iot-smart-ground-fire-hydrant-ss100zn',
+		name: 'หัวจ่ายน้ำดับเพลิงเหนือดินอัจฉริยะ IoT (SS100/65-1.6ZN)',
+		img: '/assets/products/overground-fire-hydrant-ss100.webp',
+		desc: 'ตรวจวัดแรงดัน การเอียง และการโจรกรรมแบบเรียลไทม์สำหรับเครือข่ายเมืองอัจฉริยะ'
+	}
+];
+---
+
+<Layout
+	locale="th"
+	title="วิธีเลือกหัวจ่ายน้ำดับเพลิงสำหรับงานเทศบาลและอุตสาหกรรม"
+	description="คู่มือเลือกหัวจ่ายน้ำดับเพลิง: เปรียบเทียบ SN65 ในอาคารกับ SS100/SSFT100 ภายนอก ชั้นแรงดัน PN16/PN25 ข้อต่อ BS336/NIST และการรับรอง UL/FM"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">การเลือกหัวจ่ายน้ำดับเพลิง</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มืออุปกรณ์ดับเพลิง</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">วิธีเลือกหัวจ่ายน้ำดับเพลิงสำหรับโครงการเทศบาลและอุตสาหกรรม (คู่มือ 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">หัวจ่ายน้ำดับเพลิงเป็นทรัพย์สินติดตั้งถาวรที่จะอยู่ในเครือข่ายของท่าน 10–20 ปี และจะมีประโยชน์ในวันที่ต้องทำงานจริงเท่านั้น การเลือกประเภท ชั้นแรงดัน หรือมาตรฐานข้อต่อผิดหมายถึงการต้องเปลี่ยนชิ้นส่วนที่ฝังอยู่ใต้ดินในสภาวะฉุกเฉิน หรือที่แย่กว่านั้นคือได้หัวจ่ายน้ำที่ไม่สามารถจ่ายน้ำได้เมื่อหน่วยดับเพลิงมาถึง คู่มือนี้จะพาผ่านการตัดสินใจหกข้อที่ทุกทีมจัดซื้อต้องทำ โดยอ้างอิงการกำหนดค่าผลิตภัณฑ์จริงที่มีอยู่ในปัจจุบัน</p>
+
+			<div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+				{hydrantProducts.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<h2 id="understand-your-requirement" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. เข้าใจความต้องการหัวจ่ายน้ำก่อน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ก่อนเปรียบเทียบรุ่น ควรตอบคำถามสี่ข้อร่วมกับหน่วยงานดับเพลิงหรือที่ปรึกษาด้านวิศวกรรมของท่าน</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>จะติดตั้งหัวจ่ายน้ำที่ใด</strong> ระบบท่อตั้งภายในอาคาร ท่อประปาเทศบาลภายนอก หรือลานอุตสาหกรรม แต่ละแบบต้องใช้หัวจ่ายน้ำคนละประเภท</li>
+				<li><strong>อัตราการไหลและแรงดันออกแบบเป็นเท่าใด</strong> อัตราการไหลสำหรับงานดับเพลิงมักเริ่มที่ 15–30 L/s ต่อหัวจ่ายน้ำหนึ่งตัว ควรยืนยันแรงดันเหลือที่เครือข่ายของท่านรักษาได้</li>
+				<li><strong>มาตรฐานใดกำกับโครงการของท่าน</strong> NFPA 24/291, BS 750, GB 4452 หรือข้อกำหนดเทศบาลท้องถิ่น เป็นตัวกำหนดขนาดทางออก ระยะห่าง และข้อกำหนดการทดสอบ</li>
+				<li><strong>สภาพภูมิอากาศเป็นอย่างไร</strong> ฤดูหนาวที่เยือกแข็งต้องใช้ดีไซน์กันการแข็งตัวหรือแบบท่อแห้ง</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">การตอบคำถามสี่ข้อนี้ได้ถูกต้องจะขจัดข้อผิดพลาดส่วนใหญ่ด้านล่างนี้ก่อนที่ท่านจะเปิดแคตตาล็อกเสียอีก</p>
+
+			<h2 id="hydrant-types-explained" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ประเภทหัวจ่ายน้ำดับเพลิง</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">หัวจ่ายน้ำภายในอาคาร (ระบบท่อตั้ง)</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวจ่ายน้ำภายในอาคารเชื่อมต่อกับท่อตั้งแนวตั้งและจ่ายน้ำให้จุดสายส่งน้ำประจำแต่ละชั้น <a href="/th/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำดับเพลิงภายในอาคาร SN65</a> เป็นอินเทอร์เฟซมาตรฐาน ตัวเรือนเหล็กหล่อเหนียวรับแรงดันได้ถึง PN16 ทางเข้าแบบร่องหรือหน้าแปลน และทางออกขนาด 65 mm สำหรับต่อสายส่งน้ำ สำหรับอาคารสูงและอาคารอุตสาหกรรมมักใช้ร่วมกับชุดม้วนสายส่งน้ำและระบบปั๊ม</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">หัวจ่ายน้ำเหนือดินภายนอกอาคาร (เทศบาลและอุตสาหกรรม)</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวจ่ายน้ำภายนอกอาคารดึงน้ำจากท่อประปาหลักและจ่ายให้รถดับเพลิง มีสองรูปแบบที่เด่น <a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำเหนือดิน SS100/65</a> สำหรับลานเทศบาลและลานอุตสาหกรรมมาตรฐาน และรุ่นกันรถชน หากหัวจ่ายน้ำของท่านอยู่ในช่องทางจราจรหรือทางเดินในคลังสินค้าที่มียานพาหนะวิ่ง <a href="/th/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำกันรถชนพร้อมชุดปรับแรงดัน SSFT100</a> จะเพิ่มกลไกความปลอดภัยสองอย่าง คือตัวเรือนที่ตัดขาดออกอย่างสะอาดเมื่อถูกชน (โดยท่อใต้ดินยังสมบูรณ์) และชุดปรับแรงดันที่ปกป้องสายส่งน้ำด้านท้ายจากการรับแรงดันเกิน</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">หัวจ่ายน้ำอัจฉริยะสำหรับเครือข่ายที่เปลี่ยนผ่านสู่ดิจิทัล</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับหน่วยงานเทศบาลที่ปรับปรุงเครือข่ายจ่ายน้ำให้ทันสมัย <a href="/th/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำอัจฉริยะ IoT SS100ZN</a> ฝังเซนเซอร์สำหรับตรวจวัดแรงดัน การเอียง และการลักลอบใช้น้ำแบบเรียลไทม์ และรายงานผลไปยังแพลตฟอร์ม SCADA ยังเป็นหัวจ่ายน้ำกลไกแบบเดิมที่เพิ่มชั้นการตรวจวัดเข้ามา ซึ่งมีประโยชน์เมื่อประกวดราคาของท่านกำหนดให้เห็นสถานะจากระยะไกล</p>
+
+			<h2 id="key-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ข้อกำหนดสำคัญที่ต้องเปรียบเทียบ</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ข้อกำหนด</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สิ่งที่ต้องตรวจสอบ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ค่าทั่วไปของหัวจ่ายน้ำส่งออก</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ขนาดระบุ (DN)</td>
+							<td class="px-4 py-3 text-gray-700">ขนาดทางเข้าและทางออกต้องตรงกับท่อหลักและสายส่งน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">DN100/65 (SS100) หรือ DN65 (SN65)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ชั้นแรงดัน (PN)</td>
+							<td class="px-4 py-3 text-gray-700">ต้องสูงกว่าแรงดันสถิตสูงสุดของเครือข่าย</td>
+							<td class="px-4 py-3 text-gray-700">PN16 (1.6 MPa) เป็นมาตรฐาน; PN25 สำหรับโซนแรงดันสูง</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วัสดุตัวเรือน</td>
+							<td class="px-4 py-3 text-gray-700">เหล็กหล่อเหนียวทนแรงกระแทก ตรวจการเคลือบผิวเรื่องการกัดกร่อน</td>
+							<td class="px-4 py-3 text-gray-700">เหล็กหล่อเหนียว QT450 เคลือบอีพ็อกซี่/ผงสี</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ประเภทการเชื่อมต่อ</td>
+							<td class="px-4 py-3 text-gray-700">ต้องตรงกับข้อต่อของหน่วยดับเพลิงท้องถิ่น</td>
+							<td class="px-4 py-3 text-gray-700">BS336, NIST, KWS, แบบร่อง หรือหน้าแปลน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">คุณสมบัติพิเศษ</td>
+							<td class="px-4 py-3 text-gray-700">กันการแข็งตัว ตัดขาดเมื่อถูกชน ปรับแรงดัน IoT</td>
+							<td class="px-4 py-3 text-gray-700">ตามข้อกำหนดของโครงการ</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="certification-compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. การรับรองและความสอดคล้อง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวจ่ายน้ำดับเพลิงเป็นอุปกรณ์ความปลอดภัยต่อชีวิต การรับรองจึงไม่ใช่เรื่องทางเลือกในตลาดส่วนใหญ่ ควรขอการรับรองที่ตรงกับปลายทางจากผู้จัดจำหน่าย ได้แก่ <strong>UL / FM</strong> สำหรับอเมริกาเหนือ <strong>CE</strong> สำหรับยุโรป <strong>LPCB</strong> สำหรับโครงการในสหราชอาณาจักรและเครือจักรภพ และ <strong>ISO 9001</strong> เป็นระบบคุณภาพพื้นฐาน ควรตรวจใบรับรองฉบับจริง ไม่ใช่เพียงโลโก้ในโบรชัวร์ ชุดการรับรองของ Wanlian เผยแพร่ไว้ที่<a href="/th/certificates/" class="text-brand-blue font-semibold hover:underline">หน้าใบรับรอง</a> และวิศวกรของเราจะยืนยันว่ามาตรฐานใดใช้กับประกวดราคาของท่านก่อนออกใบเสนอราคา เราไม่ได้ถือการขึ้นทะเบียน UL หรือ FM ในนามของเราเอง เพราะการขึ้นทะเบียนมอบให้โรงงานที่ผลิตรุ่นที่ขึ้นทะเบียนนั้น</p>
+
+			<h2 id="common-mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ข้อผิดพลาดที่พบบ่อยในการเลือก</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>มาตรฐานข้อต่อไม่ตรงกัน</strong> หัวจ่ายน้ำที่ต่อกับข้อต่อของหน่วยดับเพลิงท้องถิ่นไม่ได้นั้นแย่กว่าการไม่มีหัวจ่ายน้ำ ควรยืนยันมาตรฐานข้อต่อก่อนสั่งซื้อ</li>
+				<li><strong>มองข้ามแรงดันเหลือ</strong> แรงดันสถิตไม่ได้บอกอะไรเกี่ยวกับน้ำที่หัวจ่ายน้ำจะจ่ายได้เมื่อเปิดทางออกสามทางพร้อมกัน</li>
+				<li><strong>ติดตั้งหัวจ่ายน้ำที่ไม่กันการแข็งตัวในภูมิอากาศหนาว</strong> ความเสียหายของลำตัวหัวจ่ายน้ำจากน้ำแข็งเป็นสาเหตุหลักของการเสียหายในเขตหนาว</li>
+				<li><strong>เลือกหัวจ่ายน้ำมาตรฐานในพื้นที่เสี่ยงถูกชน</strong> การชนของรถบรรทุกทำให้ก้านวาล์วใต้ดินงอ ดีไซน์แบบตัดขาดจึงปกป้องเครือข่ายได้</li>
+				<li><strong>ละเลยการพูดคุยเรื่องอะไหล่</strong> ควรยืนยันความพร้อมของชุดซ่อม (ซีล ก้านวาล์ว ข้อต่อ) พร้อมคำสั่งซื้อ ไม่ใช่หลังการทดสอบส่งมอบ</li>
+			</ul>
+
+			<h2 id="factory-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์ก่อนสั่งซื้อจากโรงงาน</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>ขอสำเนาใบรับรอง (UL/FM/CE/ISO) ที่เกี่ยวข้องกับตลาดของท่าน แล้วตรวจสอบให้จริง ไม่ใช่เพียงเก็บรวบรวมไว้</li>
+				<li>ขอรายงานการทดสอบแรงดันไฮโดรสแตติกของล็อตการผลิตนั้น ไม่ใช่ใบรับรองการทดสอบแบบทั่วไป</li>
+				<li>ยืนยันมาตรฐานข้อต่อกับหน่วยงานดับเพลิงของท่าน<em>ก่อน</em>ลงนามในใบสั่งซื้อ</li>
+				<li>สำหรับหัวจ่ายน้ำอัจฉริยะ ให้ขอข้อกำหนดอินเทอร์เฟซข้อมูล (modbus/SCADA) และอุปกรณ์ตัวอย่างสำหรับทดสอบการเชื่อมต่อ</li>
+				<li>ชี้แจง MOQ ระยะเวลาผลิต บรรจุภัณฑ์สำหรับการขนส่งทางทะเล และความพร้อมของอะไหล่ไว้ในข้อเสนอทางการค้าฉบับเดียว</li>
+				<li>เก็บตัวอย่างก่อนส่งมอบหนึ่งชุดไว้ทดสอบเองและเก็บภาพการทดสอบไว้เป็นหลักฐาน</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">ผู้จัดจำหน่ายที่เชื่อถือได้ควรตอบทั้งหกข้อเป็นลายลักษณ์อักษรภายในหนึ่งวันทำการ หากใบเสนอราคาคลุมเครือเรื่องการรับรองหรือรายงานการทดสอบ ควรถือเป็นสัญญาณเตือน</p>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">คู่มือที่เกี่ยวข้อง: Wanlian Fluid เทียบกับ American AVK</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">กำลังตัดสินใจระหว่างแบรนด์สหรัฐฯ ที่มีชื่อเสียงกับผู้ผลิตจากจีนอยู่หรือไม่ อ่านการเปรียบเทียบแบบเทียบเคียงของเรา: Wanlian Fluid เทียบกับ American AVK — ผู้จำหน่ายหัวจ่ายน้ำดับเพลิงและวาล์วรายใดเหมาะกับโครงการปี 2026 ของท่าน</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการให้กำหนดสเปกหัวจ่ายน้ำสำหรับโครงการของท่านหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งขนาด DN/PN มาตรฐานข้อต่อ และการรับรองเป้าหมายมาให้เรา ทีมวิศวกรจะตอบกลับพร้อมเอกสารข้อมูลเทคนิคฉบับเต็มและใบเสนอราคาภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Fire%20Hydrant%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20help%20choosing%20a%20fire%20hydrant" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

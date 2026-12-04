@@ -1,0 +1,194 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: 5 real procurement questions, translated from the English source
+const faq = [
+	{
+		question: 'ชุดม้วนสายส่งน้ำกับตู้ดับเพลิงต่างกันอย่างไร',
+		answer: 'ชุดม้วนสายส่งน้ำ (เช่น JPS0.8-19) เป็นหน่วยดับเพลิงกึ่งอัตโนมัติที่ต่อกับระบบจ่ายน้ำถาวร ประกอบด้วยจานม้วนพร้อมสายส่งน้ำแบบแบนที่ยืดหยุ่นซึ่งดึงน้ำจากระบบจ่ายของอาคารโดยตรง ส่วนตู้ดับเพลิงคือตัวตู้ที่บรรจุชุดม้วน วาล์วหัวจ่ายน้ำ สายส่งน้ำ และหัวฉีดไว้ด้วยกัน หรือในกรณีตู้โฟม (PSG30) จะเป็นชุดผสมโฟมแบบครบวงจรในตู้เดียว หลายโครงการกำหนดให้ใช้ตู้หัวจ่ายน้ำดับเพลิงที่บรรจุทั้งวาล์วหัวจ่ายน้ำ SN65 และชุดม้วนสายส่งน้ำ'
+	},
+	{
+		question: 'ควรกำหนดความยาวและเส้นผ่านศูนย์กลางของสายส่งน้ำเท่าใด',
+		answer: 'ชุดม้วนสายส่งน้ำภายในอาคารโดยทั่วไปจัดส่งพร้อมสายส่งน้ำแบบแบนขนาด 19 มม. (3/4") ยาว 20 ม. 25 ม. หรือ 30 ม. ความยาวที่ต้องการกำหนดจากรัศมีคุ้มครองของจุดติดตั้ง มาตรฐานอาคารมักกำหนดให้ทุกจุดของพื้นที่ชั้นนั้นอยู่ในระยะถึงของชุดม้วน (เช่น ภายใน 6 ม. จากระยะยิงของหัวฉีด) ควรยืนยันมาตรฐานที่บังคับใช้ (NFPA 14, EN 671, GB 15090 / XF180) สำหรับตลาดของท่าน'
+	},
+	{
+		question: 'เมื่อใดควรเลือกตู้ดับเพลิงโฟมแทนชุดม้วนสายส่งน้ำ',
+		answer: 'ชุดโฟม (PSG30 พร้อม AFFF 3%) ถูกกำหนดใช้ในพื้นที่ที่คาดว่าจะเกิดเพลิงของเหลวไวไฟประเภท B เช่น ถังเก็บเชื้อเพลิง โรงงานเคมี โรงพ่นสี ห้องหม้อแปลง และลานจอดยานพาหนะ น้ำไม่มีประสิทธิภาพกับของเหลวที่กำลังไหม้ โฟมขยายตัวต่ำจะคลุมผิวและดับเพลิงด้วยการตัดอากาศ สำหรับอาคารพาณิชย์ทั่วไปที่มีภาระเพลิงประเภท A เท่านั้น ชุดม้วนสายส่งน้ำมาตรฐานก็เพียงพอและราคาต่ำกว่า'
+	},
+	{
+		question: 'ชุดม้วนสายส่งน้ำต้องใช้แรงดันเท่าใดจึงทำงานได้',
+		answer: 'ชุดม้วน JPS0.8-19 ทำงานที่ 0.8–1.0 MPa โดยมีระยะยิงอย่างน้อย 6 เมตร ระบบจ่ายน้ำของอาคารหรือปั๊มดับเพลิงต้องจ่ายแรงดันนี้ที่ทางเข้าชุดม้วนขณะมีการใช้น้ำ หากแรงดันจ่ายอยู่ในเกณฑ์ต่ำ ควรเพิ่มปั๊มเสริมหรือยืนยันแรงดันที่หัวฉีดด้วยการคำนวณไฮดรอลิก ชุดม้วนที่ไม่สามารถยิงได้ถึง 6 ม. ถือว่าไม่เป็นไปตามมาตรฐาน'
+	},
+	{
+		question: 'ชุดม้วนสายส่งน้ำและตู้มีรูปแบบที่เหมาะกับการส่งออกหรือไม่',
+		answer: 'มี Wanlian ผลิตชุดม้วนที่ความยาวสายส่งน้ำ 20/25/30 ม. หัวฉีดทองเหลืองหรือโลหะผสม แขนยึดผนังแบบหมุน และตู้ที่อินเทอร์เฟซวาล์วหัวจ่ายน้ำเข้าคู่กัน (SN65 หรือข้อต่อ BS336 ผ่านอะแดปเตอร์ซีรีส์ HS) ระบุมาตรฐานตลาดของท่าน แล้วเราจะจับคู่การเชื่อมต่อและชุดเอกสารให้สอดคล้องกัน'
+	}
+];
+
+// Related products (slug matches the Thai product data; images stay as in the English source)
+const products = [
+	{ slug: 'fire-hose-reel-jpso8-19', name: 'ชุดม้วนสายส่งน้ำดับเพลิง JPS0.8-19', img: '/assets/products/fire-hose-reel-jpso8-19.jpg', desc: 'จานม้วนเหล็กคาร์บอน สายส่งน้ำ PVC 20-30 ม. หัวฉีดทองเหลือง' },
+	{ slug: 'foam-fire-hydrant-cabinet-psg30', name: 'ตู้ดับเพลิงโฟม PSG30', img: '/assets/06_extinguishing_cannons/cannon_p42.webp', desc: 'ชุดโฟม AFFF 3% แบบครบชุดสำหรับเพลิงประเภท B' },
+	{ slug: 'indoor-fire-hydrant-head-sn65', name: 'หัวจ่ายน้ำดับเพลิงภายในอาคาร SN65', img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg', desc: 'วาล์วหัวจ่ายน้ำดับเพลิง PN16 เหล็กหล่อเหนียวสำหรับตู้' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'ข้อต่อสายส่งน้ำรุ่น HS', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'ข้อต่ออะลูมิเนียมสำหรับหัวจ่ายน้ำ สายส่งน้ำ และหัวฉีด' }
+];
+
+// TOC: ids must match the h2 ids in the body
+const toc = [
+	{ id: 'role', label: '1. บทบาทของชุดม้วนสายส่งน้ำและตู้ดับเพลิง' },
+	{ id: 'reel-vs-cabinet', label: '2. ชุดม้วนเทียบกับตู้ดับเพลิง: คำจำกัดความ' },
+	{ id: 'hose-specs', label: '3. ความยาว เส้นผ่านศูนย์กลาง และแรงดัน' },
+	{ id: 'nozzle', label: '4. ประเภทหัวฉีดและรูปแบบการฉีด' },
+	{ id: 'foam', label: '5. ตู้โฟมสำหรับเพลิงประเภท B' },
+	{ id: 'materials', label: '6. วัสดุและความต้านทานการกัดกร่อน' },
+	{ id: 'compliance', label: '7. มาตรฐาน การทดสอบ และการส่งออก' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+---
+
+<Layout
+	locale="th"
+	title="ชุดม้วนสายส่งน้ำและตู้ดับเพลิง: JPS0.8-19, PSG30, SN65"
+	description="วิธีกำหนดสเปกชุดม้วนสายส่งน้ำและตู้ดับเพลิง ความยาวสายส่งน้ำ โหมดหัวฉีด โฟมสำหรับเพลิงประเภท B วัสดุ และการรับรองตาม EN 671, NFPA 14, GB 15090"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">ชุดม้วนและตู้ดับเพลิง</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มืออุปกรณ์ดับเพลิง</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">คู่มือการเลือกชุดม้วนสายส่งน้ำและตู้ดับเพลิง</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ชุดม้วนสายส่งน้ำและตู้ดับเพลิงคืออุปกรณ์ที่ผู้ใช้อาคารได้หยิบใช้จริงในนาทีแรกของเหตุเพลิงไหม้ ก่อนที่หน่วยดับเพลิงจะไปถึง อุปกรณ์เหล่านี้ต้องเรียบง่ายพอให้พนักงานที่ไม่เคยผ่านการฝึกใช้งานได้ แข็งแรงพอที่จะพร้อมใช้งานได้ตลอดหลายปี และมีสเปกที่จ่ายน้ำเป็นลำได้ตามแรงดันที่กำหนด คู่มือนี้จะพาผ่านข้อกำหนดของสายส่งน้ำ โหมดหัวฉีด ตัวเลือกโฟม วัสดุ และมาตรฐานที่กำกับดูแลอุปกรณ์เหล่านี้</p>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="role" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. บทบาทของชุดม้วนสายส่งน้ำและตู้ดับเพลิง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ชุดม้วนสายส่งน้ำให้ผู้ใช้อาคารซึ่งไม่ได้รับการฝึกฝนความสามารถในการดับเพลิงด้วยน้ำจากระบบจ่ายถาวร เปิดวาล์ว ดึงสายส่งน้ำออก ก็มีลำน้ำพร้อมใช้งานทันที ถือเป็นแนวป้องกันชั้นแรกสำหรับเพลิงระยะเริ่มต้นในอาคารพาณิชย์ โรงแรม สำนักงาน และโรงงานอุตสาหกรรม เสริมกับระบบสปริงเกลอร์อัตโนมัติซึ่งทำหน้าที่ดับเพลิงขณะผู้ใช้อาคารอพยพ ส่วนตู้ดับเพลิงจัดระเบียบอุปกรณ์ ทั้งวาล์วหัวจ่ายน้ำ สายส่งน้ำ ชุดม้วน และหัวฉีด ให้เป็นหน่วยที่เข้าถึงได้และคาดเดาได้ ซึ่งทั้งผู้ตรวจสอบและผู้ใช้งานวางใจได้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับการจัดซื้อแบบ B2B คำถามที่ใช้ได้จริงคือ มาตรฐานกำหนดพื้นที่คุ้มครองไว้เท่าใด มีแรงดันจ่ายเท่าใด และในพื้นที่นั้นมีประเภทเพลิงใดบ้าง คำตอบทั้งสามข้อนี้เป็นตัวกำหนดสเปกในหัวข้อถัดไป</p>
+
+			<h2 id="reel-vs-cabinet" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ชุดม้วนเทียบกับตู้ดับเพลิง: คำจำกัดความ</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หน่วยอุปกรณ์</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ประกอบด้วยอะไร</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การใช้งานทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ชุดม้วนสายส่งน้ำ (JPS0.8-19)</td>
+							<td class="px-4 py-3 text-gray-700">แขนยึดแบบหมุน จานม้วน สายส่งน้ำแบบแบน หัวฉีด</td>
+							<td class="px-4 py-3 text-gray-700">จุดติดตั้งเดี่ยวที่ต่อกับระบบจ่ายน้ำ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ตู้หัวจ่ายน้ำดับเพลิง</td>
+							<td class="px-4 py-3 text-gray-700">วาล์ว SN65 + ชุดม้วน/สายส่งน้ำ + หัวฉีด ในตู้เดียว</td>
+							<td class="px-4 py-3 text-gray-700">จุดดับเพลิงมาตรฐานภายในอาคาร</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ตู้โฟม (PSG30)</td>
+							<td class="px-4 py-3 text-gray-700">ถังน้ำยาโฟม + เครื่องผสม + ชุดม้วนสายส่งน้ำ + หัวฉีดโฟม</td>
+							<td class="px-4 py-3 text-gray-700">พื้นที่เพลิงของเหลวประเภท B</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed"><a href="/th/products/fire-hose-reel-jpso8-19/" class="text-brand-blue font-semibold hover:underline">ชุดม้วนสายส่งน้ำ JPS0.8-19</a> เป็นองค์ประกอบหลัก <a href="/th/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำดับเพลิงภายในอาคาร SN65</a> เป็นอินเทอร์เฟซวาล์วที่จ่ายน้ำให้ชุดม้วนจากท่อตั้ง และ<a href="/th/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">ข้อต่ออะแดปเตอร์ซีรีส์ HS</a> ทำให้การเชื่อมต่อระหว่างสายส่งน้ำกับหัวจ่ายน้ำและระหว่างสายส่งน้ำกับหัวฉีดเป็นมาตรฐานเดียวกัน</p>
+
+			<h2 id="hose-specs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ความยาว เส้นผ่านศูนย์กลาง และแรงดัน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ตัวเลขสามค่ากำหนดชุดม้วนหนึ่งชุด ได้แก่ ความยาวสายส่งน้ำ เส้นผ่านศูนย์กลางภายใน และแรงดันใช้งาน</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ความยาว (20 / 25 / 30 ม.)</strong> กำหนดจากรัศมีคุ้มครอง มาตรฐานอย่าง EN 671-1 กำหนดให้ทุกจุดของพื้นที่คุ้มครองอยู่ในระยะถึงของชุดม้วน ซึ่งโดยทั่วไปหมายถึงความยาวสายส่งน้ำบวกระยะยิงของหัวฉีดตามค่าที่กำหนด สายส่งน้ำที่ยาวขึ้นทำให้แรงดันสูญเสียจากแรงเสียดทานสูงขึ้น การคำนวณแรงดันจึงต้องสอดคล้องกับความยาว</li>
+				<li><strong>เส้นผ่านศูนย์กลาง (19 มม. / 3/4")</strong> เป็นขนาดมาตรฐานของชุดม้วนภายในอาคาร ขนาดที่ใหญ่กว่าให้น้ำมากกว่าแต่สายหนักและดึงยากกว่าสำหรับผู้ใช้อาคาร ขนาด 19 มม. จึงสมดุลระหว่างระยะถึงและความง่ายในการใช้สำหรับเพลิงประเภท A ระยะเริ่มต้น</li>
+				<li><strong>แรงดัน (0.8–1.0 MPa)</strong> ชุดม้วน JPS0.8-19 ทำงานที่ 0.8–1.0 MPa โดยมีระยะยิงอย่างน้อย 6 ม. ต้องยืนยันแรงดันที่ท่อตั้งหรือแรงดันจ่ายที่ทางเข้าชุดม้วนขณะมีการใช้น้ำพร้อมกัน ความผิดพลาดที่พบบ่อยคือการกำหนดชุดม้วนโดยไม่เคยคำนวณไฮดรอลิก</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">สำหรับโครงการส่งออก ควรระบุมาตรฐานของสายส่งน้ำ (EN 694 สำหรับยุโรป, NFPA 1962 สำหรับอเมริกาเหนือ, GB 15090 / XF180 สำหรับการรับรองในจีน) เพื่อให้ชุดเอกสารตรงกับตลาดของท่าน</p>
+
+			<h2 id="nozzle" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. ประเภทหัวฉีดและรูปแบบการฉีด</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวฉีดคือส่วนติดต่อกับผู้ใช้ เป็นตัวตัดสินว่าผู้ใช้อาคารจะสามารถสู้กับเพลิงได้หรือไม่ หัวฉีดของชุดม้วนรองรับสองโหมด</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ลำน้ำตรง</strong> ให้ระยะถึงสูงสุดสำหรับโจมตีเพลิงจากระยะไกล ระยะถึงขั้นต่ำที่กำหนดมักอยู่ที่ 6 ม. ที่แรงดันพิกัด</li>
+				<li><strong>ฝอย/หมอก</strong> เป็นกรวยกว้างสำหรับกำบังผู้ปฏิบัติงาน หล่อเย็นพื้นที่ และทำให้ผิววัสดุเปียก โหมดฝอยใช้ปริมาณอากาศมากกว่าและมีประสิทธิภาพที่ระยะไกลน้อยกว่า ผู้ปฏิบัติงานจึงสลับโหมดตามสถานการณ์</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">วัสดุมีความสำคัญ หัวฉีดทองเหลืองทนการกัดกร่อนและคงรูปทรงได้ดี หัวฉีดโลหะผสมขึ้นรูปแบบหล่อมีน้ำหนักเบากว่า แต่ควรระบุผิวชุบอโนไดซ์สำหรับสภาพอากาศชื้นหรือพื้นที่ชายฝั่ง ชุดม้วน JPS0.8-19 จัดส่งพร้อมหัวฉีดแบบฝอยทองเหลือง/โลหะผสมที่รองรับทั้งสองโหมด และมีด้ามปิด-เปิดน้ำเพื่อหยุดการไหลที่หัวฉีดได้</p>
+
+			<h2 id="foam" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ตู้โฟมสำหรับเพลิงประเภท B</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">น้ำไม่สามารถดับของเหลวที่กำลังไหม้ได้ แต่กลับทำให้เพลิงลุกลาม ในพื้นที่ที่มีอันตรายประเภท B เช่น ถังเก็บเชื้อเพลิง พื้นที่กระบวนการเคมี ห้องหม้อแปลง คลังเก็บสีและตัวทำละลาย และลานจอดยานพาหนะ มาตรฐานกำหนดให้ใช้โฟม <a href="/th/products/foam-fire-hydrant-cabinet-psg30/" class="text-brand-blue font-semibold hover:underline">ตู้ดับเพลิงโฟม PSG30</a> รวมระบบทั้งหมดไว้ในตู้ติดผนังหน่วยเดียว ประกอบด้วยถังน้ำยาโฟม เครื่องผสม AFFF 3% ชุดม้วนสายส่งน้ำ และหัวฉีดโฟม</p>
+			<p class="text-gray-700 leading-relaxed mb-4">เมื่อเปิดชุดม้วน เครื่องผสมจะดูดน้ำยาโฟมเข้ากระแสน้ำที่อัตรา 3% เกิดโฟมขยายตัวต่ำที่มีอัตราการขยายตัวอย่างน้อย 4.5:1 และระยะยิง 6+ เมตร โฟมขยายตัวต่ำจะคลุมผิวของเหลวที่กำลังไหม้ ตัดออกซิเจนและไอระเหย จึงได้ผลกับเพลิงเชื้อเพลิง สารเคมี และตัวทำละลาย</p>
+			<p class="text-gray-700 leading-relaxed mb-4">หมายเหตุด้านสเปกสำหรับตู้โฟม</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ชนิดโฟม</strong> AFFF (aqueous film forming foam) เป็นมาตรฐานสำหรับอันตรายไฮโดรคาร์บอนแบบผสม ควรยืนยันคลาสของน้ำยาโฟม (AR-AFFF สำหรับตัวทำละลายมีขั้ว) กับที่ปรึกษาด้านอัคคีภัย</li>
+				<li><strong>ความจุ</strong> ให้ขนาดถังสอดคล้องกับระยะเวลาการฉีดที่คาดไว้ ตรวจสอบมาตรฐานท้องถิ่นเรื่องระยะเวลาทำงานขั้นต่ำที่อัตราการไหลพิกัด</li>
+				<li><strong>แรงดันทางเข้า</strong> PSG30 ทำงานที่ 0.5–0.8 MPa และระบบจ่ายน้ำต้องรักษาแรงดันนี้ได้ตลอดการฉีด</li>
+			</ul>
+
+			<h2 id="materials" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. วัสดุและความต้านทานการกัดกร่อน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">อุปกรณ์ที่ต้องพร้อมใช้งานตลอดเวลาอยู่ในโถงทางเดินที่ชื้น ห้องหม้อไอน้ำ และโรงงานชายฝั่งเป็นเวลาหลายปี การเลือกวัสดุจึงเป็นการตัดสินใจเรื่องต้นทุนตลอดอายุการใช้งาน</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>จานม้วนและแขนยึด</strong> เหล็กคาร์บอนรีดเย็นเคลือบผงสีแดงกันการกัดกร่อน (JPS0.8-19) ประหยัดและเป็นไปตามมาตรฐาน ควรระบุสแตนเลสสำหรับสภาพแวดล้อมทางทะเลหรือโรงงานเคมี</li>
+				<li><strong>สายส่งน้ำ</strong> ส่วนผสม NBR/PVC เสริมเส้นใยโพลีเอสเตอร์ถักหลายชั้น ต้านการหักงอและการเสียดสี ควรยืนยันความเสถียรต่อรังสียูวีหากชุดม้วนติดตั้งกลางแดด</li>
+				<li><strong>หัวฉีดและเครื่องผสม</strong> ทองเหลืองให้ความต้านทานการกัดกร่อนและการตวงที่แม่นยำ เครื่องผสมของ PSG30 เป็นทองเหลืองแท้พร้อมตัวเรือนทนการกัดกร่อน</li>
+				<li><strong>ตัวตู้</strong> มาตรฐานคือเหล็กเคลือบผง ส่วนด้านหน้าตู้แบบกระจกหรือสแตนเลสใช้ในโถงที่กำหนดรูปแบบสถาปัตยกรรม ควรระบุระบบเปิดด้วยกระจกแตกได้หรือกุญแจให้ตรงกับความต้องการของหน่วยดับเพลิงท้องถิ่นเสมอ</li>
+			</ul>
+
+			<h2 id="compliance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. มาตรฐาน การทดสอบ และการส่งออก</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การตรวจรับชุดม้วนและตู้มักประกอบด้วย การทดสอบแรงดันของชุดประกอบ การทดสอบระยะยิงและอัตราการไหลที่แรงดันพิกัด และการตรวจวัสดุกับผิวเคลือบ มาตรฐานที่เกี่ยวข้องได้แก่ EN 671 (ยุโรป), NFPA 14 (อเมริกาเหนือ ระบบท่อตั้งและสายส่งน้ำ), GB 15090 และ XF180 (จีน) รวมถึง BS 5306 สำหรับแนวปฏิบัติในสหราชอาณาจักร</p>
+			<p class="text-gray-700 leading-relaxed mb-4">เช็กลิสต์การส่งออก</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>ยืนยันมาตรฐานข้อต่อสายส่งน้ำสำหรับตลาดของท่าน ข้อต่อซีรีส์ HS รองรับข้อต่อสากลที่พบบ่อย (BS336, NIST, KWS) และจัดส่งพร้อมคำสั่งซื้อได้</li>
+				<li>ขอรายงานการทดสอบแรงดันของล็อตการผลิตสำหรับชุดม้วนและตู้</li>
+				<li>ตรวจสอบรูปแบบการเปิดประตูตู้และป้ายสัญลักษณ์ให้ตรงกับความคาดหวังของหน่วยดับเพลิงท้องถิ่น</li>
+				<li>สำหรับชุดโฟม ยืนยันชนิดน้ำยาโฟมและการจัดการวันหมดอายุ น้ำยา AFFF มีอายุการเก็บที่จำกัดและต้องเปลี่ยนตามกำหนด</li>
+				<li>ตรวจสอบอะไหล่ (หัวฉีด สายส่งน้ำ ซีล ก๊อกทดสอบ) และระยะเวลาส่งมอบก่อนสั่งซื้อ</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Wanlian ทดสอบชุดม้วนและตู้ทุกชุดก่อนส่งมอบ และจัดเตรียมชุดเอกสาร ทั้งรายงานการทดสอบแรงดัน ใบรับรองวัสดุ และคู่มือการใช้งาน ไปพร้อมตู้คอนเทนเนอร์</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการชุดม้วนสายส่งน้ำหรือตู้ดับเพลิงสำหรับโครงการของท่านหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งพื้นที่คุ้มครอง แรงดันจ่ายน้ำ และประเภทเพลิงในพื้นที่มาให้เรา ทีมวิศวกรจะตอบกลับพร้อมข้อแนะนำการวางชุดม้วน/ตู้และใบเสนอราคาภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Hose%20Reel%20%26%20Cabinet%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20help%20selecting%20fire%20hose%20reels%20and%20cabinets" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

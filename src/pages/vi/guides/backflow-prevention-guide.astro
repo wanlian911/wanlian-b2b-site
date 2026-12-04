@@ -1,0 +1,224 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Khi nào bắt buộc phải có thiết bị chống chảy ngược theo quy định?',
+		answer: 'Mỗi khi một hệ thống nước không uống được đấu nối vào nguồn nước sinh hoạt. Các điểm bắt buộc điển hình: đấu nối sprinkler và ống đứng chữa cháy, hệ thống tưới, tuyến bổ sung nước cho lò hơi, tháp giải nhiệt và nước công nghệ công nghiệp. Phần lớn các địa phương áp dụng quy chuẩn kiểm soát đấu nối chéo dựa trên AWWA M14, EN 1717 hoặc quy chuẩn cấp thoát nước quốc gia — hãy xác nhận cấp nguy hại của điểm đấu nối với cơ quan cấp nước địa phương.'
+	},
+	{
+		question: 'Van một chiều kép và cụm van giảm áp vùng (RPZ) khác nhau ở điểm nào?',
+		answer: 'Cụm van một chiều kép (DCVA) như HS41X gồm hai van một chiều độc lập cùng một khoang thoát nước ở giữa, là lựa chọn tiêu chuẩn cho chữa cháy và các đấu nối có nguy cơ thấp đến trung bình. Cụm RPZ bổ sung một van xả áp, xả ra ngoài nếu áp suất vùng giảm, bảo vệ chống hiện tượng hút ngược chất nhiễm bẩn nguy cơ cao — cụm này bắt buộc cho đấu nối chéo với nước thải, hóa chất và các nguồn nguy cơ cao khác, đồng thời phải thử nghiệm hằng năm.'
+	},
+	{
+		question: 'Thiết bị chống chảy ngược có gây tổn thất áp suất trên tuyến chính chữa cháy không?',
+		answer: 'Có, mọi thiết bị chống chảy ngược đều tạo tổn thất cột áp. Một cụm van một chiều kép được thiết kế tốt thường tạo thêm 0.5–1.5 bar ở lưu lượng thiết kế. Bơm chữa cháy và bài toán thủy lực phải tính cả tổn thất của thiết bị, nếu không các đầu phun phía hạ lưu có thể không đạt áp suất dư yêu cầu. Hãy cung cấp lưu lượng, chúng tôi sẽ gửi đường cong tổn thất cột áp của HS41X theo đúng cỡ bạn chọn.'
+	},
+	{
+		question: 'HS41X lắp được theo phương ngang hay phương đứng?',
+		answer: 'Thiết bị chống chảy ngược van một chiều kép HS41X được thiết kế để lắp ngang theo chiều dòng chảy ghi trên thân van, với khoang thoát nước ở giữa đặt phía dưới. Với ống đứng thẳng, hãy xác nhận hướng lắp với kỹ sư của chúng tôi — một số cỡ có thể lắp đứng với dòng chảy hướng lên khi bố trí van xả bên trong cho phép.'
+	},
+	{
+		question: 'Bao lâu phải thử nghiệm thiết bị chống chảy ngược một lần?',
+		answer: 'Chu kỳ thử nghiệm điển hình: thử hằng năm cho cụm van một chiều kép và cụm RPZ trong hệ thống thương mại, và thường xuyên hơn (hằng quý đến nửa năm) với các đấu nối nguy cơ cao hoặc nơi quy định địa phương yêu cầu. Bộ dụng cụ thử kiểm tra các van một chiều giữ kín ở 1.0 bar không rò rỉ và khoang ở giữa thoát nước đúng cách.'
+	}
+];
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'why-backflow', label: '1. Vì sao phải chống chảy ngược' },
+	{ id: 'hazard-classes', label: '2. Cấp nguy hại và loại thiết bị' },
+	{ id: 'double-check', label: '3. Cụm van một chiều kép HS41X hoạt động thế nào' },
+	{ id: 'fire-main', label: '4. Chảy ngược trên tuyến chính chữa cháy' },
+	{ id: 'sizing', label: '5. Chọn cỡ và tổn thất cột áp' },
+	{ id: 'specs-compare', label: '6. HS41X so với các van điều khiển thủy lực khác' },
+	{ id: 'testing', label: '7. Thử nghiệm, bảo trì và tuân thủ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'anti-pollution-backflow-preventer-hs41x', name: 'Van chống chảy ngược chống ô nhiễm (HS41X-16)', img: '/assets/products/anti-pollution-backflow-preventer-hs41x.webp', desc: 'Cụm van một chiều kép có van xả tự động ở giữa' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp điều chỉnh thủy lực (500X)', img: '/assets/products/adjustable-pressure-reducing-valve-500x.webp', desc: 'Điều khiển áp suất tự hành bằng bộ thí điểm, không cần nguồn ngoài' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước thủy lực (F745X)', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'Điều khiển mức bằng phao thí điểm cho hồ chứa và bể' },
+	{ slug: 'groove-solenoid-control-gate-valve-gkzf1', name: 'Van cửa điều khiển điện từ kiểu rãnh (GKZF-1)', img: '/assets/products/groove-solenoid-control-gate-valve-gkzf1.jpg', desc: 'Van kiểu rãnh điều khiển điện cho mạng tự động hóa' }
+];
+---
+
+<Layout
+	title="Chống chảy ngược: van một chiều kép cho nước sinh hoạt"
+	description="Chống chảy ngược trong mạng nước sinh hoạt và chữa cháy: cấp nguy hại, cụm van một chiều kép, nguyên lý HS41X, chọn cỡ, tổn thất và thử nghiệm."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chống chảy ngược</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn thiết bị an toàn thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chống chảy ngược trong mạng chữa cháy và mạng nước sinh hoạt</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một sự cố chảy ngược có nhiễm bẩn có thể khiến nguồn cấp nước đô thị phải ngừng, làm nhiễm bẩn bể dự trữ chữa cháy, hoặc làm mất hiệu lực phê duyệt nước sinh hoạt của cả một tòa nhà. Thiết bị chống chảy ngược nằm đúng tại điểm mà các hệ thống nước không uống được — tuyến chính sprinkler, hệ tưới, lò hơi, tuyến công nghệ — đấu nối vào nguồn nước uống. Hướng dẫn này giải thích các cấp nguy hại, cách một cụm van một chiều kép hoạt động, và cách chọn cỡ cùng chỉ định đúng thiết bị cho công trình của bạn.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-backflow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao phải chống chảy ngược</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hiện tượng chảy ngược xảy ra khi áp suất trong một hệ thống nước không uống được vượt áp suất nguồn cấp (chảy ngược do chênh áp) hoặc khi tuyến cấp mất áp và hút nước trở lại (hút ngược). Trong một tòa nhà kết hợp nước uống với hệ sprinkler chữa cháy, tuyến chính sprinkler là một đấu nối chéo thường trực: nước tù đọng, sản phẩm ăn mòn và màng sinh học tồn tại trong tuyến chính chữa cháy, và bất kỳ biến động áp suất nào cũng có thể đẩy lượng nước đó vào nguồn nước sinh hoạt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các cơ quan quản lý trên thế giới coi đây là vấn đề sức khỏe cộng đồng chứ không phải sở thích về thiết bị. Thực hành châu Âu (EN 1717) phân loại chất lỏng theo mức nguy cơ nhiễm bẩn và quy định thiết bị bảo vệ tương ứng; thực hành Bắc Mỹ theo kiểm soát đấu nối chéo AWWA M14 cùng quy chuẩn cấp thoát nước địa phương; Trung Quốc áp dụng GB 50084 (sprinkler) và GB 17051 cùng các quy định cấp nước tại địa phương. Ở gần như mọi khuôn khổ, một đấu nối chữa cháy vào nước sinh hoạt yêu cầu tối thiểu một <strong>cụm van một chiều kép</strong>, và thường là thiết bị giảm áp vùng cho các cấp nguy hại cao hơn.</p>
+
+			<h2 id="hazard-classes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cấp nguy hại và loại thiết bị</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thiết bị bảo vệ được chọn theo cấp nguy hại của hệ thống được đấu nối. Bảng dưới đây tóm tắt các cấp phổ biến và những thiết bị thường được chấp nhận:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấp nguy hại</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đấu nối điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thiết bị điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thấp (Chất lỏng 2)</td>
+							<td class="px-4 py-3 text-gray-700">Nước lạnh, không độc, không nguy hại sức khỏe</td>
+							<td class="px-4 py-3 text-gray-700">Một van một chiều / khoảng không khí</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trung bình (Chất lỏng 3)</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính sprinkler chữa cháy, vòng sưởi, nước xám</td>
+							<td class="px-4 py-3 text-gray-700">Cụm van một chiều kép (HS41X) / DCVA</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cao (Chất lỏng 4)</td>
+							<td class="px-4 py-3 text-gray-700">Hóa chất, nước thải, dung dịch công nghệ công nghiệp</td>
+							<td class="px-4 py-3 text-gray-700">Cụm van giảm áp vùng (RPZ)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Rất cao (Chất lỏng 5)</td>
+							<td class="px-4 py-3 text-gray-700">Môi chất gây bệnh hoặc phóng xạ</td>
+							<td class="px-4 py-3 text-gray-700">Ngăn cách bằng khoảng không khí (không dùng thiết bị cơ khí)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Đấu nối chữa cháy gần như luôn thuộc cấp nguy hại trung bình (Chất lỏng 3), đó là lý do <a href="/vi/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">thiết bị chống chảy ngược chống ô nhiễm HS41X</a> — một cụm van một chiều kép có khoang thoát nước ở giữa — là thiết bị chủ lực trong ứng dụng này.</p>
+
+			<h2 id="double-check" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Cụm van một chiều kép HS41X hoạt động thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">HS41X gồm hai van một chiều độc lập nối tiếp nhau với một khoang thoát nước ở giữa. Trong điều kiện dòng chảy bình thường, nước đi qua cả hai van và khoang giữa vẫn khô. Nếu áp suất nguồn cấp giảm xuống dưới áp suất phía hạ lưu, cả hai van một chiều đóng lại. Trường hợp van thứ nhất rò, khoang giữa đầy nước và van xả tự động ở giữa mở ra khí trời, xả lượng nước nhiễm bẩn thành dòng nhìn thấy được — thiết kế “rò trước khi hỏng” kinh điển giúp cụm van một chiều kép vừa thử nghiệm được vừa đáng tin cậy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các điểm kết cấu chính của HS41X-16 do Wanlian chế tạo: thân gang cầu (QT450) phủ epoxy cho môi trường cấp nước đô thị và công nghiệp, đệm đế bọc EPDM để đóng kín dương, và các chi tiết bên trong bằng thép không gỉ 304 ở cơ cấu van một chiều và van xả. Dải cỡ từ DN50 đến DN600, cấp áp PN10 / PN16 / PN25, đáp ứng phần lớn các đấu nối dịch vụ của tòa nhà và của ngành cấp nước.</p>
+
+			<h2 id="fire-main" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chảy ngược trên tuyến chính chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một hệ sprinkler hoặc hệ ống đứng nối vào tuyến chính nước sinh hoạt là ví dụ điển hình của đấu nối chéo nguy cơ trung bình: tuyến chính chữa cháy thường tù đọng, chứa sản phẩm ăn mòn và có thể giữ nước tù trong nhiều năm giữa các lần thử nghiệm. Thiết bị chống chảy ngược được lắp trên tuyến đấu nối chữa cháy, phía trước đầu hút của bơm chữa cháy hoặc phía trước ống đứng của hệ thống.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai điểm thiết kế quan trọng trong hệ chữa cháy:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Ngân sách tổn thất áp suất.</strong> Thiết bị nằm trên tuyến hút của bơm chữa cháy hoặc tại điểm tách nhánh sinh hoạt và chữa cháy; tổn thất cột áp của thiết bị phải được tính vào bài toán thủy lực. Thiết kế van một chiều kép có tổn thất thấp giữ mức tổn thất khoảng 0.5–1.0 bar ở lưu lượng thiết kế.</li>
+				<li><strong>Áp suất hệ thống.</strong> Với ống đứng được cấp bởi bơm chữa cháy, hãy xác nhận áp suất đầu xả của bơm nằm trong áp suất làm việc danh định của thiết bị (HS41X: PN16 hoặc PN25). Chỉ chọn dư theo số DN là chưa đủ — phải kiểm tra đồng thời lưu lượng và tổn thất.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Khi cùng một mạng còn cần quản lý áp suất — ví dụ hệ sprinkler cấp từ bể có bơm tăng áp — thiết bị chống chảy ngược làm việc phía trước các van điều khiển thủy lực khác như <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp 500X</a>, van này bảo vệ các thiết bị hạ lưu khỏi quá áp trong khi cụm van một chiều bảo vệ nguồn cấp.</p>
+
+			<h2 id="sizing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chọn cỡ và tổn thất cột áp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chọn cỡ thiết bị chống chảy ngược theo <strong>vận tốc dòng và tổn thất cột áp</strong>, không chỉ theo đường kính ống. Thiết bị phải xử lý được lưu lượng trong tình huống xấu nhất — với đấu nối chữa cháy là nhu cầu của cụm đầu phun lớn nhất hoặc lưu lượng trụ chữa cháy; với tuyến dịch vụ của tòa nhà là tổng nhu cầu sinh hoạt và chữa cháy đồng thời. Chọn cỡ quá lớn làm tăng nguy cơ van một chiều làm việc ồn và không ổn định ở lưu lượng thấp; chọn cỡ quá nhỏ khiến hệ thống thiếu nước khi có nhu cầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Danh mục kiểm tra khi chọn:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Xác định lưu lượng thiết kế lớn nhất (L/s hoặc m³/h) và áp suất dư cần thiết ở phía hạ lưu.</li>
+				<li>Xác nhận cấp nguy hại và loại thiết bị mà cơ quan địa phương yêu cầu.</li>
+				<li>Chọn cỡ DN sao cho ở lưu lượng thiết kế, vận tốc qua cụm van dưới khoảng 2.5 m/s.</li>
+				<li>Yêu cầu đường cong tổn thất cột áp của đúng cỡ đó và cộng tổn thất vào bài toán thủy lực.</li>
+				<li>Xác nhận kiểu kết nối (mặt bích hoặc kiểu rãnh), vật liệu phù hợp môi chất, và các yêu cầu thử nghiệm của bên thứ ba.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Wanlian chế tạo HS41X với hai đầu mặt bích hoặc kiểu rãnh và có thể cung cấp đường cong lưu lượng – tổn thất cho cỡ bạn chỉ định. Hãy đề nghị kỹ sư của chúng tôi cùng kiểm tra bài toán thủy lực trước khi đặt hàng.</p>
+
+			<h2 id="specs-compare" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. HS41X so với các van điều khiển thủy lực khác</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chống chảy ngược chỉ là một chức năng trong họ van điều khiển thủy lực rộng hơn. Các van này thường được chỉ định trong cùng một phòng van, nên phân định rõ vai trò sẽ rất hữu ích:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chức năng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vị trí điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thiết bị chống chảy ngược HS41X</td>
+							<td class="px-4 py-3 text-gray-700">Ngăn dòng nhiễm bẩn chảy ngược, hai van một chiều và van xả</td>
+							<td class="px-4 py-3 text-gray-700">Đấu nối dịch vụ / đầu vào tuyến chính chữa cháy</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van giảm áp 500X</td>
+							<td class="px-4 py-3 text-gray-700">Duy trì áp suất hạ lưu ổn định</td>
+							<td class="px-4 py-3 text-gray-700">Sau đồng hồ đo / cấp cho từng vùng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van điều khiển mức nước F745X</td>
+							<td class="px-4 py-3 text-gray-700">Duy trì mức nước bể chứa và hồ chứa</td>
+							<td class="px-4 py-3 text-gray-700">Đầu vào bể, bể trên mái và hồ chứa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van điều khiển điện từ GKZF-1</td>
+							<td class="px-4 py-3 text-gray-700">Điều khiển đóng/mở từ xa qua DC24V/AC220V</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính và van vùng tự động hóa</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Trong một phòng bơm điển hình, bạn sẽ thấy chúng theo trình tự: thiết bị chống chảy ngược ở điểm vào dịch vụ, van giảm áp phía sau cho các vùng áp suất, van điều khiển mức nước trên tuyến cấp bể, và van điện từ ở nơi mạng được tự động hóa. Chỉ định chúng thành một gói — như cách Wanlian chế tạo — tránh được các vấn đề tương thích giữa bộ thí điểm, phụ kiện và cấp áp suất.</p>
+
+			<h2 id="testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Thử nghiệm, bảo trì và tuân thủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thiết bị chống chảy ngược chỉ bảo vệ khi còn hoạt động, nên hầu hết quy chuẩn bắt buộc thử định kỳ bởi người thử được chứng nhận. Với cụm van một chiều kép, bài thử tiêu chuẩn kiểm tra cả hai van giữ kín tối thiểu 1.0 bar không rò rỉ và khoang thoát nước ở giữa còn hoạt động. Chu kỳ điển hình: hằng năm cho công trình thương mại; thường xuyên hơn ở nơi cơ quan cấp nước địa phương yêu cầu.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Giữ thiết bị dễ tiếp cận</strong> — van thử và khoang thoát nước phải với tới được để đặt bộ dụng cụ thử.</li>
+				<li><strong>Kiểm tra dòng xả</strong> — nước nhỏ giọt liên tục từ khoang giữa nghĩa là một van một chiều đang rò; phải sửa trước lần thử kế tiếp.</li>
+				<li><strong>Chống đóng băng</strong> — thiết bị lắp ngoài trời ở vùng lạnh cần bọc cách nhiệt hoặc tủ có sưởi; băng bên trong có thể làm nứt thân van và gioăng.</li>
+				<li><strong>Dự trữ gioăng thay thế</strong> — bộ đệm đế EPDM và cụm van một chiều là chi tiết hao mòn; nên có sẵn trong kho để tránh ngừng hệ thống kéo dài.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Wanlian có thể đưa cấu hình van thử, đầu mặt bích hoặc kiểu rãnh, và bộ gioăng dự phòng vào đơn hàng đầu tiên. Toàn bộ thiết bị HS41X được thử áp 100% trước khi giao theo GB/T13927, kèm báo cáo thử theo từng lô.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định thiết bị chống chảy ngược cho mạng của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi DN, cấp áp suất, kiểu kết nối và lưu lượng thiết kế — kỹ sư của chúng tôi phản hồi bằng đường cong tổn thất cột áp, datasheet kỹ thuật và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Backflow%20Prevention%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20t%C6%B0%20v%E1%BA%A5n%20ch%E1%BB%8Dn%20thi%E1%BA%BFt%20b%E1%BB%8B%20ch%E1%BB%91ng%20ch%E1%BA%A3y%20ng%C6%B0%E1%BB%A3c" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

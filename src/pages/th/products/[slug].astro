@@ -3,6 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import PdpSheetStyles from '../../../components/shared/PdpSheetStyles.astro';
 import { productsTh, productsThBySlug } from '../../../utils/products.th';
 import { PRODUCT_FAMILY_RELATED } from '../../../utils/product-families';
+import { guides as guidesEn } from '../../../utils/guides';
+import { guidesTh } from '../../../utils/guides.th';
 
 export async function getStaticPaths() {
   return Object.values(productsThBySlug).map((product) => ({
@@ -104,8 +106,25 @@ const relatedProducts = familySlugs.length
   : productsTh.filter(p => p.category === product.category && p.slug !== product.slug).slice(0, 4);
 const catAnchor = encodeURIComponent(product.category);
 
-// หน้านี้ยังไม่มีคู่มือภาษาไทย จึงไม่ผูกคู่มือรายหมวดหมู่ (บล็อกที่เกี่ยวข้องจะไม่แสดง)
-const relatedGuides: { href: string; title: string; description: string }[] = [];
+// Related buying guides per product category (keys must match category values in src/utils/th-parts)
+const guidesByHref: Record<string, { title: string; description: string; cardTitle?: string; cardDescription?: string }> = {};
+for (const g of guidesEn) guidesByHref[g.href] = g;
+for (const g of guidesTh) guidesByHref[g.href] = g;
+const guideCard = (href: string) => {
+  const g = guidesByHref[href];
+  if (!g) throw new Error('related-guide href missing from guides data: ' + href);
+  return { href: href, title: g.cardTitle ?? g.title, description: g.cardDescription ?? g.description };
+};
+const guideByCategory: Record<string, { href: string; title: string; description: string }[]> = {
+  'สายส่งน้ำดับเพลิงและตู้ดับเพลิง': [guideCard('/th/guides/fire-hose-reel-cabinet-guide/')],
+  'วาล์วอุตสาหกรรมและสเตรนเนอร์': [guideCard('/th/guides/check-valve-types-guide/')],
+  'หัวจ่ายน้ำดับเพลิงและข้อต่อท่อสูบน้ำ': [guideCard('/th/guides/how-to-choose-a-fire-hydrant/')],
+  'สปริงเกลอร์ดับเพลิงและวาล์วแจ้งเหตุ': [guideCard('/th/guides/fire-sprinkler-control-valve-types/')],
+  'วาล์วควบคุมไฮดรอลิกและอุปกรณ์ป้องกันน้ำย้อน': [guideCard('/th/guides/backflow-prevention-guide/')],
+  'ปืนฉีดน้ำดับเพลิง': [guideCard('/th/guides/fire-water-cannon-buying-guide/')]
+};
+
+const relatedGuides = (guideByCategory[product.category] ?? []).slice(0, 3);
 
 // พารามิเตอร์หลักบนหน้าจอแรก (ป้ายชื่อมาจากคีย์สเปกของสินค้าเอง)
 const keySpecs = (Object.entries(product.specs ?? {}) as [string, string][]).slice(0, 4);

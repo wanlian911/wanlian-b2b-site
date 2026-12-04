@@ -1,0 +1,181 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: real B2B procurement questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Van điều khiển hệ sprinkler có cần chứng nhận UL hoặc FM không?',
+		answer: 'Với hầu hết dự án Bắc Mỹ và nhiều dự án quốc tế, van điều khiển sprinkler phải được liệt kê cho dịch vụ chữa cháy. Khi dự án của bạn yêu cầu, chúng tôi nhập van cửa, van bướm, van một chiều, van xả ngập và van tiền hành động có chứng nhận từ cơ sở sở hữu chứng nhận, và nêu rõ tên cơ sở cùng model được liệt kê trong báo giá — hãy xác nhận chứng nhận mà bản chỉ định và thị trường đích yêu cầu trước khi đặt hàng.'
+	},
+	{
+		question: 'Van cửa OS&Y và van cửa trục không nâng khác nhau thế nào trong hệ sprinkler?',
+		answer: 'Van cửa OS&Y (Outside Screw and Yoke) có trục nâng lên, nên vị trí trục cho thấy bằng mắt van đang mở hay đóng. Kiểu trục không nâng che khuất trục và cần một bộ chỉ báo vị trí riêng. Van cửa OS&Y có chứng nhận UL/FM mà chúng tôi nhập từ nhà máy giữ chứng nhận kết hợp chỉ báo trục nâng với hai đầu kiểu rãnh để đấu nối cơ khí nhanh.'
+	},
+	{
+		question: 'Vì sao van từng khu vực của hệ sprinkler cần công tắc giám sát?',
+		answer: 'Công tắc giám sát hoặc công tắc hành trình gửi tín hiệu điện về tủ báo cháy mỗi khi van đóng hoặc đóng một phần, để hệ sprinkler không bao giờ bị cô lập ngoài ý muốn — yêu cầu an toàn bắt buộc trong các công trình kiểu NFPA-13. Van bướm tín hiệu như model wafer kiểu rãnh DN80 của chúng tôi tích hợp sẵn công tắc này.'
+	},
+	{
+		question: 'Van báo động ướt được lắp ở vị trí nào?',
+		answer: 'Van báo động ướt ZSFZ được lắp tại ống đứng của hệ sprinkler ướt. Van giữ đường ống luôn có áp trong điều kiện bình thường, và khi nước chảy tới một đầu phun thì đĩa van mở ra, rung chuông báo động thủy lực và kích hoạt công tắc áp suất. Buồng trễ tích hợp ngăn báo động giả do các xung áp tức thời.'
+	},
+	{
+		question: 'Van điều khiển sprinkler của Wanlian phủ dải kích thước nào?',
+		answer: 'Van cửa OS&Y có chứng nhận UL/FM mà chúng tôi nhập phủ 2" đến 10" (DN50–DN250) với hai đầu kiểu rãnh; van bướm wafer kiểu rãnh có tín hiệu phủ DN50–DN300 ở PN16; và van báo động ướt có các cỡ DN100, DN150 và DN200 ở 1.6 MPa. Hãy xác nhận cỡ ống đứng và ống nhánh khi yêu cầu báo giá.'
+	}
+];
+
+// TOC: ids must match the H2 ids in the body
+const toc = [
+	{ id: 'what-control-valves-do', label: '1. Vai trò của van điều khiển trong hệ sprinkler' },
+	{ id: 'osy-gate-valves', label: '2. Van cửa OS&Y: cô lập tuyến chính có giám sát' },
+	{ id: 'signal-butterfly-valves', label: '3. Van bướm tín hiệu cho điều khiển từng khu vực' },
+	{ id: 'check-and-alarm-valves', label: '4. Van một chiều và van báo động' },
+	{ id: 'control-valve-comparison', label: '5. Bảng so sánh van điều khiển' },
+	{ id: 'specification-checklist', label: '6. Cách chỉ định: danh mục kiểm tra B2B' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Related products (slug must exist in products.vi.ts)
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y UL/FM (kiểu rãnh)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Van cửa trục nâng, 2"–10", hai đầu kiểu rãnh' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Van bướm wafer kiểu rãnh có tín hiệu', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp', desc: 'DN80 PN16 tích hợp công tắc giám sát' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Van một chiều báo động DN100–DN200 có buồng trễ' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Cụm van báo động xả ngập (ZSFM)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Van điều khiển hệ kiểu màng, DN50–DN300' },
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'Hệ van báo động tiền hành động (ZSFY)', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'Kích hoạt kép, an toàn khi mất tín hiệu, cho phòng nhạy nước' }
+];
+---
+
+<Layout
+	title="Van điều khiển sprinkler: OS&Y, bướm tín hiệu, một chiều"
+	description="Phân loại van điều khiển hệ sprinkler: van cửa OS&Y, van bướm tín hiệu, van một chiều và cách chọn theo yêu cầu UL/FM."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van điều khiển sprinkler</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn phòng cháy chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Các loại van điều khiển hệ sprinkler: OS&Y, van bướm và van một chiều</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một hệ sprinkler chỉ đáng tin bằng chính các van điều khiển của nó. Nói ngắn gọn: dùng van cửa OS&Y có giám sát cho cô lập tuyến chính, van bướm có giám sát cho từng khu vực, van một chiều bên trong cụm van báo động, và van xả ngập hoặc tiền hành động ở nơi hệ thống phải khô cho đến khi có tín hiệu cháy. Hướng dẫn này giải thích từng loại van điều khiển sprinkler và cách chỉ định đúng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-control-valves-do" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vai trò của van điều khiển trong hệ sprinkler</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển nằm giữa nguồn cấp nước và các đầu phun. Chúng cô lập từng phần của hệ thống để bảo trì, giữ nước lại cho đến khi cần, và — quan trọng nhất — phải <strong>báo cáo vị trí mở hoặc đóng</strong> để không ai có thể vô tình ngắt hệ chữa cháy. Chính yêu cầu giám sát này khiến các loại van dưới đây không thể dùng thay cho van công nghiệp thông thường.</p>
+			<p class="text-gray-700 leading-relaxed">Khi bạn tìm cụm từ “van điều khiển hệ sprinkler”, thường bạn đang cần một trong bốn thứ: van cửa OS&Y cho tuyến cấp chính, van bướm tín hiệu cho điều khiển khu vực, cụm van một chiều và van báo động tại ống đứng, hoặc van xả ngập/tiền hành động cho hệ thống nguy hiểm đặc biệt. Để xem toàn bộ các cụm van ướt, xả ngập và tiền hành động, hãy đọc hướng dẫn van hệ sprinkler chữa cháy của chúng tôi.</p>
+
+			<h2 id="osy-gate-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van cửa OS&Y: cô lập tuyến chính có giám sát</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cửa OS&Y (Outside Screw and Yoke) là van điều khiển chính kinh điển cho ống đứng sprinkler và tuyến chính chữa cháy. Vì trục ren nằm ngoài nắp van, trục nhô lên rõ rệt khi van mở — bất kỳ ai đi qua cũng thấy van đang mở hay đóng, và một công tắc giám sát trên giá đỡ báo vị trí về tủ báo cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với dịch vụ chữa cháy, van nên có chứng nhận được công nhận. <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa OS&Y đệm đàn hồi có chứng nhận UL/FM</a> mà chúng tôi nhập từ nhà máy giữ chứng nhận được giao với hai đầu kiểu rãnh từ 2" đến 10" (DN50–DN250), thân gang cầu, có chỉ báo trục nâng và đệm đàn hồi EPDM để đóng kín không rò rỉ. Nếu dự án được chỉ định theo kiểu kết nối mặt bích, <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa đệm đàn hồi gang cầu Z41X</a> là phương án lòng toàn phần thông dụng để cô lập tuyến chính.</p>
+			<p class="text-gray-700 leading-relaxed">Nguyên tắc thực hành: van cửa mở và đóng chậm (nhiều vòng quay) và gần như không gây tổn thất áp suất khi mở hoàn toàn — lựa chọn đúng cho một van ít khi vận hành nhưng không được cản trở dòng chảy.</p>
+
+			<h2 id="signal-butterfly-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Van bướm tín hiệu cho điều khiển từng khu vực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi van được dồn vào phòng ống đứng, phòng thiết bị hoặc cụm van manifold, không gian rất đáng giá. Van bướm lắp với chiều dài mặt đối mặt và khối lượng chỉ bằng một phần nhỏ van cửa, thao tác một phần tư vòng nên dễ gắn bộ truyền động. Điểm trừ: van bướm thường không cho biết vị trí bằng mắt hay bằng điện, vì thế điều khiển khu vực sprinkler dùng <strong>van bướm tín hiệu</strong> có công tắc giám sát hoặc công tắc hành trình tích hợp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">Van bướm wafer kiểu rãnh có tín hiệu DN80</a> của chúng tôi là ví dụ điển hình: DN80 PN16, thân gang cầu QT450, hộp số trục vít và công tắc vi mô chống nước báo trạng thái mở/đóng về tủ báo cháy. Kết nối kiểu rãnh cho phép lắp vào đường ống bằng khớp nối thay vì mặt bích, rút ngắn thời gian lắp trên các tuyến nhánh sprinkler.</p>
+			<p class="text-gray-700 leading-relaxed">Khi bản vẽ ghi “van bướm có giám sát”, thông số công tắc giám sát rất quan trọng — hãy hỏi rõ loại công tắc hành trình và cấp bảo vệ IP để đấu nối sạch với tủ báo cháy của bạn.</p>
+
+			<h2 id="check-and-alarm-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Van một chiều và van báo động</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ống đứng sprinkler ướt bình thường được giữ có áp bằng một <strong>van một chiều báo động ướt</strong>. <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">Van báo động ướt ZSFZ-150</a> giữ nước trong đường ống của hệ thống, và ngay khi một đầu phun mở ra, dòng chảy nâng đĩa van, rung chuông báo động thủy lực và kích hoạt công tắc áp suất. Buồng trễ của van hấp thụ các xung áp tức thời để báo động không bị kích hoạt bởi dao động bình thường của nguồn cấp. Các cỡ ZSFZ gồm DN100/DN150/DN200 ở 1.6 MPa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với hệ thống phải khô cho đến khi xác nhận có cháy — công trình nguy hiểm cao, phòng nhạy cảm với nước — bản thân van điều khiển trở thành <strong>van xả ngập hoặc van tiền hành động</strong>. <a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">Van báo động xả ngập ZSFM</a> giữ nước cấp lại bằng áp suất màng và mở tức thì khi có tín hiệu phát hiện để xả vào mọi đầu phun đang mở, trong khi hệ tiền hành động ZSFY yêu cầu hai tín hiệu độc lập trước khi cho nước vào đường ống.</p>
+			<p class="text-gray-700 leading-relaxed">Van một chiều kiểu bi cũng xuất hiện trong các bố trí bơm và nguồn cấp nơi phải ngăn dòng chảy ngược; hãy xem phần so sánh van cửa và van bướm để hiểu cách nhiệm vụ cô lập và chống chảy ngược phối hợp trên tuyến chính chữa cháy.</p>
+
+			<h2 id="control-valve-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Bảng so sánh van điều khiển</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Loại van</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chức năng chính</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giám sát vị trí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vị trí điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cửa OS&Y</td>
+							<td class="px-4 py-3 text-gray-700">Cô lập tuyến cấp chính</td>
+							<td class="px-4 py-3 text-gray-700">Trục nâng + công tắc giám sát</td>
+							<td class="px-4 py-3 text-gray-700">Ống đứng, tuyến chính chữa cháy, đầu xả bơm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van bướm tín hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Điều khiển khu vực / tầng</td>
+							<td class="px-4 py-3 text-gray-700">Công tắc giám sát tích hợp</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến nhánh, phòng ống đứng, cụm manifold</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van một chiều báo động ướt</td>
+							<td class="px-4 py-3 text-gray-700">Giữ áp, báo động khi có dòng chảy</td>
+							<td class="px-4 py-3 text-gray-700">Đĩa van + chuông + công tắc áp suất</td>
+							<td class="px-4 py-3 text-gray-700">Ống đứng sprinkler ướt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van xả ngập / tiền hành động</td>
+							<td class="px-4 py-3 text-gray-700">Điều khiển hệ cho vùng ống khô</td>
+							<td class="px-4 py-3 text-gray-700">Kích hoạt bằng tín hiệu phát hiện</td>
+							<td class="px-4 py-3 text-gray-700">Vùng nguy hiểm cao / nhạy cảm với nước</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hầu hết dự án cần cả bốn nhóm van — câu hỏi không bao giờ là “van cửa hay van bướm” mà là “van nào cho vị trí nào”.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Cách chỉ định: danh mục kiểm tra B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xác nhận yêu cầu chứng nhận trước tiên</strong> — UL/ULC hoặc FM là bắt buộc với hầu hết dự án Bắc Mỹ; hãy khớp chứng nhận với thị trường đích và loại van trước khi so sánh giá.</li>
+				<li><strong>Khớp cấp áp suất</strong> — PN16 (1.6 MPa) là tiêu chuẩn cho van điều khiển sprinkler; xác nhận áp suất tĩnh lớn nhất của mạng và chỉ định PN25 nếu cần.</li>
+				<li><strong>Chọn kiểu kết nối theo sơ đồ đường ống</strong> — hai đầu kiểu rãnh tiết kiệm thời gian lắp trên ống thép; mặt bích phù hợp dự án đã chỉ định theo mặt bích.</li>
+				<li><strong>Ghi rõ thông số công tắc giám sát</strong> — loại công tắc, điện áp và cấp bảo vệ IP phải đấu nối được với tủ báo cháy của bạn.</li>
+				<li><strong>Yêu cầu báo cáo thử theo lô</strong> — chứng nhận thử áp thân và thử đế của đúng lô sản xuất, không phải một mẫu chung.</li>
+				<li><strong>Gộp chung gói van</strong> — đặt van OS&Y, van bướm và van báo động từ một nhà sản xuất giúp đơn giản hóa hồ sơ chứng nhận. Hãy chạy danh mục kiểm tra tìm nguồn van B2B của chúng tôi trước khi cam kết với nhà cung cấp.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần chỉ định gói van điều khiển sprinkler?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cho chúng tôi cỡ ống đứng, kiểu kết nối và chứng nhận yêu cầu — kỹ sư của chúng tôi phản hồi bằng datasheet và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Sprinkler%20Control%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Ch%C3%A0o%2C%20t%C3%B4i%20c%E1%BA%A7n%20van%20%C4%91i%E1%BB%81u%20khi%E1%BB%83n%20sprinkler%20(OS%26Y%2Fvan%20b%C6%B0%E1%BB%9Bm%2Fvan%20m%E1%BB%99t%20chi%E1%BB%81u)" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Trò chuyện trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
