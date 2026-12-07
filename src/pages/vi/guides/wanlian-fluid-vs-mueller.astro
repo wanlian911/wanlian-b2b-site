@@ -1,0 +1,188 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'mueller-overview', label: '1. Mueller: họ thực sự là ai' },
+	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: chúng tôi thực sự là ai' },
+	{ id: 'product-lines-compared', label: '3. Dải sản phẩm của hai bên so thế nào?' },
+	{ id: 'hydrants-deep-dive', label: '4. Trụ chữa cháy: so sánh trực diện' },
+	{ id: 'quality-and-standards', label: '5. Hệ thống chất lượng và tiêu chuẩn' },
+	{ id: 'where-each-wins', label: '6. Mỗi nhà sản xuất mạnh ở đâu' },
+	{ id: 'which-should-you-choose', label: '7. Bạn nên chọn bên nào?' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'Wanlian Fluid và Mueller có phải công ty liên quan không?',
+		answer: 'Không. Mueller Water Products (NYSE: MWA) là nhà sản xuất niêm yết công khai của Bắc Mỹ, đặt trụ sở tại Atlanta, Georgia, có lịch sử từ năm 1857. Wanlian Fluid là Quanzhou Wanlian Fluid Equipment Co., Ltd, một nhà sản xuất và xuất khẩu Trung Quốc độc lập tại Tuyền Châu, Phúc Kiến. Không có quan hệ doanh nghiệp, sở hữu hay cấp phép giữa hai bên.'
+	},
+	{
+		question: 'Wanlian Fluid có cung cấp cho thị trường Mỹ không?',
+		answer: 'Wanlian Fluid xuất khẩu trụ chữa cháy và van theo quy cách AWWA sang châu Mỹ và các nơi khác, và với van cửa cùng van một chiều chữa cháy (UL 262 / UL 1091) và van điều khiển chữa cháy OS&Y/NRS (FM Class 1120/1130), chúng tôi lấy model đã được liệt kê từ nhà máy đang giữ liệt kê đó — liệt kê được cấp theo từng nhà sản xuất và từng model. Với bất kỳ hồ sơ thầu theo chuẩn Mỹ nào, hãy xác nhận đúng model được liệt kê, số chứng chỉ và phạm vi bằng văn bản ở bước báo giá, và tra số đó tại cơ quan cấp.'
+	},
+	{
+		question: 'Lựa chọn nào tốt hơn cho một hồ sơ thầu đô thị tại Mỹ?',
+		answer: 'Nếu hồ sơ thầu yêu cầu nguồn gốc Made in USA, sự hiện diện thương hiệu Bắc Mỹ, hoặc đồng hồ nước và phát hiện rò rỉ trong cùng phạm vi, Mueller là lựa chọn đã được khẳng định — lịch sử và danh mục thương hiệu của họ được xây cho thị trường đó. Nếu phạm vi là một gói trụ chữa cháy và van theo quy cách AWWA được định giá theo kinh tế xuất khẩu, với vòi chữa cháy, van báo động hoặc bình chữa cháy trong cùng bảng khối lượng, một nhà sản xuất Trung Quốc có chứng từ UL/FM theo từng model như Wanlian Fluid là con đường hiệu quả về chi phí — với trình tự xác minh được áp dụng trước khi trao thầu.'
+	},
+	{
+		question: 'Hai bên so sánh thế nào riêng về trụ chữa cháy?',
+		answer: 'Cả hai đều sản xuất trụ chữa cháy thân khô và thân ướt bằng gang (Mueller bổ sung loại đồng qua James Jones). Thị phần đô thị tại Mỹ của Mueller rất sâu và trụ chữa cháy của họ mang sức nặng của hơn 160 năm sử dụng trong đô thị Bắc Mỹ. Trụ chữa cháy của Wanlian (SS100 chống đông, SSFT100 chống va chạm, SS100ZN IoT, SA ngầm, SN65 trong nhà) được sản xuất theo kiểu GB 4452 / AWWA C502 với các lựa chọn cửa ra KWS, BS336, Storz và NIST cùng hồ sơ thử 2.4 MPa cho từng thiết bị. Yếu tố quyết định là tiêu chuẩn của hồ sơ thầu, kiểu cửa ra, yêu cầu chứng nhận và giá — không có bên thắng tuyệt đối.'
+	},
+	{
+		question: 'Tôi có thể tự xác minh chứng chỉ của từng nhà cung cấp không?',
+		answer: 'Được, và bạn nên làm vậy. Chứng nhận và tình trạng liệt kê của Mueller có thể xác minh qua các cơ quan cấp (UL, FM, sổ đăng ký ISO 9001) và hồ sơ công bố của công ty. Với Wanlian Fluid, hãy yêu cầu chứng chỉ ISO 9001 kèm cơ quan cấp, chứng chỉ UL/FM cho đúng các model trong bảng khối lượng của bạn, báo cáo thử theo lô và một thiết bị mẫu kèm video thử có số sê-ri — phương pháp từng bước nằm trong hướng dẫn xác minh của chúng tôi.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ thân khô kiểu AWWA, 1.6 MPa, thử 2.4 MPa' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y (kiểu rãnh, UL/FM theo model)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Van điều khiển trục nâng 2 đến 10 inch cho tuyến chính chữa cháy' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Cụm báo động sprinkler: chuông + buồng trễ + công tắc' }
+];
+---
+
+<Layout
+	title="Wanlian Fluid và Mueller: so sánh nhà sản xuất 2026"
+	description="So sánh Mueller và Wanlian Fluid 2026: trụ chữa cháy, van cửa, tiêu chuẩn, chứng nhận, chi phí và thời gian giao — nhà cung cấp nào phù hợp dự án của bạn?"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Wanlian và Mueller' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Wanlian và Mueller</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn so sánh nhà cung cấp · Chuẩn Mỹ và xuất khẩu</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Wanlian Fluid và Mueller: tìm nguồn trụ chữa cháy và van cho dự án theo chuẩn Mỹ (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Mueller là cái tên xuất hiện trong phần lớn hồ sơ thầu cấp nước đô thị Bắc Mỹ: một nhà sản xuất Bắc Mỹ niêm yết công khai với dòng dõi từ năm 1857, một danh mục thương hiệu quen thuộc (Mueller Co., U.S. Pipe Valve &amp; Hydrant, James Jones, Henry Pratt, Milliken, Mueller Systems) và quan hệ đô thị sâu rộng. Wanlian Fluid là phía xuất khẩu của cùng những lớp sản phẩm đó — trụ chữa cháy và van chữa cháy kiểu AWWA với chứng từ UL/FM theo từng model, được định giá và đóng gói cho dự án quốc tế. Nếu bạn đang lập quy cách cho một gói trụ chữa cháy hoặc van theo tiêu chuẩn Mỹ cho dự án tại châu Mỹ hoặc cho một đơn xuất khẩu theo chuẩn Mỹ, phép so sánh này là bản đồ: chỗ hai catalogue gặp nhau, chỗ chúng không gặp, và điều gì nên quyết định lựa chọn của bạn.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Ghi chú bằng chứng:</strong> Dữ kiện về Mueller lấy từ lịch sử doanh nghiệp, các trang thương hiệu và hồ sơ công bố của họ (theo cách tổng hợp trên Wikipedia); dữ kiện về Wanlian lấy từ dữ liệu sản phẩm và trang chứng nhận của chúng tôi. Các tuyên bố chứng nhận được nêu theo từng model, đúng như cách chứng chỉ thực sự được cấp — và cả hai bên đều nên được xác minh tại cơ quan cấp trước khi trao thầu.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="mueller-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Mueller: họ thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mueller Water Products, Inc. (NYSE: MWA) đặt trụ sở tại Atlanta, Georgia, và mô tả cội nguồn từ năm 1857, khi tiền thân của Mueller Co. được thành lập tại Decatur, Illinois. Đây là một trong những nhà sản xuất và phân phối lớn nhất Bắc Mỹ về trụ chữa cháy, van cửa và các sản phẩm hạ tầng cấp nước khác. Hoạt động kinh doanh chạy qua các bộ phận thương hiệu chứ không phải một khối duy nhất: <strong>Mueller Co.</strong> (lõi van và trụ chữa cháy), <strong>U.S. Pipe Valve &amp; Hydrant</strong> (trụ chữa cháy và van cửa từ các nhà máy Mỹ được chứng nhận ISO 9001), <strong>James Jones</strong> (trụ chữa cháy thân ướt bằng đồng, một dòng có từ thập niên 1890), <strong>Henry Pratt</strong> (van, bộ truyền động và hệ điều khiển; nơi khởi nguồn năm 1926 của van bướm đế cao su), <strong>Milliken Valve</strong>, <strong>Mueller Systems</strong> (đồng hồ nước, thành lập 1859) và <strong>Echologics</strong> (phát hiện rò rỉ bằng âm thanh và đánh giá tình trạng đường ống). Công ty mua lại Singer Valve (van điều khiển tự động) năm 2017, và dòng dõi chữa cháy Grinnell (General Fire Extinguisher Co. 1892, Grinnell 1919) chuyển sang Anvil International và rời công ty năm 2017 — một lời nhắc hữu ích rằng lịch sử thương hiệu trong ngành này dịch chuyển theo các thương vụ mua bán.</p>
+			<p class="text-gray-700 leading-relaxed">Mueller cũng công bố những tuyên bố đặc trưng về quy trình và tính bền vững: đúc khuôn xốp (lost-foam) cho van và trụ chữa cháy (giảm phế liệu đúc và phát thải), đồng hàm lượng chì thấp trên toàn dòng sản phẩm cấp nước, và tư cách thành viên USGBC cùng chương trình EPA Energy Star. Cách hiểu thực tế: Mueller là một nhà cung cấp hạ tầng cấp nước Bắc Mỹ phục vụ trọn gói — trụ chữa cháy, van, đồng hồ, phát hiện rò rỉ, cổng và dụng cụ — với sức nặng thể chế mà mua sắm đô thị Bắc Mỹ kỳ vọng.</p>
+
+			<h2 id="wanlian-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wanlian Fluid: chúng tôi thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanzhou Wanlian Fluid Equipment Co., Ltd là nhà sản xuất và xuất khẩu tại Tuyền Châu, Phúc Kiến — cụm công nghiệp cốt lõi của ngành van Trung Quốc. Sản xuất chạy trên dây chuyền của chính chúng tôi dưới một hệ thống quản lý chất lượng ISO 9001, với một số hạng mục được làm bởi các đối tác sản xuất đủ năng lực, công bố công khai theo từng đơn hàng; thân van được gia công CNC tại xưởng, và mọi thiết bị đều được thử áp vỏ và thử rò rỉ khí trước khi giao kèm hồ sơ từng thiết bị.</p>
+			<p class="text-gray-700 leading-relaxed">Dải sản phẩm công bố gồm sáu dòng và 45 model: trụ chữa cháy và cụm nối bơm (trụ chữa cháy nổi chống đông SS100/65, chống va chạm SSFT100, IoT thông minh SS100ZN, ngầm SA, đầu trong nhà SN65, cụm siamese SQD100); van sprinkler và van báo động (ZSFZ ướt, ZSFC khô, ZSFM xả ngập, ZSFY tiền hành động, đầu phun, bộ chỉ báo dòng chảy); van chữa cháy và van công nghiệp (van cửa OS&Y UL/FM, đế đàn hồi Z41X, ống lồng Z41X-T, van bướm, van một chiều, lọc, cân bằng số); van điều khiển thủy lực (500X, 100X, F745X, HS41X, chống xoáy đầu hút EN 12845); súng phun nước chữa cháy (PS thủ công, ZDMS tự bám đám cháy); và phụ kiện chữa cháy (vòi lót cao su, khớp nối Storz/HS, cuộn vòi, tủ, bình bột ABC). Van cửa và van một chiều chữa cháy mang liệt kê UL 262 / UL 1091 và van điều khiển chữa cháy mang phê duyệt FM Class 1120/1130, cấp theo từng model; OEM/ODM và phản hồi báo giá trong 12 giờ là tiêu chuẩn. Ở nơi danh mục của Mueller vươn tới đồng hồ và phát hiện rò rỉ, danh mục của Wanlian vươn tới trọn phạm vi chữa cháy — vòi, cụm báo động, bình chữa cháy — thứ mà một nhà hạ tầng cấp nước không công bố.</p>
+
+			<h2 id="product-lines-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Dải sản phẩm của hai bên so thế nào?</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dòng phạm vi</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mueller</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian Fluid</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Trụ chữa cháy</td><td class="px-4 py-3 text-gray-700">Trụ gang thân khô/ướt (USPVH), thân ướt bằng đồng (James Jones)</td><td class="px-4 py-3 text-gray-700">SS100 chống đông, SSFT100 chống va chạm, SS100ZN IoT, SA ngầm, SN65 trong nhà; cửa ra KWS/BS336/Storz/NIST</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van cửa</td><td class="px-4 py-3 text-gray-700">Van cửa gang (USPVH), OS&Y chữa cháy, các dòng Henry Pratt</td><td class="px-4 py-3 text-gray-700">Z41X DN50 đến DN700, ống lồng Z41X-T, OS&Y kiểu rãnh UL/FM, kiểu xếp bướm, đồng Z15W</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van bướm / van một chiều</td><td class="px-4 py-3 text-gray-700">Dòng dõi van bướm đế cao su (Henry Pratt 1926), van một chiều/nút/bướm Milliken</td><td class="px-4 py-3 text-gray-700">D71X kiểu wafer, D381X-16Q kiểu rãnh hộp số, van bướm tín hiệu, van một chiều HQ44X/HQ41X</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van sprinkler và van báo động</td><td class="px-4 py-3 text-gray-700">Không phải dòng cốt lõi được công bố (dòng dõi Grinnell đã rời đi năm 2017)</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: cụm ZSFZ/ZSFC/ZSFM/ZSFY, đầu phun, bộ chỉ báo dòng chảy</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Điều khiển thủy lực (giảm áp, mức nước, phao)</td><td class="px-4 py-3 text-gray-700">Van điều khiển tự động qua thương vụ Singer Valve (2017)</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: 500X, 100X, F745X, HS41X, chống xoáy EN 12845</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Đồng hồ nước và phát hiện rò rỉ</td><td class="px-4 py-3 text-gray-700">Có (đồng hồ Mueller Systems từ 1859; phát hiện rò rỉ Echologics)</td><td class="px-4 py-3 text-gray-700">Không — chỉ trong phạm vi thiết bị chất lỏng</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Vòi, khớp nối, bình chữa cháy</td><td class="px-4 py-3 text-gray-700">Không công bố</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: vòi lót cao su, khớp nối Storz/HS, cuộn vòi, tủ, bình bột ABC</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Địa lý điển hình</td><td class="px-4 py-3 text-gray-700">Bắc Mỹ (đô thị và phân phối tại Mỹ/Canada)</td><td class="px-4 py-3 text-gray-700">Xuất khẩu toàn cầu (châu Mỹ, Mỹ Latinh, Trung Đông và châu Phi, châu Âu, châu Á)</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="hydrants-deep-dive" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Trụ chữa cháy: so sánh trực diện</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ô trụ chữa cháy là nơi hai catalogue thực sự gặp nhau. Vị thế của Mueller mang tính thể chế: các nhà máy tại Mỹ được chứng nhận ISO 9001 (USPVH), một dòng thân ướt bằng đồng từ James Jones, và hơn 160 năm lắp đặt trong đô thị Bắc Mỹ đứng sau thương hiệu. Quy trình đúc là một điểm khác biệt được công bố — Mueller nêu rằng họ là nhà sản xuất van và trụ chữa cháy duy nhất dùng đúc khuôn xốp, cùng mức giảm vật liệu và phát thải đi kèm. Với một đơn vị cấp nước Mỹ, lịch sử đó tự nó là một tài sản mua hàng: sự quen thuộc, sự quen thuộc về phụ tùng, và một mạng phân phối ngay trong nước.</p>
+			<p class="text-gray-700 leading-relaxed">Ô trụ chữa cháy của Wanlian được xây cho phía xuất khẩu và hạ tầng đang phát triển của thị trường: trụ chữa cháy thân khô chống đông SS100/65 (làm việc 1.6 MPa, thử 2.4 MPa, 2 cửa DN65 cộng một cửa DN100) tương ứng kiểu AWWA C502, trong khi các model SSFT100 chống va chạm và SS100ZN IoT giải quyết yêu cầu an toàn trên phố và đô thị thông minh mà phần lớn catalogue Mỹ lâu năm không công bố. Kiểu cửa ra (KWS65, BS336, Storz, NIST) được cấu hình theo đội xe của từng điểm đến. So sánh trung thực: <strong>với một hồ sơ thầu đô thị Mỹ có yêu cầu sản xuất tại Mỹ hoặc yêu cầu hiện diện địa phương sâu, Mueller là câu trả lời đã được khẳng định; với một gói xuất khẩu kiểu AWWA — đặc biệt khi bảng khối lượng có trụ chống va chạm, IoT hoặc tiêu chuẩn cửa ra hỗn hợp — con đường mua trực tiếp từ nhà máy cạnh tranh về chi phí, cấu hình và khả năng gộp vòi, van cùng thiết bị báo động trong cùng một container.</strong></p>
+
+			<h2 id="quality-and-standards" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Hệ thống chất lượng và tiêu chuẩn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cả hai bên đều vận hành hệ thống chất lượng được chứng nhận, và cả hai cùng hoạt động trong một môi trường tiêu chuẩn cho ô chung: AWWA C502/C515 cho trụ chữa cháy và van, UL 262 / UL 1091 cho van cửa và van một chiều chữa cháy, FM Class 1120/1130 cho van điều khiển chữa cháy, ISO 5208 / EN 1074 / EN 12266-1 cho các tham chiếu châu Âu và quốc tế. Khác biệt nằm ở thực hành xác minh, và điều đó nên dẫn dắt kế hoạch đánh giá của bạn:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Mueller:</strong> nhà máy được chứng nhận ISO 9001, hồ sơ công bố của công ty niêm yết, chứng nhận xác minh được tại cơ quan cấp, và một dấu vết đánh giá dài trong nước Mỹ. Việc thẩm định thông thường của một đơn vị cấp nước nội địa là đủ.</li>
+				<li><strong>Wanlian Fluid:</strong> chứng nhận hệ thống ISO 9001:2015 với số hiệu và cơ quan cấp được cung cấp để xác minh; hồ sơ thử áp vỏ và thử rò rỉ khí 100% từng thiết bị đối chiếu với số sê-ri; liệt kê UL/FM lấy từ nhà máy đang giữ chứng chỉ, nêu rõ chủ chứng chỉ và cấp bản sao khi đặt hàng; giám định bên thứ ba (kiểu SGS/BV/Intertek) tại nhà máy trước khi giao, và một thiết bị mẫu kèm video thử có số sê-ri trước khi đặt khối lượng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Mẫu số chung là mẫu số trong hướng dẫn tiêu chuẩn của chúng tôi: tiêu chuẩn là thuộc tính của sản phẩm và của điểm đến, không phải của thương hiệu. Dù hồ sơ thầu nêu nhà cung cấp nào, hồ sơ nghiệm thu vẫn phải chứa số chứng chỉ, phạm vi model và hồ sơ thử tương ứng — với bất kỳ nhà máy nào trên bất kỳ châu lục nào.</p>
+
+			<h2 id="where-each-wins" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Mỗi nhà sản xuất mạnh ở đâu</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Mueller mạnh khi…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>Hồ sơ thầu yêu cầu nguồn gốc sản xuất tại Mỹ hoặc Bắc Mỹ</li>
+						<li>Phạm vi mở rộng sang đồng hồ nước, phát hiện rò rỉ hoặc cổng phân phối</li>
+						<li>Sự quen thuộc thương hiệu mang tính thể chế là một tiêu chí chấm điểm trong gói thầu đô thị Mỹ/Canada</li>
+						<li>Trụ thân ướt bằng đồng hoặc thiết bị điều khiển Henry Pratt được nêu trong quy cách</li>
+					</ul>
+				</div>
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Wanlian Fluid mạnh khi…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>Dự án là phạm vi xuất khẩu hoặc thị trường đang phát triển, định giá theo chất lượng kiểu AWWA</li>
+						<li>Bảng khối lượng trộn trụ chữa cháy, van, vòi, van báo động và bình chữa cháy trên một đơn hàng</li>
+						<li>Cần trụ chống va chạm hoặc trụ IoT thông minh</li>
+						<li>Nhãn OEM/ODM, kiểu cửa ra hỗn hợp hoặc chu kỳ báo giá 12 giờ là yếu tố quan trọng</li>
+					</ul>
+				</div>
+			</div>
+
+			<h2 id="which-should-you-choose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Bạn nên chọn bên nào?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bản ngắn: <strong>Mueller cho ô thể chế Bắc Mỹ; Wanlian Fluid cho ô xuất khẩu và phạm vi hỗn hợp.</strong> Một đơn vị cấp nước Mỹ hoặc Canada đang đấu thầu lại chương trình trụ chữa cháy và van sẽ thấy sự phù hợp thể chế an toàn nhất ở thương hiệu được xây cho thị trường đó — dòng dõi 1857, các nhà máy nội địa và độ rộng đồng hồ cùng phát hiện rò rỉ là những tài sản mua hàng thật. Một dự án tại châu Mỹ, Mỹ Latinh, Trung Đông hoặc châu Phi cần một gói trụ chữa cháy và van kiểu AWWA gộp cùng vòi chữa cháy, cụm báo động và bình chữa cháy, theo kinh tế nhà máy và với chứng từ UL/FM theo từng model được xác minh tại cơ quan cấp, là nơi nhà sản xuất xuất khẩu giành được vị trí trong gói thầu. Cả hai con đường đều đòi cùng một kỷ luật khi nghiệm thu: số chứng chỉ tra được, hồ sơ thử đối chiếu với số sê-ri, và một mẫu trước đơn khối lượng — trình tự trong hướng dẫn xác minh của chúng tôi áp dụng cho bất kỳ nhà máy nào, và phép so sánh với AVK bao phủ đầu còn lại của bộ chuẩn tham chiếu Bắc Mỹ.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 space-y-2 mb-4">
+				<li>Mueller Water Products — lịch sử doanh nghiệp và các trang thương hiệu (muellerwaterproducts.com): khởi nguồn 1857, Mueller Co./USPVH/James Jones/Henry Pratt/Milliken/Mueller Systems/Echologics, đúc khuôn xốp, USGBC/Energy Star</li>
+				<li>Wikipedia — Mueller Water Products (truy cập tháng Chín năm 2026): cơ cấu doanh nghiệp, bảng thương hiệu, thương vụ bán cho Anvil International năm 2017 và mua lại Singer Valve, các nhà máy ISO 9001</li>
+				<li>Wanlian Fluid — dữ liệu sản phẩm, trang giới thiệu và trang chứng nhận (wanlian911.com): dải sản phẩm, tuyên bố tuân thủ ba tầng (đứng tên mình / do nhà máy sản xuất giữ / cơ sở thiết kế và thử nghiệm), thực hành thử nghiệm</li>
+				<li>Tham chiếu tiêu chuẩn: AWWA C502/C515, UL 262/UL 1091, FM Class 1120/1130, ISO 5208, EN 1074/12266-1 theo từng điểm đến áp dụng</li>
+			</ul>
+			<p class="text-xs text-gray-500 mb-4">Dữ kiện về công ty phản ánh tài liệu công bố và hồ sơ công khai của từng bên tính đến tháng Chín năm 2026. Dải sản phẩm và chứng nhận thay đổi — hãy xác nhận catalogue và chứng chỉ hiện hành trước khi chốt quy cách. Phép so sánh này dành cho việc lập kế hoạch mua hàng và không phải sự chứng thực cho bất kỳ công ty nào.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Nhận báo giá gói theo chuẩn Mỹ kèm chứng từ</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi các dòng hàng trụ chữa cháy và van kèm tiêu chuẩn yêu cầu (AWWA C502, UL, FM) — chúng tôi trả lại báo giá tách khoản cùng kế hoạch chứng chỉ theo từng model trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Mueller%20Comparison%20%26%20US-Spec%20Project" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27m%20comparing%20suppliers%20for%20a%20US-spec%20hydrant%20%2F%20valve%20scope%20(see%20your%20vs-Mueller%20guide)" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,254 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'risk-frame', label: '1. Vì sao mua hàng xuyên biên giới thất bại: khung rủi ro' },
+	{ id: 'eight-risk-families', label: '2. Tám nhóm rủi ro' },
+	{ id: 'counterparty-risk', label: '3. Rủi ro đối tác và tính xác thực' },
+	{ id: 'quality-risk', label: '4. Rủi ro chất lượng và quy cách' },
+	{ id: 'certification-risk', label: '5. Rủi ro chứng nhận và tuân thủ' },
+	{ id: 'payment-risk', label: '6. Rủi ro thanh toán và tài chính' },
+	{ id: 'logistics-risk', label: '7. Rủi ro logistics, hải quan và giao hàng' },
+	{ id: 'dispute-risk', label: '8. Rủi ro tranh chấp, bảo hành và tính liên tục' },
+	{ id: 'control-checklist', label: '9. Danh mục kiểm soát theo giai đoạn' },
+	{ id: 'red-flags', label: '10. Dấu hiệu cảnh báo: dừng và xác minh lại' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const faq = [
+	{
+		question: 'Nguyên nhân phổ biến nhất khiến việc mua thiết bị xuyên biên giới thất bại là gì?',
+		answer: 'Không phải giá, và cũng không phải hàng giả — thất bại phổ biến nhất là một bản quy cách chưa bao giờ đầy đủ để buộc nhà cung cấp phải chịu trách nhiệm. Khi tiêu chuẩn, kích cỡ, cấp áp, vật liệu và thử nghiệm nghiệm thu không được cố định bằng văn bản, nhận định sản phẩm không đúng không có định nghĩa đo lường được, và tranh chấp trở nên không thể giải quyết. Hoàn thiện quy cách bằng văn bản trước khi báo giá là biện pháp kiểm soát rủi ro có đòn bẩy cao nhất trong sách trắng này.'
+	},
+	{
+		question: 'Cấu trúc thanh toán nào an toàn nhất cho đơn hàng đầu tiên với một nhà sản xuất Trung Quốc?',
+		answer: 'Cấu trúc T/T theo mốc là dạng chuẩn có thể biện luận: đặt cọc theo đơn hàng (chuẩn thị trường nằm trong khoảng 30% với đơn thiết bị) và phần còn lại thanh toán theo bộ chứng từ giao hàng hoặc sau khi vượt qua kiểm tra trước giao. Với đơn đầu tiên lớn, một thư tín dụng trả ngay theo UCP 600 bổ sung bảo đảm giữa ngân hàng với ngân hàng. Những điều cần tránh: thanh toán trước 100% cho một đối tác chưa xác minh, chuyển tiền vào tài khoản cá nhân nằm ngoài pháp nhân hợp đồng, và chấp nhận một mức giá thấp hơn hẳn các báo giá cùng loại bạn đã thu thập — phần chiết khấu chính là rủi ro, không phải sự bảo vệ.'
+	},
+	{
+		question: 'Làm sao bảo vệ mình trước chứng chỉ UL, FM hoặc CE bị làm giả?',
+		answer: 'Hãy coi mọi số chứng chỉ là một tuyên bố, không phải sự thật: tra nó tại cổng chính thức của cơ quan cấp, đối chiếu đúng model và đúng nhà máy, trước khi đưa vào quy cách. Một số hiệu không tra được là hàng giả, bất kể file PDF trông sạch đến đâu. Thêm bước xác minh vào hợp đồng như một điều kiện nghiệm thu, yêu cầu hồ sơ thử từng thiết bị khớp với số sê-ri trên phiếu đóng gói, và chạy một đơn mẫu trước. Hướng dẫn phát hiện hàng giả của chúng tôi liệt kê các dấu hiệu vật lý — số sê-ri bị sao chép, nhãn máy bị copy, thân đúc thành mỏng.'
+	},
+	{
+		question: 'Điều kiện Incoterm nào đặt nhiều rủi ro nhất lên người mua?',
+		answer: 'EXW (Ex Works) đặt gần như mọi thứ lên người mua: bạn tự thu xếp lấy hàng tại nhà máy, thông quan xuất khẩu, vận tải chính và bảo hiểm, nên bất kỳ điểm yếu nào trong chuỗi logistics nội địa của bạn đều trở thành chi phí của bạn. DDP (Delivered Duty Paid) đảo ngược vấn đề: nhà cung cấp gánh mọi thứ, điều này tạo ra sự mờ đục về giá — người mua không thể kiểm toán những gì được tính vào giá, và mọi phức tạp phía xuất khẩu đều dồn về nhà cung cấp trong khi bạn chờ. FOB và CIF là vùng trung gian phổ biến với điểm chuyển rủi ro rõ ràng và giá có thể kiểm toán; hãy chọn dựa trên việc bạn kiểm soát chặng nào của hành trình tốt hơn.'
+	},
+	{
+		question: 'Hợp đồng phải có những điều khoản nào trước khi ký?',
+		answer: 'Tối thiểu: quy cách kỹ thuật như một phụ lục (tiêu chuẩn, kích cỡ, cấp áp, vật liệu, bề mặt hoàn thiện), tiêu chí nghiệm thu bằng văn bản gắn với hồ sơ thử từng thiết bị, quyền của bạn được kiểm tra hoặc chỉ định giám định bên thứ ba trước khi giao, lịch thanh toán theo mốc, một điều kiện Incoterm và cảng, bất khả kháng, luật điều chỉnh và diễn đàn giải quyết tranh chấp (điều khoản trọng tài có thể thi hành xuyên biên giới đáng tin cậy hơn tòa án nước ngoài), thời hạn bảo hành, và cam kết phụ tùng cho vòng đời phục vụ của thiết bị. Một báo giá không phải hợp đồng; hợp đồng đã ký kèm phụ lục quy cách mới là tài liệu rủi ro.'
+	},
+	{
+		question: 'Tôi có thể chạy toàn bộ các biện pháp kiểm soát này mà không đến thăm nhà máy không?',
+		answer: 'Được, ở dạng tăng dần — và đó là lộ trình bình thường cho đơn hàng đầu tiên. Video đi nhà máy trực tiếp, lịch sử chứng từ xuất khẩu, một thiết bị mẫu mỗi model kèm video thử áp có số sê-ri, rồi kiểm tra trước giao bởi một tổ chức độc lập (SGS, Bureau Veritas hoặc Intertek) bao phủ phần lớn việc xác minh mà một chuyến thăm thực địa mang lại, với chi phí chỉ bằng một phần nhỏ. Hãy để dành chuyến thăm thực địa cho đơn thứ hai, hoặc cho mức giá trị mà phí giám định chỉ là một sai số. Điều bạn không bao giờ được bỏ qua, dù có hay không có chuyến thăm: tra chứng chỉ tại cơ quan cấp và đơn mẫu.'
+	}
+];
+---
+
+<Layout
+	title="Rủi ro mua hàng xuyên biên giới: sách trắng B2B 2026"
+	description="Kiểm soát rủi ro mua hàng xuyên biên giới cho thiết bị chữa cháy: 8 nhóm rủi ro, kiểm soát trước giao hàng, cấu trúc thanh toán và bảng dấu hiệu cảnh báo."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Sách trắng rủi ro mua hàng' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Sách trắng rủi ro mua hàng</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Sách trắng ngành · 2026</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Kiểm soát rủi ro mua hàng xuyên biên giới: cách kiểm soát trước khi bạn trả tiền</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Mua van, trụ chữa cháy và thiết bị chữa cháy qua biên giới là một bài tập quản trị rủi ro mà tình cờ tạo ra thiết bị. Những thất bại khiến người mua mất tiền thường hiếm và kịch tính (một nhà cung cấp biến mất cùng tiền tạm ứng, một container van giả) nhưng thiệt hại thường gặp lại lặng lẽ hơn: một bản quy cách chưa bao giờ khép kín, một chứng chỉ chưa bao giờ tra được, một điều kiện Incoterm định giá sai chặng đường. Sách trắng này tổ chức rủi ro mua hàng xuyên biên giới thành tám nhóm, gán cho mỗi nhóm một trình tự kiểm soát, và kết thúc bằng một danh mục kiểm tra theo giai đoạn cùng bảng dấu hiệu cảnh báo mà bạn có thể đính kèm vào đơn đặt hàng.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Phương pháp:</strong> Chúng tôi là nhà sản xuất ở phía cung ứng của những giao dịch này, và chúng tôi nói rõ điều đó — phần về tính xác thực của đối tác là phần duy nhất mà lợi ích của chúng tôi có thể bị đọc là thiên vị, nên nó được viết để áp dụng đối xứng cho bất kỳ nhà cung cấp nào, kể cả chúng tôi. Các cơ chế được dẫn (Incoterms 2020, UCP 600, T/T theo mốc, giám định bên thứ ba, tra chứng chỉ tại cơ quan cấp) là những công cụ chuẩn mà người mua thực sự dùng; ở đâu một con số là quy ước thị trường chứ không phải dữ kiện đã kiểm chứng, nó được ghi nhãn như vậy.</p>
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="risk-frame" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao mua hàng xuyên biên giới thất bại: khung rủi ro</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mua hàng nội địa có ba chiều rủi ro — chất lượng, giá, giao hàng. Mua hàng xuyên biên giới thêm ít nhất bốn chiều nữa: <strong>tính xác thực của đối tác</strong> (pháp nhân bạn trả tiền có phải là pháp nhân giao hàng, và liệu nó có còn tồn tại vào lúc bảo hành không), <strong>chuyển dịch quy định</strong> (tiêu chuẩn mà điểm đến của bạn áp đặt phải là tiêu chuẩn mà sản phẩm được làm theo), <strong>tiền tệ và công cụ thanh toán</strong> (tiền chuyển đi trước khi hàng chuyển đi), và <strong>khả năng thi hành</strong> (một hợp đồng bạn không thể thi hành là một văn bản lịch sự). Khoảng cách chính là điểm mấu chốt: mọi biện pháp kiểm soát bạn bỏ qua đều được nhà cung cấp định giá theo khẩu vị rủi ro của họ, và cách duy nhất để hạ giá của rủi ro là giảm rủi ro bằng văn bản.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai nguyên tắc chi phối toàn bộ phần dưới đây. Thứ nhất, <strong>rủi ro được quản lý trong chuỗi giấy tờ, không phải trong quan hệ.</strong> Một nhà cung cấp né tránh tài liệu — hồ sơ thử, tra chứng chỉ, quyền giám định, thanh toán theo mốc — đã tự trả lời câu hỏi điều gì xảy ra khi có sự cố. Thứ hai, <strong>trình tự quan trọng hơn bất kỳ biện pháp đơn lẻ nào.</strong> Xác minh công ty trước chứng chỉ, chứng chỉ trước mẫu, mẫu trước khối lượng, và phần còn lại trước khi giao hàng là một trình tự; chạy sai thứ tự và bước sau sẽ thừa hưởng toàn bộ rủi ro mà bước trước lẽ ra đã loại bỏ.</p>
+			<p class="text-gray-700 leading-relaxed">Về hệ từ vựng giúp phần còn lại chính xác — Incoterms, cấp áp, thử vỏ, nhãn máy, vận đơn — bảng thuật ngữ ngành của chúng tôi định nghĩa từng thuật ngữ, và sách trắng về quy cách và xác minh trình bày một bản quy cách bằng văn bản có thể biện luận trông như thế nào.</p>
+
+			<h2 id="eight-risk-families" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Tám nhóm rủi ro</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mọi tổn thất mua hàng xuyên biên giới mà chúng tôi từng thấy đều phân rã vào một trong tám nhóm. Bảng là bản đồ; các mục 3 đến 8 là trình tự kiểm soát cho từng nhóm. Khả năng xảy ra và tác động được nêu theo định tính vì chúng phụ thuộc vào hành vi của nhà cung cấp, mà đó chính là thứ các biện pháp kiểm soát nhắm tới.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhóm rủi ro</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cách nó xuất hiện</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểm soát chính</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">1. Đối tác và tính xác thực</td><td class="px-4 py-3 text-gray-700">Bàn giao dịch bán lại hàng đúc như sản phẩm của mình; pháp nhân biến mất sau khi nhận tiền trả trước; website và pháp nhân không khớp</td><td class="px-4 py-3 text-gray-700">Xác minh pháp nhân + video/chuyến thăm nhà máy + lịch sử xuất khẩu (mục 3)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">2. Chất lượng và quy cách</td><td class="px-4 py-3 text-gray-700">Cấp vật liệu bị hạ xuống; thiết bị không đạt tiêu chuẩn mà hồ sơ thầu giả định; lô hàng không đồng nhất</td><td class="px-4 py-3 text-gray-700">Quy cách khép kín bằng văn bản + đơn mẫu + hồ sơ thử từng thiết bị (mục 4)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">3. Chứng nhận và tuân thủ</td><td class="px-4 py-3 text-gray-700">Chứng chỉ giả hoặc hết hiệu lực; chứng chỉ theo nhà máy được áp cho yêu cầu theo model; lệch tiêu chuẩn điểm đến</td><td class="px-4 py-3 text-gray-700">Tra tại cơ quan cấp theo từng model + điều kiện nghiệm thu trong hợp đồng (mục 5)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">4. Giá và thương mại</td><td class="px-4 py-3 text-gray-700">Báo giá mồi rồi đổi; chi phí khuôn, bao bì hoặc tiền tệ cộng thêm sau khi ký; giá tốt nhất thấp hơn khả năng vật lý</td><td class="px-4 py-3 text-gray-700">Báo giá tách khoản, cùng chuẩn so sánh + hiệu lực giá + điều khoản giá quyết toán (mục 4, mục 6)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">5. Thanh toán</td><td class="px-4 py-3 text-gray-700">Trả trước 100% cho đối tác chưa xác minh; đòi phần còn lại trước giám định; chuyển hướng sang tài khoản cá nhân</td><td class="px-4 py-3 text-gray-700">T/T theo mốc hoặc L/C + tài khoản khớp pháp nhân + chốt giám định (mục 6)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">6. Logistics và hải quan</td><td class="px-4 py-3 text-gray-700">Incoterm định giá sai chặng; chứng từ không qua được hải quan điểm đến; lỡ chuyến tàu; hàng nguy hiểm khai sai</td><td class="px-4 py-3 text-gray-700">Chọn Incoterm + bộ chứng từ + kiểm tra container trước giao (mục 7)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">7. Giao hàng và tính liên tục</td><td class="px-4 py-3 text-gray-700">Tiến độ trượt làm lệch chương trình; không có phụ tùng vào năm thứ năm; nhà cung cấp đã ngừng hoạt động khi có yêu cầu bảo hành</td><td class="px-4 py-3 text-gray-700">Tiến độ kèm biện pháp khắc phục + điều khoản phụ tùng + kiểm tra tuổi thọ nhà cung cấp (mục 8)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">8. Tranh chấp và pháp lý</td><td class="px-4 py-3 text-gray-700">Không có luật điều chỉnh; bảo hành không thi hành được; thiếu điều khoản trọng tài; hồ sơ bị mất</td><td class="px-4 py-3 text-gray-700">Phụ lục hợp đồng + điều khoản trọng tài + lưu giữ hồ sơ thử (mục 8)</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="counterparty-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Rủi ro đối tác và tính xác thực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đây là nhóm duy nhất mà bạn không thể kiểm tra rủi ro ra sau khi sự việc xảy ra — biện pháp kiểm soát nằm hoàn toàn trước khi tiền chuyển đi. Mô thức nó bắt được là bàn giao dịch tự giới thiệu mình là nhà sản xuất: nó báo giá nhà máy, cho xem ảnh nhà máy (ảnh chụp tại một nhà máy nó đến thăm nhưng không sở hữu), và giao những món hàng đúc do một nhà sản xuất thật dập lại nhãn. Trong một ngành có cụm công nghiệp như thiết bị chữa cháy Trung Quốc, vài trăm công ty làm việc trong cùng một vùng đô thị, nên ảnh nhà máy chỉ chứng minh vị trí địa lý, không chứng minh quyền sở hữu.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>Xác minh pháp nhân, không phải thương hiệu.</strong> Tên công ty, số đăng ký, địa chỉ đăng ký, phạm vi kinh doanh và vốn điều lệ — đối chiếu với giấy phép kinh doanh của chính nhà cung cấp, không phải website của họ. Một tên thương hiệu trên website và một pháp nhân trên lệnh chuyển tiền phải là cùng một pháp nhân.</li>
+				<li><strong>Xác minh phạm vi của hệ thống chất lượng.</strong> Một chứng chỉ ISO 9001 bao phủ một phạm vi được nêu tại một địa chỉ được nêu. Van và thiết bị chữa cháy tại địa chỉ nhà máy là một tín hiệu; thương mại hoặc một địa chỉ khác là một tín hiệu khác.</li>
+				<li><strong>Chạy một buổi đi nhà máy qua video trực tiếp.</strong> Không phải một video tham quan quay sẵn: một cuộc gọi trực tiếp, trong đó camera được đi từ cổng qua xưởng đúc, gia công, lắp ráp và thử nghiệm. Một nhà sản xuất có điều gì phải giấu sẽ đưa ra video quay sẵn và catalogue thay thế.</li>
+				<li><strong>Kiểm tra thành tích xuất khẩu.</strong> Số năm xuất khẩu, các quốc gia điểm đến, và một đơn tham chiếu mà bạn có thể liên hệ độc lập. Trong cụm thiết bị chữa cháy, hãy hỏi cụ thể: trong số này, thiết bị nào do chính bạn sản xuất, và thiết bị nào do đối tác của bạn sản xuất? Một nhà sản xuất trả lời được câu này; một bàn giao dịch lảng tránh.</li>
+				<li><strong>Đối chiếu chéo sự hiện diện.</strong> Tuổi tên miền website, hồ sơ Alibaba hoặc sàn thương mại so với pháp nhân, và việc người liên hệ làm việc từ tên miền doanh nghiệp hay từ một hộp thư cá nhân.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Phương pháp từng bước — gồm năm bước kiểm tra và những câu hỏi phân biệt nhà máy với bàn giao dịch — nằm trong hướng dẫn xác minh nhà cung cấp Trung Quốc của chúng tôi. Danh mục thẩm định 8 điểm trong danh mục kiểm tra tìm nguồn van B2B của chúng tôi được viết để có thể dán thẳng vào email đầu tiên.</p>
+
+			<h2 id="quality-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Rủi ro chất lượng và quy cách</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Rủi ro chất lượng thường được gieo vào lúc báo giá, không phải tại nhà máy. Nếu yêu cầu của bạn chỉ nói van cửa DN100, ưu tiên AWWA, 200 cái, thì mọi nhà cung cấp đều trả lời được — và mỗi nhà cung cấp trả lời bằng một sản phẩm khác nhau. Vì thế, ba biện pháp kiểm soát chất lượng có giá trị cao nhất đều là biện pháp kiểm soát quy cách, thực hiện trước khi đúc một thiết bị nào:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khép kín quy cách bằng văn bản.</strong> Tiêu chuẩn áp dụng (AWWA C502/C515, ISO 5208, EN 1074, NFPA 13, hoặc tiêu chuẩn tham chiếu của hồ sơ thầu), kích cỡ và cấp áp, cấp vật liệu và bề mặt hoàn thiện, kiểu kết nối, và thử nghiệm bắt buộc cho từng thiết bị. Một báo giá dựa trên quy cách còn để ngỏ là một cuộc trao đổi, không phải tài liệu rủi ro. Hướng dẫn tiêu chuẩn của chúng tôi đặt các chế độ cạnh nhau để so sánh.</li>
+				<li><strong>Đặt mẫu trước khối lượng.</strong> Một thiết bị mỗi model: nhãn máy, số sê-ri, chứng chỉ vật liệu (lò cán), và một video thử áp vỏ cùng thử rò rỉ khí có ghi số sê-ri. Một van báo động ướt ZSFZ-150 hay một trụ chữa cháy nổi SS100/65 đủ rẻ khi mua làm mẫu để việc bỏ qua bước này không bao giờ là lựa chọn hợp lý — mẫu là loại bảo hiểm rẻ nhất chống hàng giả và chống rủi ro quy cách mà bạn có.</li>
+				<li><strong>Yêu cầu hồ sơ thử theo từng thiết bị, không phải theo lô.</strong> Một báo cáo lô nói rằng chúng tôi đã thử một số cái. Một hồ sơ từng thiết bị với số sê-ri khớp với phiếu đóng gói nói rằng chúng tôi đã thử đúng những cái của bạn. Đây cũng là tài liệu mà thanh tra điểm đến của bạn sẽ hỏi khi nghiệm thu.</li>
+				<li><strong>Chỉ định giám định bên thứ ba cho khối lượng hàng.</strong> SGS, Bureau Veritas hoặc Intertek chứng kiến thử nghiệm và soát hồ sơ trước khi giao hàng biến nhà cung cấp nói thành một tổ chức độc lập đã chứng kiến. Phí này chỉ là sai số so với chi phí của một container sai.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Về phía giá của nhóm rủi ro này: một báo giá thấp hơn hẳn dải giá tham chiếu bạn đã thu thập không phải món hời, mà là một rủi ro đã được tính vào giá — phần chiết khấu phải đến từ cấp vật liệu, độ dày thành, việc thử nghiệm, hoặc khoản thanh toán còn lại của bạn. Công cụ ước tính chi phí mua hàng của chúng tôi định lượng các yếu tố chi phí hợp lý (khối lượng, Incoterm, điểm đến) để một báo giá thấp có thể được kiểm tra theo tính vật lý của đơn hàng thay vì theo cảm giác.</p>
+
+			<h2 id="certification-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Rủi ro chứng nhận và tuân thủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chứng nhận là loại giấy tờ bị làm giả nhiều nhất trong ngành này và cũng là loại bị áp dụng sai nhiều nhất. Có hai kiểu thất bại khác nhau: <strong>làm giả</strong> (chứng chỉ là giả, hoặc bị sao chép từ một chứng chỉ thật) và <strong>trôi phạm vi</strong> (chứng chỉ là thật nhưng bao phủ một model khác, một nhà máy khác, hoặc một năm khác so với điều đơn hàng của bạn giả định). Biện pháp kiểm soát cho cả hai là cùng một công cụ: <strong>tra cứu tại cổng chính thức của cơ quan cấp</strong> — danh mục UL product-iQ, cơ sở dữ liệu phê duyệt FM, sổ RedBook của LPCB, sổ đăng ký chứng chỉ của cơ quan cấp đối với chứng nhận sản phẩm chữa cháy Trung Quốc. Một số chứng chỉ không tra ra được pháp nhân của nhà cung cấp bạn và model của bạn là hàng giả, dứt khoát, bất kể file PDF trông sạch đến đâu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Biện pháp kiểm soát thứ hai mang tính hợp đồng: biến việc tra chứng chỉ thành một <em>điều kiện nghiệm thu</em>, không phải một mô tả về sản phẩm. Liệt kê UL trong cột mô tả của một báo giá không có trọng lượng; câu nhà cung cấp bảo đảm rằng model Z41X-100 được liệt kê theo chứng chỉ UL 262 số [X], tra được trên UL product-iQ tại thời điểm giao hàng, kèm bản sao chứng chỉ được giao trước khi thanh toán phần còn lại mới có trọng lượng. Các dấu hiệu vật lý của van giả — số sê-ri bị sao chép, nhãn máy bị copy, thân đúc thành mỏng, sơn quá dày phủ lên dấu đóng — được trình bày trong hướng dẫn phát hiện hàng giả của chúng tôi.</p>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Theo model và theo nhà máy: sự phân biệt quan trọng</p>
+				<p class="text-sm text-gray-700 leading-relaxed">Một chứng chỉ hệ thống (ISO 9001, giấy phép nhà máy) nói rằng <em>công ty</em> vận hành một quy trình được kiểm soát. Một chứng chỉ sản phẩm (liệt kê UL, phê duyệt FM, dấu CE theo chỉ thị áp dụng, chứng nhận sản phẩm chữa cháy) nói rằng <em>model</em> đã được thử nghiệm. Thanh tra điểm đến của bạn thi hành theo chứng chỉ sản phẩm. Một nhà cung cấp đưa chứng chỉ hệ thống khi bạn yêu cầu chứng chỉ sản phẩm là đang trả lời một câu hỏi khác với câu bạn hỏi — và câu bạn hỏi mới là câu quyết định container của bạn có được nghiệm thu hay không.</p>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Về bản đồ theo từng điểm đến — hồ sơ thầu Mỹ Latinh hiểu UL/FM/AWWA/NOM là gì, EU hiểu CE theo từng model là gì, NFPA 13 có ý nghĩa gì với một van cửa kiểu AWWA — hãy xem hướng dẫn liệt kê UL, hướng dẫn chứng nhận cho Mỹ Latinh và hướng dẫn tuân thủ CE và EN 12845.</p>
+
+			<h2 id="payment-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Rủi ro thanh toán và tài chính</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong thương mại thiết bị xuyên biên giới, tiền chuyển đi trước khi hàng chuyển đi, và cấu trúc của việc chuyển tiền đó chính là biện pháp kiểm soát. Bốn công cụ, theo thứ tự tăng dần mức bảo vệ người mua cho một đơn hàng đầu tiên:</p>
+			<table class="w-full text-sm my-5 border-collapse">
+				<thead>
+					<tr class="bg-gray-50">
+						<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider border border-gray-200">Công cụ</th>
+						<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider border border-gray-200">Nó làm gì</th>
+						<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider border border-gray-200">Phù hợp ở đâu</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-gray-200">
+					<tr><td class="px-4 py-3 font-bold text-gray-900">T/T theo mốc</td><td class="px-4 py-3 text-gray-700">Đặt cọc theo đơn hàng; phần còn lại theo bộ chứng từ giao hàng hoặc sau khi vượt qua kiểm tra trước giao</td><td class="px-4 py-3 text-gray-700">Dạng chuẩn có thể biện luận với nhà cung cấp đã xác minh — chuẩn thị trường cho tiền đặt cọc của đơn thiết bị nằm trong khoảng 30%</td></tr>
+					<tr><td class="px-4 py-3 font-bold text-gray-900">L/C trả ngay (UCP 600)</td><td class="px-4 py-3 text-gray-700">Ngân hàng trả theo bộ chứng từ hợp lệ; bảo đảm giữa ngân hàng với ngân hàng thay cho niềm tin</td><td class="px-4 py-3 text-gray-700">Đơn đầu tiên lớn, hoặc bất kỳ đơn nào mà riêng tiền đặt cọc đã vượt khẩu vị rủi ro của bạn</td></tr>
+					<tr><td class="px-4 py-3 font-bold text-gray-900">Ký quỹ qua nền tảng</td><td class="px-4 py-3 text-gray-700">Nền tảng giữ tiền theo giao hàng/giám định</td><td class="px-4 py-3 text-gray-700">Đơn nhỏ và mua mẫu với một đối tác mới</td></tr>
+					<tr><td class="px-4 py-3 font-bold text-gray-900">Bảo hiểm tín dụng xuất khẩu</td><td class="px-4 py-3 text-gray-700">Bảo hiểm khoản phải thu trước việc nhà cung cấp vỡ nợ (China Ex&amp;I / Sinosure phía xuất khẩu; các công ty bảo hiểm tín dụng địa phương phía bạn)</td><td class="px-4 py-3 text-gray-700">Các chương trình và đơn lặp lại khi đối tác đã được chứng minh</td></tr>
+				</tbody>
+			</table>
+			<p class="text-gray-700 leading-relaxed mb-4">Có ba nguyên tắc thanh toán đáng nêu thành ranh giới cứng. <strong>Thứ nhất:</strong> thanh toán trước 100% chỉ biện luận được với một đối tác đã vượt qua bước xác minh ở mục 3 và có thành tích mà bạn đã liên hệ độc lập — và ngay cả khi đó, phải kèm một hợp đồng cho phép hoàn lại tiền trả trước nếu giám định không đạt. <strong>Thứ hai:</strong> mọi lệnh chuyển tiền đều đi vào tài khoản ngân hàng của pháp nhân trong hợp đồng — một yêu cầu trả cho công ty khác hoặc tài khoản cá nhân tự nó là tín hiệu gian lận, dứt khoát. <strong>Thứ ba:</strong> tiền tệ là một biến số được định giá; hãy báo giá và ký hợp đồng bằng một loại tiền được nêu rõ, và coi việc báo giá bằng USD, thanh toán bằng RMB theo tỷ giá trong ngày là một trạng thái ngoại hối mở mà bạn vừa chấp nhận. Phòng ngừa rủi ro ngoại hối tồn tại vì có lý do, và với phần lớn đơn thiết bị, biện pháp kiểm soát đơn giản hơn là một hợp đồng một loại tiền.</p>
+
+			<h2 id="logistics-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Rủi ro logistics, hải quan và giao hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Incoterm là bản đồ rủi ro của hành trình, và phần lớn tranh chấp trong nhóm này là tranh chấp Incoterm khoác một bộ áo khác. Theo Incoterms 2020:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>EXW</strong> — bạn tiếp quản từ cổng nhà máy: thông quan xuất khẩu, vận tải chính, bảo hiểm, tất cả là của bạn. Kiểm soát tối đa, gánh nặng tối đa; phù hợp khi bạn có chuỗi vận tải riêng tại Trung Quốc.</li>
+				<li><strong>FOB</strong> — nhà cung cấp thông quan xuất khẩu và xếp hàng; rủi ro chuyển khi hàng lên boong. Điều kiện phổ biến nhất cho thiết bị đóng container; bạn kiểm soát tàu và bảo hiểm ở phía mình.</li>
+				<li><strong>CIF</strong> — nhà cung cấp cộng thêm vận tải và bảo hiểm đến cảng của bạn; rủi ro vẫn chuyển khi hàng lên boong tại nơi xuất phát. Bạn trả tiền cho một hãng tàu mình không chọn — hãy định giá cho đúng điều đó.</li>
+				<li><strong>DDP</strong> — nhà cung cấp giao đến tận cửa, đã nộp thuế: kiểm soát toàn phần, mờ đục toàn phần. Mọi yếu tố chi phí nằm trong một con số bạn không thể kiểm toán; chỉ dùng khi bạn đã thấy chuỗi logistics của nhà cung cấp đó vận hành thực tế.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Bộ chứng từ là biện pháp kiểm soát thứ hai, và nó đồng thời là bằng chứng chất lượng của bạn: hóa đơn thương mại, phiếu đóng gói, vận đơn, giấy chứng nhận xuất xứ, và <strong>hồ sơ thử theo từng lô và từng thiết bị đối chiếu với số sê-ri trên phiếu đóng gói</strong>. Một bộ chứng từ đầy đủ và đối chiếu được tự nó là một tín hiệu chất lượng — và đó là thứ thanh tra điểm đến cũng như đội bảo trì của bạn sẽ cầm khi nghiệm thu và vào năm thứ năm. Hàng chịu áp (bình chữa cháy xách tay) là hàng nguy hiểm và cần đóng gói cùng khai báo tuân thủ quy định hàng nguy hiểm; thiết bị gốc nước là hàng thông thường — sự phân biệt này thay đổi lựa chọn cước vận và bảo hiểm của bạn, nên hãy khai đúng ngay trong yêu cầu báo giá, như hướng dẫn chọn bình chữa cháy trình bày chi tiết. Cuối cùng, hãy đưa việc kiểm tra container trước giao vào phạm vi giám định: chụp ảnh số niêm phong, xác nhận số lượng theo phiếu đóng gói, và hồ sơ thử nằm trong cặp chứng từ của container. Chi phí rất nhỏ; đó là thời điểm cuối cùng hàng còn nhìn thấy được trước khi rủi ro vượt đại dương.</p>
+
+			<h2 id="dispute-risk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Rủi ro tranh chấp, bảo hành và tính liên tục</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Công việc của một hợp đồng xuyên biên giới là làm cho tình huống xấu nhất trở nên có thể xử lý được. Những điều khoản thực sự có trọng lượng trong một vụ mua thiết bị:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Quy cách như một phụ lục</strong> — bản quy cách khép kín ở mục 4 là một phụ lục của hợp đồng, không phải tệp đính kèm của một email. Hợp đồng dẫn chiếu nó và nó điều chỉnh việc nghiệm thu.</li>
+				<li><strong>Tiêu chí nghiệm thu kèm quyền thử nghiệm</strong> — thử áp vỏ và thử rò rỉ khí từng thiết bị theo tiêu chuẩn được nêu, quyền của bạn được kiểm tra hoặc chỉ định bên thứ ba trước khi giao, và biện pháp khắc phục (thay thế, thử lại, hoàn tiền) được định nghĩa cho từng kiểu thất bại.</li>
+				<li><strong>Điều kiện tra chứng chỉ</strong> — theo mục 5: chứng chỉ được nêu, model được nêu, tra được tại cơ quan cấp, bản sao được giao trước khi thanh toán phần còn lại.</li>
+				<li><strong>Các mốc thanh toán</strong> — cấu trúc ở mục 6 được viết vào hợp đồng để không thể đàm phán lại dưới áp lực thời gian.</li>
+				<li><strong>Bất khả kháng và tiến độ</strong> — một ngày giao hàng kèm biện pháp khắc phục được định nghĩa khi chậm trễ, không chỉ là nỗ lực hết mức. Các chương trình trượt vì hợp đồng làm cho việc trượt trở nên rẻ.</li>
+				<li><strong>Luật điều chỉnh và trọng tài</strong> — một điều khoản trọng tài (một địa điểm trung lập, một tổ chức trọng tài được nêu) có thể thi hành xuyên biên giới theo Công ước New York đáng tin cậy hơn nhiều so với một lời hứa khởi kiện tại tòa án của bên kia. Với phần lớn người mua, riêng điều khoản này là khác biệt giữa một tổn thất có thể thu hồi và một lá thư đắt tiền.</li>
+				<li><strong>Bảo hành và phụ tùng</strong> — thời hạn bảo hành được nêu theo từng model, và một cam kết sẵn có phụ tùng được định cỡ theo vòng đời phục vụ của thiết bị. Một chiếc van không thể mài lại mặt đế vào năm thứ tám sẽ trở thành một món phải thay mà bạn chỉ còn hy vọng nhà cung cấp vẫn còn sản xuất.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Rủi ro liên tục là loại lặng lẽ: nhà cung cấp giao container của bạn rồi biến mất vào lúc bảo hành. Cách kiểm tra cũng là bằng chứng ở mục 3 — số năm đăng ký, vốn, lịch sử xuất khẩu, độ rộng của tệp khách hàng — cộng thêm một bước mang tính cấu trúc: <strong>đừng bao giờ thiết kế một phụ thuộc một nguồn cho một hạng mục an toàn then chốt mà không có nguồn thứ hai đủ năng lực trong hồ sơ.</strong> Chúng tôi không đề nghị bạn đánh giá năng lực một đối thủ làm hàng rào dự phòng; chúng tôi đề nghị bạn giữ quy cách và hồ sơ thử đầy đủ đến mức bạn có thể làm việc đó, nếu một ngày bạn buộc phải làm.</p>
+
+			<h2 id="control-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Danh mục kiểm soát theo giai đoạn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các biện pháp kiểm soát từ mục 3 đến 8, được sắp theo thứ tự thực hiện. Hãy in ra, đính vào đơn đặt hàng, đánh dấu từng dòng — trình tự chính là điểm mấu chốt: biện pháp ở mỗi giai đoạn loại bỏ rủi ro mà tiền ở giai đoạn sau lẽ ra sẽ phải định giá.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giai đoạn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Biện pháp kiểm soát</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chốt phải vượt qua</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Trước khi đánh giá năng lực</td><td class="px-4 py-3 text-gray-700">Quy cách khép kín bằng văn bản; 3+ báo giá cùng chuẩn so sánh; các yếu tố chi phí đã được định lượng</td><td class="px-4 py-3 text-gray-700">Phụ lục quy cách sẵn sàng; dải giá tham chiếu đã thiết lập</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Đánh giá năng lực</td><td class="px-4 py-3 text-gray-700">Pháp nhân + phạm vi ISO + video đi nhà máy trực tiếp + tham chiếu xuất khẩu (mục 3)</td><td class="px-4 py-3 text-gray-700">Nhà máy đã xác nhận; tham chiếu đã được liên hệ độc lập</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Hợp đồng</td><td class="px-4 py-3 text-gray-700">Tiêu chí nghiệm thu, điều kiện chứng chỉ, các mốc thanh toán, Incoterm, điều khoản trọng tài (mục 6 đến 8)</td><td class="px-4 py-3 text-gray-700">Hợp đồng đã ký kèm phụ lục quy cách — không phải một báo giá</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Mẫu</td><td class="px-4 py-3 text-gray-700">Một thiết bị mỗi model: nhãn máy, số sê-ri, chứng chỉ lò cán, video thử (mục 4)</td><td class="px-4 py-3 text-gray-700">Mẫu được nghiệm thu theo phụ lục; chứng chỉ đã tra tại cơ quan cấp</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Sản xuất</td><td class="px-4 py-3 text-gray-700">Tiến độ đã xác nhận; mốc 1 đã thanh toán; bằng chứng ảnh/video định kỳ</td><td class="px-4 py-3 text-gray-700">Tiến độ so với kế hoạch, các ngoại lệ được nêu bằng văn bản</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Trước khi giao hàng</td><td class="px-4 py-3 text-gray-700">Giám định bên thứ ba chứng kiến thử nghiệm + soát hồ sơ; kiểm tra container; chứng từ đã đóng gói</td><td class="px-4 py-3 text-gray-700">Giám định đạt; bộ chứng từ đầy đủ và đã đối chiếu</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Thanh toán và giao hàng</td><td class="px-4 py-3 text-gray-700">Phần còn lại được giải ngân theo giám định đạt / chứng từ giao hàng; vận đơn đã xác minh</td><td class="px-4 py-3 text-gray-700">Rủi ro đã chuyển khi hàng lên boong; chứng từ trong tay</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Đến cảng và sau đó</td><td class="px-4 py-3 text-gray-700">Nghiệm thu tại điểm đến so với hồ sơ thử; hồ sơ được lưu cho bảo trì; kênh bảo hành đã được thử</td><td class="px-4 py-3 text-gray-700">Nghiệm thu đã ghi nhận; hồ sơ được lưu suốt vòng đời thiết bị</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Cùng những biện pháp kiểm soát đó chạy trên chính dây chuyền của chúng tôi như thế nào</p>
+				<p class="text-sm text-gray-700 leading-relaxed">Chúng tôi là nhà sản xuất, và cách trung thực để dùng sách trắng này là để các biện pháp kiểm soát chạy lại trên chính chúng tôi. Bằng chứng quy trình của chúng tôi, được nêu như những gì chúng tôi làm: sản xuất dưới một hệ thống ISO 9001:2015 (chứng chỉ sẵn có để xác minh với cơ quan cấp); thử áp vỏ và thử rò rỉ khí 100% trên từng thiết bị với hồ sơ từng thiết bị đối chiếu với phiếu đóng gói; một video thử có ghi số sê-ri sẵn có trên một thiết bị mẫu; chứng chỉ theo từng model từ trang chứng nhận của chúng tôi được cung cấp theo yêu cầu; chứng từ xuất khẩu được phối hợp với lô hàng; và cam kết phản hồi trong 12 giờ cho một bản quy cách đầy đủ. Mọi tuyên bố trong đoạn này đều có thể kiểm tra bằng đúng quy trình mà sách trắng này mô tả — và đó chính là lý do chúng tôi công bố nó.</p>
+			</div>
+
+			<h2 id="red-flags" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Dấu hiệu cảnh báo: dừng và xác minh lại</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mười tín hiệu khiến quy trình phải dừng lại và đưa bạn về với danh mục kiểm tra. Bất kỳ tín hiệu nào trong số này cũng đáng để mất một tuần; hai tín hiệu trở lên đáng để tìm một nhà cung cấp khác.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">#</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tín hiệu</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vì sao quan trọng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-black text-gray-400">1</td><td class="px-4 py-3 font-bold text-gray-900">Từ chối buổi đi nhà máy qua video trực tiếp</td><td class="px-4 py-3 text-gray-700">Một nhà sản xuất không có gì phải giấu trong nhà máy của mình; chỉ bàn giao dịch mới có</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">2</td><td class="px-4 py-3 font-bold text-gray-900">Số chứng chỉ không tra được tại cơ quan cấp</td><td class="px-4 py-3 text-gray-700">Việc làm giả đã được xác nhận, bất kể file PDF trông thế nào</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">3</td><td class="px-4 py-3 font-bold text-gray-900">Yêu cầu thanh toán vào tài khoản cá nhân hoặc pháp nhân khác</td><td class="px-4 py-3 text-gray-700">Pháp nhân hợp đồng và người nhận tiền phải khớp nhau; tự nó đây là một tín hiệu gian lận</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">4</td><td class="px-4 py-3 font-bold text-gray-900">Đòi thanh toán trước 100% cho một đơn lớn đầu tiên</td><td class="px-4 py-3 text-gray-700">Điều đó định giá toàn bộ rủi ro còn lại lên bạn mà không để lại biện pháp kiểm soát nào trong cấu trúc</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">5</td><td class="px-4 py-3 font-bold text-gray-900">Báo giá thấp hơn hẳn dải giá tham chiếu mà không nêu đánh đổi</td><td class="px-4 py-3 text-gray-700">Phần chiết khấu được lấy từ vật liệu, độ dày thành, việc thử nghiệm — hoặc từ khoản còn lại của bạn</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">6</td><td class="px-4 py-3 font-bold text-gray-900">Từ chối một đơn mẫu</td><td class="px-4 py-3 text-gray-700">Một mẫu tốn rất ít của nhà cung cấp mà chứng minh được nhiều nhất; từ chối là một lời tuyên bố</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">7</td><td class="px-4 py-3 font-bold text-gray-900">Đưa ra báo cáo lô thay cho hồ sơ thử từng thiết bị</td><td class="px-4 py-3 text-gray-700">Thiết bị của bạn không phải một vài cái trong lô; hồ sơ đối chiếu số sê-ri mới là tài liệu nghiệm thu</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">8</td><td class="px-4 py-3 font-bold text-gray-900">Model trên nhãn máy không khớp đơn đặt hàng</td><td class="px-4 py-3 text-gray-700">Việc tráo hàng đã xảy ra rồi; câu hỏi là còn bao nhiêu thứ khác cũng khác</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">9</td><td class="px-4 py-3 font-bold text-gray-900">Không nêu được mỗi model được thử theo tiêu chuẩn nào</td><td class="px-4 py-3 text-gray-700">Một nhà sản xuất thiết bị an toàn biết rõ tiêu chuẩn của mình; sự mơ hồ thuộc về một ngành kinh doanh khác</td></tr>
+						<tr><td class="px-4 py-3 font-black text-gray-400">10</td><td class="px-4 py-3 font-bold text-gray-900">Kháng cự quyền giám định hoặc giám định bên thứ ba trong hợp đồng</td><td class="px-4 py-3 text-gray-700">Một nhà máy tự vượt qua các bài thử của chính mình không sợ một nhân chứng độc lập</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Chạy kiểm tra rủi ro trực tiếp cho đơn hàng tiếp theo của bạn</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi quy cách của bạn, nhà cung cấp bạn đang làm việc cùng và điểm đến — trong 12 giờ chúng tôi sẽ đối chiếu chúng với danh mục kiểm tra trong sách trắng này: khép kín quy cách, tra chứng chỉ, cấu trúc thanh toán, và bộ chứng từ cần đi kèm lô hàng.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Procurement%20Risk%20Check" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20would%20like%20a%20procurement%20risk%20check%20for%20my%20order" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

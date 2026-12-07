@@ -1,0 +1,189 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'mueller-overview', label: '1. Mueller: จริง ๆ แล้วพวกเขาคืออะไร' },
+	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: จริง ๆ แล้วเราคืออะไร' },
+	{ id: 'product-lines-compared', label: '3. สายผลิตภัณฑ์ของทั้งสองเปรียบเทียบกันอย่างไร' },
+	{ id: 'hydrants-deep-dive', label: '4. หัวจ่ายน้ำดับเพลิง: เทียบกันตัวต่อตัว' },
+	{ id: 'quality-and-standards', label: '5. ระบบคุณภาพและมาตรฐาน' },
+	{ id: 'where-each-wins', label: '6. ผู้ผลิตแต่ละรายชนะในจุดใด' },
+	{ id: 'which-should-you-choose', label: '7. คุณควรเลือกอันไหน' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' },
+	{ id: 'sources', label: 'แหล่งข้อมูล' }
+];
+
+const faq = [
+	{
+		question: 'Wanlian Fluid กับ Mueller เป็นบริษัทที่เกี่ยวข้องกันหรือไม่',
+		answer: 'ไม่ใช่ Mueller Water Products (NYSE: MWA) เป็นผู้ผลิตอเมริกาเหนือที่จดทะเบียนในตลาดหลักทรัพย์ สำนักงานใหญ่ที่แอตแลนตา รัฐจอร์เจีย และมีประวัติย้อนไปถึงปี 1857 ส่วน Wanlian Fluid คือ Quanzhou Wanlian Fluid Equipment Co., Ltd ผู้ผลิตและผู้ส่งออกชาวจีนอิสระในเมืองฉวนโจว มณฑลฝูเจี้ยน ทั้งสองไม่มีความสัมพันธ์เชิงองค์กร ความเป็นเจ้าของ หรือการให้สิทธิ์ใด ๆ ต่อกัน'
+	},
+	{
+		question: 'Wanlian Fluid จัดส่งเข้าตลาดสหรัฐฯ หรือไม่',
+		answer: 'Wanlian Fluid ส่งออกหัวจ่ายน้ำและวาล์วตามสเปก AWWA ไปยังทวีปอเมริกาและที่อื่น ๆ และสำหรับวาล์วประตูกับวาล์วกันกลับงานดับเพลิง (UL 262 / UL 1091) และวาล์วควบคุมงานดับเพลิง OS&Y/NRS (FM Class 1120/1130) เราได้มาจากโรงงานที่ถือการรับรองรุ่นนั้น — การรับรองให้เป็นรายผู้ผลิตและรายรุ่น สำหรับประกวดราคาสเปกสหรัฐฯ ใด ๆ โปรดยืนยันรุ่นที่ได้รับการรับรอง เลขที่ใบรับรอง และขอบเขตเป็นลายลักษณ์อักษรตอนเสนอราคา และตรวจสอบเลขที่นั้นที่หน่วยงานผู้ออกใบรับรอง'
+	},
+	{
+		question: 'ตัวเลือกใดดีกว่าสำหรับประกวดราคาเทศบาลในสหรัฐฯ',
+		answer: 'ถ้าประกวดราคากำหนดแหล่งผลิตแบบ «Made in USA» การมีแบรนด์อเมริกาเหนือ หรือมีมาตรวัดน้ำและการตรวจจับการรั่วในขอบเขตเดียวกัน Mueller คือตัวเลือกที่ฝังรากแน่นในตลาดนั้น — ประวัติและกลุ่มแบรนด์ของเขาสร้างมาเพื่อตลาดนั้น ถ้าขอบเขตงานคือชุดหัวจ่ายน้ำและวาล์วสเปก AWWA ที่ตั้งราคาตามเศรษฐศาสตร์การส่งออก พร้อมสายส่งน้ำ ชุดวาล์วแจ้งเหตุ หรือถังดับเพลิงใน BOQ เดียวกัน ผู้ผลิตจีนที่มีเอกสาร UL/FM รายรุ่นอย่าง Wanlian Fluid คือเส้นทางที่คุ้มต้นทุน — โดยต้องใช้ลำดับการตรวจสอบก่อนตัดสินให้สัญญา'
+	},
+	{
+		question: 'ทั้งสองเปรียบเทียบกันอย่างไรในเรื่องหัวจ่ายน้ำโดยเฉพาะ',
+		answer: 'ทั้งสองผลิตหัวจ่ายน้ำชนิดท่อแห้งและท่อเปียกในเนื้อเหล็ก (Mueller เพิ่มทองบรอนซ์ผ่าน James Jones) ส่วนแบ่งงานเทศบาลในสหรัฐฯ ของ Mueller ลึก และหัวจ่ายน้ำของเขารับน้ำหนักการใช้งานเทศบาลในอเมริกาเหนือกว่า 160+ ปี หัวจ่ายน้ำของ Wanlian (SS100 กันเยือกแข็ง, SSFT100 กันชน, SS100ZN IoT, SA ใต้ดิน, SN65 ในอาคาร) ผลิตตามรูปแบบ GB 4452 / AWWA C502 พร้อมทางออก KWS, BS336, Storz และ NIST และบันทึกการทดสอบ 2.4 MPa เป็นรายหน่วย ปัจจัยชี้ขาดคือมาตรฐานในประกวดราคา รูปแบบทางออก ข้อกำหนดการรับรอง และราคา — ไม่มีผู้ชนะที่เป็นแบบสากลสำหรับทุกงาน'
+	},
+	{
+		question: 'ฉันตรวจสอบใบรับรองของผู้จัดหาแต่ละรายได้อย่างอิสระหรือไม่',
+		answer: 'ได้ และควรทำ ใบรับรองและสถานะการรับรองของ Mueller ตรวจสอบได้ผ่านหน่วยงานผู้ออก (UL, FM, ทะเบียน ISO 9001) และเอกสารที่บริษัทเปิดเผยต่อสาธารณะ สำหรับ Wanlian Fluid ให้ขอใบรับรอง ISO 9001 พร้อมชื่อหน่วยงานผู้ออก ใบรับรอง UL/FM สำหรับรุ่นที่ระบุใน BOQ ของคุณ รายงานการทดสอบแบตช์ และตัวอย่างหนึ่งหน่วยพร้อมวิดีโอการทดสอบที่ระบุซีเรียล — วิธีการทีละขั้นอยู่ในคู่มือการตรวจสอบของเรา'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'หัวจ่ายน้ำดับเพลิงเหนือดินแบบกันเยือกแข็ง (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'หัวจ่ายน้ำชนิดท่อแห้งรูปแบบ AWWA, 1.6 MPa, ทดสอบ 2.4 MPa' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'วาล์วประตู OS&Y (แบบร่อง, UL/FM ตามรุ่น)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'วาล์วควบคุมก้านยก 2"-10" สำหรับท่อเมนดับเพลิง' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'วาล์วแจ้งเหตุระบบท่อเปียก ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'ชุดแจ้งเหตุสปริงเกลอร์: กระดิ่ง + ห้องหน่วงเวลา + สวิตช์' }
+];
+---
+
+<Layout
+	title="Wanlian Fluid กับ Mueller: หัวจ่ายน้ำและวาล์วสเปกสหรัฐฯ"
+	description="เทียบ Wanlian Fluid กับ Mueller ปี 2026: หัวจ่ายน้ำ วาล์วประตู มาตรฐาน การรับรอง ต้นทุน และเวลาส่งมอบ — ผู้จัดหารายใดเหมาะกับโครงการสเปกสหรัฐฯ ของคุณ"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือเปรียบเทียบผู้จัดหา · สเปกสหรัฐฯ และการส่งออก</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Wanlian Fluid กับ Mueller: การจัดหาหัวจ่ายน้ำและวาล์วสำหรับโครงการสเปกสหรัฐฯ (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Mueller คือชื่อที่ปรากฏในประกวดราคางานประปาเทศบาลในอเมริกาเหนือเกือบทั้งหมด: ผู้ผลิตอเมริกาเหนือที่จดทะเบียนในตลาดหลักทรัพย์ มีสายประวัติย้อนถึงปี 1857 กลุ่มแบรนด์ที่คนรู้จัก (Mueller Co., U.S. Pipe Valve &amp; Hydrant, James Jones, Henry Pratt, Milliken, Mueller Systems) และความสัมพันธ์ลึกกับงานเทศบาล ส่วน Wanlian Fluid คือฝั่งส่งออกของกลุ่มสินค้าประเภทเดียวกัน — หัวจ่ายน้ำและวาล์วดับเพลิงรูปแบบ AWWA พร้อมเอกสาร UL/FM รายรุ่น ตั้งราคาและบรรจุเพื่อโครงการระหว่างประเทศ ถ้าคุณกำลังกำหนดสเปกชุดหัวจ่ายน้ำหรือวาล์วมาตรฐานสหรัฐฯ สำหรับโครงการในทวีปอเมริกาหรือการส่งออกสเปกสหรัฐฯ การเปรียบเทียบนี้คือแผนที่: จุดที่แค็ตตาล็อกบรรจบ จุดที่ไม่บรรจบ และอะไรควรเป็นตัวตัดสินใจ</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">หมายเหตุหลักฐาน:</strong> ข้อเท็จจริงของ Mueller มาจากประวัติบริษัท หน้าแบรนด์ และเอกสารที่เปิดเผยต่อสาธารณะ (ตามที่สรุปไว้บนวิกิพีเดีย) ข้อเท็จจริงของ Wanlian มาจากข้อมูลสินค้าและหน้าการรับรองของเราเอง ข้อกล่าวอ้างด้านการรับรองระบุเป็นรายรุ่น อย่างที่ใบรับรองถูกออกจริง — และทั้งสองฝ่ายควรถูกตรวจสอบที่หน่วยงานผู้ออกก่อนตัดสินให้สัญญา</p>
+			</div>
+
+			<!-- Product strip -->
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="mueller-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Mueller: จริง ๆ แล้วพวกเขาคืออะไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mueller Water Products, Inc. (NYSE: MWA) มีสำนักงานใหญ่ที่แอตแลนตา รัฐจอร์เจีย และระบุว่าต้นกำเนิดย้อนไปถึงปี 1857 เมื่อบริษัทต้นทางของ Mueller Co. ก่อตั้งที่เมืองดีเคเทอร์ รัฐอิลลินอยส์ เป็นหนึ่งในผู้ผลิตและผู้จัดจำหน่ายหัวจ่ายน้ำดับเพลิง วาล์วประตู และผลิตภัณฑ์โครงสร้างพื้นฐานน้ำรายใหญ่ที่สุดในอเมริกาเหนือ ธุรกิจเดินผ่านหน่วยแบรนด์มากกว่าหน่วยเดียว: <strong>Mueller Co.</strong> (แกนวาล์วและหัวจ่ายน้ำ), <strong>U.S. Pipe Valve &amp; Hydrant</strong> (หัวจ่ายน้ำและวาล์วประตูจากโรงงานในสหรัฐฯ ที่ได้รับการรับรอง ISO 9001), <strong>James Jones</strong> (หัวจ่ายน้ำท่อเปียกทองบรอนซ์ สายผลิตภัณฑ์ที่เริ่มตั้งแต่ทศวรรษ 1890), <strong>Henry Pratt</strong> (วาล์ว ตัวขับ และระบบควบคุม; ต้นกำเนิดวาล์วผีเสื้อซีลยางในปี 1926), <strong>Milliken Valve</strong>, <strong>Mueller Systems</strong> (มาตรวัดน้ำ ก่อตั้งปี 1859) และ <strong>Echologics</strong> (การตรวจจับการรั่วด้วยเสียงและการประเมินสภาพท่อ) บริษัทซื้อ Singer Valve (วาล์วควบคุมอัตโนมัติ) ในปี 2017 และสายงานป้องกันอัคคีภัย Grinnell (General Fire Extinguisher Co. ปี 1892, Grinnell ปี 1919) โอนไปยัง Anvil International และออกจากบริษัทในปี 2017 — เครื่องเตือนที่มีประโยชน์ว่าประวัติแบรนด์ในอุตสาหกรรมนี้เปลี่ยนตามการควบรวมและซื้อกิจการ</p>
+			<p class="text-gray-700 leading-relaxed">Mueller ยังเผยแพร่ข้อกล่าวอ้างด้านกระบวนการและความยั่งยืนที่ชัดเจน: การหล่อแบบโฟมสูญ (lost-foam) สำหรับวาล์วและหัวจ่ายน้ำ (ลดของเสียและมลพิษจากการหล่อ) ทองเหลืองตะกั่วต่ำทั้งสายงานประปา และการเป็นสมาชิก USGBC และโครงการ EPA Energy Star การอ่านเชิงปฏิบัติ: Mueller เป็นบ้านครบวงจรของโครงสร้างพื้นฐานน้ำในอเมริกาเหนือ — หัวจ่ายน้ำ วาล์ว มาตรวัดน้ำ การตรวจจับการรั่ว ประตูน้ำ และเครื่องมือ — พร้อมน้ำหนักเชิงสถาบันที่การจัดซื้อเทศบาลในอเมริกาเหนือคาดหวัง</p>
+
+			<h2 id="wanlian-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wanlian Fluid: จริง ๆ แล้วเราคืออะไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanzhou Wanlian Fluid Equipment Co., Ltd เป็นผู้ผลิตและผู้ส่งออกในเมืองฉวนโจว มณฑลฝูเจี้ยน — กลุ่มอุตสาหกรรมวาล์วหลักของจีน การผลิตเดินบนสายการผลิตของเราเองภายใต้ระบบบริหารคุณภาพ ISO 9001 โดยสินค้าบางรายการผลิตโดยพันธมิตรการผลิตที่ผ่านการคัดเลือกและแจ้งอย่างเปิดเผยเป็นรายคำสั่งซื้อ ตัวเรือนวาล์วผ่านการกัด CNC ในโรงงานของเรา และทุกหน่วยผ่านการทดสอบแรงดันตัวเรือนและการรั่วของอากาศก่อนส่งมอบพร้อมบันทึกเป็นรายหน่วย</p>
+			<p class="text-gray-700 leading-relaxed">ช่วงผลิตภัณฑ์ที่เผยแพร่ครอบคลุมหกสายผลิตภัณฑ์และ 45 รุ่น: หัวจ่ายน้ำและจุดต่อท่อปั๊ม (<a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำเหนือดินแบบกันเยือกแข็ง SS100/65</a>, กันชน SSFT100, IoT อัจฉริยะ SS100ZN, ใต้ดิน SA, หัวจ่ายน้ำในอาคาร SN65, จุดต่อท่อคู่ SQD100); วาล์วสปริงเกลอร์และวาล์วแจ้งเหตุ (ZSFZ ระบบเปียก, ZSFC ระบบแห้ง, ZSFM ดีลูจ, ZSFY พรีแอ็กชัน, หัวสปริงเกลอร์, ตัวบ่งชี้การไหล); วาล์วดับเพลิงและวาล์วอุตสาหกรรม (<a href="/th/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">ประตูน้ำ OS&Y ระดับ UL/FM</a>, Z41X ซีลยาง, Z41X-T ยืดหดได้, ผีเสื้อ, กันกลับ, สเตรนเนอร์, บาลานซ์ดิจิทัล); วาล์วควบคุมไฮดรอลิก (500X, 100X, F745X, HS41X, อุปกรณ์กันน้ำวน EN 12845); ปืนฉีดน้ำดับเพลิง (PS แบบมือ, ZDMS ติดตามอัตโนมัติ); และอุปกรณ์ประกอบการดับเพลิง (สายส่งน้ำบุยาง, ข้อต่อ Storz/HS, ตู้สายส่งน้ำ, ตู้ดับเพลิง, ถังผงเคมีแห้ง ABC) วาล์วประตูและวาล์วกันกลับงานดับเพลิงมีการรับรอง UL 262 / UL 1091 และวาล์วควบคุมงานดับเพลิงได้รับการอนุมัติ FM Class 1120/1130 โดยออกให้เป็นรายรุ่น; OEM/ODM และการตอบใบเสนอราคาภายใน 12 ชั่วโมงเป็นมาตรฐาน ในจุดที่กลุ่มผลิตภัณฑ์ของ Mueller ยื่นเข้าไปถึงมาตรวัดน้ำและการตรวจจับการรั่ว กลุ่มผลิตภัณฑ์ของ Wanlian ยื่นเข้าไปถึงขอบเขตงานดับเพลิงครบวงจร — สายส่งน้ำ ชุดแจ้งเหตุ ถังดับเพลิง — ที่บ้านงานโครงสร้างพื้นฐานน้ำไม่ได้เผยแพร่</p>
+
+			<h2 id="product-lines-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. สายผลิตภัณฑ์ของทั้งสองเปรียบเทียบกันอย่างไร</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สายงาน</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mueller</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian Fluid</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">หัวจ่ายน้ำดับเพลิง</td><td class="px-4 py-3 text-gray-700">หัวจ่ายน้ำเหล็กชนิดท่อแห้ง/ท่อเปียก (USPVH), ท่อเปียกทองบรอนซ์ (James Jones)</td><td class="px-4 py-3 text-gray-700">SS100 กันเยือกแข็ง, SSFT100 กันชน, SS100ZN IoT, SA ใต้ดิน, SN65 ในอาคาร; ทางออก KWS/BS336/Storz/NIST</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วประตู</td><td class="px-4 py-3 text-gray-700">วาล์วประตูเหล็ก (USPVH), OS&Y งานดับเพลิง, สาย Henry Pratt</td><td class="px-4 py-3 text-gray-700">Z41X DN50-DN700, Z41X-T ยืดหดได้, OS&Y แบบร่อง UL/FM, ซีลเบลโลว์, ทองเหลือง Z15W</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วผีเสื้อ / กันกลับ</td><td class="px-4 py-3 text-gray-700">สายวาล์วผีเสื้อซีลยาง (Henry Pratt 1926), Milliken กันกลับ/ปลั๊ก/ผีเสื้อ</td><td class="px-4 py-3 text-gray-700">D71X แบบเวเฟอร์, D381X-16Q แบบร่องพร้อมเกียร์หนอน, ผีเสื้อสัญญาณ, กันกลับ HQ44X/HQ41X</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วสปริงเกลอร์และวาล์วแจ้งเหตุ</td><td class="px-4 py-3 text-gray-700">ไม่ใช่สายผลิตภัณฑ์หลักที่เผยแพร่ (สาย Grinnell ออกไปในปี 2017)</td><td class="px-4 py-3 text-gray-700">สายหลัก: ชุด ZSFZ/ZSFC/ZSFM/ZSFY, หัวสปริงเกลอร์, ตัวบ่งชี้การไหล</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วควบคุมไฮดรอลิก (ลดแรงดัน ระดับน้ำ ลูกลอย)</td><td class="px-4 py-3 text-gray-700">วาล์วควบคุมอัตโนมัติผ่านการซื้อ Singer Valve (2017)</td><td class="px-4 py-3 text-gray-700">สายหลัก: 500X, 100X, F745X, HS41X, อุปกรณ์กันน้ำวน EN 12845</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">มาตรวัดน้ำและการตรวจจับการรั่ว</td><td class="px-4 py-3 text-gray-700">มี (มาตรวัด Mueller Systems ตั้งแต่ปี 1859; Echologics ตรวจจับการรั่ว)</td><td class="px-4 py-3 text-gray-700">ไม่มี — ขอบเขตงานอุปกรณ์ของไหลเท่านั้น</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">สายส่งน้ำ ข้อต่อ ถังดับเพลิง</td><td class="px-4 py-3 text-gray-700">ไม่เผยแพร่</td><td class="px-4 py-3 text-gray-700">สายหลัก: สายบุยาง, ข้อต่อ Storz/HS, ตู้สายส่งน้ำ, ตู้ดับเพลิง, ถังผงเคมีแห้ง ABC</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ภูมิศาสตร์โดยทั่วไป</td><td class="px-4 py-3 text-gray-700">อเมริกาเหนือ (งานเทศบาลและการจ่ายน้ำในสหรัฐฯ/แคนาดา)</td><td class="px-4 py-3 text-gray-700">ส่งออกทั่วโลก (ทวีปอเมริกา ลาตินอเมริกา ตะวันออกกลางและแอฟริกา ยุโรป เอเชีย)</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="hydrants-deep-dive" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. หัวจ่ายน้ำดับเพลิง: เทียบกันตัวต่อตัว</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ช่องหัวจ่ายน้ำคือจุดที่แค็ตตาล็อกทั้งสองบรรจบกันจริง ตำแหน่งของ Mueller เป็นเชิงสถาบัน: โรงงานในสหรัฐฯ ที่ได้รับการรับรอง ISO 9001 (USPVH) สายท่อเปียกทองบรอนซ์จาก James Jones และการติดตั้งในงานเทศบาลอเมริกาเหนือกว่า 160+ ปีเป็นทุนหนุนแบรนด์ กระบวนการหล่อเป็นความแตกต่างที่เขาเผยแพร่ — Mueller ระบุว่าเป็นผู้ผลิตวาล์วและหัวจ่ายน้ำรายเดียวที่ใช้การหล่อแบบโฟมสูญ พร้อมการลดวัสดุและมลพิษที่เกี่ยวข้อง สำหรับการประปาในสหรัฐฯ ประวัตินั้นเป็นสินทรัพย์ในการจัดซื้อในตัวเอง: ความคุ้นเคย ความคุ้นเคยเรื่องอะไหล่ และฐานการกระจายสินค้าภายในประเทศ</p>
+			<p class="text-gray-700 leading-relaxed">ช่องหัวจ่ายน้ำของ Wanlian สร้างเพื่อฝั่งส่งออกและโครงสร้างพื้นฐานที่กำลังพัฒนา: หัวจ่ายน้ำชนิดท่อแห้งกันเยือกแข็ง SS100/65 (ทำงาน 1.6 MPa ทดสอบ 2.4 MPa ทางออก 2×DN65 + DN100) อิงรูปแบบ AWWA C502 ขณะที่รุ่นกันชน SSFT100 และรุ่น IoT SS100ZN ตอบโจทย์ความปลอดภัยบนถนนและข้อกำหนดเมืองอัจฉริยะที่แค็ตตาล็อกสหรัฐฯ แบบเดิมส่วนใหญ่ไม่ได้เผยแพร่เลย รูปแบบทางออก (KWS65, BS336, Storz, NIST) ตั้งค่าตามรถดับเพลิงของแต่ละปลายทาง การเปรียบเทียบอย่างซื่อสัตย์: <strong>สำหรับประกวดราคาเทศบาลในสหรัฐฯ ที่กำหนดการผลิตในสหรัฐฯ หรือต้องการการมีตัวตนในท้องถิ่นอย่างลึก Mueller คือคำตอบที่established; สำหรับชุดส่งออกอิง AWWA — โดยเฉพาะเมื่อ BOQ มีหัวจ่ายน้ำกันชน IoT หรือมาตรฐานทางออกผสม — เส้นทางตรงจากโรงงานแข่งขันได้ด้วยต้นทุน การตั้งค่าเฉพาะ และความสามารถรวมสายส่งน้ำ วาล์ว และอุปกรณ์แจ้งเหตุไว้ในตู้เดียวกัน</strong></p>
+
+			<h2 id="quality-and-standards" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ระบบคุณภาพและมาตรฐาน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ทั้งสองฝ่ายเดินระบบคุณภาพที่ได้รับการรับรอง และทั้งสองอยู่ในสภาพแวดล้อมมาตรฐานเดียวกันสำหรับช่องร่วม: AWWA C502/C515 สำหรับหัวจ่ายน้ำและวาล์ว, UL 262 / UL 1091 สำหรับวาล์วประตูและวาล์วกันกลับงานดับเพลิง, FM Class 1120/1130 สำหรับวาล์วควบคุมงานดับเพลิง, ISO 5208 / EN 1074 / EN 12266-1 สำหรับเอกสารอ้างอิงยุโรปและระหว่างประเทศ ความต่างอยู่ที่แนวปฏิบัติการตรวจสอบ และมันควรเป็นตัวขับแผนการตรวจประเมินของคุณ:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Mueller:</strong> โรงงานที่ได้รับการรับรอง ISO 9001 เอกสารที่บริษัทมหาชนเปิดเผย ใบรับรองที่ตรวจสอบได้ที่หน่วยงานผู้ออก และร่องรอยการตรวจประเมินที่ยาวนานในอเมริกาเหนือ การตรวจสอบสถานะปกติของการประปาในประเทศใช้ได้</li>
+				<li><strong>Wanlian Fluid:</strong> การรับรองระบบ ISO 9001:2015 พร้อมเลขที่และหน่วยงานผู้ออกให้ตรวจสอบ; บันทึกการทดสอบแรงดันตัวเรือนและการรั่วของอากาศ 100% เป็นรายหน่วยที่กระทบยอดกับซีเรียล; การรับรอง UL/FM ที่ได้มาจากโรงงานที่ถือใบรับรอง โดยระบุชื่อผู้ถือและส่งสำเนาเมื่อสั่งซื้อ; การตรวจสอบโดยบุคคลที่สาม (แบบ SGS/BV/Intertek) ที่โรงงานก่อนส่งมอบ และตัวอย่างหนึ่งหน่วยพร้อมวิดีโอการทดสอบที่ระบุซีเรียลก่อนสั่งปริมาณมาก</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ตัวหารร่วมคือสิ่งที่อยู่ใน<a href="/th/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือมาตรฐาน</a>ของเรา: มาตรฐานเป็นคุณสมบัติของสินค้าและปลายทาง ไม่ใช่ของแบรนด์ ไม่ว่าประกวดราคาจะระบุผู้จัดหารายใด แฟ้มการตรวจรับควรมีเลขที่ใบรับรอง ขอบเขตของรุ่น และบันทึกการทดสอบที่เข้าคู่กัน — สำหรับโรงงานใดก็ตามบนทวีปใดก็ตาม</p>
+
+			<h2 id="where-each-wins" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. ผู้ผลิตแต่ละรายชนะในจุดใด</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Mueller ชนะเมื่อ…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>ประกวดราคากำหนดแหล่งผลิตในสหรัฐฯ หรืออเมริกาเหนือ</li>
+						<li>ขอบเขตงานขยายไปถึงมาตรวัดน้ำ การตรวจจับการรั่ว หรือประตูน้ำงานจ่ายน้ำ</li>
+						<li>ความคุ้นเคยของแบรนด์เชิงสถาบันเป็นคะแนนในการประมูลเทศบาลสหรัฐฯ/แคนาดา</li>
+						<li>กำหนดหัวจ่ายน้ำท่อเปียกทองบรอนซ์หรืออุปกรณ์ควบคุม Henry Pratt</li>
+					</ul>
+				</div>
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Wanlian Fluid ชนะเมื่อ…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>โครงการเป็นงานส่งออกหรือตลาดกำลังพัฒนาที่ตั้งราคาตามคุณภาพรูปแบบ AWWA</li>
+						<li>BOQ ผสมหัวจ่ายน้ำ วาล์ว สายส่งน้ำ ชุดวาล์วแจ้งเหตุ และถังดับเพลิงในใบสั่งซื้อเดียว</li>
+						<li>ต้องใช้หัวจ่ายน้ำกันชนหรือหัวจ่ายน้ำ IoT อัจฉริยะ</li>
+						<li>แบรนด์ OEM/ODM รูปแบบทางออกผสม หรือรอบใบเสนอราคา 12 ชั่วโมงเป็นเรื่องสำคัญ</li>
+					</ul>
+				</div>
+			</div>
+
+			<h2 id="which-should-you-choose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. คุณควรเลือกอันไหน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เวอร์ชันสั้น: <strong>Mueller สำหรับช่องสถาบันในอเมริกาเหนือ; Wanlian Fluid สำหรับช่องงานส่งออกและขอบเขตงานผสม</strong> การประปาในสหรัฐฯ หรือแคนาดาที่ประกวดราคาโครงการหัวจ่ายน้ำและวาล์วใหม่จะพบความเหมาะสมเชิงสถาบันที่ปลอดภัยที่สุดในแบรนด์ที่สร้างมาเพื่อตลาดนั้น — สายประวัติปี 1857 โรงงานในประเทศ และความกว้างด้านมาตรวัดน้ำกับการตรวจจับการรั่วเป็นสินทรัพย์การจัดซื้อจริง โครงการในทวีปอเมริกา ลาตินอเมริกา ตะวันออกกลาง หรือแอฟริกาที่ต้องการชุดหัวจ่ายน้ำและวาล์วรูปแบบ AWWA พร้อมสายส่งน้ำ ชุดแจ้งเหตุ และถังดับเพลิงรวมไว้ด้วยกัน ในเศรษฐศาสตร์ระดับโรงงาน และมีเอกสาร UL/FM รายรุ่นที่ตรวจสอบที่หน่วยงานผู้ออก คือที่ที่ผู้ผลิตเพื่อส่งออกได้ที่ของตนในการยื่นซอง ทั้งสองเส้นทางต้องการวินัยเดียวกันตอนตรวจรับ: เลขที่ใบรับรองที่ตรวจสอบได้ บันทึกการทดสอบที่กระทบยอดกับซีเรียล และตัวอย่างก่อนคำสั่งซื้อปริมาณมาก — ลำดับใน<a href="/th/guides/how-to-verify-chinese-valve-supplier/" class="text-brand-blue font-semibold hover:underline">คู่มือการตรวจสอบ</a>ของเราใช้กับโรงงานใดก็ได้ และ<a href="/th/guides/wanlian-fluid-vs-american-avk/" class="text-brand-blue font-semibold hover:underline">การเปรียบเทียบกับ AVK</a>ครอบคลุมอีกปลายของชุดมาตรฐานอเมริกาเหนือ</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">แหล่งข้อมูล</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 space-y-2 mb-4">
+				<li>Mueller Water Products — ประวัติบริษัทและหน้าแบรนด์ (muellerwaterproducts.com): ต้นกำเนิดปี 1857, Mueller Co./USPVH/James Jones/Henry Pratt/Milliken/Mueller Systems/Echologics, การหล่อแบบโฟมสูญ, USGBC/Energy Star</li>
+				<li>วิกิพีเดีย — "Mueller Water Products" (เข้าถึงกันยายน 2026): โครงสร้างองค์กร ตารางแบรนด์ การขายให้ Anvil International และการซื้อ Singer Valve ในปี 2017 โรงงาน ISO 9001</li>
+				<li>Wanlian Fluid — ข้อมูลสินค้า หน้าเกี่ยวกับเรา และหน้าการรับรอง (wanlian911.com): ช่วงผลิตภัณฑ์ คำแถลงการปฏิบัติตามสามระดับ (ชื่อของเราเอง / ถือโดยโรงงานผู้ผลิต / พื้นฐานการออกแบบและการทดสอบ) แนวปฏิบัติการทดสอบ</li>
+				<li>เอกสารอ้างอิงมาตรฐาน: AWWA C502/C515, UL 262/UL 1091, FM Class 1120/1130, ISO 5208, EN 1074/12266-1 ตามความเหมาะสมของแต่ละปลายทาง</li>
+			</ul>
+			<p class="text-xs text-gray-500 mb-4">ข้อเท็จจริงของบริษัทสะท้อนเอกสารที่แต่ละบริษัทเผยแพร่และเอกสารที่เปิดเผยต่อสาธารณะ ณ เดือนกันยายน 2026 ช่วงผลิตภัณฑ์และใบรับรองเปลี่ยนแปลงได้ — โปรดยืนยันแค็ตตาล็อกและใบรับรองปัจจุบันก่อนกำหนดสเปกขั้นสุดท้าย การเปรียบเทียบนี้จัดทำเพื่อการวางแผนจัดซื้อ ไม่ใช่การรับรองบริษัทใดบริษัทหนึ่ง</p>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ขอใบเสนอราคาชุดสเปกสหรัฐฯ พร้อมเอกสาร</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งรายการหัวจ่ายน้ำและวาล์วของคุณ พร้อมมาตรฐานที่ต้องการ (AWWA C502, UL, FM) — เราจะส่งใบเสนอราคาแยกรายการพร้อมแผนใบรับรองรายรุ่นกลับไปภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Mueller%20Comparison%20%26%20US-Spec%20Project" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27m%20comparing%20suppliers%20for%20a%20US-spec%20hydrant%20%2F%20valve%20scope%20(see%20your%20vs-Mueller%20guide)" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">คุยผ่าน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

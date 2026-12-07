@@ -1,0 +1,257 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'zhiyuan-overview', label: '1. Zhiyuan Fire: họ thực sự là ai' },
+	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: chúng tôi thực sự là ai' },
+	{ id: 'side-by-side', label: '3. So sánh trực tiếp' },
+	{ id: 'water-vs-gas', label: '4. Câu hỏi thực sự: chữa cháy bằng nước hay bằng khí?' },
+	{ id: 'quality-and-certifications', label: '5. Hệ thống chất lượng và chứng nhận' },
+	{ id: 'where-each-wins', label: '6. Mỗi nhà sản xuất mạnh ở đâu' },
+	{ id: 'which-should-you-choose', label: '7. Bạn nên chọn bên nào?' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'Wanlian Fluid và Zhiyuan Fire có phải công ty có liên quan không?',
+		answer: 'Không. Đây là hai nhà sản xuất độc lập ở các tỉnh khác nhau và các nhóm sản phẩm khác nhau. Zhiyuan Fire là Jiangxi Zhiyuan Fire Technology Co., Ltd, đặt tại thành phố Tân Dư, Giang Tây, tập trung vào hệ chặn cháy bằng khí và chất chặn cháy đặc biệt. Wanlian Fluid là Quanzhou Wanlian Fluid Equipment Co., Ltd, đặt tại Tuyền Châu, Phúc Kiến, tập trung vào chữa cháy bằng nước và van công nghiệp. Không bên nào công bố chung chủ sở hữu, nhà máy hay thương hiệu.'
+	},
+	{
+		question: 'Tôi nên chọn bên nào cho cơ sở lưu trữ năng lượng hoặc nhà máy pin?',
+		answer: 'Hãy tách phạm vi theo hiểm họa. Phòng pin kín, phòng điện, phòng biến đổi và tủ trạm biến áp cần chặn cháy bằng khí hoặc chất chặn cháy đặc biệt (FM200, IG541, C6, aerosol) — đó là nhóm sản phẩm Zhiyuan Fire công bố. Sân bãi, khu công nghệ, mạng cấp nước và mọi bảo vệ bằng súng phun hay trụ chữa cháy là chữa cháy bằng nước — đó là nhóm của Wanlian Fluid. Nhiều dự án lưu trữ năng lượng thực sự cần cả hai nhà cung cấp cho các phần khác nhau của bảng vật tư.'
+	},
+	{
+		question: 'Zhiyuan Fire có làm trụ chữa cháy, súng phun nước hay van nước không?',
+		answer: 'Không — dải sản phẩm công bố của họ gồm chặn cháy bằng khí và chất chặn cháy đặc biệt (heptafluoropropane, bột khô siêu mịn, aerosol nóng, IG541, IG100/nitơ tinh khiết, CO2 áp cao, hệ ống dò cháy, perfluorohexanone) cùng hệ sương nước mịn áp cao. Trụ chữa cháy, súng phun nước chữa cháy, van báo động sprinkler và van đường ống cấp nước không có trong danh mục công bố của họ. Đó là những dòng chủ lực của Wanlian Fluid.'
+	},
+	{
+		question: 'Tôi nên yêu cầu chứng nhận gì từ mỗi công ty?',
+		answer: 'Từ Zhiyuan Fire: chứng nhận sản phẩm chữa cháy do Trung tâm Chứng nhận Sản phẩm Chữa cháy thuộc Bộ Quản lý Tình trạng Khẩn cấp cấp cho đúng hệ thống và model bạn chỉ định, cùng bằng chứng về năng lực kỹ thuật và năng lực thiết bị đặc biệt khi phạm vi là trọn gói. Từ Wanlian Fluid: chứng chỉ ISO 9001:2015, chứng chỉ UL 262/UL 1091 và FM 1120/1130 theo từng model cho các model van cụ thể trong trang chứng chỉ của công ty, hồ sơ CE ở nơi yêu cầu, và hồ sơ thử áp thân cùng thử rò rỉ khí từng thiết bị. Với cả hai, hãy xác minh mọi số chứng chỉ tại cổng chính thức của tổ chức cấp trước khi đưa vào thông số.'
+	},
+	{
+		question: 'Cả hai nhà sản xuất có làm OEM / nhãn riêng không?',
+		answer: 'Wanlian Fluid chấp nhận OEM/ODM rõ ràng — in thương hiệu riêng, đóng gói và website kỹ thuật năm ngôn ngữ (EN/ES/RU/FR/AR) cho nhà phân phối xây thương hiệu riêng. Zhiyuan Fire công bố mình là nhà sản xuất, nhà cung cấp và đơn vị dịch vụ kỹ thuật với chứng nhận năng lực thi công công trình chữa cháy hạng 1, nên thế mạnh của họ là hệ thống trọn gói và lắp đặt; hãy hỏi trực tiếp về các lựa chọn thương hiệu cho thị trường của bạn trước khi giả định có cung cấp nhãn riêng.'
+	},
+	{
+		question: 'Một dự án có thể dùng cả hai công ty mà không xung đột không?',
+		answer: 'Được — điều này phổ biến ở dự án hóa dầu, công nghiệp và năng lượng: chữa cháy bằng nước (trụ, sprinkler, súng phun, van) cho khu công nghệ và tòa nhà từ một nhà cung cấp, và chặn cháy bằng khí cho phòng điện, phòng máy chủ và phòng pin từ một nhà cung cấp khác. Hai phạm vi không trùng nhau, nên có thể báo giá, kiểm tra và giao hàng độc lập. Whitepaper mua hàng của chúng tôi trình bày cách quản lý các bước xác minh và kiểm soát thanh toán cho từng phạm vi.'
+	}
+];
+
+const productRows = [
+	{ slug: 'auto-tracking-jet-suppression-cannon-zdms', name: 'Súng dập lửa tự động bám đám cháy (dòng ZDMS)', img: '/assets/products/auto-tracking-jet-suppression-cannon-zdms.webp', desc: 'Súng nước tự bám mục tiêu, phát hiện lửa, cho bể chứa và khu vực rộng' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chữa cháy ngoài trời thân khô chống đông cho mạng chữa cháy đô thị' },
+	{ slug: 'glass-bulb-fire-sprinkler-zst', name: 'Đầu phun sprinkler bầu thủy tinh (dòng ZST)', img: '/assets/products/glass-bulb-fire-sprinkler-zst.webp', desc: 'Đầu phun treo và đứng cho hệ sprinkler tòa nhà' }
+];
+---
+
+<Layout
+	title="Wanlian Fluid và Zhiyuan Fire: nước và khí chữa cháy"
+	description="So sánh Wanlian Fluid và Zhiyuan Fire 2026: trụ, súng phun và van nước so với hệ chặn khí FM200/IG541 — nhà cung cấp nào phù hợp dự án?"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Wanlian và Zhiyuan Fire' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">So sánh nhà cung cấp</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn so sánh nhà cung cấp</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Wanlian Fluid và Zhiyuan Fire: nhà cung cấp chữa cháy bằng nước và bằng khí (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Phần lớn các bài so sánh "nhà sản xuất thiết bị chữa cháy tốt nhất Trung Quốc" đặt các nhà cung cấp chữa cháy bằng nước cạnh nhau — trụ chữa cháy, súng phun, van. Nhưng một phần lớn câu hỏi mua sắm thực tế lại trộn hai nhóm hoàn toàn khác nhau: <strong>chặn cháy bằng khí cho không gian kín</strong> (FM200, IG541, C6, aerosol) và <strong>chữa cháy bằng nước</strong> (trụ, sprinkler, súng phun, van). Zhiyuan Fire và Wanlian Fluid nằm ở hai phía của ranh giới đó, và việc chọn giữa họ thường là câu hỏi về nhóm sản phẩm trước khi là câu hỏi về thương hiệu. Bài so sánh này được dựng từ những gì mỗi bên thực sự công bố — và ở nơi họ hoàn toàn không cạnh tranh, chúng tôi nói rõ như vậy.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Ghi chú bằng chứng:</strong> Câu hỏi của người mua — cả từ người lẫn từ tìm kiếm AI — thường trả về nhà cung cấp của cả hai nhóm với cụm từ "nhà sản xuất thiết bị chữa cháy tại Trung Quốc", và lỗi quyết định phổ biến nhất là so sánh họ theo từng sản phẩm giữa những nhóm họ không cùng có. Các dữ kiện dưới đây lấy từ website công khai của mỗi công ty tính đến tháng Chín năm 2026. Chúng tôi không có quan hệ thương mại với Zhiyuan Fire; các khác biệt, kể cả những điểm có lợi cho họ, được nêu đúng như chúng tôi tìm thấy.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="zhiyuan-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Zhiyuan Fire: họ thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Jiangxi Zhiyuan Fire Technology Co., Ltd (thương hiệu "Zhiyuan Fire" trên website tiếng Anh) được thành lập năm 2019 và đặt tại Khu Phát triển Công nghiệp Công nghệ cao Quốc gia của thành phố Tân Dư, tỉnh Giang Tây (số 1488 đường Quang Minh, Khu Công nghiệp Zhiyuan). Công ty công bố vốn đăng ký 52 triệu nhân dân tệ và tự mô tả là doanh nghiệp chữa cháy công nghệ cao chuyên về <strong>sản phẩm chữa cháy bằng khí</strong>, tích hợp nghiên cứu phát triển, thiết kế, sản xuất, bảo trì, kinh doanh, thi công và dịch vụ. Công ty cho biết đội ngũ của mình tích lũy nhiều thập kỷ kinh nghiệm trong ngành chữa cháy — mốc 2019 là ngày đăng ký công ty, không phải thâm niên của đội ngũ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Dải sản phẩm công bố là một danh mục chặn cháy bằng khí nhất quán: hệ heptafluoropropane (FM-200), bột khô siêu mịn, aerosol nóng, khí trơ IG541, IG100 / nitơ tinh khiết, carbon dioxide áp cao, hệ ống dò cháy, perfluorohexanone (C6) và sương nước mịn áp cao — nhắm vào lưu trữ năng lượng, điện gió, hóa dầu, luyện kim và giao thông/logistics, trong cả ứng dụng dân dụng và công nghiệp. Hồ sơ năng lực công bố của họ đáng kể và cụ thể: chứng nhận sản phẩm chữa cháy do Trung tâm Chứng nhận Sản phẩm Chữa cháy thuộc Bộ Quản lý Tình trạng Khẩn cấp cấp, <strong>chứng nhận năng lực thi công chuyên ngành hạng 1 cho công trình thiết bị chữa cháy</strong>, chứng nhận năng lực dịch vụ kỹ thuật chữa cháy, và giấy phép tổ chức kiểm định thử nghiệm thiết bị đặc biệt (hoạt động được nêu của họ cũng gồm kiểm định chai áp lực liền mối, hàn và quấn sợi). Trong tài liệu của mình, họ được liệt kê là Doanh nghiệp Công nghệ cao Quốc gia và doanh nghiệp tín nhiệm hạng AAA.</p>
+			<p class="text-gray-700 leading-relaxed">Đáng chú ý, họ công bố một thế trận trọn gói: các case study lắp đặt (hệ FM-200, mạng đường ống CO2), mục "giải pháp" theo ngành, một blog tiếng Anh hoạt động và cam kết phản hồi yêu cầu trong 24 giờ. Trong khi các nhà sản xuất chữa cháy Trung Quốc khác bán thiết bị, Zhiyuan tự định vị là nhà sản xuất + nhà cung cấp + đơn vị dịch vụ kỹ thuật — chứng nhận năng lực thi công là thứ chống lưng cho tuyên bố đó.</p>
+
+			<h2 id="wanlian-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wanlian Fluid: chúng tôi thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanzhou Wanlian Fluid Equipment Co., Ltd (Wanlian Fluid) là nhà sản xuất và xuất khẩu đặt tại Tuyền Châu, Phúc Kiến — cụm công nghiệp cốt lõi của ngành chữa cháy và van Trung Quốc. Sản xuất chạy trên dây chuyền riêng, với một số hạng mục do các đối tác sản xuất đủ năng lực làm dưới hệ thống quản lý chất lượng ISO 9001:2015; chúng tôi nói rõ mô hình đó thay vì tuyên bố mọi SKU đều sản xuất trong một nhà máy.</p>
+			<p class="text-gray-700 leading-relaxed">Dải sản phẩm công bố gồm sáu dòng và 45 model, tất cả là thiết bị dùng nước hoặc cho hệ nước: <strong>súng phun nước chữa cháy là dòng chủ lực</strong> — <a href="/vi/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">súng dập lửa tự động bám đám cháy dòng ZDMS</a> có phát hiện lửa và tự định vị, cùng súng dòng PS vận hành tay; trụ chữa cháy và cụm nối bơm (<a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi chống đông SS100/65</a>, chống va đập SSFT100/65, loại ngầm SA, đầu trụ trong nhà SN65, và <a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy mặt đất thông minh IoT</a>); đầu phun sprinkler và van báo động (ZSFZ-150 ướt, ZSFC khô, ZSFM xả ngập, ZSFY tiền hành động, <a href="/vi/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">đầu phun ZST/ESFR/âm trần</a>, công tắc chỉ báo dòng nước ZSJZ); van chữa cháy và van công nghiệp (cửa, bướm, một chiều, lọc, cân bằng kỹ thuật số, và dòng OS&amp;Y có UL/FM); van điều khiển thủy lực (giảm áp 500X, phao điều khiển từ xa 100X, điều khiển mức nước F745X, chống chảy ngược HS41X, chống xoáy đầu hút EN 12845); và phụ kiện chữa cháy (tủ đựng bình chữa cháy, cuộn vòi, vòi trải phẳng, lăng phun, khớp nối Storz, bình chữa cháy bột khô ABC). Trang chứng chỉ của chúng tôi công bố phạm vi UL 262/UL 1091 và FM 1120/1130 cho các model van cụ thể, CE (EN 12266-1) và các mục LPCB RedBook, cùng mức tuân thủ dòng GB — tất cả nêu theo từng model, bản sao cung cấp theo yêu cầu. Mọi thiết bị đều được thử áp thân và thử rò rỉ khí 100%, với OEM/ODM, phản hồi báo giá trong 12 giờ, và toàn bộ website được công bố bằng năm ngôn ngữ (EN/ES/RU/FR/AR).</p>
+
+			<h2 id="side-by-side" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh trực tiếp</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Zhiyuan Fire</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian Fluid</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Công ty / trụ sở</td>
+							<td class="px-4 py-3 text-gray-700">Thành lập 2019; Tân Dư, Giang Tây (Khu Công nghệ cao Quốc gia); vốn đăng ký 52 triệu nhân dân tệ (tự công bố)</td>
+							<td class="px-4 py-3 text-gray-700">Tuyền Châu, Phúc Kiến; dây chuyền riêng + năng lực đối tác đủ chuẩn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhóm sản phẩm cốt lõi</td>
+							<td class="px-4 py-3 text-gray-700"><strong>Chặn cháy bằng khí và chất đặc biệt</strong>: FM-200, IG541, IG100/N2, CO2, aerosol, C6, bột siêu mịn, ống dò cháy, sương nước mịn</td>
+							<td class="px-4 py-3 text-gray-700"><strong>Chữa cháy bằng nước + van</strong>: súng phun, trụ, sprinkler và van báo động, van đường ống nước, phụ kiện chữa cháy</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trụ chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Không có trong dải công bố</td>
+							<td class="px-4 py-3 text-gray-700">Dòng chủ lực: chống đông SS100/65, chống va đập SSFT100/65, ngầm SA, trong nhà SN65, trụ thông minh IoT</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Súng phun nước / súng nước</td>
+							<td class="px-4 py-3 text-gray-700">Không có trong dải công bố</td>
+							<td class="px-4 py-3 text-gray-700">Dòng chủ lực: ZDMS tự bám mục tiêu (phát hiện lửa, tự định vị) + dòng PS vận hành tay</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hệ sprinkler tòa nhà</td>
+							<td class="px-4 py-3 text-gray-700">Không có trong dải công bố</td>
+							<td class="px-4 py-3 text-gray-700">Van báo động ZSFZ ướt / ZSFC khô / ZSFM xả ngập / ZSFY tiền hành động + đầu phun ZST/ESFR + công tắc chỉ báo dòng nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Không gian kín: phòng điện / lưu trữ năng lượng</td>
+							<td class="px-4 py-3 text-gray-700"><strong>Thị trường cốt lõi</strong> — chất khí ở nơi phải tránh hư hại do nước (phòng máy chủ, trạm biến áp, phòng pin, nacelle tua-bin gió, kho lưu trữ)</td>
+							<td class="px-4 py-3 text-gray-700">Ngoài phạm vi — chỉ hệ dùng nước; bình chữa cháy ABC xách tay cho hiểm họa nhỏ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cấp nước / van công nghiệp</td>
+							<td class="px-4 py-3 text-gray-700">Không có trong dải công bố (chỉ phụ kiện hệ thống cho lắp đặt khí)</td>
+							<td class="px-4 py-3 text-gray-700">Van cửa đế đàn hồi, bướm, một chiều, lọc, bít kín ống thổi, OS&amp;Y UL/FM, cân bằng kỹ thuật số — đủ dòng nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Kỹ thuật / lắp đặt</td>
+							<td class="px-4 py-3 text-gray-700">Có — chứng nhận năng lực thi công công trình chữa cháy hạng 1 + chứng nhận dịch vụ kỹ thuật (năng lực trọn gói, tự công bố)</td>
+							<td class="px-4 py-3 text-gray-700">Cung cấp thiết bị; lắp đặt qua nhà thầu địa phương, với hỗ trợ kỹ thuật và hồ sơ từ chúng tôi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chứng nhận (đã công bố)</td>
+							<td class="px-4 py-3 text-gray-700">Chứng nhận của Trung tâm Chứng nhận Sản phẩm Chữa cháy (Bộ Quản lý Tình trạng Khẩn cấp); phê duyệt kiểm định thiết bị đặc biệt; Doanh nghiệp Công nghệ cao Quốc gia; tín nhiệm AAA</td>
+							<td class="px-4 py-3 text-gray-700">ISO 9001:2015; UL 262/UL 1091 và FM 1120/1130 theo từng model van có liệt kê; CE (EN 12266-1); LPCB RedBook; dòng GB — bản sao theo yêu cầu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">OEM / website</td>
+							<td class="px-4 py-3 text-gray-700">Nhà sản xuất + nhà cung cấp + đơn vị dịch vụ kỹ thuật; website tiếng Anh có menu ngôn ngữ; phản hồi yêu cầu 24 giờ</td>
+							<td class="px-4 py-3 text-gray-700">OEM/ODM rõ ràng; website 5 ngôn ngữ (EN/ES/RU/FR/AR); phản hồi báo giá 12 giờ</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hãy đọc bảng này một cách trung thực: gần như không có sự trùng lặp dòng sản phẩm. Đây không phải cuộc tranh nhau cùng một SKU — mà là hai nửa khác nhau của một dự án chữa cháy.</p>
+
+			<h2 id="water-vs-gas" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Câu hỏi thực sự: chữa cháy bằng nước hay bằng khí?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quyết định đầu tiên trong mọi phạm vi chữa cháy là <em>chất chặn cháy</em>, và chất chặn cháy do hiểm họa quyết định — không do nhà cung cấp bạn thích. Hai biến số chi phối: không gian kín hay mở, và việc nước tiếp xúc với thiết bị được bảo vệ có chấp nhận được hay không.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khu vực mở, nước phù hợp (chữa cháy bằng nước):</strong> mạng trụ chữa cháy đô thị và công nghiệp, bể chứa và kho bãi có súng phun cố định, hệ sprinkler tòa nhà theo NFPA 13, bãi công nghệ lớn. Nước là chất chặn cháy tin cậy rẻ nhất ở quy mô lớn; trụ chữa cháy, van báo động và súng phun là thiết bị. Đây là lãnh địa của Wanlian Fluid.</li>
+				<li><strong>Không gian kín, nước phá hủy tài sản (khí / chất đặc biệt):</strong> phòng máy chủ và viễn thông, trạm biến áp và tủ đóng cắt, phòng pin và container lưu trữ năng lượng, kho lưu trữ và dữ liệu, nacelle tua-bin gió, phòng điều khiển. Chất sạch (heptafluoropropane, IG541, IG100, C6 — họ NFPA 2001), aerosol cho không gian nhỏ hơn, hoặc sương nước mịn ở nơi sương với lưu lượng thấp là chấp nhận được. Đây là lãnh địa của Zhiyuan Fire.</li>
+				<li><strong>Sắc thái của sương nước mịn:</strong> sương nước mịn áp cao của Zhiyuan là nước — nhưng như một hệ chặn cháy cho không gian kín, đây là một lớp kỹ thuật khác với trụ, sprinkler và súng phun. Đừng nhầm "họ dùng nước" với "họ làm thiết bị hệ nước".</li>
+			</ul>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Hiểm họa trong dự án</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Họ chất chặn cháy</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhóm nhà cung cấp</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 text-gray-700">Bãi đô thị / công nghiệp, bể chứa, cầu cảng</td><td class="px-4 py-3 text-gray-700">Nước (trụ, súng phun)</td><td class="px-4 py-3 font-bold text-gray-900">Wanlian Fluid</td></tr>
+						<tr><td class="px-4 py-3 text-gray-700">Bảo vệ sprinkler tòa nhà (ướt / khô / tiền hành động)</td><td class="px-4 py-3 text-gray-700">Nước (sprinkler, van báo động)</td><td class="px-4 py-3 font-bold text-gray-900">Wanlian Fluid</td></tr>
+						<tr><td class="px-4 py-3 text-gray-700">Cấp nước, trạm bơm, ống HVAC, chống chảy ngược</td><td class="px-4 py-3 text-gray-700">Van hạ tầng nước</td><td class="px-4 py-3 font-bold text-gray-900">Wanlian Fluid</td></tr>
+						<tr><td class="px-4 py-3 text-gray-700">Phòng máy chủ, trạm biến áp, phòng tủ điện</td><td class="px-4 py-3 text-gray-700">Chất khí sạch (FM-200 / IG541 / C6)</td><td class="px-4 py-3 font-bold text-gray-900">Zhiyuan Fire</td></tr>
+						<tr><td class="px-4 py-3 text-gray-700">Phòng pin, container lưu trữ năng lượng</td><td class="px-4 py-3 text-gray-700">Chất khí hoặc sương mịn, theo quy chuẩn</td><td class="px-4 py-3 font-bold text-gray-900">Zhiyuan Fire</td></tr>
+						<tr><td class="px-4 py-3 text-gray-700">Nacelle tua-bin gió, kho lưu trữ</td><td class="px-4 py-3 text-gray-700">Chất khí / aerosol</td><td class="px-4 py-3 font-bold text-gray-900">Zhiyuan Fire</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed"><strong>Nguyên tắc thực tế:</strong> nếu hồ sơ phạm vi ghi "trụ chữa cháy", "sprinkler", "súng phun", "súng nước", "van cửa" hay "vòi chữa cháy", bạn đang xét một nhà cung cấp hệ nước. Nếu ghi "FM200", "IG541", "khí trơ", "aerosol", "heptafluoropropane", "C6" hay "bảo vệ phòng pin", bạn đang xét một nhà cung cấp hệ chặn cháy bằng khí. Một hồ sơ mời thầu chứa cả hai họ cần cả hai nhà cung cấp — đó là bình thường, không phải xung đột.</p>
+
+			<h2 id="quality-and-certifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Hệ thống chất lượng và chứng nhận</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Zhiyuan Fire</strong> công bố một bộ chứng nhận mạnh cho thị trường Trung Quốc: chứng nhận sản phẩm chữa cháy do Trung tâm Chứng nhận Sản phẩm Chữa cháy thuộc Bộ Quản lý Tình trạng Khẩn cấp cấp cho các sản phẩm chặn cháy của họ, chứng nhận năng lực thi công công trình thiết bị chữa cháy hạng 1, chứng nhận năng lực dịch vụ kỹ thuật chữa cháy, và phê duyệt tổ chức kiểm định thử nghiệm thiết bị đặc biệt cũng là nền cho hoạt động kiểm định chai áp lực. Nếu dự án của bạn ở Trung Quốc, hoặc bạn muốn một nhà cung cấp có thể đảm nhận luôn phạm vi lắp đặt, những năng lực đó có ý nghĩa. Với phạm vi xuất khẩu, câu hỏi cần đặt là hồ sơ theo từng hệ thống: chứng chỉ chính xác cho đúng model hệ thống bạn chỉ định, được cấp cho điểm đến của bạn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Wanlian Fluid</strong> vận hành theo hệ thống quản lý chất lượng ISO 9001:2015 trên dây chuyền riêng và năng lực đối tác đủ chuẩn, với thử áp thân và thử rò rỉ khí 100% từng thiết bị và hồ sơ xuất khẩu được phối hợp cùng lô hàng. Trang chứng chỉ của công ty công bố phạm vi UL 262/UL 1091 và FM 1120/1130 cho các model van cụ thể, dấu CE được thử theo EN 12266-1, các mục LPCB RedBook và mức tuân thủ dòng GB — tất cả nêu theo từng model, bản sao cung cấp theo yêu cầu. Cách nêu theo từng model là có chủ đích: một liệt kê là thuộc tính của đúng model bạn đặt, không phải của công ty, nên bước xác minh thuộc về đơn đặt hàng của bạn.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Lời khuyên thực tế:</strong> với cả hai nhà máy, hãy chạy cùng một bộ xác minh: tra chứng chỉ tại cổng chính thức của tổ chức cấp cho đúng model, hồ sơ thử từng thiết bị khớp số sê-ri, kiểm tra bên thứ ba (SGS/BV/TÜV) cho đơn đầu tiên, và một thiết bị mẫu trước khi đặt khối lượng. Hướng dẫn xác minh nhà cung cấp Trung Quốc và hướng dẫn phát hiện chứng chỉ giả của chúng tôi đi qua từng bước kiểm tra.</p>
+
+			<h2 id="where-each-wins" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Mỗi nhà sản xuất mạnh ở đâu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Zhiyuan Fire mạnh khi:</strong> không gian được bảo vệ là kín và không chấp nhận nước — phòng máy chủ, trạm biến áp, phòng pin, cơ sở lưu trữ năng lượng, nacelle tua-bin gió, kho lưu trữ; bạn muốn chọn chất khí chặn cháy (FM-200 so với IG541, IG100, C6, aerosol) từ một đơn vị chuyên môn; dự án ở Trung Quốc hoặc cần nhà cung cấp có chứng nhận năng lực thi công công trình chữa cháy hạng 1 cho phạm vi lắp đặt trọn gói; hoặc bạn cần năng lực kiểm định liên quan chai áp lực song song với hệ chặn cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Wanlian Fluid mạnh khi:</strong> dự án dùng nước — <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">mạng trụ chữa cháy</a> đô thị hoặc công nghiệp, sprinkler tòa nhà với cụm van báo động, bảo vệ bể chứa bằng <a href="/vi/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">súng tự bám mục tiêu ZDMS</a>, hoặc van cấp nước/HVAC; bạn cần <a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy thông minh IoT</a> cho một mạng kết nối; van điều khiển mức nước thủy lực (F745X) hoặc van giảm áp (500X) nằm trong bảng vật tư; hoặc bạn đang xây thương hiệu phân phối ở thị trường ES/RU/FR/AR và muốn OEM cùng website kỹ thuật năm ngôn ngữ.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hai bên cùng tồn tại tốt:</strong> một nhà máy hóa dầu, một khu data center có nhà phụ công nghệ, hay một cơ sở lưu trữ năng lượng thường mang cả hai phạm vi trong một bảng vật tư — chữa cháy bằng nước cho khu công nghệ và tòa nhà, chặn cháy bằng khí cho phòng điện. Danh mục của hai công ty không cạnh tranh, nên một dự án có thể lấy từ cả hai một cách hợp lý.</p>
+
+			<h2 id="which-should-you-choose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Bạn nên chọn bên nào?</h2>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Chọn <strong class="text-brand-blue">Zhiyuan Fire</strong> khi:</p>
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li>Phạm vi của bạn là chặn cháy cho không gian kín: phòng máy chủ, trạm biến áp, phòng pin, container lưu trữ năng lượng, nacelle tua-bin gió, kho lưu trữ.</li>
+					<li>Bạn cần chọn chất sạch (heptafluoropropane, IG541, IG100, C6) hoặc aerosol từ một danh mục chuyên môn.</li>
+					<li>Dự án ở Trung Quốc, hoặc bạn muốn một nhà thầu công trình chữa cháy hạng 1 có thể đảm nhận phạm vi lắp đặt.</li>
+				</ul>
+			</div>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Chọn <strong class="text-brand-red">Wanlian Fluid</strong> khi:</p>
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li>Phạm vi của bạn dùng nước: trụ chữa cháy, hệ sprinkler và van báo động, súng phun nước chữa cháy, vòi và khớp nối.</li>
+					<li>Bảng vật tư gồm van cấp nước, HVAC hoặc van điều khiển thủy lực (van giảm áp 500X, điều khiển mức F745X, chống chảy ngược HS41X).</li>
+					<li>Bạn cần trụ chữa cháy thông minh IoT, súng tự bám mục tiêu, hoặc van OS&amp;Y có liệt kê UL/FM theo từng model cho thông số Bắc Mỹ.</li>
+					<li>Bạn đang xây thương hiệu phân phối ở thị trường ES/RU/FR/AR và muốn OEM cùng tài sản kỹ thuật bản địa hóa.</li>
+				</ul>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Cách nhanh nhất để quyết định: tìm trong hồ sơ phạm vi của bạn hai họ từ. "Trụ chữa cháy / sprinkler / súng phun / súng nước / van cửa / vòi chữa cháy" chỉ về một nhà cung cấp hệ nước. "FM200 / IG541 / khí trơ / aerosol / heptafluoropropane / C6 / phòng pin" chỉ về một đơn vị chuyên chặn cháy bằng khí. Có cả hai họ? Bạn có một dự án hai nhà cung cấp — và đó là hình dạng bình thường, không phải lỗi. Các bài so sánh liên quan: Wanlian và CA-FIRE, Wanlian và Forede, và Wanlian và American AVK; về các bước xác minh và kiểm soát thanh toán áp dụng cho cả hai nhà cung cấp, hãy đọc whitepaper rủi ro mua hàng xuyên biên giới của chúng tôi.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>Zhiyuan Fire — website tiếng Anh, hồ sơ công ty và dải sản phẩm (thành lập 2019, Tân Dư Giang Tây, vốn đăng ký 52 triệu NDT, danh mục chặn cháy bằng khí, chứng nhận của Bộ Quản lý Tình trạng Khẩn cấp, năng lực thi công hạng 1, phản hồi 24 giờ): <a href="https://www.firezhiyuan.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">firezhiyuan.com</a></li>
+				<li>Zhiyuan Fire — website tiếng Trung (năng lực, phạm vi kiểm định chai, case study): <a href="https://cn.firezhiyuan.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">cn.firezhiyuan.com</a></li>
+				<li>Wanlian Fluid — hồ sơ công ty, dải sản phẩm, chứng chỉ và hướng dẫn: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+				<li>NFPA — NFPA 13 (sprinkler), NFPA 24 (hệ trụ chữa cháy), NFPA 2001 (hệ chặn cháy bằng chất sạch): <a href="https://www.nfpa.org/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">So sánh dựa trên thông tin công khai tính đến tháng Chín năm 2026. Tình trạng sản phẩm, chứng nhận và năng lực có thể thay đổi — luôn yêu cầu bảng thông số, chứng chỉ và báo giá hiện hành trước khi ra quyết định mua hàng.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Dự án của bạn có cả phạm vi nước và khí? Hãy báo giá phần nước cho chuẩn.</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cho chúng tôi các dòng trụ, sprinkler, súng phun và van — chúng tôi báo giá thành một gói xuất khẩu với hồ sơ thử từng thiết bị, chứng chỉ theo từng model và chứng từ 5 ngôn ngữ, thường trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Protection%20Kit" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20quote%20for%20hydrants%2C%20sprinklers%20and%20monitors" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,173 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'scope', label: '1. งานอัปเกรดท่อส่งน้ำดับเพลิงเทศบาลมีอะไรบ้าง' },
+	{ id: 'isolation-valves', label: '2. วาล์วแยกส่วน: Z41X กับ Z41X-T แบบยืดหดได้' },
+	{ id: 'hydrants-by-climate', label: '3. การเลือกหัวจ่ายน้ำตามสภาพอากาศและความเสี่ยงบนถนน' },
+	{ id: 'hose-couplings', label: '4. สายส่งน้ำและข้อต่อสำหรับรถดับเพลิงเทศบาล' },
+	{ id: 'standards-table', label: '5. มาตรฐานตามตลาดปลายทาง' },
+	{ id: 'one-po', label: '6. ชุดคำสั่งซื้อเดียว: ทำไมการรวมจึงลดความเสี่ยง' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'สั่งหัวจ่ายน้ำ วาล์ว และสายส่งน้ำดับเพลิงเป็นชุดงานเทศบาลชุดเดียวได้ไหม',
+		answer: 'ได้ — ใบสั่งซื้อเดียวรวมหัวจ่ายน้ำเหนือดินหรือใต้ดิน วาล์วแยกส่วนแบบซีลยาง สายส่งน้ำดับเพลิงบุยาง และข้อต่อ Storz หรือ BS336 เข้าด้วยกันได้ พร้อมแบรนด์ OEM บรรจุภัณฑ์ส่งออก และชุดบันทึกการทดสอบชุดเดียวที่กระทบยอดแล้ว งานประกวดราคาเทศบาลที่ต้องการเอกสารรายรายการจะได้เอกสารรายบรรทัดบนใบรายการบรรจุเดียวกัน'
+	},
+	{
+		question: 'เมืองในเขตอากาศหนาวควรกำหนดหัวจ่ายน้ำชนิดใด',
+		answer: 'หัวจ่ายน้ำเหนือดินแบบกันเยือกแข็งชนิดท่อแห้ง: ตัวเรือนเหนือแนวเยือกแข็งจะระบายน้ำอัตโนมัติหลังใช้งานแต่ละครั้ง ตัวเรือนจึงไม่แข็งตัว หัวจ่ายน้ำเหนือดิน SS100/65 (1.6 MPa ทดสอบที่ 2.4 MPa) เป็นรุ่นเหนือดินมาตรฐานสำหรับอากาศหนาวของเรา โดยมีรุ่นกันชนและรุ่น IoT ให้เลือกเมื่อเข้าข่ายการจราจรบนถนนหรือการเฝ้าระวังเครือข่าย'
+	},
+	{
+		question: 'ทำไมงานอัปเกรดจึงใช้ประตูน้ำแบบยืดหดได้แทนประตูน้ำมาตรฐาน',
+		answer: 'Z41X-T รวมการปิดสนิทแบบบับเบิลไทต์เข้ากับการชดเชยการขยายตัว ±25 mm ไว้ในตัวเดียว บนท่อเมนที่กำลังวางใหม่หรือต่อเข้ากับท่อเดิม ค่าความคลาดเคลื่อนนี้ดูดซับการวางไม่ตรงแนวและการทรุดตัว และภายหลังสามารถเปลี่ยนวาล์วได้โดยไม่ต้องตัดท่อ — ทั้งสองอย่างเป็นต้นทุนที่เกิดซ้ำบนเครือข่ายเทศบาล'
+	},
+	{
+		question: 'รถดับเพลิงในตลาดของฉันใช้มาตรฐานข้อต่อสายส่งน้ำแบบใด',
+		answer: 'ขึ้นอยู่กับรถดับเพลิง: Storz (มาตรฐานเยอรมัน) เป็นรูปแบบส่งออกที่พบบ่อยที่สุด BS336/BS5912 ครอบคลุมรถของสหราชอาณาจักรและเครือจักรภพ และ NIST ครอบคลุมข้อกำหนดหลายรายการในตะวันออกกลาง สายส่งน้ำ ข้อต่อ และฝาทางออกของหัวจ่ายน้ำทั้งหมดต้องตรงกับรูปแบบเดียวกัน — ระบุครั้งเดียวให้ทั้งชุด'
+	},
+	{
+		question: 'งานอัปเกรดมักถูกจัดตารางเวลาตั้งแต่สั่งซื้อถึงส่งมอบอย่างไร',
+		answer: 'สำหรับรุ่นมาตรฐาน: ข้อกำหนดและใบเสนอราคาแยกรายการภายในไม่กี่วัน ตัวอย่างหนึ่งหน่วยเพื่อตรวจสอบ จากนั้นผลิต 15–30 วันขึ้นกับจำนวนและการปรับแต่ง พร้อมการทดสอบแรงดันตัวเรือนและการรั่วของอากาศรายหน่วยก่อนบรรจุเพื่อส่งออก สามารถจัดให้มีการตรวจสอบโดยบุคคลที่สามที่โรงงานก่อนส่งมอบได้'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'หัวจ่ายน้ำดับเพลิงเหนือดินแบบกันเยือกแข็ง SS100/65', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'ท่อแห้งระบายน้ำได้ 1.6 MPa ทางออก 2x65 + 1x100' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'วาล์วประตูบานเลื่อนซีลยาง Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50-DN700, PN10/PN16 เอกสารการประกอบซีลใหม่ตามขอ' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'สายส่งน้ำดับเพลิงแบบแบนบุยาง', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'รุ่น 8-65 สำหรับงานเทศบาลและงานอุตสาหกรรม' }
+];
+---
+
+<Layout
+	title="อัปเกรดท่อดับเพลิงเทศบาล: วาล์ว หัวจ่ายน้ำ สายส่งน้ำ (2026)"
+	description="คู่มืออัปเกรดท่อส่งน้ำดับเพลิงเทศบาล: วาล์วแยกส่วน หัวจ่ายน้ำกันเยือกแข็ง สายส่งน้ำและข้อต่อ มาตรฐานปลายทาง และเหตุผลที่รวมเป็นคำสั่งซื้อเดียว"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือจัดซื้อ · โครงสร้างพื้นฐานเทศบาล</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">อัปเกรดท่อส่งน้ำดับเพลิงเทศบาล: วาล์ว หัวจ่ายน้ำ และสายส่งน้ำในชุดเดียว</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">งานอัปเกรดท่อส่งน้ำดับเพลิงแทบไม่เคยเป็นเรื่องของสินค้าชิ้นเดียว แต่เป็นชุดรวม — วาล์วแยกส่วนที่จุดต่อทุกจุด หัวจ่ายน้ำบนท่อนใหม่ สายส่งน้ำและข้อต่อสำหรับรถดับเพลิง และจุดต่อท่อปั๊มที่หน่วยดับเพลิงใช้งานได้จริง คู่มือนี้ไล่สี่กลุ่มขอบเขตงาน ตัวเลือกที่สภาพอากาศเป็นตัวกำหนดในแต่ละกลุ่ม และเหตุผลที่ผู้ซื้องานเทศบาลหันมารวมทั้งชุดไว้ในใบสั่งซื้อเดียวมากขึ้น</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">หมายเหตุขอบเขต:</strong> จำนวนและความหนาแน่นของหัวจ่ายน้ำเป็นไปตามข้อกำหนดเทศบาลและมาตรฐานการออกแบบของการประปา การเลือกชิ้นส่วนด้านล่างคือทางเลือกทางวิศวกรรมที่ BOQ งานท่อดับเพลิงบังคับให้ต้องตัดสินใจจริง ข้อกำหนดในประกวดราคาเป็นตัวชี้ขาดเสมอ</p>
+			</div>
+
+			<!-- Product strip -->
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. งานอัปเกรดท่อส่งน้ำดับเพลิงเทศบาลมีอะไรบ้าง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">อ่าน BOQ ในประกวดราคาแล้ว ขอบเขตงานดับเพลิงจะยุบเหลือสี่กลุ่มรายการที่เกิดซ้ำ: <strong>วาล์วแยกส่วน</strong>ที่ท่อเมน จุดต่อหัวจ่ายน้ำ และจุดเชื่อมต่อปั๊ม; <strong>หัวจ่ายน้ำ</strong>บนท่อนที่ถูกเปลี่ยนหรือขยาย; <strong>สายส่งน้ำดับเพลิงและข้อต่อ</strong>ที่ทำให้รถดับเพลิงยังเข้ากันได้กับมาตรฐานทางออกใหม่; และ<strong>จุดต่อท่อปั๊มและจุดต่อท่อของหน่วยดับเพลิง</strong>ที่หน่วยดับเพลิงต่อเข้า แต่ละกลุ่มมีมิติด้านมาตรฐาน (ตลาดปลายทางใช้ระบบใด) และมิติด้านโลจิสติกส์ (อะไรที่ขึ้นตู้คอนเทนเนอร์ไปด้วยกัน)</p>
+			<p class="text-gray-700 leading-relaxed">รูปแบบความล้มเหลวที่คู่มือนี้เขียนขึ้นมาเพื่อรับมือ: วาล์วจากผู้ผลิตรายหนึ่ง หัวจ่ายน้ำจากอีกราย สายส่งน้ำจากรายที่สาม — แล้วฝาปิดทางออกไม่ตรงกับข้อต่อของรถ หรือหน้าขนวดวาล์วไม่ตรงกับทางเข้าของหัวจ่ายน้ำ ขอบเขตเดียวกันนี้ เมื่ออยู่ในใบสั่งซื้อเดียวจากผู้ผลิตเดียว จะไม่มีรอยต่อเหล่านั้น</p>
+
+			<h2 id="isolation-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. วาล์วแยกส่วน: Z41X กับ Z41X-T แบบยืดหดได้</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ทุกงานอัปเกรดต้องมีจุดแยกส่วน เพื่อให้ซ่อมท่อนหนึ่งได้โดยไม่ต้องระบายน้ำทั้งเครือข่าย สองรุ่นที่ทำงานหนักในสายผลิตภัณฑ์ของเราคือ <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูบานเลื่อนซีลยาง Z41X</a> มาตรฐาน (DN50–DN700, PN10/PN16 ลิ่มหุ้ม EPDM ทั้งชิ้น เอกสารการประกอบซีลใหม่มีให้ตามขอ) และ <a href="/th/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">รุ่นยืดหดได้ Z41X-T</a> (DN50–DN600 พร้อมการชดเชยการขยายตัว ±25 mm ในตัว)</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เกณฑ์ตัดสินใจ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Z41X</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Z41X-T แบบยืดหดได้</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ช่วงขนาด</td><td class="px-4 py-3 text-gray-700">DN50–DN700</td><td class="px-4 py-3 text-gray-700">DN50–DN600</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">การชดเชยการขยายตัว</td><td class="px-4 py-3 text-gray-700">ไม่มี (ติดตั้งข้อต่อขยายหากจำเป็น)</td><td class="px-4 py-3 text-gray-700">±25 mm ในตัว</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">เปลี่ยนได้โดยไม่ต้องตัดท่อ</td><td class="px-4 py-3 text-gray-700">ไม่ได้</td><td class="px-4 py-3 text-gray-700">ได้</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">เหมาะที่สุดกับ</td><td class="px-4 py-3 text-gray-700">ท่อเมนใหม่ เส้นผ่านศูนย์กลางใหญ่ งานติดตั้งถาวร</td><td class="px-4 py-3 text-gray-700">จุดต่อเข้ากับท่อเดิม พื้นที่ที่อาจทรุดตัว งานบำรุงรักษาในอนาคต</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">หลักปฏิบัติจากหน้างาน: ท่อเมนตรงที่วางใหม่ใช้ Z41X มาตรฐาน ส่วนจุดต่อ จุดตัดขวาง และจุดใดก็ตามที่ทีมบำรุงรักษาจะต้องเปลี่ยนในสักวันหนึ่ง ใช้รุ่นยืดหดได้ ทั้งสองรุ่นใช้ลิ่มหุ้มซีลแบบเดียวกัน พฤติกรรมการซีลที่การประปาพึ่งพาจึงไม่เปลี่ยน</p>
+
+			<h2 id="hydrants-by-climate" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. การเลือกหัวจ่ายน้ำตามสภาพอากาศและความเสี่ยงบนถนน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">สภาพอากาศเป็นตัวกำหนดตัวเรือน และความเสี่ยงบนถนนเป็นตัวกำหนดอุปกรณ์เสริม:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>อากาศหนาว:</strong> <a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำเหนือดินแบบกันเยือกแข็ง SS100/65</a> — การระบายน้ำอัตโนมัติหลังปิดทำให้ตัวเรือนเหนือแนวเยือกแข็งว่าง ทำงานที่ 1.6 MPa ทดสอบที่ 2.4 MPa ทางออก 2×DN65 บวก DN100</li>
+				<li><strong>ถนนที่มีการจราจรหนาแน่น:</strong> <a href="/th/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำแบบกันชน SSFT100</a> — สลักรับแรงเฉือนที่ปรับตั้งไว้จะขาดเมื่อถูกกระแทก วาล์วภายในปิดอัตโนมัติ และการซ่อมคือการเปลี่ยนสลักโดยที่ท่อยังมีแรงดัน</li>
+				<li><strong>โครงการเมืองอัจฉริยะ:</strong> <a href="/th/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำ IoT SS100ZN</a> — แจ้งเตือนแรงดัน อัตราการไหล การเอียงหรือการชน และการใช้งานโดยมิชอบ ผ่าน NB-IoT/LTE-M แบตเตอรี่ห้าปีพร้อมพลังงานแสงอาทิตย์เสริม บนตัวเรือน GB 4452</li>
+				<li><strong>ท่อเมนใต้ดิน:</strong> <a href="/th/products/underground-fire-hydrant-sa/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำใต้ดิน SA</a> สำหรับงานฝังดินพร้อมทางออก KWS65</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">รูปแบบข้อต่อทางออก (KWS65, BS336, Storz, NIST) เป็นข้อกำหนดเฉพาะแต่ละตลาด — ตัวเรือนหัวจ่ายน้ำเดียวกันจัดส่งพร้อมฝาที่รถดับเพลิงของคุณใช้จริง บรรทัดนั้นใน BOQ คือจุดที่คำสั่งซื้อหัวจ่ายน้ำข้ามพรมแดนผิดพลาดมากที่สุด และเป็นจุดที่ผู้จัดหาชุดควรจับให้คุณ <a href="/th/guides/antifreeze-anti-collision-fire-hydrant-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือหัวจ่ายน้ำกันเยือกแข็งและกันชน</a>ของเราอธิบายพฤติกรรมทางไฮดรอลิกของแต่ละรุ่นอย่างละเอียด</p>
+
+			<h2 id="hose-couplings" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. สายส่งน้ำและข้อต่อสำหรับรถดับเพลิงเทศบาล</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">สายส่งน้ำของรถต้องตรงกับทางออกหัวจ่ายน้ำใหม่ ไม่อย่างนั้นงานอัปเกรดก็ยังไม่สมบูรณ์ในวันที่ส่งมอบ <a href="/th/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">สายส่งน้ำดับเพลิงแบบแบนบุยาง (รุ่น 8-65)</a> เป็นมาตรฐานงานเทศบาลในสายผลิตภัณฑ์ของเรา — ขนาด 8 นิ้ว พิกัด DN65 สร้างมาเพื่อรับภาระแรงดันซ้ำ ๆ — พร้อม<a href="/th/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">ข้อต่อ Storz อะลูมิเนียม 2.5 นิ้ว</a>เป็นข้อต่อปลายทางมาตรฐานสำหรับการส่งออก; อะแดปเตอร์ข้อต่อ DN50/DN65 ใน<a href="/th/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">ซีรีส์ HS</a>รองรับช่วงเปลี่ยนผ่านที่รูปแบบเก่าและใหม่อยู่ร่วมกันในเครือข่าย ขนาด ชั้นบุ และการซีลขอบอธิบายไว้ใน<a href="/th/guides/fire-hose-buying-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือการเลือกซื้อสายส่งน้ำดับเพลิงแบบแบน</a></p>
+
+			<h2 id="standards-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. มาตรฐานตามตลาดปลายทาง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวจ่ายน้ำและวาล์วเดียวกันถูกกำหนดภายใต้ระบบที่ต่างกันตามที่ตั้งของโครงการ ระบุระบบต่อรายการใน BOQ:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ภูมิภาค</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เอกสารอ้างอิงที่พบบ่อย</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หมายเหตุสำหรับผู้ซื้อ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">สหรัฐฯ และหลายภูมิภาคในทวีปอเมริกา</td><td class="px-4 py-3 text-gray-700">AWWA C502 (หัวจ่ายน้ำ), AWWA C515, ISO 5208 / EN 1074 (วาล์ว)</td><td class="px-4 py-3 text-gray-700">ยืนยันมาตรฐานและรายงานทดสอบเป็นรายรุ่น</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ลาตินอเมริกา</td><td class="px-4 py-3 text-gray-700">AWWA (ประกวดราคาที่ใช้สเปกสหรัฐฯ), NOM ของเม็กซิโก, ABNT ของบราซิล</td><td class="px-4 py-3 text-gray-700">ข้อกำหนดในประกวดราคาเป็นตัวชี้ขาด ตรวจสอบเป็นรายรุ่น</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ยุโรป</td><td class="px-4 py-3 text-gray-700">EN 14384 (หัวจ่ายน้ำ), EN 1074, EN 12266-1 (การทดสอบวาล์ว), CE</td><td class="px-4 py-3 text-gray-700">CE และการทดสอบเป็นรายรุ่นและรายคำสั่ง</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ตะวันออกกลางและแอฟริกา</td><td class="px-4 py-3 text-gray-700">มักเป็น AWWA หรือ BS 750; ทางออก NIST พบบ่อย</td><td class="px-4 py-3 text-gray-700">ยืนยันรูปแบบข้อต่อทางออกใน BOQ</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ตารางเทียบเต็มของกลุ่มมาตรฐานอยู่ใน<a href="/th/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือมาตรฐานหัวจ่ายน้ำ สายส่งน้ำ และวาล์ว</a> — รวมถึงวิธีอ่านมาตรฐานเทียบกับรายงานทดสอบก่อนที่คุณจะจ่ายเงิน</p>
+
+			<h2 id="one-po" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. ชุดคำสั่งซื้อเดียว: ทำไมการรวมจึงลดความเสี่ยง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การสั่งซื้อชุดงานเทศบาลจากผู้ผลิตเดียวให้สามสิ่งซึ่ง BOQ หลายผู้จัดหาให้ไม่ได้: <strong>จุดเชื่อมต่อที่เข้ากันได้โดยการออกแบบ</strong> (ฝาทางออก หน้าขนวดวาล์ว และข้อต่อสาย ถูกกำหนดในการตรวจแบบครั้งเดียว), <strong>ชุดบันทึกการทดสอบชุดเดียว</strong>ที่กระทบยอดกับใบรายการบรรจุใบเดียวสำหรับแฟ้มการตรวจรับ และ<strong>แผนโลจิสติกส์เดียว</strong> — หัวจ่ายน้ำกับสายส่งน้ำใช้พื้นที่ตู้ร่วมกันได้ดี และ Incoterm เดียวทำให้การแบ่งความเสี่ยงชัดเจนจากประตูโรงงานถึงหน้างาน ลำดับทีละขั้น — ข้อกำหนด การตรวจสอบผู้จัดหา การสุ่มตัวอย่าง การควบคุมคุณภาพ เอกสาร โลจิสติกส์ — อยู่ในคู่มือการจัดหา; วินัยการตรวจสอบเป็นรายรุ่นอยู่ในไวท์เปเปอร์อุตสาหกรรม</p>
+			<p class="text-gray-700 leading-relaxed">สำหรับบริบทระดับภูมิภาคว่าขอบเขตงานเหล่านี้ถูกประกวดราคาอย่างไร <a href="/th/guides/municipal-water-fire-infrastructure-latinamerica/" class="text-brand-blue font-semibold hover:underline">คู่มือโครงสร้างพื้นฐานเทศบาลลาตินอเมริกา</a>อธิบายระบบมาตรฐานระดับภูมิภาคและแนวปฏิบัติการสั่งซื้อชุดเดียวอย่างละเอียด</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ทำให้ BOQ ท่อดับเพลิงของคุณเป็นงานจริง</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งรายการ มาตรฐานปลายทาง และความหนาแน่นของหัวจ่ายน้ำมาให้เรา — เราจะส่งใบเสนอราคาแยกรายการ พร้อมแนวทางการทดสอบเป็นรายรุ่นและแผนโลจิสติกส์รวมฉบับเดียวกลับไปภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Municipal%20Fire%20Main%20Package" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20we%20have%20a%20municipal%20fire%20main%20upgrade%20( valves%20%2B%20hydrants%20%2B%20hose )%20and%20need%20an%20itemized%20quote" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">คุยผ่าน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

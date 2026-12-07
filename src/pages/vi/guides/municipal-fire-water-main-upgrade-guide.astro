@@ -1,0 +1,172 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'scope', label: '1. Một dự án nâng cấp tuyến cấp nước chữa cháy thực sự gồm những gì' },
+	{ id: 'isolation-valves', label: '2. Van cách ly: Z41X và Z41X-T kiểu ống lồng' },
+	{ id: 'hydrants-by-climate', label: '3. Chọn trụ chữa cháy theo khí hậu và rủi ro trên phố' },
+	{ id: 'hose-couplings', label: '4. Vòi chữa cháy và khớp nối cho đội xe của đô thị' },
+	{ id: 'standards-table', label: '5. Tiêu chuẩn theo từng thị trường điểm đến' },
+	{ id: 'one-po', label: '6. Gói một đơn hàng: vì sao gộp lại giúp giảm rủi ro' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const faq = [
+	{
+		question: 'Có thể đặt trụ chữa cháy, van và vòi chữa cháy thành một gói cho đô thị không?',
+		answer: 'Có — một đơn đặt hàng duy nhất có thể kết hợp trụ chữa cháy nổi hoặc ngầm, van cách ly đế đàn hồi, vòi chữa cháy lót cao su và khớp nối Storz hoặc BS336, kèm nhãn OEM, bao bì xuất khẩu và một bộ hồ sơ thử đã đối chiếu. Các gói thầu đô thị yêu cầu chứng từ theo từng hạng mục sẽ nhận được chứng từ theo từng dòng trên cùng một phiếu đóng gói.'
+	},
+	{
+		question: 'Thành phố ở vùng khí hậu lạnh nên nêu quy cách trụ chữa cháy loại nào?',
+		answer: 'Trụ chữa cháy chống đông kiểu thân khô: phần thân phía trên đường băng giá tự xả hết nước sau mỗi lần dùng, nên thân trụ không bị đóng băng. Trụ nổi SS100/65 (1.6 MPa, thử tới 2.4 MPa) là thiết bị nổi tiêu chuẩn cho khí hậu lạnh của chúng tôi, với các biến thể chống va chạm và IoT sẵn có khi phạm vi dự án gồm lưu thông trên phố hoặc giám sát mạng lưới.'
+	},
+	{
+		question: 'Vì sao dùng van cửa kiểu ống lồng cho dự án nâng cấp thay vì van cửa tiêu chuẩn?',
+		answer: 'Z41X-T kết hợp đóng kín bong bóng với bù giãn nở ±25 mm trong một thiết bị. Trên một tuyến đang được đặt lại hoặc đấu vào đường ống hiện hữu, dung sai đó hấp thụ độ lệch và độ lún, và van có thể được thay sau này mà không phải cắt tuyến — cả hai đều là chi phí lặp lại trên mạng lưới đô thị.'
+	},
+	{
+		question: 'Đội xe chữa cháy ở thị trường của tôi dùng tiêu chuẩn khớp nối vòi nào?',
+		answer: 'Điều đó phụ thuộc vào xe chữa cháy: Storz (tiêu chuẩn Đức) là kiểu xuất khẩu phổ biến nhất, BS336/BS5912 dùng cho đội xe Anh và Khối Thịnh vượng chung, và NIST dùng cho một số quy cách Trung Đông. Vòi, khớp nối và nắp cửa ra của trụ đều phải khớp cùng một kiểu — hãy nêu một lần cho toàn bộ gói.'
+	},
+	{
+		question: 'Các dự án nâng cấp thường được lên lịch từ đặt hàng đến giao hàng thế nào?',
+		answer: 'Với các model tiêu chuẩn: quy cách và báo giá tách khoản trong vài ngày, một thiết bị mẫu để xác minh, rồi sản xuất 15 đến 30 ngày tùy khối lượng và mức tùy chỉnh, với thử áp vỏ và thử rò rỉ khí từng thiết bị trước khi đóng gói xuất khẩu. Giám định bên thứ ba tại nhà máy có thể được thu xếp trước khi giao hàng.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông SS100/65', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Thân khô tự xả, 1.6 MPa, 2 cửa 65 + 1 cửa 100' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đế đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 đến DN700, PN10/PN16, hồ sơ mài lại mặt đế theo yêu cầu' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy trải phẳng lót cao su', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Model 8-65 cho nhiệm vụ đô thị và công nghiệp' }
+];
+---
+
+<Layout
+	title="Nâng cấp tuyến cấp nước chữa cháy đô thị 2026: van, trụ, vòi"
+	description="Nâng cấp tuyến cấp nước chữa cháy đô thị: van cách ly, trụ chống đông, vòi và khớp nối, tiêu chuẩn theo điểm đến, gói một đơn hàng."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Nâng cấp tuyến cấp nước chữa cháy' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Nâng cấp tuyến cấp nước chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn mua hàng · Hạ tầng đô thị</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Nâng cấp tuyến cấp nước chữa cháy đô thị: van, trụ và vòi trong một gói</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một dự án nâng cấp tuyến cấp nước chữa cháy hiếm khi chỉ là một sản phẩm. Đó là một gói — van cách ly tại mỗi điểm đấu nối, trụ chữa cháy trên các đoạn mới, vòi và khớp nối cho đội xe, và một cụm nối bơm mà lực lượng chữa cháy thực sự dùng được. Hướng dẫn này đi qua bốn dòng phạm vi, những lựa chọn do khí hậu quyết định trong từng dòng, và lý do các nhà mua hàng đô thị ngày càng đưa cả gói vào một đơn đặt hàng.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Ghi chú phạm vi:</strong> Khối lượng và mật độ trụ chữa cháy theo bộ luật đô thị của bạn và tiêu chuẩn thiết kế của đơn vị cấp nước; các lựa chọn linh kiện dưới đây là những quyết định kỹ thuật mà một bảng khối lượng tuyến cấp nước chữa cháy thực sự buộc phải đưa ra. Điều khoản của hồ sơ thầu luôn là điều khoản chi phối.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Một dự án nâng cấp tuyến cấp nước chữa cháy thực sự gồm những gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đọc bảng khối lượng của hồ sơ thầu, phạm vi chữa cháy thu lại thành bốn dòng lặp đi lặp lại: <strong>van cách ly</strong> tại tuyến chính, trụ chữa cháy và điểm đấu nối bơm; <strong>trụ chữa cháy</strong> trên các đoạn được thay hoặc kéo dài; <strong>vòi chữa cháy và khớp nối</strong> giữ cho đội xe tương thích với tiêu chuẩn cửa ra mới; và <strong>cụm nối bơm/cụm nối cho xe chữa cháy</strong> nơi lực lượng chữa cháy đấu vào. Mỗi dòng đều có một chiều tiêu chuẩn (chế độ nào mà điểm đến áp dụng) và một chiều logistics (những gì đi cùng nhau trong một container).</p>
+			<p class="text-gray-700 leading-relaxed">Mô thức thất bại mà hướng dẫn này viết để chống lại: van từ một nhà cung cấp, trụ chữa cháy từ một nhà khác, vòi từ nhà thứ ba — và nắp cửa ra không khớp khớp nối của đội xe, hoặc mặt bích van không khớp cửa vào của trụ. Cùng phạm vi đó, trên một đơn hàng từ một nhà sản xuất, không thể có những mối nối lệch ấy.</p>
+
+			<h2 id="isolation-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van cách ly: Z41X và Z41X-T kiểu ống lồng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mọi dự án nâng cấp đều cần các điểm cách ly để có thể thi công một đoạn mà không phải xả toàn mạng lưới. Hai thiết bị chủ lực trong dải sản phẩm của chúng tôi là van cửa đế đàn hồi Z41X tiêu chuẩn (DN50 đến DN700, PN10/PN16, nêm bọc EPDM toàn phần; hồ sơ mài lại mặt đế có sẵn theo yêu cầu) và phiên bản ống lồng Z41X-T (DN50 đến DN600 với bù giãn nở ±25 mm tích hợp).</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Quyết định</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Z41X</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Z41X-T kiểu ống lồng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Dải kích cỡ</td><td class="px-4 py-3 text-gray-700">DN50 đến DN700</td><td class="px-4 py-3 text-gray-700">DN50 đến DN600</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Bù giãn nở</td><td class="px-4 py-3 text-gray-700">Không có (lắp thêm khớp giãn nở nếu cần)</td><td class="px-4 py-3 text-gray-700">±25 mm tích hợp</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Thay thế không phải cắt ống</td><td class="px-4 py-3 text-gray-700">Không</td><td class="px-4 py-3 text-gray-700">Có</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Phù hợp nhất cho</td><td class="px-4 py-3 text-gray-700">Tuyến chính mới, đường kính lớn, lắp đặt cố định</td><td class="px-4 py-3 text-gray-700">Đấu nối vào ống hiện hữu, nền dễ lún, bảo trì về sau</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Quy tắc kinh nghiệm từ hiện trường: tuyến chính mới, thẳng dùng Z41X tiêu chuẩn; các điểm đấu nối, điểm giao cắt và mọi vị trí mà đội bảo trì một ngày nào đó sẽ muốn thay ra thì dùng loại ống lồng. Cả hai đều có cùng nêm bọc toàn phần, nên hành vi làm kín mà đơn vị cấp nước dựa vào không thay đổi.</p>
+
+			<h2 id="hydrants-by-climate" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chọn trụ chữa cháy theo khí hậu và rủi ro trên phố</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Khí hậu quyết định thân trụ, và rủi ro trên phố quyết định các phần bổ sung:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khí hậu lạnh:</strong> trụ chữa cháy nổi chống đông SS100/65 — cơ cấu tự đóng và xả sau khi dùng làm rỗng phần thân phía trên đường băng giá, làm việc 1.6 MPa / thử 2.4 MPa, với 2 cửa DN65 cộng một cửa DN100.</li>
+				<li><strong>Phố mật độ giao thông cao:</strong> trụ chống va chạm SSFT100 — bu lông cắt được hiệu chuẩn sẽ đứt khi bị tác động, van bên trong tự đóng lại, và việc sửa chữa chỉ là thay bu lông trong khi tuyến vẫn đang có áp.</li>
+				<li><strong>Chương trình đô thị thông minh:</strong> trụ IoT SS100ZN — cảnh báo áp lực, lưu lượng, nghiêng/va chạm và sử dụng trái phép qua NB-IoT/LTE-M, pin năm năm có hỗ trợ năng lượng mặt trời, trên thân theo GB 4452.</li>
+				<li><strong>Tuyến chính ngầm:</strong> trụ chữa cháy ngầm SA cho lắp đặt chôn dưới đất với cửa ra KWS65.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Kiểu khớp nối cửa ra (KWS65, BS336, Storz, NIST) là một quy cách theo từng thị trường — cùng một thân trụ được giao kèm loại nắp mà đội xe chữa cháy của bạn thực sự khớp vào. Chính dòng này trong bảng khối lượng là nơi phần lớn đơn trụ chữa cháy xuyên biên giới mắc lỗi, và cũng là nơi một nhà cung cấp gói đáng lẽ phải bắt lỗi đó cho bạn. Hướng dẫn về trụ chống đông và chống va chạm của chúng tôi trình bày chi tiết hành vi thủy lực của từng biến thể.</p>
+
+			<h2 id="hose-couplings" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vòi chữa cháy và khớp nối cho đội xe của đô thị</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tuyến vòi của đội xe phải khớp với cửa ra của trụ mới, nếu không dự án nâng cấp vẫn chưa hoàn chỉnh vào ngày bàn giao. Vòi chữa cháy trải phẳng lót cao su (model 8-65) là tiêu chuẩn đô thị trong dải sản phẩm của chúng tôi — 8 inch, định cỡ DN65, chế tạo cho nhiệm vụ chịu áp lặp lại — với khớp nối Storz nhôm 2.5 inch làm đầu nối xuất khẩu mặc định; các đầu chuyển khớp nối DN50/DN65 trong dòng HS bao phủ đoạn chuyển tiếp nơi kiểu cũ và kiểu mới cùng tồn tại trên mạng lưới. Kích cỡ, lớp lót và cách làm kín mép được trình bày trong hướng dẫn mua vòi chữa cháy trải phẳng.</p>
+
+			<h2 id="standards-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Tiêu chuẩn theo từng thị trường điểm đến</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng một trụ chữa cháy và cùng một van được nêu quy cách theo những chế độ khác nhau tùy dự án nằm ở đâu. Hãy nêu chế độ theo từng dòng hàng trong bảng khối lượng:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khu vực</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tham chiếu điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lưu ý cho người mua</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Hoa Kỳ và phần lớn châu Mỹ</td><td class="px-4 py-3 text-gray-700">AWWA C502 (trụ chữa cháy), AWWA C515, ISO 5208 / EN 1074 (van)</td><td class="px-4 py-3 text-gray-700">Xác nhận tiêu chuẩn và báo cáo thử theo từng model</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Mỹ Latinh</td><td class="px-4 py-3 text-gray-700">AWWA (hồ sơ thầu theo chuẩn Mỹ), NOM của Mexico, ABNT của Brazil</td><td class="px-4 py-3 text-gray-700">Điều khoản của hồ sơ thầu là điều khoản chi phối; xác minh theo từng model</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Châu Âu</td><td class="px-4 py-3 text-gray-700">EN 14384 (trụ chữa cháy), EN 1074, EN 12266-1 (thử van), CE</td><td class="px-4 py-3 text-gray-700">CE và việc thử nghiệm là theo từng model và từng chỉ thị</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Trung Đông và châu Phi</td><td class="px-4 py-3 text-gray-700">Thường là AWWA hoặc BS 750; cửa ra NIST phổ biến</td><td class="px-4 py-3 text-gray-700">Xác nhận kiểu khớp nối cửa ra trong bảng khối lượng</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Bản so sánh đầy đủ các họ tiêu chuẩn nằm trong hướng dẫn tiêu chuẩn về trụ chữa cháy, vòi và van — gồm cả cách đọc một tiêu chuẩn đối chiếu với một báo cáo thử trước khi bạn trả tiền.</p>
+
+			<h2 id="one-po" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Gói một đơn hàng: vì sao gộp lại giúp giảm rủi ro</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một đơn hàng theo gói cho đô thị từ một nhà sản xuất mang lại cho bạn ba thứ mà một bảng khối lượng nhiều nhà cung cấp không thể có: <strong>giao diện tương thích ngay từ cấu tạo</strong> (nắp cửa ra, mặt bích van và khớp nối vòi đều được nêu trong một lần soát bản vẽ), <strong>một bộ hồ sơ thử</strong> đối chiếu với một phiếu đóng gói duy nhất cho hồ sơ nghiệm thu, và <strong>một kế hoạch logistics</strong> — trụ chữa cháy và vòi chia sẻ không gian container tốt, và một điều kiện Incoterm duy nhất giữ cách phân chia rủi ro rõ ràng từ cổng nhà máy đến công trường. Trình tự từng bước — quy cách, xác minh nhà cung cấp, lấy mẫu, kiểm soát chất lượng, chứng từ, logistics — nằm trong hướng dẫn tìm nguồn; kỷ luật xác minh theo từng model nằm trong sách trắng ngành.</p>
+			<p class="text-gray-700 leading-relaxed">Về bối cảnh khu vực đối với cách các phạm vi này được đấu thầu, hướng dẫn về hạ tầng cấp nước và chữa cháy đô thị tại Mỹ Latinh trình bày chi tiết các chế độ tiêu chuẩn khu vực và thực hành một đơn hàng.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đưa bảng khối lượng tuyến cấp nước chữa cháy của bạn vào việc</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi các dòng hàng, tiêu chuẩn điểm đến và mật độ trụ chữa cháy — chúng tôi trả lại báo giá tách khoản kèm cách thử theo từng model và một kế hoạch logistics gộp trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Municipal%20Fire%20Main%20Package" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20we%20have%20a%20municipal%20fire%20main%20upgrade%20(%20valves%20%2B%20hydrants%20%2B%20hose%20)%20and%20need%20an%20itemized%20quote" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

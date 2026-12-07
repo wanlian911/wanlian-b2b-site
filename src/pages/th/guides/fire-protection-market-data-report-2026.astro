@@ -1,0 +1,167 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'market-size', label: '1. ตลาดใหญ่แค่ไหน — และทำไมตัวเลขจึงต่างกัน' },
+	{ id: 'regional-signals', label: '2. สัญญาณภูมิภาค: การเติบโตอยู่ที่ใด' },
+	{ id: 'sourcing-signals', label: '3. ข้อมูลหมายความอย่างไรต่อการจัดซื้อ' },
+	{ id: 'reading-claims', label: '4. อ่านข้อกล่าวอ้างของผู้ขายเทียบกับข้อมูลตลาด' },
+	{ id: 'method', label: '5. วิธีการและบันทึกแหล่งข้อมูล' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'ทำไมบริษัทวิจัยแต่ละแห่งจึงอ้างขนาดตลาดป้องกันอัคคีภัยไม่เท่ากัน',
+		answer: 'เพราะนิยามขอบเขตต่างกัน: ระบบป้องกันอัคคีภัย (ออกแบบ + อุปกรณ์ + บริการ) ใหญ่กว่าอุปกรณ์ความปลอดภัยจากอัคคีภัย (ฮาร์ดแวร์เท่านั้น) และแต่ละบริษัทลากเส้นแบ่งไม่เหมือนกัน รูปแบบที่สอดคล้องกันในทุกประมาณการหลัก: ตลาดอยู่ในช่วง 60–100 พันล้านดอลลาร์ในปัจจุบัน และเติบโตประมาณ 5–7% CAGR ไปถึงปี 2033–2036 ใช้ช่วงตัวเลข ไม่ใช่ตัวเลขเดียว'
+	},
+	{
+		question: 'ภูมิภาคใดเติบโตเร็วที่สุดในงานป้องกันอัคคีภัย',
+		answer: 'หลายบริษัท (Spherical Insights, Ken Research) ชี้ว่าเอเชียแปซิฟิกเป็นภูมิภาคที่เติบโตเร็วที่สุด ขับเคลื่อนด้วยกิจกรรมก่อสร้างและโครงการปรับปรุงอาคาร อเมริกาเหนือยังเป็นฐานติดตั้งขนาดใหญ่ (28 พันล้านดอลลาร์ขึ้นไปสำหรับระบบเพียงอย่างเดียว ตาม Market Data Forecast ปี 2025) โดยการเติบโตมาจากการเปลี่ยนโครงสร้างพื้นฐานที่เสื่อมอายุมากกว่าการก่อสร้างใหม่'
+	},
+	{
+		question: 'CAGR 5–7% มีนัยเชิงปฏิบัติอย่างไรสำหรับผู้ซื้อ B2B',
+		answer: 'อุปสงค์ที่มั่นคงสำหรับวาล์ว หัวจ่ายน้ำ และชิ้นส่วนดับเพลิง โดยไม่มีฟองสบู่ฝั่งซัพพลาย: เวลาส่งมอบยังมีความหมาย กำลังการรับรอง (การทดสอบ UL/FM/EN) คือคอขวดจริง และผู้จัดหาที่จัดทำเอกสารการปฏิบัติตามเป็นรายรุ่นได้ยังชนะการประกวดราคาอย่างต่อเนื่อง การเติบโตกว้างพอที่ไม่มีกลุ่มชิ้นส่วนใดครอบงำ — ซึ่งเป็นเหตุผลที่ชุดงานดับเพลิงแบบรวมยังมีประสิทธิภาพ'
+	},
+	{
+		question: 'ข้อมูลตลาดนี้มาจากไหน และเป็นอิสระจาก Wanlian Fluid หรือไม่',
+		answer: 'ตัวเลขทั้งหมดเป็นประมาณการของบุคคลที่สามจากสิ่งพิมพ์วิจัยที่เปิดเผยต่อสาธารณะ (Grand View Research, Precedence Research, Fact.MR, IMARC, Spherical Insights, Ken Research, Market Data Forecast) ดึงข้อมูลเมื่อกันยายน 2026 และอ้างอิงในตารางแหล่งข้อมูล ไม่มีตัวเลขใดมาจาก Wanlian Fluid และไม่ควรอ้างเป็นพยากรณ์ของบริษัทใดบริษัทหนึ่ง — เป็นเอกสารอ้างอิงระดับอุตสาหกรรมเพื่อการวางแผน'
+	},
+	{
+		question: 'ข้อมูลสนับสนุนหัวจ่ายน้ำ IoT / อัจฉริยะว่าเป็นกลุ่มตลาดจริงหรือไม่',
+		answer: 'บทสรุปงานวิจัยอ้างถึงโครงการเมืองอัจฉริยะและโครงสร้างพื้นฐานที่เชื่อมต่อกันอย่างสม่ำเสมอในบรรดาปัจจัยขับเคลื่อนการเติบโตของงานป้องกันอัคคีภัยในเอเชียแปซิฟิกและตะวันออกกลาง เราไม่ได้เผยแพร่ประมาณการรายได้แยกสำหรับหัวจ่ายน้ำอัจฉริยะในที่นี้ — จงตรวจสอบข้อกล่าวอ้างของผู้ขายเรื่องขนาดกลุ่มตลาดเฉพาะทางนี้เพิ่มขึ้น และให้โครงการนำร่องมีขนาดเล็ก: หัวจ่ายน้ำ IoT สองสามตัว (เช่น SS100ZN) บนถนนทดสอบก่อนขยายทั้งเครือข่าย'
+	}
+];
+---
+
+<Layout
+	title="ตลาดป้องกันอัคคีภัย 2026: ข้อมูลและสัญญาณการจัดซื้อ"
+	description="ข้อมูลตลาดป้องกันอัคคีภัย 2026: ประมาณการวิจัยอิสระเจ็ดฉบับ สัญญาณการเติบโตตามภูมิภาค และความหมายต่อการจัดซื้อ"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">รายงานข้อมูลอุตสาหกรรม · 2026</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">ตลาดป้องกันอัคคีภัย 2026: ตัวเลขคืออะไร และหมายความอย่างไรต่อการจัดซื้อ</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ผู้ขายทุกรายในอุตสาหกรรมอุปกรณ์ดับเพลิงอ้างว่าตลาดกำลัง "บูม" ข้อมูลน่าสนใจกว่าคำกล่าวอ้าง: บริษัทวิจัยอิสระเจ็ดแห่งให้ขนาดตลาดที่ต่างกันเจ็ดค่าในปี 2025–2026 และช่วงห่างระหว่างกันก็เป็นสัญญาณที่มีประโยชน์ว่าอุตสาหกรรมนี้ถูกวัดอย่างไร รายงานนี้วางประมาณการเคียงข้างกันพร้อมแหล่งที่มา ดึงสัญญาณการเติบโตตามภูมิภาค และ — ส่วนที่รายงานส่วนใหญ่หยุดสั้นเกินไป — แปลงตัวเลขเป็นข้อตัดสินใจจัดซื้อที่เป็นรูปธรรม: จะกำหนดสเปกอะไร จะตรวจสอบอะไร และคอขวดจริงอยู่ที่ไหนในปี 2026</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">หมายเหตุความเป็นอิสระ:</strong> ตัวเลขทั้งหมดในรายงานนี้เป็นประมาณการของบุคคลที่สามจากสิ่งพิมพ์วิจัยที่เปิดเผยต่อสาธารณะ ดึงข้อมูลเมื่อกันยายน 2026 และอ้างอิงทีละบรรทัดในหัวข้อที่ 5 ไม่มีตัวเลขใดมาจาก Wanlian Fluid ประมาณการเป็นระดับอุตสาหกรรมและต่างกันตามนิยามขอบเขต — ใช้เพื่อการวางแผน ไม่ใช่เป็นพยากรณ์</p>
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="market-size" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ตลาดใหญ่แค่ไหน — และทำไมตัวเลขจึงต่างกัน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ตารางแรกคือตารางที่คู่แข่งส่วนใหญ่จะไม่เผยแพร่ เพราะมันแสดงความไม่ตรงกัน:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">บริษัทวิจัย</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">นิยามขอบเขต</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ขนาด (ปีฐาน)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การคาดการณ์</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">CAGR</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Grand View Research</td><td class="px-4 py-3 text-gray-700">ระบบป้องกันอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$94.9B (2025)</td><td class="px-4 py-3 text-gray-700">$156.2B ภายในปี 2033</td><td class="px-4 py-3 text-gray-700">6.4%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Precedence Research</td><td class="px-4 py-3 text-gray-700">ระบบป้องกันอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$101.46B (2026)</td><td class="px-4 py-3 text-gray-700">$182.2B ภายในปี 2035</td><td class="px-4 py-3 text-gray-700">6.73%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Fact.MR</td><td class="px-4 py-3 text-gray-700">ระบบป้องกันอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$87.1B (2026)</td><td class="px-4 py-3 text-gray-700">$150.2B ภายในปี 2036</td><td class="px-4 py-3 text-gray-700">5.6%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Grand View Research</td><td class="px-4 py-3 text-gray-700">อุปกรณ์ความปลอดภัยจากอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$60.5B (2025)</td><td class="px-4 py-3 text-gray-700">$96.8B ภายในปี 2033</td><td class="px-4 py-3 text-gray-700">6.0%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">IMARC Group</td><td class="px-4 py-3 text-gray-700">อุปกรณ์ความปลอดภัยจากอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$60.9B (2025)</td><td class="px-4 py-3 text-gray-700">$94.6B ภายในปี 2034</td><td class="px-4 py-3 text-gray-700">4.87%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Fact.MR</td><td class="px-4 py-3 text-gray-700">อุปกรณ์ความปลอดภัยจากอัคคีภัย</td><td class="px-4 py-3 text-gray-700">$65.5B (2026)</td><td class="px-4 py-3 text-gray-700">$148.0B ภายในปี 2036</td><td class="px-4 py-3 text-gray-700">8.5%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Spherical Insights</td><td class="px-4 py-3 text-gray-700">ระบบป้องกันอัคคีภัย</td><td class="px-4 py-3 text-gray-700">— (ฐานปี 2026)</td><td class="px-4 py-3 text-gray-700">คาดการณ์ปี 2035</td><td class="px-4 py-3 text-gray-700">6.82%</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Ken Research</td><td class="px-4 py-3 text-gray-700">ระบบป้องกันอัคคีภัย (เชิงปริมาณ)</td><td class="px-4 py-3 text-gray-700">— (ฐานเชิงปริมาณ)</td><td class="px-4 py-3 text-gray-700">คาดการณ์ปี 2030</td><td class="px-4 py-3 text-gray-700">4.7% → 5.2%</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">อ่านช่วงห่างอย่างซื่อสัตย์ได้สามนัย <strong>หนึ่ง</strong> ขอบเขตเป็นตัวแปรหลัก: ประมาณการ "ระบบ" (ออกแบบ อุปกรณ์ ติดตั้ง บริการ) อยู่ในช่วง 87–101 พันล้านดอลลาร์สำหรับปี 2025–26 ขณะที่ประมาณการ "อุปกรณ์" (ฮาร์ดแวร์เท่านั้น) อยู่ในช่วง 60–66 พันล้านดอลลาร์ — ตลาดเดียวกันที่มองผ่านเลนส์ต่างกัน <strong>สอง</strong> ฉันทามติการเติบโตแน่นมาก: ทุกบริษัทลงเอยระหว่างประมาณ 5% ถึง 7% CAGR (มีค่าผิดปกติหนึ่งรายที่ 8.5%) ซึ่งคือการขยายตัวของตลาดแบบเลขสองหลักที่มั่นคงในหน่วยดอลลาร์ ไม่ใช่วงจรกระแสฮือฮา <strong>สาม</strong> ไม่มีบริษัทใดในชุดนี้แบบจำลองภาวะอุปทานล้น — ที่การเติบโตประมาณ 6% ข้อจำกัดที่ผูกมัดคือกำลังการรับรอง กำลังช่างติดตั้งที่มีทักษะ และเวลาส่งมอบชิ้นส่วน ไม่ใช่อุปสงค์</p>
+
+			<h2 id="regional-signals" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. สัญญาณภูมิภาค: การเติบโตอยู่ที่ใด</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ภูมิภาค</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สัญญาณในข้อมูล</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การอ่านฝั่งจัดซื้อ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">อเมริกาเหนือ</td><td class="px-4 py-3 text-gray-700">ฐานติดตั้งใหญ่ที่สุด — $28.33B สำหรับระบบในปี 2025 (Market Data Forecast)</td><td class="px-4 py-3 text-gray-700">การเติบโตมาจากการเปลี่ยนของเก่า: ท่อเมนที่เสื่อมอายุ รอบเปลี่ยนหัวจ่ายน้ำและวาล์ว การยกระดับตาม NFPA</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">เอเชียแปซิฟิก</td><td class="px-4 py-3 text-gray-700">ภูมิภาคที่เติบโตเร็วที่สุด (Spherical Insights, Ken Research)</td><td class="px-4 py-3 text-gray-700">ก่อสร้างใหม่ + ปรับปรุงของเดิม; โครงสร้างพื้นฐานดับเพลิงเมืองอัจฉริยะ (หัวจ่ายน้ำ IoT, วาล์วแจ้งเหตุแบบเครือข่าย) เข้าสู่ BOQ</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ยุโรป</td><td class="px-4 py-3 text-gray-700">ขับเคลื่อนด้วยระบบกฎ (มาตรฐาน EN, CE รายรุ่น)</td><td class="px-4 py-3 text-gray-700">เอกสารการปฏิบัติตามคือประตู: การตรวจสอบ EN 14384/1074/12266-1 เป็นรายรุ่น</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ตะวันออกกลางและแอฟริกา</td><td class="px-4 py-3 text-gray-700">โครงการโครงสร้างพื้นฐานเทศบาลและปิโตรเคมี; ผสม NIST/BS750/AWWA</td><td class="px-4 py-3 text-gray-700">ความสอดคล้องของรูปแบบทางออกและมาตรฐานทั้งฝูงรถคือจุดชี้เป็นชี้ตาย</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">เส้นเรื่องหลักสำหรับผู้ซื้อทั่วโลก: <strong>กลุ่มชิ้นส่วนเดียวกัน (หัวจ่ายน้ำ วาล์วประตู วาล์วแจ้งเหตุ สายส่งน้ำ) เป็นที่ต้องการในทุกภูมิภาค — สิ่งที่เปลี่ยนคือระบบมาตรฐาน ไม่ใช่สินค้า</strong> นั่นคือเงื่อนไขที่ผู้ผลิตซึ่งจัดทำเอกสารการปฏิบัติตามรายรุ่นครอบคลุม AWWA, EN, GB และระบบภูมิภาคได้เปรียบเชิงโครงสร้าง และเป็นเงื่อนไขที่ผู้ซื้อซึ่งทำให้ข้อกำหนดเป็นมาตรฐานเดียวกันข้ามภูมิภาคได้เปรียบด้านราคาเชิงโครงสร้าง</p>
+
+			<h2 id="sourcing-signals" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ข้อมูลหมายความอย่างไรต่อการจัดซื้อ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">มีสี่ข้อตัดสินใจที่ตามมาจากตัวเลขโดยตรง:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>วางแผนรอบการเปลี่ยนตาม CAGR 5–7% ไม่ใช่ตามวงจรราคา</strong> ที่การเติบโตมั่นคง ราคาหัวจ่ายน้ำและวาล์วจะเกาะกับต้นทุนวัตถุดิบและการรับรอง ไม่ใช่ความขาดแคลน โครงการเทศบาลหลายปีจะถูกกว่าถ้ากำหนดสเปกแต่เนิ่น ๆ พร้อมล็อกใบรับรองรายรุ่น มากกว่าการประกวดราคาใหม่ทุกปีบนเส้นการเติบโตเดียวกัน</li>
+				<li><strong>กำลังการรับรองคือคอขวดที่ต้องออกแบบหลบ</strong> คิวทดสอบ UL/FM/EN คือข้อจำกัดจริงของอุตสาหกรรมในตลาดที่โตประมาณ 6% ผู้ซื้อที่กำหนดมาตรฐานที่ต้องการแต่เนิ่น ๆ — และตรวจสอบรุ่นที่ได้รับการรับรองแน่นอนก่อนออกใบสั่งซื้อ — หลีกเลี่ยงโหมดล้มเหลวของการค้นพบใบรับรองตอนสาย <a href="/th/guides/latinamerica-certification-requirements-fire-valves/" class="text-brand-blue font-semibold hover:underline">คู่มือการรับรองสำหรับลาตินอเมริกา</a>และ<a href="/th/guides/how-to-choose-ul-listed-fire-valves/" class="text-brand-blue font-semibold hover:underline">คู่มือการเลือกวาล์วที่ได้รับการรับรอง UL</a>คือเช็กลิสต์</li>
+				<li><strong>รวมขอบเขตงานดับเพลิงไว้ในใบสั่งซื้อเดียว</strong> เมื่อทุกภูมิภาคซื้อกลุ่มชิ้นส่วนเดียวกัน ต้นทุนการประสานงานของ BOQ หลายผู้จัดหา (ค่าขนส่งแยก บันทึกทดสอบแยก จุดเชื่อมต่อไม่ตรงกัน) เป็นค่าใช้จ่ายส่วนเกินล้วนโดยไม่มีประโยชน์ชดเชย คู่มือการจัดหาอธิบายขั้นตอนแพ็กเกจหกขั้น</li>
+				<li><strong>นำร่องโครงสร้างพื้นฐานดับเพลิงอัจฉริยะในขนาดเล็ก</strong> สัญญาณ IoT/เมืองอัจฉริยะเป็นของจริงในข้อมูลการเติบโตแต่ยังไม่สมบูรณ์ในประมาณการ — ไม่มีบริษัทใดเผยแพร่ตัวเลขรายได้หัวจ่ายน้ำอัจฉริยะที่ป้องกันได้ วิธีเล่นที่มีวินัย: นำร่องระดับถนนขนาดเล็ก (เช่น <a href="/th/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำ IoT SS100ZN</a> หลายตัว พร้อมสัญญาณเตือนแรงดัน การเอียง และการถูกขโมย) โดยมี KPI ชัดเจนก่อนขยายทั้งเครือข่าย</li>
+			</ul>
+
+			<h2 id="reading-claims" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. อ่านข้อกล่าวอ้างของผู้ขายเทียบกับข้อมูลตลาด</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ข้อมูลตลาดยังทำหน้าที่เป็นเครื่องมือตรวจสอบข้อกล่าวอ้างของผู้จัดหาได้ ในอุตสาหกรรมมูลค่า 60–100 พันล้านดอลลาร์ที่โตปีละประมาณ 6% มีข้อกล่าวอ้างสามประเภทที่ควรตรวจเพิ่ม:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>"เราส่งออกไป X ประเทศ" / "ส่งมอบ Y โครงการ"</strong> — ในตลาดขนาดนี้ ฐานของผู้ผลิตเล็กมักเป็นระดับภูมิภาค ไม่ใช่ระดับโลก ขอชื่อประเทศปลายทางและเอกสารส่งออกที่เข้าคู่กัน (ใบแจ้งหนี้การค้า หนังสือรับรองถิ่นกำเนิด) เป็นรายผลงาน ลำดับการตรวจสอบอยู่ในไวท์เปเปอร์อุตสาหกรรม</li>
+				<li><strong>ตัวเลขตลาดที่ไม่อ้างแหล่งในสื่อการตลาดของผู้จัดหาเอง</strong> — ประมาณการที่น่าเชื่อถือจะระบุขอบเขตและวิธีการ ถ้าข้อกล่าวอ้าง "ผู้นำตลาด" ของผู้ขายไม่มีแหล่งที่มา มันคือคำขวัญ ไม่ใช่ข้อมูล ตารางแหล่งข้อมูลของรายงานนี้แสดงว่าข้อมูลที่มีแหล่งอ้างอิงหน้าตาอย่างไร</li>
+				<li><strong>ความกว้างของการรับรองที่อ้างในระดับบริษัท</strong> — UL, FM, CE และ AWWA ออกให้เป็นรายรุ่น รายขอบเขต ข้อกล่าวอ้างระดับบริษัท ("เราได้รับการรับรอง UL") ไม่ใช่ใบรับรอง; ข้อกล่าวอ้างระดับรุ่นที่มีเลขที่ตรวจสอบได้ต่างหากคือใบรับรอง</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">วินัยเดียวกับที่ใช้กับตัวเลขตลาดเอง: ระบุขอบเขต ระบุมาตรฐาน ตรวจสอบเลขที่ให้ได้ผล นั่นคือความต่างระหว่างข้อมูลจัดซื้อกับเสียงรบกวนในการจัดซื้อ — และใช้เหมือนกันทั้งกับผู้เล่นเดิมในอเมริกาเหนือและผู้เชี่ยวชาญด้านการส่งออก ซึ่งเป็นการเปรียบเทียบที่<a href="/th/guides/wanlian-fluid-vs-mueller/" class="text-brand-blue font-semibold hover:underline">การเทียบกับ Mueller</a>และ<a href="/th/guides/wanlian-fluid-vs-tupy/" class="text-brand-blue font-semibold hover:underline">การเทียบกับ Tupy</a>ของเราทำด้วยถ้อยคำรายรุ่น</p>
+
+			<h2 id="method" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. วิธีการและบันทึกแหล่งข้อมูล</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ตัวเลขถูกรวบรวมในเดือนกันยายน 2026 จากหน้าสรุปที่เปิดเผยต่อสาธารณะของบริษัทวิจัยที่ระบุชื่อ (ไม่มีรายงานที่ต้องเสียเงินถูกทำซ้ำ) แต่ละแถวในหัวข้อที่ 1 อ้างชื่อบริษัท ป้ายขอบเขต และปีฐาน/ปีคาดการณ์ตามที่เผยแพร่ในหน้าสรุป ในกรณีที่บริษัทเผยแพร่ CAGR โดยไม่มีตัวเลขปีฐานที่ชัดเจน (Spherical Insights, Ken Research) แถวนั้นจะบอกเช่นนั้นแทนการประดิษฐ์ตัวเลข ประมาณการขัดกันตามการออกแบบนิยามขอบเขตของอุตสาหกรรม รายงานนี้นำเสนอช่วงและปัจจัยของความต่าง แทนที่จะเฉลี่ยเป็นความแม่นยำปลอม</p>
+			<ul class="list-disc pl-6 text-sm text-gray-600 space-y-2 mb-4">
+				<li>Grand View Research — บทสรุประบบป้องกันอัคคีภัยและอุปกรณ์ความปลอดภัยจากอัคคีภัย (grandviewresearch.com)</li>
+				<li>Precedence Research — บทสรุประบบป้องกันอัคคีภัย (precedenceresearch.com)</li>
+				<li>Fact.MR — บทสรุประบบป้องกันอัคคีภัยและอุปกรณ์ความปลอดภัยจากอัคคีภัย (factmr.com)</li>
+				<li>IMARC Group — บทสรุปอุปกรณ์ความปลอดภัยจากอัคคีภัย (imarcgroup.com)</li>
+				<li>Spherical Insights — บทสรุประบบป้องกันอัคคีภัย (sphericalinsights.com)</li>
+				<li>Ken Research — บทสรุประบบป้องกันอัคคีภัยระดับโลก (kenresearch.com)</li>
+				<li>Market Data Forecast — บทสรุประบบป้องกันอัคคีภัยอเมริกาเหนือ (marketdataforecast.com)</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำหนดสเปกด้วยข้อมูล ไม่ใช่คำขวัญ</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งรายการงานดับเพลิงของคุณพร้อมมาตรฐานปลายทางมาให้เรา — เราจะส่งใบเสนอราคาแยกรายการ แผนใบรับรองรายรุ่น และแนวทางการทดสอบกลับไปภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Market%20Report%20%26%20Fire%20Scope%20RFQ" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20read%20your%202026%20fire%20protection%20market%20report%20and%20have%20a%20fire%20scope%20to%20specify" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">คุยผ่าน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,216 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Trụ chữa cháy ngầm được lắp sâu bao nhiêu?',
+		answer: 'Độ sâu do ba thứ bạn kiểm soát tại công trường quyết định, không phải do catalogue: độ sâu đóng băng, cao độ mặt đường hoặc lề đường hoàn thiện, và chiều cao thân trụ cùng khuỷu bạn đặt. Dòng SA của chúng tôi được chào với chiều cao lắp đặt tính cả khuỷu khoảng 0.71 m trên thân SA100/65 nhỏ hơn đến khoảng 0.92 m trên các model SA150, nên model được khớp với hố van chứ không phải hố van bị đào để vừa với bất cứ thứ gì được giao đến. Hãy ghi độ sâu đo từ mặt hoàn thiện đến đai vận hành vào yêu cầu, cùng đường đóng băng của địa điểm, và yêu cầu tổ hợp nắp và trục đạt tới độ sâu đó mà không cần đệm thêm ở mối nối.'
+	},
+	{
+		question: 'Có thể điều chỉnh trục hoặc nắp tại công trường nếu sai cao độ không?',
+		answer: 'Chỉ trong phạm vi điều chỉnh mà thiết kế có, và phạm vi đó phải được xác nhận cho model trước khi đặt hàng, không phải phát hiện trong rãnh đào. Trụ chữa cháy ngầm thường vươn tới mặt đất qua một đoạn nối dài nắp và trục, và cả hai đều có chiều dài khả dụng giới hạn. Nếu cao độ công trường nằm ngoài phạm vi đó, câu trả lời đúng là chiều cao khuỷu hoặc đoạn nối dài phù hợp, không phải cắt trục, nhồi đệm mối nối hay để van vận hành trên ren đã bị kẹt bẩn. Hãy yêu cầu phạm vi điều chỉnh và kích thước lắp đặt lớn nhất, nhỏ nhất dưới dạng con số trên bảng dữ liệu.'
+	},
+	{
+		question: 'Trụ chữa cháy ngầm có còn bị đóng băng không?',
+		answer: 'Có thể, và thường vì lý do thoát nước chứ không phải lý do cách nhiệt. Chôn thân trụ giữ đường nước dưới đường đóng băng, nhưng bất kỳ đoạn thân hay nắp nào còn đầy nước sau khi dùng sẽ đóng băng ở nơi đủ lạnh. Các chế độ hỏng đều quen thuộc: đường xả không thoát được vì vật liệu lấp xung quanh không thấm, hố thu bùn lắng và đọng nước trong thân trụ, hoặc một nút băng hình thành tại đầu ra và chặn đường. Dòng SA được chào với biến thể thoát nước chống đóng băng cho vùng rất lạnh chính vì lý do này; một chiếc máy tiêu chuẩn ở nơi đóng băng, được lấp bằng đất sét, là một vấn đề theo mùa.'
+	},
+	{
+		question: 'Ai cung cấp nắp hầm và cột mốc?',
+		answer: 'Hãy quyết định điều đó trên đơn đặt hàng, vì trụ chữa cháy và nắp thường là hai quyết định cung ứng khác nhau. Cấp tải của nắp do vị trí đặt quyết định - lòng đường, lề đường, khu vực đi bộ hay sân bãi - và phải thỏa tiêu chuẩn nắp mà dự án của bạn áp dụng, vốn không cùng một tài liệu với tiêu chuẩn trụ chữa cháy. Thêm việc đánh dấu vị trí để có thể tìm thấy máy qua tuyết, cỏ hay xe đỗ, và xác nhận khoảng trống tiếp cận cần thiết để tháo nắp và vận hành trục. Nếu các dòng này không được nêu, công trường sẽ lắp chiếc nắp rẻ nhất và trụ chữa cháy trở nên khó tìm, khó bảo trì.'
+	},
+	{
+		question: 'Nên đặt loại khớp nối đầu ra nào?',
+		answer: 'Loại mà lực lượng chữa cháy địa phương có thể đấu vào. Trụ chữa cháy ngầm SA được cung cấp tiêu chuẩn với hai đầu ra KWS65, với tổ hợp 65 cộng 80 mm trên các model lớn hơn, và khớp nối đầu ra có thể chế tạo theo thông lệ KWS hoặc BS 336 tùy thị trường đích. Hãy xác nhận bằng văn bản kiểu đầu vào mà các trạm chữa cháy lân cận thực sự dùng trước khi đặt hàng, và kiểm tra hình học ren hoặc vấu với một khớp nối thực tế chứ không phải ảnh trong catalogue. Một trụ chữa cháy hoàn toàn tốt nhưng sai khớp nối là tài sản không ai dùng được, và thay nó sau khi lắp nghĩa là phải tháo nắp.'
+	}
+];
+
+const toc = [
+	{ id: 'what-below-grade-actually-buys-you', label: '1. Lắp ngầm thực sự mua được gì' },
+	{ id: 'dry-barrel-wet-barrel-and-where-the-shutoff-sits', label: '2. Thân khô, thân ướt và vị trí van chặn' },
+	{ id: 'getting-the-level-right-elbow-installed-height-and-adjustment', label: '3. Chỉnh đúng cao độ: khuỷu, chiều cao lắp đặt và dự phòng điều chỉnh' },
+	{ id: 'the-chamber-cover-drainage-and-backfill', label: '4. Hầm van: nắp, thoát nước và vật liệu lấp' },
+	{ id: 'freeze-protection-is-a-drain-detail', label: '5. Chống đóng băng là chuyện chi tiết thoát nước' },
+	{ id: 'outlets-and-coupling-standards-by-market', label: '6. Đầu ra và tiêu chuẩn khớp nối theo từng thị trường' },
+	{ id: 'isolation-metering-and-what-not-to-assume', label: '7. Cách ly, đo đếm và những gì không được mặc định' },
+	{ id: 'specification-lines-and-failure-modes', label: '8. Các dòng quy cách và chế độ hỏng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'underground-fire-hydrant-sa', name: 'Trụ chữa cháy ngầm SA', img: '/assets/products/underground-fire-hydrant-sa.webp', desc: 'Đầu vào DN100 / DN150, hai đầu ra KWS65, PN16, gang cầu, biến thể thoát nước chống đông' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đế đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 đến DN700, PN10 / PN16, nêm bọc EPDM, thân đáy phẳng' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'Van cửa kiểu ống lồng Z41X-T', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50 đến DN600 với ống bù giãn ±25 mm, cho hố van nơi van phải lấy ra nguyên vẹn' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi SS100', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Phương án lắp trên mặt đất, với thiết kế thân chống đông riêng' }
+];
+---
+
+<Layout
+	title="Lắp đặt trụ chữa cháy ngầm: trục và hầm van"
+	description="Trụ chữa cháy ngầm: chiều cao lắp đặt và điều chỉnh trục, nắp hầm và thoát nước, chống đông, khớp nối đầu ra và các dòng báo giá."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Lắp đặt trụ chữa cháy ngầm' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Lắp đặt trụ chữa cháy ngầm</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn quy cách trụ chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Trụ chữa cháy ngầm: cách nêu quy cách lắp đặt dưới mặt đất trước khi bị lấp</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một trụ chữa cháy ngầm thì dễ đặt hàng và cũng dễ làm sai, vì bản thân van là phần hiếm khi hỏng. Thứ hỏng là mọi thứ xung quanh nó: cao độ khiến nắp nằm dưới mặt đường hoàn thiện hai trăm milimét, lớp vật liệu lấp không thoát nước, nút băng trong một đầu ra lẽ ra phải rỗng, chiếc nắp được xếp cấp cho vỉa hè lại nằm trong bãi xe tải, và khớp nối mà lực lượng chữa cháy địa phương không đấu ren được. Các câu hỏi chọn lựa - kiểu trụ nào, tiêu chuẩn nào, cấp áp nào - đã được trình bày trong hướng dẫn chọn trụ chữa cháy và bài so sánh AWWA C502/C503 với EN 14461. Hướng dẫn này nói về giao diện lắp đặt: các kích thước, vật liệu và dòng đơn đặt hàng quyết định một chiếc máy ngầm có dùng được trong năm đầu và còn bảo trì được ở năm thứ mười hay không.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-below-grade-actually-buys-you" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Lắp ngầm thực sự mua được gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba vấn đề được giải quyết cùng lúc khi thân trụ nằm dưới mặt đất, và đó thường là lý do quy cách yêu cầu kiểu lắp này. Thứ nhất, đóng băng: đường nước nằm dưới đường làm việc thay vì đứng trong không khí lạnh, nên máy vẫn sẵn dùng sau một đêm mùa đông mà không cần bố trí xả kiểu nổi. Thứ hai, va đập: một trụ chữa cháy ngang mặt đất trong bãi, khu bốc xếp hay vỉa hè hẹp sẽ bị đâm vào, và trường hợp va chạm nghiêm trọng đến mức tồn tại một thiết kế chuyên dụng cắt-rồi-tự-đóng - trụ chữa cháy chống va đập SSFT100 bao các tình huống buộc phải giữ một chiếc máy kiểu nổi. Thứ ba, cản trở và mỹ quan: đường giao thông, sân đỗ máy bay, bãi container và khu cảnh quan không thể có một mét gang và đồng đứng giữa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cái giá phải trả là khả năng tiếp cận và thông tin. Từng điều sau đây phải được biết trước khi đặt trụ chữa cháy, vì sau khi lấp lại chúng đều trở thành việc đào bới: cao độ hoàn thiện tại nắp, đường đóng băng, đường thoát từ thân trụ ra đất xung quanh, cấp tải của nắp, khớp nối mà lực lượng chữa cháy dùng, và liệu có ai tìm được máy giữa tuyết hay cỏ cao hay không. Dòng trụ chữa cháy ngầm SA của chúng tôi được cung cấp với hai đầu ra KWS65 và nắp giữ bằng xích, thân gang cầu QT450 phủ bột chống ăn mòn màu đỏ, van dưới đế đồng thau và chiều cao lắp đặt tính cả khuỷu khoảng 0.71 đến 0.92 m tùy model - nó được chế tạo đúng cho kiểu lắp này, và chính các quyết định xung quanh mới quyết định nó có làm việc được hay không.</p>
+			<p class="text-gray-700 leading-relaxed">Tóm lại cho trung thực: lắp ngầm là một quy cách công trình dân dụng có một chiếc trụ chữa cháy ở giữa. Hãy viết nó theo cách đó và việc mua sắm trở nên đơn giản.</p>
+
+			<h2 id="dry-barrel-wet-barrel-and-where-the-shutoff-sits" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Thân khô, thân ướt và vị trí van chặn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Điểm khác biệt quan trọng dưới mặt đất không phải hình dạng vật đúc mà là vị trí van chặn so với mặt đất và so với đường đóng băng, cùng việc đoạn phía trên van chặn đó có thể rỗng đi được hay không.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong bố trí thân khô, van chính nằm dưới đường đóng băng và thân phía trên thoát nước sau mỗi lần dùng, nên nước chỉ tồn tại ở nơi đất ấm. Đây là logic cổ điển cho công tác cấp nước đô thị ở vùng lạnh, và các yêu cầu về thuật ngữ, thử nghiệm và vật liệu gắn với nó thuộc về tiêu chuẩn được viện dẫn - những khác biệt giữa cách tiếp cận của AWWA và châu Âu được phân tích trong bài so sánh AWWA với EN 14461, còn câu hỏi thiết kế chống đông và chống va đập nằm trong hướng dẫn trụ chữa cháy chống đông và chống va đập.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong bố trí thân ướt, thân trụ luôn đầy nước. Điều đó chấp nhận được ở nơi đóng băng không phải là điều kiện thiết kế, và lắp đặt rẻ hơn nhiều vì không có đường xả phải chứng minh. Ở nơi vừa yêu cầu thân đầy nước vừa yêu cầu lắp ngầm lại nằm trong vùng đóng băng, phải có người nói rõ thân trụ rỗng đi bằng cách nào; nếu bản vẽ không có câu trả lời, đó là một xung đột thiết kế đang tồn tại, không phải chi tiết của nhà cung cấp.</p>
+			<p class="text-gray-700 leading-relaxed">Dòng SA giữ thân van dưới mặt đất với van dưới đế đồng thau và gioăng EPDM, và có biến thể thoát nước chống đóng băng cho vùng rất lạnh. Hãy coi biến thể đó là một dòng quy cách chứ không phải mặc định: nêu độ sâu đóng băng, nêu rằng thân trụ phải rỗng nước sau khi dùng, và hỏi đang báo giá cấu hình nào.</p>
+
+			<h2 id="getting-the-level-right-elbow-installed-height-and-adjustment" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chỉnh đúng cao độ: khuỷu, chiều cao lắp đặt và dự phòng điều chỉnh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ chữa cháy ngầm được đặt theo độ sâu, và độ sâu là một số đo, không phải một cỡ danh nghĩa. Ba con số phải được cân lại với nhau:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cao độ hoàn thiện tại nắp</strong>, sau khi đường, lề đường, bó vỉa hoặc lớp lát đã xong - không phải cao độ đào ở ngày đặt trụ.</li>
+				<li><strong>Chiều cao lắp đặt của thân trụ và khuỷu</strong>. Dòng SA trải từ khoảng 0.71 m đến 0.92 m tính cả khuỷu trên các model, và đó là điều cho phép khớp máy với độ dốc mặt đường và độ sâu đóng băng tại địa phương.</li>
+				<li><strong>Dự phòng điều chỉnh có trong đoạn nối dài nắp và trục</strong>, vốn hấp thụ chênh lệch giữa hai con số đầu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Hỏng hóc gần như luôn là chuyện số học. Trụ được đặt theo cao độ nền, rồi nhà thầu lát thêm 150 mm bê tông và bó vỉa, và đai vận hành kết thúc ở dưới mặt, không với tới được nếu không có móc và phải quỳ xuống, còn các nắp thì nằm trong một hốc đọng nước và bùn. Hoặc đoạn nối dài bị kéo tới giới hạn và trục còn lại chẳng bao nhiêu ren để ăn khớp. Cả hai đều tránh được bằng một dòng khảo sát trên yêu cầu báo giá.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy yêu cầu kích thước lắp đặt nhỏ nhất và lớn nhất được công bố cùng phạm vi điều chỉnh của nắp và trục dưới dạng con số, và đổi lại hãy cung cấp số đo tại công trường. Khi độ sâu yêu cầu vượt phạm vi, cách xử lý là chọn đúng thân trụ và khuỷu cho độ sâu đó - cùng logic khi đặt một van cửa kiểu ống lồng vào hố cách ly bị chôn, nơi hành trình thêm tồn tại để thiết bị có thể được lấy ra mà không phải cắt tuyến.</p>
+
+			<h2 id="the-chamber-cover-drainage-and-backfill" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Hầm van: nắp, thoát nước và vật liệu lấp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Xung quanh trụ chữa cháy là một kết cấu dân dụng nhỏ, và nó có bốn nhiệm vụ. Nó chịu tải trọng giao thông đi qua máy. Nó để thân trụ thoát nước ra ngoài. Nó cho một người đủ chỗ để tháo nắp và vận hành trục. Và nó giữ đất cùng rác khỏi các bộ phận làm việc. Một hầm van hỏng bất kỳ nhiệm vụ nào trong số đó sẽ tạo ra một chiếc trụ chữa cháy có tên trong sổ tài sản mà không dùng được.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Cấp tải của nắp.</strong> Do vị trí quyết định - lòng đường, lề đường, khu vực đi bộ, sân bãi hay sân đỗ - và nắp phải thỏa tiêu chuẩn nắp và khung mà dự án của bạn áp dụng. Tiêu chuẩn đó không phải tiêu chuẩn trụ chữa cháy, và nhà cung cấp trụ chữa cháy không mặc nhiên là nhà cung cấp nắp. Hãy nêu cấp tải và kích thước thông thủy cần thiết để nâng nắp ra.</li>
+				<li><strong>Đỡ kết cấu.</strong> Một trụ chữa cháy đặt trên gối chống đẩy và lớp vật liệu hạt bao quanh thì được đất giữ; tường hầm không thay thế được lớp đệm, và phía ống của khuỷu cần được tính toán như tuyến ống mà nó đấu vào. Trên mạng lưới đô thị, điều này gắn trực tiếp với hướng dẫn nâng cấp tuyến ống cấp nước chữa cháy.</li>
+				<li><strong>Thoát nước tự do.</strong> Nước vào hầm - nước mưa lọt, một mối nối rỉ, thân trụ thoát nước sau khi dùng - phải thoát ra được. Hoặc nó thấm vào lớp vật liệu lấp thấm nước phía dưới điểm thấp nhất, hoặc nó đi vào một hố thu có thể hút cạn. Một hầm van có đất sét bao quanh và không có hố thu là một bể chứa có nắp đậy.</li>
+				<li><strong>Vật liệu lấp.</strong> Tên vật liệu ghi trong quy cách quan trọng hơn vẻ ngoài của nó: vật liệu hạt chọn lọc quanh và dưới thân trụ, đầm theo từng lớp, không có đá vụn hay cục đất đóng băng chạm vào thân, và lớp đệm đỡ suốt chiều dài thân trụ chứ không chỉ hai điểm.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Việc đánh dấu cũng thuộc phần này. Một chiếc máy ngầm vốn vô hình theo thiết kế, nên trừ khi được đánh dấu, được ghi lên bản đồ hoặc cả hai, người đầu tiên cần đến nó trong đêm tối sẽ không tìm ra. Hãy xác nhận cơ quan phòng cháy địa phương yêu cầu gì về nhận dạng và ghi vị trí vào bản vẽ hoàn công chứ không phải một bản phác tại công trường.</p>
+			<p class="text-gray-700 leading-relaxed">Khả năng tiếp cận bảo trì gần như miễn phí khi thêm vào bản vẽ và rất đắt khi làm lại: sự kết hợp giữa cấp tải nắp, kích thước thông thủy và kích thước hầm đủ để một kỹ thuật viên đứng trong hố và vặn trục. Một hầm chỉ cho nhìn thấy nắp sẽ không bao giờ được vận hành thử, và một chiếc van không được vận hành thử chính là chế độ hỏng đã bàn trong hướng dẫn bảo trì van chữa cháy và phụ tùng.</p>
+
+			<h2 id="freeze-protection-is-a-drain-detail" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chống đóng băng là chuyện chi tiết thoát nước</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Người làm quy cách thường coi ngầm là từ đồng nghĩa với chống đông. Đó mới là một phần ba câu trả lời. Hai phần còn lại là liệu nước có thực sự nằm dưới đường đóng băng hay không, và liệu bất cứ thứ gì còn lại phía trên đường đó có thoát ra được hay không.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đi qua trình tự đúng như công trường sẽ trải qua. Nước được lấy ra, đầu ra được đóng lại, và thể tích bị giữ giữa van chính và đầu ra phải thoát - qua đường xả, vào lớp vật liệu bao quanh, ra ngoài. Giờ thêm các điều kiện thực tế. Đường xả bị bùn lấp sau hai năm nước vào không lọc. Lớp vật liệu lấp xung quanh là đất sét tại chỗ chứ không phải vật liệu hạt đã chỉ định. Nền đất bão hòa vì mùa mưa và không nhận thêm nước được. Thân trụ thoát nhưng không thoát hết, vì lắp đặt hơi lệch cao độ và một vũng nông đọng lại sát đế. Chỉ một trong các điều đó là đủ để nước còn ở nơi băng có thể hình thành, và đợt giá rét đầu tiên sẽ tìm ra nó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Băng không cần làm nứt thân trụ để vô hiệu hóa trụ chữa cháy. Một nút băng ở đầu ra hoặc trên đường xả là đủ, và đó là kiểu hỏng âm thầm, không nhìn thấy từ mặt đất: nắp trông vẫn ổn, cột mốc vẫn đó, và chiếc máy đơn giản là không cấp nước vào tháng Giêng. Việc kiểm tra bắt được nó là kiểm tra theo mùa - mở ra, vận hành, xác nhận thoát nước, và ghi lại - đúng kỷ luật đang áp dụng cho van báo động và van điều khiển trên mặt đất.</p>
+			<p class="text-gray-700 leading-relaxed">Hệ quả thực tế cho quy cách: nêu độ sâu đóng băng của địa điểm và yêu cầu cấu hình thoát nước ở độ sâu đó; hỏi rõ đang báo giá bản tiêu chuẩn hay biến thể thoát nước chống đông; yêu cầu ghi vật liệu bao quanh và bố trí thoát nước lên bản vẽ chứ không nằm trong một ghi chú chung; và đưa việc vận hành thử theo mùa cùng kiểm tra thoát nước vào hồ sơ bàn giao để nó còn tồn tại qua lần thay người vận hành đầu tiên.</p>
+
+			<h2 id="outlets-and-coupling-standards-by-market" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Đầu ra và tiêu chuẩn khớp nối theo từng thị trường</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu ra là giao diện mà ở đó một đơn hàng đúng mọi mặt trở thành thiết bị vô dụng, vì đây là phần duy nhất của quy cách do một bên thứ ba có ý kiến kiểm soát: lực lượng chữa cháy địa phương. Dòng SA được cung cấp với hai đầu ra 65 mm kiểu KWS, có tổ hợp 65 cộng 80 mm cho các model lớn hơn, và khớp nối có thể chế tạo theo thông lệ KWS hoặc BS 336 tùy thị trường đích.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Xác nhận điều đó nghĩa là kiểm tra thực tế, không phải so sánh catalogue. Các họ khớp nối trông như thay thế được cho nhau lại khác về dạng ren, về bước vấu và về việc kết nối là ăn khớp nhanh hay vặn ren, và một mối lai chỉ vào được một nửa sẽ rỉ đúng ở cấp áp quan trọng. Hướng dẫn tiêu chuẩn khớp nối ống chữa cháy trình bày các họ này khác nhau ra sao và cần hỏi những gì; với giao diện phía công trình, bộ chuyển đổi dòng HS là thứ đầu ống mang sẵn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Sau đó kiểm tra số lượng và kích cỡ theo nhiệm vụ. Hai đầu ra 65 mm phục vụ hai tuyến; bố trí 65 cộng 80 mm cho một lưu lượng lớn hơn ở nơi nhu cầu dòng yêu cầu. Số đầu ra là một quyết định thủy lực của người đã tính toán mạng lưới, và không nên bị thay đổi âm thầm ở bước đặt hàng chỉ vì một kiểu sẵn có hơn.</p>
+			<p class="text-gray-700 leading-relaxed">Nắp giữ bằng xích, gioăng đặt sẵn và một bộ dự phòng trong kho là những hạng mục nhỏ nhưng ảnh hưởng không cân xứng: nắp bị mất đúng lúc cần nhất, và một ren trần không gioăng là một chỗ rỉ và một lần chậm trễ.</p>
+
+			<h2 id="isolation-metering-and-what-not-to-assume" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Cách ly, đo đếm và những gì không được mặc định</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mọi trụ chữa cháy ngầm đều phải cách ly được mà không phải xả tuyến ống chính mà nó đấu vào. Nghĩa là một van cửa trên tuyến cấp, đặt ở vị trí thực sự vận hành được từ một hầm hoặc hố van tiếp cận được, và được nhận dạng để không ai đóng nhầm trong lúc thi công. Nhiệm vụ này thường do van cửa đế đàn hồi đảm nhận: Z41X bao dải DN50 đến DN700 ở PN10 hoặc PN16 với nêm bọc hoàn toàn bằng EPDM, thân đáy phẳng không đọng cặn tại đế, và lớp phủ epoxy không độc hại cả trong lẫn ngoài - cùng logic kết cấu khiến nó là van cách ly mặc định trên mạng cấp nước đô thị và mạng chữa cháy, với nền tảng vật liệu được trình bày trong hướng dẫn chọn vật liệu thân van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ở nơi hố van chật hoặc sẽ có ngày phải lấy van ra, bản kiểu ống lồng tồn tại chính vì để việc tháo không trở thành một việc cắt ống, với bù giãn ±25 mm được công bố trên dải DN50 đến DN600. Các câu hỏi về cỡ lỗ, tốc độ dòng và ngân sách áp mà mạng lưới có thể chịu mất được trình bày trong hướng dẫn tính cỡ van và tổn thất áp, và nên chốt trước khi chôn mối chữ T, vì một trụ chữa cháy được cấp qua nhánh quá nhỏ thì không thể sửa từ trên mặt đất.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Về giám sát, hãy nói rõ cái gì có và cái gì không có trên đơn đặt hàng. Trụ chữa cháy có thiết bị của chúng tôi, SS100/65-1.6ZN trụ chữa cháy thông minh IoT, là máy lắp trên mặt đất; một trụ chữa cháy ngầm không có thêm telemetry chỉ vì được chôn gần một sợi cáp. Nếu dự án muốn phát hiện việc sử dụng trụ, xác minh lưu lượng hay báo rò rỉ trên một công trình lắp ngầm, đó là một cuộc trao đổi riêng về thiết bị và nguồn điện với câu trả lời riêng, và bức tranh phía mạng lưới nằm trong hướng dẫn giám sát trụ chữa cháy thông minh.</p>
+			<p class="text-gray-700 leading-relaxed">Quy tắc chung cho thiết bị lắp ngầm: bất cứ thứ gì được mặc định sẽ do bên ít có khả năng từ chối nhất cung cấp - thường là đội đào đất - nên hãy đưa van cách ly, cấp tải nắp, thoát nước, đánh dấu và giám sát vào đơn hàng, hoặc chấp nhận rằng chúng sẽ không tồn tại.</p>
+
+			<h2 id="specification-lines-and-failure-modes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Các dòng quy cách và chế độ hỏng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây là bảo hiểm giá rẻ cho nhóm hàng này: mỗi dòng chỉ tốn một câu trong yêu cầu báo giá và loại bỏ một khuyết tật mà nếu không sẽ phải sửa bằng cách mở mặt đường.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-sm border border-gray-100 rounded-xl overflow-hidden">
+					<thead class="bg-gray-50 text-left">
+						<tr>
+							<th class="px-4 py-3 font-bold text-gray-800">Dòng trên yêu cầu báo giá</th>
+							<th class="px-4 py-3 font-bold text-gray-800">Cần nêu gì</th>
+							<th class="px-4 py-3 font-bold text-gray-800">Chế độ hỏng nếu bỏ qua</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Độ sâu lắp đặt</td>
+							<td class="px-4 py-3 text-gray-700">Cao độ hoàn thiện đến đai vận hành, cộng đường đóng băng; yêu cầu model nằm trong dải chiều cao lắp đặt 0.71 đến 0.92 m của nó</td>
+							<td class="px-4 py-3 text-gray-700">Nắp nằm dưới lớp lát; trục không với tới hoặc bị kéo quá giới hạn điều chỉnh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Bố trí thoát nước</td>
+							<td class="px-4 py-3 text-gray-700">Bản tiêu chuẩn hay biến thể thoát nước chống đông, và thân trụ rỗng nước sau khi dùng bằng cách nào</td>
+							<td class="px-4 py-3 text-gray-700">Nước bị giữ lại sẽ đóng băng; đầu ra bị nút băng chặn ngay đợt giá rét đầu tiên</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Lớp bao quanh và vật liệu lấp</td>
+							<td class="px-4 py-3 text-gray-700">Vật liệu hạt thấm nước, đầm theo lớp, đỡ suốt chiều dài thân trụ</td>
+							<td class="px-4 py-3 text-gray-700">Nước đọng trong hầm, bùn lắng, tải tập trung lên thân</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Nắp và khung</td>
+							<td class="px-4 py-3 text-gray-700">Cấp tải theo vị trí, đúng tiêu chuẩn nắp áp dụng, cộng kích thước thông thủy</td>
+							<td class="px-4 py-3 text-gray-700">Nắp hỏng dưới tải trọng giao thông, hoặc không nâng nắp qua được</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Khớp nối đầu ra</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu KWS hoặc BS 336, số lượng và kích cỡ, đã đối chiếu với thiết bị của lực lượng chữa cháy địa phương</td>
+							<td class="px-4 py-3 text-gray-700">Trụ chữa cháy không đấu được; phải làm lại dưới mặt đất</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Van cách ly</td>
+							<td class="px-4 py-3 text-gray-700">Van cửa đế đàn hồi cho từng trụ, trong hố tiếp cận được, có nhận dạng</td>
+							<td class="px-4 py-3 text-gray-700">Cả tuyến ống chính bị xả vì một trụ; đóng nhầm van trong lúc thi công</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Đánh dấu và hồ sơ</td>
+							<td class="px-4 py-3 text-gray-700">Nhận dạng trên mặt đất, vị trí trên bản vẽ hoàn công, vận hành thử theo mùa và kiểm tra thoát nước</td>
+							<td class="px-4 py-3 text-gray-700">Không định vị được máy khi tầm nhìn kém; không bao giờ được vận hành thử cho tới khi cần</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Chứng từ</td>
+							<td class="px-4 py-3 text-gray-700">Bản vẽ bố trí chung có kích thước, hồ sơ thử cho model đã giao, danh mục phụ tùng theo ký hiệu chi tiết</td>
+							<td class="px-4 py-3 text-gray-700">Bên thứ ba không bảo trì được; phụ tùng đặt theo một tấm ảnh</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai điểm trung thực về những gì nhóm hàng này không làm được. Một trụ chữa cháy ngầm không phải thiết bị không cần bảo trì: nó là thiết bị vô hình với bảo trì, và thiết bị vô hình phụ thuộc hoàn toàn vào hồ sơ cùng việc kiểm tra theo mùa. Và một trụ chữa cháy không thể được làm chống đông chỉ bằng vật liệu ở nơi nền đất trương nở, mực nước ngầm cao, hoặc đường thoát không giữ thông được - trong những trường hợp đó câu trả lời thiết kế có thể là một máy chống đông kiểu nổi như SS100, với logic thoát nước nhìn thấy và kiểm tra được.</p>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: hướng dẫn chọn trụ chữa cháy cho kiểu và nhiệm vụ, hướng dẫn tiêu chuẩn van trụ chữa cháy cho bộ tiêu chuẩn, hướng dẫn chống đông và chống va đập cho các phương án vùng lạnh kiểu nổi, hướng dẫn tiêu chuẩn khớp nối cho giao diện đầu ra, hướng dẫn nâng cấp tuyến ống cấp nước đô thị cho mạng lưới mà chúng ngồi trên, và trang hệ thống trụ chữa cháy cho toàn bộ dải sản phẩm.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang nêu quy cách cho một gói trụ chữa cháy ngầm?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi độ sâu lắp đặt từ mặt hoàn thiện đến đai vận hành, đường đóng băng của địa điểm, DN đầu vào, kiểu đầu ra mà lực lượng chữa cháy của bạn dùng, và cấp tải của nắp - kỹ sư của chúng tôi xác nhận model cùng tổ hợp nắp và trục và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Underground%20Fire%20Hydrant%20SA" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20underground%20fire%20hydrants%20with%20chamber%20and%20spindle%20details" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-opacity-90 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

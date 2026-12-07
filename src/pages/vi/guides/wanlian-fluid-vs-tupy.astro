@@ -1,0 +1,185 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'tupy-overview', label: '1. Tupy: họ thực sự là ai' },
+	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: chúng tôi thực sự là ai' },
+	{ id: 'product-lines-compared', label: '3. Dải sản phẩm của hai bên so thế nào?' },
+	{ id: 'valves-deep-dive', label: '4. Van gang cầu và van đồng: phần trùng nhau thật sự' },
+	{ id: 'geography-and-service', label: '5. Địa lý, tiêu chuẩn và vùng phục vụ' },
+	{ id: 'where-each-wins', label: '6. Mỗi nhà sản xuất mạnh ở đâu' },
+	{ id: 'which-should-you-choose', label: '7. Bạn nên chọn bên nào?' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'Wanlian Fluid và Tupy có phải công ty liên quan không?',
+		answer: 'Không. Tupy là một tập đoàn công nghiệp Brazil thành lập năm 1938 tại Joinville, Santa Catarina, với các nhà máy trên khắp Brazil, tập trung vào ống, phụ kiện và van gang cầu cho cấp nước và công nghiệp. Wanlian Fluid là Quanzhou Wanlian Fluid Equipment Co., Ltd, một nhà sản xuất và xuất khẩu Trung Quốc về thiết bị chữa cháy và điều khiển chất lỏng. Đây là hai công ty độc lập, chỉ trùng nhau ở một lát cắt hẹp của van cấp nước.'
+	},
+	{
+		question: 'Tupy và Wanlian Fluid thực sự cạnh tranh ở đâu?',
+		answer: 'Phần trùng trực tiếp là van cấp nước: dòng van đồng TupyValves của Tupy (EN 12420, PN25/30/40) và dải van gang cầu, so với van cửa, van bướm, van một chiều và van điều khiển thủy lực của Wanlian (PN10 đến PN25 và các cấp ANSI). Ngoài lát cắt đó, hai catalogue hầu như không gặp nhau — Tupy mạnh về ống và phụ kiện gang cầu, trong khi Wanlian mạnh về thiết bị chuyên cho chữa cháy: trụ chữa cháy, van báo động, vòi chữa cháy và bình chữa cháy.'
+	},
+	{
+		question: 'Tupy có cung cấp trụ chữa cháy và van báo động không?',
+		answer: 'Dải sản phẩm công bố của Tupy tập trung vào ống, phụ kiện gang cầu và van đồng cho nước, khí nén và dầu. Các hạng mục chuyên cho chữa cháy — trụ chữa cháy thân khô, trụ chống va chạm, cụm van báo động ướt, cụm nối siamese, vòi chữa cháy lót cao su — là dòng cốt lõi của Wanlian. Với một phạm vi chữa cháy đầy đủ, lợi thế một nguồn thuộc về nhà chuyên về chữa cháy.'
+	},
+	{
+		question: 'Lựa chọn nào tốt hơn cho một dự án đô thị tại Brazil hoặc Mỹ Latinh?',
+		answer: 'Nếu phạm vi là ống gang cầu và van cấp nước với dịch vụ tại chỗ ở Brazil, vùng phủ khu vực của Tupy là lựa chọn tự nhiên. Nếu phạm vi là phần chữa cháy của dự án — trụ chữa cháy, van cách ly, vòi và khớp nối cho đội xe — Wanlian Fluid giao cả gói chữa cháy trên một đơn hàng với kiểu khớp nối cửa ra khớp với đội xe của bạn, theo cấu hình AWWA, NOM hoặc tương thích ABNT tùy từng model.'
+	},
+	{
+		question: 'Có thể kết hợp cả hai trong một dự án không?',
+		answer: 'Có — nhiều dự án hạ tầng tại Mỹ Latinh ghép một nhà cung cấp ống/van khu vực với một nhà chuyên xuất khẩu cho phạm vi chữa cháy. Rủi ro phối hợp nằm ở các giao diện: hãy thống nhất tiêu chuẩn mặt bích, kiểu khớp nối cửa ra và chứng từ thử nghiệm giữa cả hai đơn hàng trước khi đặt, đúng như trình tự xác minh trong hướng dẫn tìm nguồn của chúng tôi.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chống đông thân khô cho mạng lưới chữa cháy đô thị' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đế đàn hồi (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cách ly DN50 đến DN700 cho tuyến cấp nước và chữa cháy' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy trải phẳng lót cao su (8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi cho đội xe đô thị với kiểu khớp nối tương ứng' }
+];
+---
+
+<Layout
+	title="Wanlian Fluid và Tupy: so sánh nhà sản xuất 2026"
+	description="So sánh Tupy và Wanlian Fluid 2026: van gang cầu, trụ chữa cháy, van báo động và vòi — nhà cung cấp nào phù hợp dự án cấp nước và chữa cháy Mỹ Latinh?"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Wanlian và Tupy' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Wanlian và Tupy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn so sánh nhà cung cấp · Mỹ Latinh</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Wanlian Fluid và Tupy: thiết bị chữa cháy và van gang cầu cho dự án Mỹ Latinh (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tupy là cái tên mà phần lớn đơn vị cấp nước Brazil nghĩ tới khi phạm vi là ống, phụ kiện gang cầu và van đồng — một tập đoàn công nghiệp khu vực với năm thành lập 1938 và các nhà máy trên khắp Brazil. Wanlian Fluid là nhà sản xuất Trung Quốc về chữa cháy và điều khiển chất lỏng, chỉ cạnh tranh ở lát cắt van và nắm phần chữa cháy của phạm vi: trụ chữa cháy, van báo động, vòi, bình chữa cháy. Nếu dự án của bạn trộn hạ tầng cấp nước với hạ tầng chữa cháy, quyết định không hẳn là Tupy hay Wanlian, mà là mỗi bên đảm nhận dòng phạm vi nào — hướng dẫn này lập bản đồ đó từ những gì mỗi công ty thực sự công bố.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Ghi chú bằng chứng:</strong> Các dữ kiện về công ty dưới đây được lấy từ tài liệu công bố của từng bên (lịch sử doanh nghiệp và trang sản phẩm TupyValves của Tupy; dữ liệu sản phẩm, thực hành thử nghiệm và trang chứng nhận của Wanlian). Ở nơi hai dải sản phẩm không trùng nhau, hướng dẫn này nói thẳng như vậy — câu trả lời trung thực cho phần lớn phép so sánh này là hai công việc khác nhau.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="tupy-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Tupy: họ thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tupy được những người nhập cư Đức thành lập năm 1938; nhà máy đầu tiên ở Joinville (Santa Catarina, Brazil), cùng các nhà máy khác ở São Paulo và những bang khác của Brazil. Qua nhiều thập kỷ, công ty phát triển thành một tập đoàn công nghiệp đa ngành, và mảng xử lý chất lỏng của doanh nghiệp — dải Tupy Valves / phụ kiện — được xây trên nền gang cầu: thanh gang đúc liên tục, ống và phụ kiện, cộng thêm một họ van đồng.</p>
+			<p class="text-gray-700 leading-relaxed">Dải TupyValves được công bố là van đồng theo EN 12420 (CW1617N), sản xuất theo ABNT NBR 14788 và EN 13828, ở áp suất làm việc PN25, PN30 hoặc PN40, với đầu ren theo ABNT NBR-8133 và ISO 228, đế bi thép mạ crôm phủ PTFE và bề mặt hoàn thiện mạ niken. Ứng dụng được nêu là nước, khí nén, dầu và thủy lực trong công nghiệp, xây dựng dân dụng và vệ sinh môi trường. Tupy cũng công bố bộ công cụ kỹ thuật (TupyCAD với luồng báo giá tích hợp và catalogue điện tử) hướng tới kỹ sư lập quy cách. Mạch xuyên suốt: Tupy là nhà cung cấp hạ tầng khu vực, mạnh nhất khi dự án nằm ở Brazil, tiêu chuẩn là ABNT và sự hiện diện tại chỗ quan trọng.</p>
+
+			<h2 id="wanlian-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wanlian Fluid: chúng tôi thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanzhou Wanlian Fluid Equipment Co., Ltd là nhà sản xuất và xuất khẩu Trung Quốc tại Tuyền Châu, Phúc Kiến — cụm công nghiệp cốt lõi của ngành van Trung Quốc. Sản xuất chạy trên dây chuyền của chính chúng tôi dưới một hệ thống quản lý chất lượng ISO 9001, với một số hạng mục được làm bởi các đối tác sản xuất đủ năng lực, công bố công khai theo từng đơn hàng. Mọi thiết bị đều được thử áp vỏ và thử rò rỉ khí trước khi giao, kèm hồ sơ từng thiết bị.</p>
+			<p class="text-gray-700 leading-relaxed">Dải sản phẩm công bố gồm sáu dòng và 45 model: trụ chữa cháy và cụm nối bơm (trụ chữa cháy nổi chống đông SS100/65, chống va chạm SSFT100, IoT thông minh SS100ZN, ngầm SA, đầu trong nhà SN65, cụm siamese SQD100); van sprinkler và van báo động (ZSFZ ướt, ZSFC khô, ZSFM xả ngập, ZSFY tiền hành động, đầu phun, bộ chỉ báo dòng chảy); van chữa cháy và van công nghiệp (van cửa đế đàn hồi, van cửa ống lồng, OS&Y, van bướm, van một chiều, lọc, cân bằng số); van điều khiển thủy lực (500X, 100X, F745X, HS41X, chống xoáy đầu hút EN 12845); súng phun nước chữa cháy (PS thủ công, ZDMS tự bám đám cháy); và phụ kiện chữa cháy (vòi lót cao su, khớp nối Storz và HS, cuộn vòi, bình chữa cháy và tủ đựng). Hoàn thiện bởi OEM/ODM, phản hồi báo giá trong 12 giờ, và toàn bộ website bằng năm ngôn ngữ (EN/ES/RU/FR/AR).</p>
+
+			<h2 id="product-lines-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Dải sản phẩm của hai bên so thế nào?</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dòng phạm vi</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tupy</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian Fluid</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Ống và phụ kiện gang cầu</td><td class="px-4 py-3 text-gray-700">Hoạt động cốt lõi (thanh gang đúc liên tục, ống, phụ kiện)</td><td class="px-4 py-3 text-gray-700">Không cung cấp</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van đồng (PN25 đến 40)</td><td class="px-4 py-3 text-gray-700">TupyValves, EN 12420, ABNT NBR 14788 / EN 13828</td><td class="px-4 py-3 text-gray-700">Dải đồng nhỏ (ví dụ Z15W-16T đồng rèn ANSI)</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van cửa / bướm / một chiều gang</td><td class="px-4 py-3 text-gray-700">Dải cấp nước cho mạng phân phối</td><td class="px-4 py-3 text-gray-700">Dải đầy đủ gồm đế đàn hồi Z41X, ống lồng Z41X-T, OS&Y, D71X, HQ44X — DN50 đến DN700</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Trụ chữa cháy</td><td class="px-4 py-3 text-gray-700">Không phải dòng cốt lõi được công bố</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: thân khô/ướt, chống va chạm, IoT thông minh, đầu trong nhà, siamese</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van sprinkler và van báo động</td><td class="px-4 py-3 text-gray-700">Không có trong dải công bố</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: cụm ZSFZ/ZSFC/ZSFM/ZSFY, đầu phun, bộ chỉ báo dòng chảy</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Vòi, khớp nối, bình chữa cháy</td><td class="px-4 py-3 text-gray-700">Không có trong dải công bố</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: vòi lót cao su, khớp nối Storz/HS, cuộn vòi, tủ, bình bột ABC</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Điều khiển thủy lực (giảm áp, mức nước, chống chảy ngược)</td><td class="px-4 py-3 text-gray-700">Không phải dòng được nhấn mạnh</td><td class="px-4 py-3 text-gray-700">Dòng cốt lõi: 500X, 100X, F745X, HS41X, chống xoáy EN 12845</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Địa lý điển hình</td><td class="px-4 py-3 text-gray-700">Brazil và Mỹ Latinh (vùng phủ khu vực)</td><td class="px-4 py-3 text-gray-700">Xuất khẩu toàn cầu (châu Á, Mỹ Latinh, Trung Đông và châu Phi, châu Âu, châu Mỹ)</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Đọc bảng là thấy hình dạng của cuộc cạnh tranh: một ô chung (van nước gang/đồng) và mọi thứ còn lại được tách ra theo phạm vi.</p>
+
+			<h2 id="valves-deep-dive" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Van gang cầu và van đồng: phần trùng nhau thật sự</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đây là dòng duy nhất mà người mua thực sự có thể đặt hai báo giá cạnh nhau. Van đồng của Tupy chạy PN25 đến PN40 theo EN 12420 với đầu ren — định cỡ cho dịch vụ tòa nhà và phân phối trong môi trường tiêu chuẩn Brazil. Dải van gang của Wanlian rộng hơn về kích cỡ (Z41X đạt DN700 ở PN10/PN16 với nêm bọc EPDM toàn phần; hồ sơ mài lại mặt đế có sẵn theo yêu cầu) và bao cả phía chữa cháy lẫn thủy lực: van điều khiển OS&Y cho tuyến chính sprinkler, van một chiều, van giảm áp và điều khiển mức nước.</p>
+			<p class="text-gray-700 leading-relaxed">Các biến số quyết định cho ô chung này: <strong>tiêu chuẩn áp dụng trong hồ sơ thầu</strong> (ABNT, AWWA hay EN — hãy nêu theo từng model), <strong>cấp áp cần thiết</strong> (van đồng PN25 đến 40 của Tupy phủ dịch vụ tòa nhà áp cao hơn; dải gang của Wanlian là PN10 đến PN16 tiêu chuẩn, cấp cao hơn có sẵn theo từng model), và <strong>kinh tế giao hàng</strong> (một nhà máy khu vực có tồn kho tại chỗ so với một báo giá xuất khẩu — đã gồm cước và Incoterm). Để so sánh cùng chuẩn, hãy gửi cho cả hai cùng model, cùng tiêu chuẩn, cùng khối lượng và cùng Incoterm, và chỉ so sánh báo giá tách khoản.</p>
+
+			<h2 id="geography-and-service" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Địa lý, tiêu chuẩn và vùng phục vụ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lợi thế của Tupy mang tính vật lý: nhà máy tại Brazil, một nền cung ứng xây quanh thị trường khu vực, và một chuỗi công cụ kỹ thuật/báo giá hướng tới thực hành lập quy cách tại chỗ. Với một đơn vị cấp nước ở São Paulo hay Joinville, Tupy cách vài phút chứ không phải vài tháng về phụ tùng và hỗ trợ. Vùng phục vụ của Wanlian Fluid do xuất khẩu dẫn dắt: sản xuất tại Tuyền Châu, báo giá trong 12 giờ, hồ sơ thử từng thiết bị theo mọi lô hàng, nhãn OEM/ODM, và chứng từ bằng năm ngôn ngữ. Hai vùng phục vụ trả lời hai câu hỏi khác nhau — ai ở ngay bên cạnh so với ai có thể giao trọn phạm vi — và không bên nào trong hai điều đó là khuyết điểm.</p>
+			<p class="text-gray-700 leading-relaxed">Về tiêu chuẩn: Tupy công bố tuân thủ ABNT NBR 14788 / EN 13828 cho dải van đồng; Wanlian sản xuất theo GB, AWWA, ISO 5208, EN và các chế độ khu vực theo quy cách từng model — hướng dẫn tiêu chuẩn của chúng tôi là tài liệu tham chiếu để xác minh từng tuyên bố đối chiếu với báo cáo thử trước khi tiền chuyển đi, và hướng dẫn chứng nhận cho Mỹ Latinh lập bản đồ bối cảnh NOM/ABNT/UL riêng cho thiết bị chữa cháy.</p>
+
+			<h2 id="where-each-wins" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Mỗi nhà sản xuất mạnh ở đâu</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Tupy mạnh khi…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>Phạm vi là ống, phụ kiện gang cầu và van cấp nước cho một đơn vị cấp nước Brazil</li>
+						<li>Van đồng theo tiêu chuẩn ABNT ở PN25 đến 40 với tồn kho khu vực và dịch vụ tại chỗ</li>
+						<li>Khoảng cách, khả năng phản hồi trong nước Brazil và điều kiện thương mại địa phương quan trọng hơn đơn giá</li>
+						<li>Dự án cần bộ công cụ TupyCAD/catalogue trong quy trình lập quy cách</li>
+					</ul>
+				</div>
+				<div class="bg-gray-50 border border-gray-100 rounded-xl p-6">
+					<p class="font-black text-gray-900 text-sm mb-3 uppercase tracking-wider">Wanlian Fluid mạnh khi…</p>
+					<ul class="list-disc pl-5 text-sm text-gray-700 space-y-2">
+						<li>Phạm vi gồm phía chữa cháy: trụ chữa cháy, van báo động, vòi, khớp nối, bình chữa cháy</li>
+						<li>Một đơn hàng phải phủ van + trụ chữa cháy + vòi với kiểu cửa ra tương ứng</li>
+						<li>Điểm đến nằm ngoài Brazil, hoặc hồ sơ thầu theo AWWA/EN/GB</li>
+						<li>Bảng khối lượng có nhãn OEM/ODM, trụ IoT hoặc van điều khiển thủy lực</li>
+					</ul>
+				</div>
+			</div>
+
+			<h2 id="which-should-you-choose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Bạn nên chọn bên nào?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bản ngắn: <strong>Tupy cho ô hạ tầng cấp nước Brazil; Wanlian Fluid cho ô chữa cháy và cho các phạm vi xuất khẩu vượt qua ô đó.</strong> Một đơn vị cấp nước đang xây lại mạng phân phối ở miền nam Brazil được phục vụ tốt nhất bởi nhà gang cầu khu vực. Một nhà thầu thực hiện phạm vi chữa cháy — hoặc một gói đô thị kết hợp cấp nước và chữa cháy cho bất kỳ quốc gia Mỹ Latinh nào — được phục vụ tốt nhất bởi nhà chuyên chữa cháy có thể giao trụ, van và vòi với một bộ hồ sơ thử đã đối chiếu. Và khi một dự án cần cả hai, động thái chuyên nghiệp không phải là ép một nhà cung cấp vào phạm vi mà họ không công bố — mà là định nghĩa giao diện (mặt bích, kiểu khớp nối, tiêu chuẩn, chứng từ thử nghiệm) bằng văn bản trước khi đặt bất kỳ đơn hàng nào.</p>
+			<p class="text-gray-700 leading-relaxed">Dù chọn bên nào, hãy xác minh trước khi cam kết: phạm vi ISO 9001, chứng chỉ theo từng model, hồ sơ thử theo lô, một thiết bị mẫu và giám định bên thứ ba. Trình tự đầy đủ nằm trong hướng dẫn xác minh nhà cung cấp.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 space-y-2 mb-4">
+				<li>Lịch sử doanh nghiệp và trang sản phẩm của Tupy — tupy.com.br (thành lập 1938, Joinville/SC; TupyValves: EN 12420, ABNT NBR 14788 / EN 13828, PN25/30/40, ứng dụng)</li>
+				<li>Dữ liệu sản phẩm, trang giới thiệu và trang chứng nhận của Wanlian Fluid — wanlian911.com (dải sản phẩm, thực hành thử nghiệm, cách diễn đạt chứng nhận theo từng model)</li>
+				<li>Tham chiếu tiêu chuẩn: AWWA C502/C515, EN 14384, EN 1074/12266-1, ABNT NBR 14788, ISO 5208 theo từng điểm đến áp dụng</li>
+			</ul>
+			<p class="text-xs text-gray-500 mb-4">Dữ kiện về công ty phản ánh tài liệu công bố của từng bên tính đến tháng Chín năm 2026. Dải sản phẩm của cả hai nhà sản xuất đều thay đổi — hãy xác nhận catalogue hiện hành trước khi chốt quy cách. Phép so sánh này dành cho việc lập kế hoạch mua hàng và không phải sự chứng thực cho bất kỳ công ty nào.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Nhận báo giá phần chữa cháy của phạm vi ngay hôm nay</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi các dòng hàng trụ chữa cháy, van và vòi kèm tiêu chuẩn điểm đến — chúng tôi trả lại báo giá tách khoản cùng chứng từ theo từng model trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Tupy%20Comparison%20%26%20LatAm%20Project" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27m%20comparing%20suppliers%20for%20a%20LatAm%20water%20%2F%20fire%20project%20(see%20your%20vs-Tupy%20guide)" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

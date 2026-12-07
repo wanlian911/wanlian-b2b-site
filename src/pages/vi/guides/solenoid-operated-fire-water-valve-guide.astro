@@ -1,0 +1,202 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Có thể dùng van cửa điều khiển bằng điện từ GKZF-1 thay cho van xả ngập không?',
+		answer: 'Không - hai thiết bị làm hai việc khác nhau và không thay thế được cho nhau. Một van xả ngập như ZSFM nằm phía trên một hệ thống đầu phun xả hở và giữ đóng nhờ cân bằng áp trong buồng màng; khi thiết bị phát hiện tác động, nó phải xả nước vào đường ống rỗng trong vài giây và báo trạng thái tác động bằng chuông cùng công tắc áp. GKZF-1 là van cửa trên một tuyến chính đang có áp, mở và đóng theo lệnh, nên đoạn ống phía sau vẫn có áp giữa các lần tác động. Một ghi chú bản vẽ thay thế thiết bị này bằng thiết bị kia vì cả hai đều mang chữ điện từ là một lỗi quy cách: cơ sở định cỡ, bố trí phụ tùng điều khiển, đường báo động và quy trình đặt lại đều khác nhau. Nếu câu hỏi là làm sao giải phóng bằng điện một cụm xả ngập hoặc tiền hành động, câu trả lời là van thí điểm điện từ DC24V trên cụm van báo động, không phải một van cửa điện từ trên tuyến chính.'
+	},
+	{
+		question: 'Nên nêu quy cách cuộn coil DC24V hay AC220V?',
+		answer: 'Cả hai đều có trên GKZF-1 (AC220V hoặc DC24V), trong khi van thí điểm điện từ trên cụm xả ngập ZSFM được nêu là DC24V / 0.5A, nên hai họ sản phẩm đã có mặc định khác nhau. Nguyên tắc thực hành: dùng DC24V ở nơi van được điều khiển từ tủ báo cháy hoặc một mạch được giám sát, có ắc quy dự phòng, vì đó là mức điện áp mà các tủ giải phóng được chế tạo để điều khiển và nó giữ thiết bị trên nguồn dự phòng khi mất điện lưới. Dùng AC220V ở nơi van được lệnh từ tủ điều khiển bơm tại chỗ hoặc hệ thống tòa nhà có nguồn lưới ổn định và chiều dài tuyến đủ ngắn để sụt áp không thành vấn đề. Trên tuyến cáp dài, cuộn DC24V thực sự bị sụt áp tại đầu cực cuộn - hãy tính trước khi đặt hàng, hoặc nêu mức điện áp cao hơn và hạ áp tại van. Hãy ghi đúng điện áp trên yêu cầu báo giá; điện áp cuộn đã giao đi rất khó thay đổi về sau.'
+	},
+	{
+		question: 'Điều gì xảy ra khi mất tín hiệu điều khiển hoặc mất nguồn?',
+		answer: 'Đó là câu hỏi về triết lý đấu dây, không phải câu hỏi về catalogue van, và nó phải được trả lời trong quy cách thay vì được phát hiện lúc chạy thử. Van điều khiển bằng điện từ được đặt vào một trong ba hành vi: giữ nguyên vị trí khi mất tín hiệu, mở khi sự cố, hoặc đóng khi sự cố - và câu trả lời đúng phụ thuộc vào việc van bảo vệ cái gì. Một van điều khiển khu vực thường mở có thể được kỳ vọng giữ mở khi mất điện, trong khi một cơ cấu giải phóng điện trên cụm xả ngập thường được đấu để mất tín hiệu giám sát sẽ tác động khu vực, dù một số thiết kế làm ngược lại. Dù chọn cách nào, hãy viết trình tự cho năm điều kiện - lệnh bình thường, mất nguồn cuộn coil, mất nguồn tủ, giải phóng bằng tay, và phục hồi - và để cả nhà cung cấp lẫn đơn vị tích hợp tủ cùng ký một tài liệu trước lần cấp điện đầu tiên.'
+	},
+	{
+		question: 'Van điều khiển bằng điện từ có được chấp nhận như một van điều khiển được giám sát không?',
+		answer: 'Theo nghĩa quan trọng thì có: một van mà cuộn coil được điều khiển và giám sát bởi hệ thống điều khiển sẽ tự báo trạng thái được lệnh của nó về hệ thống đó, đó là lý do các mục về điều khiển tự động của một mạng cấp nước chữa cháy thường được chấp nhận mà không cần một công tắc hành trình riêng. Nhưng hãy chấp nhận vì đúng lý do - tủ biết nó đã ra lệnh gì, không nhất thiết biết nêm van đã dừng ở đâu về mặt vật lý. Ở nơi van còn có thể được vận hành bằng tay tại chỗ, hoặc nơi nhiệm vụ là cách ly có giám sát một khu vực sprinkler, các bộ luật kỳ vọng có một thiết bị chỉ vị trí hoặc báo vị trí: một van cửa OS và Y với trục nâng nhìn thấy được, hoặc một van bướm tín hiệu có công tắc vi mô lật khi tay quay dịch chuyển. Người mua thường lắp cả hai lớp: một van cách ly tín hiệu tại khu vực, và điều khiển điện từ cho chức năng tự động.'
+	},
+	{
+		question: 'Làm thế nào để giữ cặn bẩn không làm tắc van thí điểm?',
+		answer: 'Hãy coi mạch thí điểm là phần hẹp và khó tính nhất của van, vì đúng là như vậy. Ba biện pháp kiểm soát làm gần như toàn bộ công việc. Thứ nhất, đặt một lọc trên tuyến cấp cho thí điểm - lọc Y hoặc lọc kiểu ống lồng như SGL41H (DN50 đến DN600, lưới inox, 18-30 mesh cho nước) định cỡ theo tuyến thí điểm. Thứ hai, xả và làm sạch tuyến chính trước khi đấu ống thí điểm, van điện từ và công tắc; sạn xây dựng là nguyên nhân hàng đầu gây hỏng thí điểm sớm trên bất kỳ van màng hay van điều khiển bằng thí điểm nào. Thứ ba, đưa lưới lọc vào phiếu kiểm tra định kỳ cùng các bài thử báo động, vì một lưới bị bít dần không tự thông báo - nó thể hiện trước hết bằng một lần tác động chậm ở bài thử kế tiếp, đúng lúc bạn không muốn có bất ngờ.'
+	}
+];
+
+const toc = [
+	{ id: 'two-different-jobs-release-versus-zone-control', label: '1. Hai công việc khác nhau: điện từ giải phóng và van điều khiển khu vực' },
+	{ id: 'how-a-solenoid-piloted-gate-valve-works', label: '2. Van cửa điều khiển bằng thí điểm điện từ hoạt động thế nào' },
+	{ id: 'electric-versus-manual-pneumatic-and-hydraulic-release', label: '3. Giải phóng bằng điện so với bằng tay, khí nén và thủy lực' },
+	{ id: 'choosing-the-coil-voltage-dc24v-or-ac220v', label: '4. Chọn điện áp cuộn coil: DC24V hay AC220V' },
+	{ id: 'fail-safe-logic-supervision-and-position-feedback', label: '5. Logic an toàn khi sự cố, giám sát và phản hồi vị trí' },
+	{ id: 'water-hammer-why-closure-time-is-a-specification-line', label: '6. Va đập thủy lực: vì sao thời gian đóng là một dòng quy cách' },
+	{ id: 'installation-commissioning-and-pilot-protection', label: '7. Lắp đặt, chạy thử và bảo vệ thí điểm' },
+	{ id: 'rfq-checklist-for-solenoid-operated-valves', label: '8. Danh mục kiểm tra yêu cầu báo giá cho van điều khiển bằng điện từ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'groove-solenoid-control-gate-valve-gkzf1', name: 'Van cửa điều khiển điện từ GKZF-1', img: '/assets/products/groove-solenoid-control-gate-valve-gkzf1.webp', desc: 'DN50 đến DN300, AC220V / DC24V, 300 PSI (2.0 MPa), kiểu rãnh hoặc mặt bích' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Cụm van báo động xả ngập ZSFM', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'DN50 đến DN300, thí điểm điện từ DC24V / 0.5A, tác động cơ khí, khí nén hoặc điện' },
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'Hệ tiền hành động ZSFY', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'DN80 đến DN250, kích hoạt khí nén, điện hoặc tay, giải phóng hai tín hiệu' },
+	{ slug: 'water-flow-indicator-zsjz', name: 'Bộ chỉ báo dòng chảy ZSJZ', img: '/assets/products/water-flow-indicator-zsjz.png', desc: 'DN50 đến DN200, tiếp điểm khô DC24V / 3A, trễ điều chỉnh 2-60 giây' }
+];
+---
+
+<Layout
+	title="Van chữa cháy điều khiển điện từ: giải phóng điện"
+	description="Van chữa cháy điều khiển bằng điện từ: điện áp cuộn coil, logic an toàn, giám sát, thời gian đóng và các dòng cần nêu trong báo giá."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Van chữa cháy điều khiển điện từ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van chữa cháy điều khiển điện từ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn điều khiển cấp nước chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van chữa cháy điều khiển bằng điện từ: cách nêu quy cách cho giải phóng điện và điều khiển khu vực tự động</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: một van điện từ biến một quyết định thủy lực thành một tín hiệu điện, và phần lớn vấn đề mua hàng trong nhóm sản phẩm này đến từ việc nhầm lẫn hai công việc mà nó làm. <strong>Van thí điểm điện từ DC24V / 0.5A</strong> trên một cụm xả ngập ZSFM là thiết bị giải phóng - nó xả buồng màng để một van thứ hai, lớn hơn, có thể tác động. Van cửa điều khiển điện từ kiểu rãnh GKZF-1 (DN50 đến DN300, AC220V / DC24V, 300 PSI) là thiết bị làm việc - nó mở và đóng một tuyến chính đang có áp theo lệnh. Điện áp cuộn coil, hành vi an toàn khi sự cố, giám sát, thời gian đóng và độ sạch của mạch thí điểm quyết định việc một trong hai thiết bị có làm việc đúng vào ngày quan trọng hay không. Cả năm điều đó ở dưới đây, kèm các dòng báo giá cần nêu.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="two-different-jobs-release-versus-zone-control" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Hai công việc khác nhau: điện từ giải phóng và van điều khiển khu vực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mọi thứ trong họ sản phẩm này trở nên rõ ràng hơn khi tách hai vai trò. Một <strong>van điện từ giải phóng</strong> là một van thí điểm nhỏ hoàn toàn không gánh nhiệm vụ dẫn nước. Trên cụm van báo động xả ngập ZSFM, nó được nêu là DC24V / 0.5A: khi tủ giải phóng cấp điện hoặc ngắt điện cho nó, áp lực giữ trong buồng màng của một van chính DN50 đến DN300 được xả ra, cân bằng mất, và van mở để làm ngập một hệ thống đầu phun hở. Van điện từ chỉ thấy áp thí điểm, không thấy dòng chảy trên tuyến. Cùng nguyên tắc đó dẫn dắt tùy chọn kích hoạt bằng điện trên cụm tiền hành động ZSFY (DN80 đến DN250, 1.6 MPa, kích hoạt khí nén, điện hoặc tay), nơi cơ cấu giải phóng đưa nước vào đường ống mà bình thường giữ 0.03 đến 0.05 MPa khí.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Một <strong>van điện từ điều khiển khu vực</strong> là một loại khác. GKZF-1 là van cửa gang cầu QT450 với nêm bọc EPDM toàn phần, được điều khiển bằng thí điểm bởi chính van điện từ của nó: lệnh từ cuộn coil dịch chuyển van chính, và van chính thực sự cho dòng chảy đi qua hoặc chặn lại - DN50 đến DN300 ở 300 PSI (2.0 MPa), kiểu rãnh hoặc mặt bích, AC220V hoặc DC24V. Nó được dùng ở nơi một mạng cấp nước chữa cháy hoặc mạng cấp nước đô thị phải được chia đoạn, chuyển nguồn, hoặc mở cho một súng phun hay khu xả ngập theo lệnh từ tủ - một nhiệm vụ đóng-mở lặp lại nhiều lần, không phải một lần tác động duy nhất như van báo động.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Vì sao sự nhầm lẫn này quan trọng về mặt thương mại.</strong> Hai thiết bị này được báo giá, thử nghiệm và làm chứng từ theo cách khác nhau. Một cụm van báo động được mua như một cụm đã được chứng nhận cùng phụ tùng điều khiển, buồng trễ, chuông và công tắc áp, và thiết bị giải phóng là một phần của bố trí đó (xem hướng dẫn chọn van xả ngập). Một van cửa điều khiển điện từ được mua như một chiếc van kèm tùy chọn thí điểm, giống phần còn lại của họ sản phẩm kiểu rãnh trong hướng dẫn van chữa cháy kiểu rãnh. Một bản quy cách nêu sai thiết bị sẽ tạo ra một báo giá trông có vẻ đúng chuẩn và một hệ thống không hành xử như thiết kế - hướng dẫn về tiền hành động nói thẳng lời cảnh báo: đừng thay GKZF-1 vào một cụm van báo động chỉ vì nó trông giống trên bản vẽ.</p>
+
+			<h2 id="how-a-solenoid-piloted-gate-valve-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van cửa điều khiển bằng thí điểm điện từ hoạt động thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">GKZF-1 không phải một bộ truyền động điện khổng lồ nghiến trục van. Đó là một van cửa đế đàn hồi được lái bằng áp lực tuyến thông qua thí điểm của chính nó: van thí điểm điện từ bằng inox 304 hoặc đồng cho áp lực vào hoặc xả ra khỏi phía trên một buồng màng, và chênh áp đó nâng và hạ nêm bọc EPDM. Các chi tiết chuyển động tiếp xúc với tuyến chính là những chi tiết làm nên đặc tính kín bong bóng của bất kỳ van cửa đế đàn hồi Z41X nào - thân và lõi nêm gang cầu QT450, lớp bọc EPDM, phủ epoxy không độc hại - trong khi bản thân cuộn coil chỉ tiêu thụ dòng nhỏ vì nó chỉ lái dòng thí điểm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đọc các hệ quả từ kiến trúc đó. Lực đóng đến từ tuyến, nên van cần một chênh áp làm việc tối thiểu để đóng kín kịp thời - nó được định mức cho hệ thống tới 300 PSI (2.0 MPa), và bảng dữ liệu xác nhận cấp cho DN của bạn. Các đường thí điểm nhỏ so với lòng van, điều này làm cho việc lọc trở thành một yêu cầu thực sự chứ không phải thủ tục hình thức - Mục 7 đề cập điều đó. Vì van chính là kiểu cửa chuyển động theo đường nâng chứ không phải đĩa quay một phần tư vòng, nêm di chuyển trong rãnh dẫn hướng và đóng kín trên cao su, đó là lý do kiểu cụm điều khiển bằng thí điểm này đóng êm hơn nhiều so với một van bướm có truyền động cùng DN - lý do lớp van này xuất hiện trong hướng dẫn chống va đập thủy lực như lựa chọn tự động hóa thân thiện với sóng áp.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Các giao diện cần hoạch định.</strong> Cuộn coil đến và chờ một tín hiệu lệnh - AC220V hoặc DC24V - và dự án cần trả lời, trước khi đặt hàng, tủ nào cấp tín hiệu đó, mạch có được giám sát không, van được giải phóng bằng tay thế nào khi công trường muốn thử, và tủ làm gì với trạng thái van. Phía nhà cung cấp được làm chứng từ theo GB / ANSI / DIN / JIS tùy quy cách dự án với hồ sơ thử kiểu và chứng nhận có sẵn theo yêu cầu; phía giao diện là của bạn, và đó là nơi phần lớn bất ngờ khi chạy thử trú ngụ.</p>
+
+			<h2 id="electric-versus-manual-pneumatic-and-hydraulic-release" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Giải phóng bằng điện so với bằng tay, khí nén và thủy lực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các cụm van báo động trong catalogue này hỗ trợ kích hoạt cơ khí, khí nén và điện - ZSFM liệt kê cả ba, và ZSFY được cung cấp với kích hoạt khí nén, điện hoặc tay - nên người mua thực sự đang chọn, không bị ép. Hãy chọn phương thức giải phóng từ thiết kế phát hiện, nguồn điện sẵn có, đường đi cáp và trình tự an toàn khi sự cố mà bạn muốn, đúng như hướng dẫn xả ngập đặt vấn đề; bảng dưới đây là cùng quyết định đó được viết cạnh nhau.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giải phóng bằng tay</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giải phóng bằng khí nén</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Giải phóng bằng điện (điện từ)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tín hiệu tác động</td>
+							<td class="px-4 py-3 text-gray-700">Một người kéo cơ cấu giải phóng tại van hoặc một cần từ xa</td>
+							<td class="px-4 py-3 text-gray-700">Thay đổi áp khí trong một tuyến thí điểm được giám sát</td>
+							<td class="px-4 py-3 text-gray-700">Một đầu ra được giám sát của tủ điều khiển van thí điểm điện từ (cấp DC24V / 0.5A)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tích hợp phát hiện</td>
+							<td class="px-4 py-3 text-gray-700">Không - phản ứng của con người là thiết bị phát hiện</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính đóng vai trò thiết bị phát hiện; tại chỗ và độc lập với nguồn điện</td>
+							<td class="px-4 py-3 text-gray-700">Tích hợp đầy đủ với tủ báo cháy và nhật ký sự kiện của tủ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phụ thuộc nguồn</td>
+							<td class="px-4 py-3 text-gray-700">Không</td>
+							<td class="px-4 py-3 text-gray-700">Không, với chính lần tác động</td>
+							<td class="px-4 py-3 text-gray-700">Phụ thuộc nguồn tủ và ắc quy dự phòng - cần định nghĩa hành vi khi mất nguồn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phù hợp nhất với</td>
+							<td class="px-4 py-3 text-gray-700">Vị trí có người trực, súng phun, khu nguy hiểm cao quy mô nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">Công trường nơi tuyến phát hiện nên độc lập với cáp dài</td>
+							<td class="px-4 py-3 text-gray-700">Công trường đã có đầu báo, tủ và các điểm trạng thái từ xa trong quy cách</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Kiểu hỏng điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Không ai kéo kịp</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến thí điểm rò hoặc hỏng gây tác động nhầm</td>
+							<td class="px-4 py-3 text-gray-700">Lỗi đấu dây, sai điện áp cuộn coil, giả định an toàn khi sự cố không được định nghĩa</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai cách đọc thực tế. Giải phóng bằng điện thường rẻ nhất để tích hợp ở nơi hạ tầng tủ đã có, vì logic phát hiện, nhật ký sự kiện và giám sát đã được xây - cụm van chỉ thêm một thí điểm và một đầu đấu dây, không phải thêm một hệ thống. Giải phóng bằng khí nén giữ vòng phát hiện tại chỗ và không cần nguồn, điều một số đơn vị vận hành ưa thích chính vì không có gì tác động nếu cáp bị hỏng, và giải phóng bằng tay vẫn nằm trong mọi thiết kế như phương án dự phòng bất kể phương thức chính là gì.</p>
+			<p class="text-gray-700 leading-relaxed">Bất kể môi trường tác động là gì, các họ ống khô và tiền hành động thêm kỷ luật riêng của chúng - duy trì khí, kiểm soát nước ngưng, bố trí xả - tất cả được trình bày trong hướng dẫn van tiền hành động và hướng dẫn van báo động khô. Trang này cố ý không dạy lại phần khí.</p>
+
+			<h2 id="choosing-the-coil-voltage-dc24v-or-ac220v" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn điện áp cuộn coil: DC24V hay AC220V</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Catalogue cung cấp cuộn coil GKZF-1 loại AC220V hoặc DC24V, và thế giới thí điểm xả ngập được nêu quy cách quanh DC24V / 0.5A. Sự bất đối xứng đó là một gợi ý hữu ích: mạch giải phóng của tủ báo cháy là thiết bị DC24V có ắc quy dự phòng phía sau, nên bất kỳ van nào phải phản ứng theo thẩm quyền của tủ đều dễ biện luận nhất ở DC24V. Mạch điều khiển bơm và quản lý tòa nhà thường đóng cắt AC220V tại chỗ hơn, và ở nơi nguồn lệnh đã là điện áp lưới, việc hạ xuống 24V chỉ để rồi nâng lại tại van sẽ thêm một hộp không ai cần.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Sụt áp là phép tính người ta hay bỏ qua.</strong> Một cuộn 24 V ở cuối 400 m cáp điều khiển có thể nhận được ít hơn 24 V rất nhiều vào đúng lúc nó phải hút, đặc biệt trong thời tiết lạnh khi dòng hút là cao nhất. Cách khắc phục phía người mua nhàm chán nhưng hiệu quả: nêu chiều dài cáp tối đa mà tủ sẽ đi, hỏi nhà cung cấp điện áp cuộn tối thiểu còn tin cậy tại đầu cực, và hoặc tăng tiết diện cáp, hoặc cấp nguồn cho cuộn tại chỗ, hoặc nêu phương án AC220V ở nơi thiết kế cho phép. Trên cụm xả ngập và tiền hành động, sự chú ý tương tự dành cho mạch thí điểm: kiểu đầu ra của tủ (duy trì hay xung), triết lý giám sát, và phương pháp đặt lại đều ra từ cùng một bản vẽ giao diện.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hãy viết giao diện thành bảng, không phải thành câu.</strong> Mỗi tín hiệu một dòng - lệnh mở, lệnh đóng, xác nhận giải phóng bằng tay, sự cố, và mọi tiếp điểm vị trí - kèm cấp điện áp, định mức tiếp điểm và số dây. Các tủ báo cháy trong lớp này đưa ra tiếp điểm khô và vòng được giám sát; bộ chỉ báo dòng chảy ZSJZ là câu chuyện tương tự ở phía phát hiện, báo về trên một tiếp điểm chuyển mạch DC24V / 3A với độ trễ 2-60 giây. Khi bảng dữ liệu tủ và bảng dữ liệu van được ghim cạnh nhau, câu hỏi về điện áp điện từ tự trả lời.</p>
+
+			<h2 id="fail-safe-logic-supervision-and-position-feedback" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Logic an toàn khi sự cố, giám sát và phản hồi vị trí</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các bộ luật phòng cháy coi một van điều khiển đang đóng là một mối nguy: một tuyến chính sprinkler không ai kiểm tra là một hệ thống chỉ tồn tại trên giấy. Đó là lý do vai trò cách ly có giám sát được đảm nhận bởi các thiết bị chỉ báo hoặc phát tín hiệu - trục nâng của một van cửa OS và Y, hoặc công tắc vi mô chống nước trên một van bướm tín hiệu báo chuyển động của tay quay về tủ. Van điện từ bước vào bức tranh này từ một góc khác: tủ đã ra lệnh cho nó, nên tủ có quyền hợp lý với trạng thái của nó - nhưng quyền đó nói về lệnh, không nói về chiếc nêm vật lý. Ở nơi van còn có thể được vận hành bằng tay, hoặc nhiệm vụ là cách ly đoạn tuyến, hãy nêu phản hồi vị trí hoặc một van chỉ vị trí song song, không phải thay thế. Bản phân rã nhiệm vụ đầy đủ nằm trong hướng dẫn các kiểu van điều khiển sprinkler.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>An toàn khi sự cố cần một người chịu trách nhiệm.</strong> Giữa nhà cung cấp van, đơn vị tích hợp tủ và nhà thiết kế, câu van sẽ đóng nếu mất điện có thể không nằm trong tài liệu của ai cả. Hãy làm rõ theo từng van: trạng thái kỳ vọng khi mất nguồn cuộn coil, khi mất nguồn tủ, và khi đứt dây - rồi nêu rõ ai xác minh từng điều ở bước chạy thử. Hai quy tắc kinh nghiệm giải quyết phần lớn tranh luận: một van thường mở trong nhiệm vụ chữa cháy không nên âm thầm đóng khi sự cố trừ khi ai đó biện luận được vì sao; và không bao giờ được yêu cầu một van điện từ làm bảo vệ duy nhất cho mức nước bể - nhiệm vụ đó thuộc về một van điều khiển mức nước tự hành với van điện từ chỉ là cơ cấu đóng theo lệnh, như được trình bày trong hướng dẫn van điều khiển mức nước.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Hãy ghi lại những sự kiện bạn sẽ cần về sau.</strong> Giá trị thầm lặng của điều khiển bằng điện là bản ghi: mọi lệnh và mọi báo động đều vào nhật ký của tủ kèm dấu thời gian. Hãy viết ra hai hoặc ba báo cáo mà đội bảo trì của bạn sẽ thực sự dùng - các van đã được vận hành thử nhưng chưa đưa lại vào phục vụ, các mục sự cố lặp lại trên một mạch, các khu vực đã tác động trong thời gian thi công - và lớp điều khiển bằng điện tự hoàn vốn chỉ nhờ thời gian kiểm toán.</p>
+
+			<h2 id="water-hammer-why-closure-time-is-a-specification-line" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Va đập thủy lực: vì sao thời gian đóng là một dòng quy cách</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một van điện từ cho bạn một chiếc van nhanh, và một chiếc van nhanh trên tuyến chính dài cho bạn một đỉnh áp. Vật lý trong hướng dẫn chống va đập thủy lực được tóm lại bằng một mô thức: thiết bị nhiều vòng quay và thiết bị điều chế bằng thí điểm thân thiện với sóng áp; thiết bị một phần tư vòng và thiết bị đóng-mở tạo ra sóng áp trừ khi được làm chậm có chủ đích. Một cụm điện từ điều khiển bằng thí điểm với van chính là van cửa đế đàn hồi - kiến trúc GKZF-1 - đóng êm hơn nhiều so với một van bướm có truyền động cùng DN, nhưng êm hơn là một khái niệm tương đối: trên một ống đứng nhà cao tầng hay một nhánh truyền tải dài, nó vẫn có thể là một cú va đập.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Câu trả lời mua hàng là một câu trên yêu cầu báo giá: <strong>hãy nêu thời gian đóng yêu cầu tính bằng giây, và yêu cầu nhà cung cấp xác nhận.</strong> Hãy hỏi điều tương tự với trình tự mở ở nơi tuyến cấp cho một khu xả ngập - các tính năng mở chậm tồn tại chính vì để một lần tác động thể tích lớn không gây sốc cho phía nguồn. Rồi kiểm tra phần còn lại của hệ thống kỳ vọng gì: xả khí ở các điểm cao, phép tính sóng áp cho hình học của bạn, và liệu có thiết bị xả áp nào được định cỡ cho đỉnh áp mà tự động hóa giờ tạo ra. Với tuyến chính dài, cột áp tĩnh lớn, hoặc áp làm việc cao, một phép tính quá độ rẻ hơn một chương trình thay gioăng mặt bích thất bại, và hướng dẫn về va đập trình bày khi nào phép tính đó đáng tiền.</p>
+			<p class="text-gray-700 leading-relaxed">Một phép đối chiếu mà phần lớn người mua bỏ sót: chính khả năng tác động nhanh gây va đập cho tuyến cũng làm mất cân bằng các thiết bị thí điểm ở nơi khác trong mạng. Một đỉnh áp đi qua mạch thí điểm điều khiển mức nước hoặc giảm áp sẽ rút ngắn tuổi thọ và làm trôi cảm biến của chúng; đó là lý do họ sản phẩm này được nêu quy cách như một gói trong hướng dẫn van điều khiển thủy lực thay vì từng chiếc một.</p>
+
+			<h2 id="installation-commissioning-and-pilot-protection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Lắp đặt, chạy thử và bảo vệ thí điểm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Lắp đặt:</strong> đầu kiểu rãnh chính là điểm mấu chốt - một GKZF-1 vào tuyến chính kiểu rãnh bằng khớp nối, không hàn nhiệt, đã bao gồm dung sai căn chỉnh, cùng bài toán kinh tế lắp đặt được lập luận trong hướng dẫn van kiểu rãnh. Đầu mặt bích có sẵn ở nơi quy cách yêu cầu. Hãy giữ cuộn coil và ống luồn dây tiếp cận được cho một kỹ thuật viên có đồng hồ đo, và đi cáp sao cho xe nâng không thể trở thành một phần của mạch chữa cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bảo vệ thí điểm:</strong> xả tuyến chính và làm sạch lọc trước khi đấu bất kỳ ống thí điểm, van điện từ hay công tắc nào. Đặt một lọc Y kiểu ống lồng trên tuyến cấp thí điểm - SGL41H bao phủ DN50 đến DN600 với lưới inox 18-30 mesh cho nước - và đưa lưới lọc vào lịch kiểm tra cùng các bài thử báo động. Một van màng hoặc van điều khiển bằng thí điểm được giữ đóng bằng những đường dẫn nhỏ đến mức sạn có thể bít sẽ cho bạn biết về điều đó vào đúng lúc tệ nhất: bài thử tác động, hoặc đám cháy (xem phần thảo luận về tác động nhầm trong hướng dẫn tiền hành động).</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Chạy thử trình tự, không phải chạy thử linh kiện.</strong> Bộ chứng kiến tối thiểu cho mỗi van điện từ: đo điện áp cuộn coil tại đầu cực khi có tải; lệnh mở và đóng từ tủ với thời gian đóng thực tế được quan sát; giải phóng bằng tay được trình diễn; hành vi an toàn khi sự cố được xác nhận đối chiếu bảng quy cách với nguồn thực sự bị ngắt; sự kiện xuất hiện trong nhật ký tủ với mô tả đúng; và với các cụm báo động, toàn bộ lần tác động với chuông, công tắc áp và việc đặt lại được xác minh đối chiếu tài liệu trình tự. Phiếu đó, đã ký, là sản phẩm bàn giao - một chiếc van tự nó vượt qua bài thử không chứng minh được gì về hệ thống mà nó nằm trong.</p>
+
+			<h2 id="rfq-checklist-for-solenoid-operated-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Danh mục kiểm tra yêu cầu báo giá cho van điều khiển bằng điện từ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển bằng điện được báo giá không nhất quán vì phần lớn yêu cầu chỉ nêu chiếc van và để phía điện cho trí tưởng tượng của nhà cung cấp. Những dòng dưới đây làm cho các chào giá so sánh được:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Nêu rõ vai trò.</strong> Thí điểm giải phóng bằng điện cho một cụm van báo động, hoặc van cửa điều khiển khu vực bằng điện từ - kèm số bản vẽ hệ thống. Đừng gộp hai thứ vào một dòng hàng.</li>
+				<li><strong>Nhiệm vụ của van.</strong> Kích cỡ và cấp (GKZF-1: DN50 đến DN300, 300 PSI / 2.0 MPa), kiểu kết nối đầu rãnh hoặc mặt bích, thân gang cầu nêm bọc EPDM, lớp phủ cho dịch vụ nước uống hoặc nước tái sử dụng.</li>
+				<li><strong>Cuộn coil và mạch.</strong> Điện áp chính xác (AC220V hoặc DC24V), mạch có được giám sát không, kiểu điều khiển từ tủ (duy trì hay xung), chiều dài cáp tối đa từ tủ đến cuộn coil.</li>
+				<li><strong>An toàn khi sự cố và ghi đè.</strong> Trạng thái yêu cầu khi mất nguồn theo từng van, bố trí ghi đè bằng tay, và ai xác nhận từng điều ở bước chạy thử.</li>
+				<li><strong>Thời gian.</strong> Thời gian đóng (và mở) yêu cầu tính bằng giây cho chiều dài tuyến chính và áp lực thực tế - và xác nhận của nhà cung cấp về thời gian đạt được ở chênh áp của bạn.</li>
+				<li><strong>Bảo vệ thí điểm.</strong> Lọc trên tuyến cấp thí điểm - model, DN và mesh (18-30 cho nước) trên cùng đơn hàng với van.</li>
+				<li><strong>Phản hồi.</strong> Có cần tiếp điểm vị trí tại van hay lấy trạng thái từ rơ-le điều khiển - hãy viết rõ theo cách nào.</li>
+				<li><strong>Chứng từ.</strong> Hồ sơ thử vỏ và thử đế cho kích cỡ được giao, chứng chỉ vật liệu cho thân và nêm, hồ sơ thử kiểu và chứng nhận được cung cấp theo yêu cầu theo tiêu chuẩn điểm đến, và bảng đấu dây/giao diện cho đơn vị tích hợp tủ.</li>
+				<li><strong>Gộp phạm vi thành gói.</strong> Cụm báo động, van điện từ, lọc, van cách ly và đồng hồ từ một nhà cung cấp tránh được sự không tương thích của phụ tùng điều khiển; danh mục xác minh 8 điểm bao phủ những gì cần xác nhận trước khi trao thầu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: hướng dẫn định cỡ van xả ngập cho thời gian tác động và định cỡ lưu lượng trên hệ thống đầu phun hở, hướng dẫn liên động tiền hành động cho phía khí của hệ giải phóng bằng điện, hướng dẫn chống va đập thủy lực cho phép tính sóng áp, hướng dẫn chọn lọc Y cho bảo vệ thí điểm và thiết bị đo, và trang hệ sprinkler chữa cháy cho toàn bộ họ van báo động.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang nêu quy cách cho van chữa cháy điều khiển bằng điện?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi vai trò (thí điểm giải phóng hay điều khiển khu vực), DN và cấp áp, tủ cùng đầu ra của tủ, chiều dài cáp và thời gian đóng yêu cầu - kỹ sư của chúng tôi xác nhận cuộn coil, phụ tùng điều khiển và bố trí lọc rồi báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=GKZF-1%20Solenoid%20Control%20Gate%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20solenoid%20operated%20fire%20water%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

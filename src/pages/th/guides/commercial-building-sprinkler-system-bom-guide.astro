@@ -1,0 +1,178 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'one-package', label: '1. ทำไมแพ็กเกจสปริงเกลอร์จึงจัดซื้อเป็นขอบเขตเดียว' },
+	{ id: 'alarm-valve-group', label: '2. ชุดวาล์วแจ้งเหตุ: หัวใจของระบบท่อเปียก' },
+	{ id: 'monitored-isolation', label: '3. วาล์วปิดกั้นที่ตรวจสอบสถานะได้: OS&Y และวาล์วผีเสื้อสัญญาณ' },
+	{ id: 'siamese', label: '4. จุดต่อส่งน้ำดับเพลิง (ท่อคู่)' },
+	{ id: 'sprinkler-heads', label: '5. หัวสปริงเกลอร์: ค่า K อุณหภูมิ และทิศทางการติดตั้ง' },
+	{ id: 'flow-indicators', label: '6. ตัวบ่งชี้การไหลและการตรวจสอบสถานะโซน' },
+	{ id: 'bom-table', label: '7. ตารางวางแผนรายการวัสดุ' },
+	{ id: 'standards', label: '8. มาตรฐานและการรับรองที่ต้องระบุ' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'ผู้ผลิตรายเดียวจัดหาชุดระบบสปริงเกลอร์ท่อเปียกครบชุดได้หรือไม่',
+		answer: 'ได้ ใบสั่งซื้อเดียวครอบคลุมชุดวาล์วแจ้งเหตุแบบเปียก ZSFZ วาล์วควบคุม OS&Y และวาล์วผีเสื้อสัญญาณ จุดต่อท่อคู่ หัวสปริงเกลอร์แบบหลอดแก้ว และตัวบ่งชี้การไหล พร้อมบันทึกการทดสอบรายตัวและชุดเอกสารส่งออกชุดเดียว การรวมขอบเขตงานดับเพลิงไว้กับผู้ผลิตที่รับผิดชอบรายเดียวขจัดความเสี่ยงด้านการประสานงานของผู้จำหน่ายห้าราย'
+	},
+	{
+		question: 'ชุดวาล์วแจ้งเหตุแบบเปียก ZSFZ ประกอบด้วยอะไรบ้าง',
+		answer: 'ชุด ZSFZ ประกอบด้วยตัวเรือนวาล์วแจ้งเหตุ (DN100/DN150/DN200 ที่ 1.6 MPa) กระดิ่งแจ้งเหตุขับด้วยมอเตอร์น้ำ ห้องหน่วงเวลา และสวิตช์แรงดัน ตัวเรือนเป็นเหล็กหล่อหรือเหล็กหล่อดักทิลพร้อมซีล EPDM/NBR กระดิ่งจะดังเมื่อมีการไหลของสปริงเกลอร์ ขณะที่สวิตช์แรงดันส่งสัญญาณไปยังแผงแจ้งเหตุเพลิงไหม้ของอาคาร'
+	},
+	{
+		question: 'หัวสปริงเกลอร์ต้องได้รับการรับรอง UL สำหรับโครงการของฉันหรือไม่',
+		answer: 'หากข้อกำหนดหรือหน่วยงานท้องถิ่นของคุณต้องการหัวที่ได้รับการรับรอง UL ให้ระบุอย่างชัดเจนและขอใบรับรองการรับรองสำหรับรุ่นที่แน่นอนก่อนสั่งซื้อ หัว Wanlian ซีรีส์ ZST ผลิตตามตระกูลมาตรฐาน GB 5135 สำหรับโครงการที่ต้องการสปริงเกลอร์ที่ได้รับการรับรอง UL หรือ FM โปรดยืนยันขอบเขตการรับรองรายรุ่นเป็นลายลักษณ์อักษรในขั้นตอนเสนอราคา'
+	},
+	{
+		question: 'ต้องใช้หัวสปริงเกลอร์กี่หัวต่อพื้นที่ป้องกันไฟหนึ่งเขต',
+		answer: 'ตัวเลขนี้มาจากการออกแบบไฮดรอลิกของระบบสปริงเกลอร์ ไม่ใช่จากผู้จำหน่าย จำนวนหัวขึ้นกับพื้นที่พื้น ความหนาแน่นการออกแบบ และค่า K ที่แรงดันทำงานที่ต้องการ ส่งผังพื้นหรือสมมติฐานการออกแบบมาให้เรา วิศวกรของเราจะส่งจำนวนหัวและขนาดวาล์วแจ้งเหตุกับจุดต่อท่อคู่ที่สอดคล้องกันกลับไป'
+	},
+	{
+		question: 'การจัดส่งชุดสปริงเกลอร์ควรมีเอกสารอะไรบ้าง',
+		answer: 'ใบกำกับสินค้า รายการบรรจุ หนังสือรับรองถิ่นกำเนิด บันทึกการทดสอบแรงดันตัวเรือนและการรั่วอากาศรายตัวที่กระทบยอดกับหมายเลขซีเรียล และใบรับรองเฉพาะมาตรฐานใด ๆ ที่ประกวดราคาของคุณกำหนด หัวสปริงเกลอร์จัดส่งพร้อมระบุอุณหภูมิและค่า K บนโครงหัว'
+	}
+];
+
+const productRows = [
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'วาล์วแจ้งเหตุแบบเปียก ZSFZ 150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'กระดิ่ง + ห้องหน่วงเวลา + สวิตช์แรงดัน, DN100-DN200' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'ประตูน้ำ OS&Y (แบบร่อง)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'วาล์วปิดกั้นท่อเมนแบบก้านยก 2"-10" สำหรับท่อเมนดับเพลิง' },
+	{ slug: 'sqd100-1-6-fire-pump-adapter', name: 'จุดต่อท่อคู่ SQD100', img: '/assets/products/sqd100-1-6-fire-pump-adapter.webp', desc: 'ทางเข้า DN65 สองทางสำหรับจ่ายน้ำจากรถดับเพลิงสองคัน' }
+];
+---
+
+<Layout
+	title="รายการวัสดุระบบสปริงเกลอร์อาคารพาณิชย์: คู่มือจัดซื้อ 2026"
+	description="รายการวัสดุครบชุดสำหรับระบบสปริงเกลอร์อาคารพาณิชย์: ชุดวาล์วแจ้งเหตุ ประตูน้ำ OS&Y และวาล์วสัญญาณ จุดต่อท่อคู่ หัวสปริงเกลอร์ ตัวบ่งชี้การไหล"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือจัดซื้อ · อาคารพาณิชย์</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">กำลังสร้างระบบสปริงเกลอร์อาคารพาณิชย์? นี่คือรายการวัสดุครบชุด</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ปัญหาการจัดซื้อสปริงเกลอร์ส่วนใหญ่ไม่ได้อยู่ที่ชิ้นส่วนใดชิ้นหนึ่ง แต่อยู่ที่รอยต่อ ทั้งวาล์วแจ้งเหตุจากโรงงานหนึ่ง หัวสปริงเกลอร์จากอีกโรงงาน จุดต่อท่อคู่จากโรงงานที่สาม แต่ละรายมีบันทึกการทดสอบของตัวเอง มีกำหนดส่งมอบของตัวเอง และเงียบของตัวเองเมื่อมีอะไรไม่พอดี คู่มือนี้ไล่ขอบเขตงานสปริงเกลอร์ท่อเปียกสำหรับอาคารพาณิชย์ครบชุดทีละชิ้น ทั้งชิ้นส่วนที่คุณจะระบุจริง วิธีที่มันประกอบเข้าด้วยกัน และตารางวางแผนที่ยกไปใช้ในใบสอบถามราคาได้เลย</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">หมายเหตุขอบเขต:</strong> นี่เป็นข้อมูลอ้างอิงสำหรับการวางแผนระบบท่อเปียกอาคารพาณิชย์มาตรฐาน การออกแบบไฮดรอลิกของคุณและกฎของหน่วยงานดับเพลิงท้องถิ่นเป็นตัวกำหนดรายการวัสดุสุดท้าย ส่งผังพื้นมาให้เรา แล้วเราจะส่งปริมาณแยกรายการและขนาดชิ้นส่วนที่สอดคล้องกันกลับไป</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="one-package" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ทำไมแพ็กเกจสปริงเกลอร์จึงจัดซื้อเป็นขอบเขตเดียว</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบสปริงเกลอร์ท่อเปียกคือขบวนของชิ้นส่วน ชุดวาล์วแจ้งเหตุเริ่มการไหลและส่งสัญญาณแจ้งเหตุ วาล์วควบคุมแยกส่วน จุดต่อท่อคู่รับน้ำจากรถดับเพลิง หัวสปริงเกลอร์จ่ายน้ำ และตัวบ่งชี้การไหลบอกแผงควบคุมว่าโซนใดกำลังจ่ายน้ำ ทุกรอยต่อระหว่างผู้จำหน่ายสองรายคือจุดที่ขนาด มาตรฐาน และบันทึกการทดสอบอาจขัดกันอย่างเงียบ ๆ และความขัดแย้งนั้นมักปรากฏที่หน้างาน หลังจากติดตั้งเหล็กแล้ว</p>
+			<p class="text-gray-700 leading-relaxed">การรวมขอบเขตงานดับเพลิงทั้งหมดไว้ในใบสั่งซื้อเดียวทำให้คุณได้ผู้ผลิตที่รับผิดชอบรายเดียว ชุดบันทึกการทดสอบรายตัวชุดเดียวที่กระทบยอดกับรายการบรรจุเดียว และแพ็กเกจค่าขนส่งและศุลกากรเดียว นี่คือเหตุผลที่คู่มือการจัดหาของเราถือว่าชุดครบชุดเป็นหน่วยจัดซื้อเริ่มต้น และเป็นเหตุผลที่รายการวัสดุนี้ไล่ทุกชิ้นส่วนหลักของระบบท่อเปียกอาคารพาณิชย์ในครั้งเดียว</p>
+
+			<h2 id="alarm-valve-group" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ชุดวาล์วแจ้งเหตุ: หัวใจของระบบท่อเปียก</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/th/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">วาล์วแจ้งเหตุแบบเปียก ZSFZ</a> คือชิ้นส่วนที่ระบบจะอยู่หรือจะตาย วาล์วนี้รักษาระบบให้มีแรงดันตามแรงดันท่อ เปิดอัตโนมัติเมื่อการไหลของสปริงเกลอร์เริ่มต้น ขับกระดิ่งแจ้งเหตุด้วยมอเตอร์น้ำ และปิดหน้าสัมผัสสวิตช์แรงดันที่แจ้งแผงแจ้งเหตุเพลิงไหม้ของอาคาร ห้องหน่วงเวลาอยู่ระหว่างการไหลกับสัญญาณแจ้งเหตุเพื่อกรองการกระชากชั่วขณะ หากไม่มีห้องนี้ การสตาร์ทปั๊มอาจทำให้เกิดสัญญาณแจ้งเหตุเท็จ</p>
+			<p class="text-gray-700 leading-relaxed">ระบุเป็นชุด ไม่ใช่ตัววาล์วเปล่า ๆ ทั้งขนาดตัวเรือน (DN100 / DN150 / DN200 ที่ 1.6 MPa) กระดิ่ง ห้องหน่วงเวลา และสวิตช์แรงดัน พร้อมทิศทางการติดตั้งที่ห้องท่อแนวตั้งของคุณเอื้ออำนวย สำหรับโซนอันตรายสูงในอาคารเดียวกัน ทั้งชั้นวางสินค้า ครัว และที่เก็บสี <a href="/th/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">วาล์วดีลูจ ZSFM</a> และ<a href="/th/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">ระบบพรีแอ็กชัน ZSFY</a> ขยายแนวคิดเดียวกันไปสู่การจ่ายน้ำทันทีและการจ่ายน้ำแบบสองสัญญาณ</p>
+
+			<h2 id="monitored-isolation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. วาล์วปิดกั้นที่ตรวจสอบสถานะได้: OS&Y และวาล์วผีเสื้อสัญญาณ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ท่อเมนทุกเส้นและทุกโซนต้องมีวาล์วปิดกั้นที่ห้องควบคุมตรวจสอบตำแหน่งได้ คำตอบมาตรฐานสำหรับท่อเมนดับเพลิงคือ<a href="/th/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">ประตูน้ำ OS&Y</a>แบบก้านยก ยกขึ้นสุดคือเปิด ลดลงคือปิด ไม่ต้องเปิดวาล์วเพื่อตรวจ สำหรับการควบคุมส่วนย่อยในท่อเมนสปริงเกลอร์ <a href="/th/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">วาล์วผีเสื้อสัญญาณแบบร่อง</a>เพิ่มตัวส่งสัญญาณตำแหน่ง วาล์วที่ถูกทิ้งไว้ในสภาพปิดจะรายงานตัวเองเป็นสัญญาณผิดปกติ แทนที่จะล้มเหลวอย่างเงียบ ๆ เมื่อเกิดเพลิงไหม้</p>
+			<p class="text-gray-700 leading-relaxed mb-4">คู่ที่ต้องซื้อ:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วาล์ว</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">บทบาทในระบบ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ตำแหน่งที่ใช้ทั่วไป</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ประตูน้ำ OS&Y</td><td class="px-4 py-3 text-gray-700">วาล์วปิดท่อเมนหลัก ตำแหน่งมองเห็นได้จากก้านวาล์ว</td><td class="px-4 py-3 text-gray-700">ห้องท่อแนวตั้ง ทางจ่ายของระบบ</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วผีเสื้อสัญญาณ (แบบร่อง)</td><td class="px-4 py-3 text-gray-700">ควบคุมส่วน/โซน พร้อมส่งสถานะตำแหน่ง</td><td class="px-4 py-3 text-gray-700">ท่อเมนย่อย แยกตามโซน</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วกันกลับ (HQ44X)</td><td class="px-4 py-3 text-gray-700">ป้องกันน้ำย้อนกลับบนท่อปั๊มหรือท่อเชื่อมข้าม</td><td class="px-4 py-3 text-gray-700">ทางออกปั๊ม ท่อจุดต่อท่อคู่</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ในจุดที่ท่อกลับไปเชื่อมกับการจ่ายน้ำของเทศบาลหรือปั๊ม วาล์วกันกลับแบบไม่กระแทกอย่าง<a href="/th/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">วาล์วกันกลับลูกบอล HQ44X</a>ป้องกันน้ำย้อนกลับโดยไม่เกิดแรงกระแทกแบบปิดฉับที่วาล์วแบบลิ้นอาจส่งเข้าท่อเมนยาว</p>
+
+			<h2 id="siamese" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. จุดต่อส่งน้ำดับเพลิง (ท่อคู่)</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">จุดต่อท่อคู่คือทางที่หน่วยดับเพลิงเพิ่มการไหลของตัวเองเข้ามา <a href="/th/products/sqd100-1-6-fire-pump-adapter/" class="text-brand-blue font-semibold hover:underline">SQD100-1.6</a> มีทางเข้า DN65 สองทาง ทั้งแบบ SQS65 หรือ KWS65 ตามมาตรฐานข้อต่อของหน่วยดับเพลิงท้องถิ่นคุณ จ่ายออกทางเดียวเป็นหน้าจาน DN100 พร้อมวาล์วควบคุมพวงมาลัยในตัวและสายสลิงนิรภัยถักบนฝาปิด ทางเข้าสองทางทำให้รถดับเพลิงสองคันจ่ายน้ำพร้อมกันได้ ซึ่งสำคัญในพื้นที่พาณิชย์ขนาดใหญ่ที่กำลังการสูบของปั๊มอาคารเพียงอย่างเดียวรับภาระสูงสุดไม่ไหว</p>
+			<p class="text-gray-700 leading-relaxed">รายละเอียดข้อกำหนดสองข้อที่มักถูกละเลย คือมาตรฐานข้อต่อทางเข้าต้องตรงกับอุปกรณ์ของหน่วยดับเพลิงคุณ (ไม่ใช่ค่าตั้งต้นทั่วไป) และตำแหน่งจุดต่อท่อคู่ต้องเป็นไปตามกฎการเข้าถึงของข้อกำหนดท้องถิ่น โปรดยืนยันทั้งสองข้อเป็นลายลักษณ์อักษรก่อนผลิตฝาปิดและอะแดปเตอร์</p>
+
+			<h2 id="sprinkler-heads" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. หัวสปริงเกลอร์: ค่า K อุณหภูมิ และทิศทางการติดตั้ง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวสปริงเกลอร์เป็นรายการที่มีจำนวนมากที่สุดในรายการวัสดุ และเป็นรายการที่ระบุผิดได้ง่ายที่สุด มีสามพารามิเตอร์ที่ทำงานจริง คือ <strong>ค่า K</strong> (K=80 เป็นค่ามาตรฐานสำหรับความหนาแน่นทั่วไป, K=115 สำหรับการไหลที่สูงกว่า) <strong>อุณหภูมิที่ระบุ</strong> (57 / 68 / 79 / 93 / 141°C พร้อมรหัสสีหลอดมาตรฐาน) และ <strong>ทิศทางการติดตั้ง</strong> (แบบแขวนสำหรับเพดาน แบบตั้งสำหรับท่อเปลือย และแบบติดผนังกับแบบฝังสำหรับพื้นที่ตกแต่งเสร็จ)</p>
+			<p class="text-gray-700 leading-relaxed"><a href="/th/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">ซีรีส์หัวหลอดแก้ว ZST</a>ครอบคลุมแบบแขวน แบบตั้ง และแบบติดผนังในขนาด DN15/DN20 พร้อมหลอดแบบตอบสนองเร็วหรือมาตรฐาน ส่วน<a href="/th/products/horizontal-sidewall-fire-sprinkler-t-zstbs/" class="text-brand-blue font-semibold hover:underline">หัวติดผนังแนวนอน T-ZSTBS</a>และ<a href="/th/products/zstdy-concealed-fire-sprinkler/" class="text-brand-blue font-semibold hover:underline">หัวแบบฝัง ZSTDY</a>รับกรณีด้านสถาปัตยกรรม สำหรับงานคลังสินค้า <a href="/th/products/esfr-sprinkler-head/" class="text-brand-blue font-semibold hover:underline">หัว ESFR</a>คือชนิดที่กำหนด การออกแบบไฮดรอลิกของคุณเป็นตัวกำหนดค่า K และจำนวนหัวต่อโซน ส่วนโรงงานเป็นผู้กำหนดค่าเหล่านี้บนโครงหัวและในใบรับรองการทดสอบ</p>
+
+			<h2 id="flow-indicators" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. ตัวบ่งชี้การไหลและการตรวจสอบสถานะโซน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เมื่อหัวสปริงเกลอร์หัวหนึ่งจ่ายน้ำในอาคารสี่สิบชั้น ห้องควบคุมต้องรู้ว่าชั้นใด <a href="/th/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">ตัวบ่งชี้การไหลของน้ำแบบใบพัด ZSJZ</a>เปลี่ยนการไหลในสาขาเฉพาะให้เป็นหน้าสัมผัสไฟฟ้าส่งไปยังแผงแจ้งเหตุเพลิงไหม้ แยกเป็นโซน ๆ ระบุหนึ่งตัวต่อสาขาที่ตรวจสอบ โดยพิกัดหน้าสัมผัสตรงกับแผงของคุณ และติดป้ายโซนให้สอดคล้องกับแบบก่อสร้างจริง สัญญาณการไหลที่ไม่มีใครหาตำแหน่งเจอคือการสืบสวนเหตุเพลิงไหม้ ไม่ใช่การตอบโต้เหตุเพลิงไหม้</p>
+
+			<h2 id="bom-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. ตารางวางแผนรายการวัสดุ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ใช้ตารางนี้เป็นโครงของใบสอบถามราคา ปริมาณเป็นค่าตัวอย่างที่ต้องแทนที่ด้วยการออกแบบไฮดรอลิกของคุณ ประเด็นคือทุกรายการในขอบเขตงานถูกระบุชื่อและจับคู่กับรุ่นจริงก่อนคุณขอใบเสนอราคา ราคาที่แยกรายการที่คุณได้รับจึงเทียบกันได้ทีละบรรทัด</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">รายการในขอบเขต</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">รุ่นอ้างอิง</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">กำหนดขนาดโดย</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ชุดวาล์วแจ้งเหตุแบบเปียก (กระดิ่ง + ห้องหน่วง + สวิตช์)</td><td class="px-4 py-3 text-gray-700">ZSFZ-150 (DN100/DN150/DN200)</td><td class="px-4 py-3 text-gray-700">อัตราการไหลออกแบบ</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วปิดท่อเมนหลัก (OS&Y แบบร่อง)</td><td class="px-4 py-3 text-gray-700">OS&Y 2" ถึง 10"</td><td class="px-4 py-3 text-gray-700">ขนาดท่อเมน</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วควบคุมโซน (วาล์วผีเสื้อสัญญาณ)</td><td class="px-4 py-3 text-gray-700">วาล์วสัญญาณแบบร่อง DN80 ถึง DN150</td><td class="px-4 py-3 text-gray-700">ท่อเมนย่อย</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วกันกลับ (ปั๊ม / น้ำย้อนกลับ)</td><td class="px-4 py-3 text-gray-700">HQ44X-16</td><td class="px-4 py-3 text-gray-700">ขนาดท่อปั๊ม</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">จุดต่อส่งน้ำดับเพลิง</td><td class="px-4 py-3 text-gray-700">SQD100-1.6 (SQS65/KWS65)</td><td class="px-4 py-3 text-gray-700">มาตรฐานหน่วยดับเพลิงท้องถิ่น</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">หัวสปริงเกลอร์ (แขวน/ตั้ง/ติดผนัง)</td><td class="px-4 py-3 text-gray-700">ZST / T-ZSTBS / ZSTDY, K80 หรือ K115</td><td class="px-4 py-3 text-gray-700">การออกแบบไฮดรอลิก</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">ตัวบ่งชี้การไหลของน้ำ</td><td class="px-4 py-3 text-gray-700">ZSJZ หนึ่งตัวต่อสาขาที่ตรวจสอบ</td><td class="px-4 py-3 text-gray-700">ผังโซน</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">สถานีดับเพลิงภายในอาคาร (ตู้สายส่งน้ำ + ตู้)</td><td class="px-4 py-3 text-gray-700">JPS0.8-19 + SN65</td><td class="px-4 py-3 text-gray-700">ผังเส้นทางหนีไฟ</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">มีอีกสองรายการที่ต้องตรวจ คือสถานีดับเพลิงภายในอาคาร (<a href="/th/products/fire-hose-reel-jpso8-19/" class="text-brand-blue font-semibold hover:underline">ตู้สายส่งน้ำ JPS0.8-19</a> พร้อมวาล์ว<a href="/th/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">SN65</a> กำหนดขนาดตามผังเส้นทางหนีไฟ) และสายส่งน้ำแบบแบนกับ<a href="/th/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">ข้อต่อ Storz</a>ที่จ่ายเข้าจุดต่อท่อคู่ ทั้งหมดนี้ ตั้งแต่ชุดวาล์วแจ้งเหตุจนถึงหัวตัวสุดท้าย จัดส่งในใบสั่งซื้อเดียวพร้อมชุดบันทึกการทดสอบชุดเดียว</p>
+
+			<h2 id="standards" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. มาตรฐานและการรับรองที่ต้องระบุ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบมาตรฐานขึ้นกับปลายทาง <strong>NFPA 13</strong> กำกับการออกแบบระบบในโครงการที่ใช้ข้อกำหนดสหรัฐฯ พร้อมการรับรอง UL/FM ของชิ้นส่วนที่ระบุเมื่อหน่วยงานกำหนด ตระกูล <strong>GB 5135</strong> เป็นเอกสารอ้างอิงการผลิตสำหรับวาล์วแจ้งเหตุและหัวสปริงเกลอร์ในสภาพการผลิตของจีน และระบบ <strong>EN</strong> ใช้กับปลายทางยุโรป กฎที่ใช้ได้จริงคือกฎในคู่มือมาตรฐานของเรา มาตรฐานเป็นคุณสมบัติของสินค้าและปลายทาง ไม่ใช่ของแบรนด์ ใบสอบถามราคาจึงระบุมาตรฐานเป็นรายรายการ และผู้จำหน่ายตอบเป็นรายรุ่นพร้อมใบรับรองที่ตรงกัน</p>
+			<p class="text-gray-700 leading-relaxed">สำหรับโครงการพาณิชย์ที่ต้องผ่านการตรวจ ชุดเอกสารที่ทำให้แฟ้มสะอาดคือ บันทึกการทดสอบแรงดันและการรั่วรายตัว เครื่องหมายอุณหภูมิและค่า K บนหัวสปริงเกลอร์ ใบรับรองวาล์วที่ตรงกับมาตรฐานที่ระบุ และชุดเอกสารส่งออก ไวท์เปเปอร์อุตสาหกรรมของเราไล่ลำดับการตรวจสอบทั้งหมดตั้งแต่ข้อกำหนดเป็นลายลักษณ์อักษรจนถึงสินค้าที่ตรวจสอบแล้ว</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ส่งผังพื้นของคุณมา รับใบเสนอราคารายการวัสดุแยกรายการ</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">อัปโหลดแบบหรือระบุโซนของคุณ แล้วเราจะส่งปริมาณแยกรายการ ขนาดชิ้นส่วนที่สอดคล้อง และแนวทางการทดสอบรายรุ่นกลับไปภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Commercial%20Sprinkler%20System%20BOM" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27m%20building%20a%20commercial%20sprinkler%20system%20and%20need%20a%20complete%20BOM%20quote" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
