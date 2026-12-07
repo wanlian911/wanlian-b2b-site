@@ -1,0 +1,192 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Van đầu rãnh là gì và nối với ống như thế nào?',
+		answer: 'Van đầu rãnh có một rãnh vòng được gia công gần mỗi đầu thay cho mặt bích hoặc ren. Ống và van được nối bằng một khớp nối cơ khí — hai nửa vỏ bọc kẹp qua các đầu có rãnh với một gioăng bên trong. Mối nối chỉ làm bằng bu lông: không hàn, không cắt ren và không dùng lửa hở, đó là lý do đầu nối kiểu rãnh được dùng rộng rãi trên tuyến chữa cháy và tuyến cấp nước.'
+	},
+	{
+		question: 'Khi nào nên chọn van kiểu rãnh thay cho van mặt bích?',
+		answer: 'Hãy chọn đầu rãnh khi tốc độ lắp đặt quan trọng, khi công trường hạn chế hàn hoặc công việc nóng, hoặc khi tuyến có thể cần mở ra bảo trì về sau — khớp nối chỉ cần tháo bu lông. Mối nối mặt bích vẫn là yêu cầu kỹ thuật truyền thống cho tuyến chính cỡ lớn áp cao. Trong dải Wanlian, van chữa cháy kiểu rãnh được định mức PN16 (1.6 MPa), và van cửa điện từ GKZF-1 được định mức đến 300 PSI (2.0 MPa).'
+	},
+	{
+		question: 'Những van Wanlian nào có sẵn đầu kiểu rãnh?',
+		answer: 'Năm model bao họ van kiểu rãnh cho tuyến chữa cháy: van bướm kiểu rãnh D381X-16Q (DN50-DN300, PN16, hộp giảm tốc trục vít với tùy chọn khóa tín hiệu), van bướm wafer kiểu rãnh có tín hiệu DN80 (DN50-DN300 với công tắc tín hiệu điện tích hợp), van cửa OS&Y đế đàn hồi có giấy liệt kê UL/FM (2"-10", đầu kiểu rãnh), van cửa kiểu rãnh inox Z85X (DN40-DN300, CF8M 316 đúc), và van cửa điều khiển điện từ kiểu rãnh GKZF-1 (DN50-DN300, AC220V/DC24V, 300 PSI).'
+	},
+	{
+		question: 'Van trên tuyến chính sprinkler có báo được trạng thái mở/đóng không?',
+		answer: 'Có. Van cửa OS&Y cho thấy vị trí bằng cơ khí qua trục nâng và giá đỡ. Để giám sát từ xa, van bướm wafer kiểu rãnh có tín hiệu mang công tắc tín hiệu điện tích hợp để giám sát trạng thái, và van bướm kiểu rãnh D381X có tùy chọn thiết bị khóa tín hiệu. Nhờ đó tủ báo cháy hoặc hệ quản lý tòa nhà biết được van phân đoạn có bị bỏ ở trạng thái đóng hay không.'
+	},
+	{
+		question: 'Van chữa cháy kiểu rãnh có giấy liệt kê UL hoặc FM không?',
+		answer: 'Với van cửa OS&Y đế đàn hồi đầu kiểu rãnh, các cấu hình được liệt kê được lấy từ cơ sở đang giữ giấy liệt kê UL hoặc FM. Các model khác trong dải được chế tạo theo yêu cầu GB và tiêu chuẩn nhà máy — chúng tôi không tuyên bố liệt kê cho cả dòng khi chỉ một số model có. Với dự án Bắc Mỹ, hãy nêu giấy liệt kê mà yêu cầu kỹ thuật của bạn đòi, chúng tôi sẽ khớp model đã được chứng nhận hoặc thu xếp đánh giá cho dự án.'
+	},
+	{
+		question: 'Làm sao xác minh chất lượng van kiểu rãnh trước khi đặt hàng?',
+		answer: 'Hãy yêu cầu báo cáo thử áp thân và thử đế theo lô, chứng chỉ vật liệu (ví dụ thân CF8M 316 của Z85X), và xác nhận kích thước rãnh khớp tiêu chuẩn khớp nối mà nhà thầu của bạn sẽ dùng. Có thể thu xếp giám định bên thứ ba trước khi giao hàng — danh mục kiểm tra mua van B2B của chúng tôi đi qua toàn bộ quy trình xác minh.'
+	}
+];
+
+const toc = [
+	{ id: 'what-is-grooved-valve', label: '1. Van đầu kiểu rãnh là gì?' },
+	{ id: 'grooved-vs-flanged', label: '2. Kiểu rãnh so với mặt bích và ren' },
+	{ id: 'grooved-valve-family', label: '3. Họ van kiểu rãnh cho tuyến chữa cháy' },
+	{ id: 'valve-supervision-signals', label: '4. Giám sát và các tùy chọn tín hiệu' },
+	{ id: 'retrofit-installation', label: '5. Cải tạo và lưu ý lắp đặt' },
+	{ id: 'grooved-valve-spec-checklist', label: '6. Danh mục kiểm tra kỹ thuật B2B' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'd381x-16q-grooved-butterfly-valve', name: 'Van bướm kiểu rãnh D381X-16Q', img: '/assets/products/d381x-16q-grooved-butterfly-valve.webp', desc: 'DN50-DN300 PN16, hộp giảm tốc trục vít, tùy chọn khóa tín hiệu' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Van bướm wafer kiểu rãnh có tín hiệu', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp', desc: 'DN50-DN300 PN16, công tắc tín hiệu tích hợp' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y UL/FM (kiểu rãnh)', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10", chỉ thị trục nâng' },
+	{ slug: 'z85x-stainless-steel-grooved-gate-valve', name: 'Van cửa kiểu rãnh inox Z85X', img: '/assets/products/z85x-stainless-steel-grooved-gate-valve.webp', desc: 'DN40-DN300, CF8M 316 đúc, đầu kẹp' }
+];
+---
+
+<Layout
+	title="Van chữa cháy kiểu rãnh so với đầu nối mặt bích"
+	description="Van đầu rãnh cho tuyến sprinkler so với mặt bích: van bướm có tín hiệu, van cửa OS&Y, van cửa inox và van điện từ, kèm danh mục kiểm tra B2B."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van chữa cháy kiểu rãnh: so sánh đầu rãnh với đầu mặt bích</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van đầu kiểu rãnh nối ống bằng một khớp nối cơ khí bắt bu lông thay cho mặt bích, ren hoặc hàn — nhờ đó lắp tuyến chữa cháy nhanh hơn, không cần lửa hở tại công trường, và đội bảo trì chỉ cần tháo hai kẹp là mở được một phân đoạn. Nếu công trình sprinkler hoặc ống đứng của bạn dùng đường ống kiểu rãnh, mọi van chặn và van điều khiển trên tuyến chính đều nên có cùng đầu kiểu rãnh. Bài viết giải thích các đánh đổi và họ van cần chỉ định.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-is-grooved-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van đầu kiểu rãnh là gì?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van đầu kiểu rãnh là một van tiêu chuẩn (cửa, bướm hoặc cổng) có hai đầu được gia công một rãnh vòng. Mối nối được làm bằng khớp nối cơ khí: hai nửa vỏ có gioăng tổng hợp được đặt qua hai đầu có rãnh và siết bằng bu lông, nén gioăng vào rãnh để tạo mối làm kín.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vì kết nối thuần cơ khí, lắp đặt không cần thợ hàn, không cần máy cắt ren và không cần giấy phép công việc nóng. Khớp nối còn hấp thụ các sai lệch căn chỉnh nhỏ và chuyển động nhiệt tại mối nối, và có thể mở lại sau này chỉ với hai bu lông — một tính chất có giá trị mỗi lần phải thay van phân đoạn hoặc van điều khiển.</p>
+			<p class="text-gray-700 leading-relaxed">Đầu nối kiểu rãnh là phương pháp nối chiếm ưu thế trên các tuyến chữa cháy hiện đại ở nhiều thị trường, đó là lý do van chữa cháy thường được chỉ định với đầu kiểu rãnh ngay từ nhà máy thay vì chuyển đổi tại công trường.</p>
+
+			<h2 id="grooved-vs-flanged" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Kiểu rãnh so với mặt bích và ren</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">So sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mặt bích</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ren</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểu rãnh (khớp nối)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Lắp đặt</td>
+							<td class="px-4 py-3 text-gray-700">Bắt bu lông, cần căn chỉnh chính xác</td>
+							<td class="px-4 py-3 text-gray-700">Phải cắt ren, giới hạn kích cỡ</td>
+							<td class="px-4 py-3 text-gray-700">Kẹp + bu lông, khớp nối cơ khí nhanh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Công việc nóng / giấy phép lửa</td>
+							<td class="px-4 py-3 text-gray-700">Không ở mối nối, nhưng mặt bích nặng</td>
+							<td class="px-4 py-3 text-gray-700">Không, nhưng phải cắt ren tại công trường</td>
+							<td class="px-4 py-3 text-gray-700">Không — không hàn, không lửa hở</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dung sai căn chỉnh</td>
+							<td class="px-4 py-3 text-gray-700">Thấp — mặt bích phải thẳng hàng</td>
+							<td class="px-4 py-3 text-gray-700">Trung bình</td>
+							<td class="px-4 py-3 text-gray-700">Cao — khớp nối hấp thụ lệch nhỏ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tháo lắp</td>
+							<td class="px-4 py-3 text-gray-700">Tháo nhiều bu lông</td>
+							<td class="px-4 py-3 text-gray-700">Vặn ren, có thể bị kẹt</td>
+							<td class="px-4 py-3 text-gray-700">Tháo hai bu lông mỗi khớp nối</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp điển hình (dải kiểu rãnh Wanlian)</td>
+							<td class="px-4 py-3 text-gray-700">PN10-PN40 tùy model</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ cỡ nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">PN16; GKZF-1 định mức 300 PSI (2.0 MPa)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính cỡ lớn, nhà máy công nghệ</td>
+							<td class="px-4 py-3 text-gray-700">Nhánh nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chữa cháy, cụm ống đứng sprinkler, mạng cấp nước</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Van mặt bích vẫn là câu trả lời đúng cho nhiều yêu cầu kỹ thuật cỡ lớn và áp cao. Nhưng khi chính hệ đường ống là kiểu rãnh — trường hợp phổ biến với tuyến chính sprinkler — một van mặt bích lại buộc phải đưa đầu chuyển đổi vào tuyến và làm mất ưu thế tốc độ của phương pháp nối.</p>
+
+			<h2 id="grooved-valve-family" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Họ van kiểu rãnh cho tuyến chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van chặn chính có vị trí nhìn thấy được.</strong> <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa OS&amp;Y đế đàn hồi UL/FM</a> có đầu kiểu rãnh từ 2" đến 10" (DN50-DN250) với trục nâng cho thấy vị trí mở/đóng ngay khi nhìn — đúng loại van có chỉ thị mà thanh tra phòng cháy mong đợi trên tuyến chính phân đoạn. Thân gang cầu với đế EPDM đàn hồi cho khả năng đóng kín không rỉ giọt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Điều khiển một phần tư vòng gọn nhẹ.</strong> Với điều khiển nhánh và ống đứng ở nơi chật, <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">van bướm wafer kiểu rãnh có tín hiệu</a> (DN50-DN300, PN16) kết hợp thân wafer với công tắc tín hiệu điện tích hợp và bộ vận hành hộp giảm tốc trục vít, còn <a href="/vi/products/d381x-16q-grooved-butterfly-valve/" class="text-brand-blue font-semibold hover:underline">van bướm kiểu rãnh D381X-16Q</a> có cùng đầu kiểu rãnh với tùy chọn thiết bị khóa tín hiệu để chỉ thị trạng thái.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Chế độ chống ăn mòn.</strong> Ở nơi chất lượng nước hoặc môi chất ăn mòn loại bỏ gang cầu, <a href="/vi/products/z85x-stainless-steel-grooved-gate-valve/" class="text-brand-blue font-semibold hover:underline">van cửa kiểu rãnh inox Z85X</a> (DN40-DN300) dùng thân 316 CF8M đúc với trục không nâng và đầu kẹp kiểu rãnh cho tuyến khí, dầu và nước.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Điều khiển từ xa tự động.</strong> Khi van phải mở và đóng theo lệnh từ tủ điều khiển, <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">van cửa điều khiển điện từ kiểu rãnh GKZF-1</a> (DN50-DN300) dẫn động một van cửa gang cầu bằng điện từ DC24V hoặc AC220V — định mức 300 PSI (2.0 MPa) cho điều khiển dòng nước đô thị và chữa cháy tự động.</p>
+
+			<h2 id="valve-supervision-signals" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Giám sát và các tùy chọn tín hiệu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quy chuẩn phòng cháy coi một van phân đoạn bị đóng là nguy hiểm nghiêm trọng: nếu hệ sprinkler bị cách ly bởi một van chính đóng, hệ không thể bảo vệ tòa nhà. Đó là lý do van điều khiển trên hệ sprinkler hoặc là van có chỉ thị (vị trí nhìn thấy được trên van) hoặc là van được giám sát (vị trí được báo bằng điện).</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Họ van kiểu rãnh bao cả hai hướng. Van cửa OS&amp;Y vốn có chỉ thị — vị trí trục nâng đọc được từ đầu kia căn phòng. Van bướm wafer kiểu rãnh có tín hiệu thêm công tắc tín hiệu điện tích hợp để giám sát trạng thái từ xa, D381X có tùy chọn thiết bị khóa tín hiệu, và van điện từ GKZF-1 vốn vận hành bằng điện nên hệ điều khiển dẫn động nó luôn biết trạng thái của nó.</p>
+			<p class="text-gray-700 leading-relaxed">Khi van được giám sát, đường dây nên báo về cùng tủ báo động đang giám sát công tắc dòng và van báo động — mời đọc bài so sánh các loại van điều khiển hệ sprinkler để có phân tích nhiệm vụ đầy đủ của van OS&amp;Y, van bướm và van một chiều trong hệ sprinkler, cùng bài hướng dẫn chọn van chữa cháy có giấy liệt kê UL để biết cách xác minh giấy liệt kê thật trước khi mua.</p>
+
+			<h2 id="retrofit-installation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Cải tạo và lưu ý lắp đặt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu nối kiểu rãnh tỏa sáng trong công việc cải tạo. Thay một van trong tuyến chính sprinkler hiện hữu thường có nghĩa là xả cạn phân đoạn đó rồi hoặc cắt bỏ mối nối cũ hoặc tháo hai khớp nối — khi cả thượng lưu và hạ lưu đều là van kiểu rãnh, van mới chỉ cần hai khớp nối là vào vị trí và tuyến nhanh chóng trở lại phục vụ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong tòa nhà đang sử dụng, việc không có công việc nóng là một lợi thế thực sự: hàn trên tuyến chữa cháy đang hoạt động cần giấy phép, người canh lửa và thường phải ngừng hệ thống — điều mà ban quản lý tòa nhà phản đối. Khớp nối cơ khí loại bỏ ràng buộc đó, và thân wafer gọn của các model van bướm giúp lắp đặt dễ hơn trong phòng ống đứng chật chội.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy xác nhận quy cách rãnh và khớp nối với nhà thầu trước khi đặt hàng — kích thước rãnh phải khớp thương hiệu và tiêu chuẩn khớp nối dùng trên ống của công trình, và thân van đặt với đầu kiểu rãnh không thể chuyển thành mặt bích tại công trường.</p>
+
+			<h2 id="grooved-valve-spec-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra kỹ thuật B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Khớp hệ nối</strong> — nếu tuyến chính là kiểu rãnh, hãy chỉ định đầu kiểu rãnh cho mọi van phân đoạn và van điều khiển để không cần đầu chuyển đổi; nêu tiêu chuẩn rãnh của khớp nối trong yêu cầu báo giá.</li>
+				<li><strong>Xác định nhiệm vụ và kích cỡ</strong> — chặn phân đoạn (van cửa OS&amp;Y, 2"-10"), điều khiển một phần tư vòng tiết kiệm không gian (van bướm có tín hiệu hoặc D381X, DN50-DN300) hay điều khiển từ xa tự động (GKZF-1, DN50-DN300).</li>
+				<li><strong>Chốt áp suất và vật liệu</strong> — dải kiểu rãnh là PN16 (1.6 MPa) với GKZF-1 định mức 300 PSI (2.0 MPa); thân gang cầu QT450 cho nước tiêu chuẩn, CF8M 316 đúc (Z85X) cho môi chất ăn mòn.</li>
+				<li><strong>Quyết định cách giám sát</strong> — OS&amp;Y có chỉ thị, công tắc tín hiệu tích hợp trên van bướm, tùy chọn khóa tín hiệu trên D381X, hay vận hành điện từ trên GKZF-1, khớp với yêu cầu của tủ báo động.</li>
+				<li><strong>Nêu yêu cầu chứng nhận</strong> — nêu giấy liệt kê mà yêu cầu kỹ thuật của bạn đòi với van cửa OS&amp;Y, chúng tôi lấy từ cơ sở đang giữ giấy liệt kê đó; xác nhận model nào mang giấy liệt kê mà yêu cầu kỹ thuật của bạn cần.</li>
+				<li><strong>Yêu cầu bằng chứng thử nghiệm</strong> — báo cáo thử áp thân và thử đế theo lô, chứng chỉ vật liệu, và áp danh mục kiểm tra mua van B2B của chúng tôi trước khi cam kết với một nhà sản xuất.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van chữa cháy kiểu rãnh cho tuyến sprinkler?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Cho chúng tôi biết DN, cấp áp suất, yêu cầu giám sát và tiêu chuẩn khớp nối — kỹ sư của chúng tôi xác nhận van phù hợp và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Grooved%20Fire%20Protection%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20grooved%20fire%20protection%20valves%20for%20a%20sprinkler%20main" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

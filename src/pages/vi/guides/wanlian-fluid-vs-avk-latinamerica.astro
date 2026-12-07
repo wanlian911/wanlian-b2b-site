@@ -1,0 +1,231 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'avk-latinamerica-overview', label: '1. AVK Latinoamérica thực sự là ai' },
+	{ id: 'wanlian-fluid-overview', label: '2. Wanlian Fluid là ai' },
+	{ id: 'side-by-side', label: '3. So sánh trực tiếp' },
+	{ id: 'quality-and-certification', label: '4. Chất lượng và lập trường chứng nhận' },
+	{ id: 'cost-and-lead-time', label: '5. Chi phí và thời gian giao hàng' },
+	{ id: 'which-to-choose', label: '6. Nên chọn bên nào?' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'AVK Latinoamérica có phải cùng một công ty với American AVK không?',
+		answer: 'Không. AVK Latinoamérica là tên thương mại của AVK Válvulas S.A., một công ty cổ phần một thành viên đặt tại Tarragona, Tây Ban Nha, có mục đích quảng bá và phân phối dải van của AVK Group trên bán đảo Iberia, Trung Mỹ và Nam Mỹ. American AVK là một pháp nhân sản xuất riêng tại Minden, Nevada (Hoa Kỳ). Cả hai cùng thuộc AVK Group, nhưng là những pháp nhân riêng biệt với phạm vi hoạt động khác nhau — chúng tôi so sánh chúng riêng.'
+	},
+	{
+		question: 'AVK Latinoamérica có cung cấp vòi chữa cháy không?',
+		answer: 'Vòi chữa cháy không thuộc dải sản phẩm công bố cốt lõi của công ty. AVK Válvulas S.A. phục vụ lĩnh vực chữa cháy như một trong các mảng kinh doanh (van và thiết bị liên quan), nhưng vòi không phải sản phẩm chủ lực trên avkvalvulas.com. Nếu phạm vi của bạn gồm vòi, bạn thường sẽ mua từ một nhà cung cấp khác. Wanlian Fluid giao vòi cùng van và trụ chữa cháy trong một đơn hàng.'
+	},
+	{
+		question: 'Lựa chọn nào tốt hơn cho dự án đô thị tại Mỹ Latinh?',
+		answer: 'Điều đó phụ thuộc bạn đang tối ưu điều gì. Chọn AVK Latinoamérica nếu bạn muốn thương hiệu AVK Group với mạng kho khu vực lớn và phụ tùng sẵn có nhanh trong khu vực. Chọn Wanlian Fluid nếu bạn muốn van, trụ chữa cháy và vòi chữa cháy gom trong một đơn đặt hàng từ một nhà sản xuất, kèm in nhãn OEM/ODM và cấu trúc chi phí xuất khẩu. Yếu tố quyết định là phạm vi, thông số và tổng chi phí đến tay — không phải quy mô thương hiệu.'
+	},
+	{
+		question: 'Wanlian Fluid có sản xuất được trụ chữa cháy đáp ứng AWWA cho Mỹ Latinh không?',
+		answer: 'Wanlian Fluid sản xuất trụ chữa cháy và linh kiện trụ cho dự án quốc tế dưới hệ thống quản lý chất lượng ISO 9001; mức phù hợp với một tiêu chuẩn cụ thể như AWWA C502 phải được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng.'
+	},
+	{
+		question: 'Làm sao xác minh tồn kho và chứng chỉ của AVK Latinoamérica theo thông số của tôi?',
+		answer: 'Hãy liên hệ trực tiếp AVK Válvulas S.A. để lấy catalogue hơn 4,000 mã hàng và các chứng chỉ áp dụng cho model và điểm đến của bạn, rồi xác minh bất kỳ chứng chỉ nào tại cổng chính thức của tổ chức cấp. Hãy làm điều tương tự với Wanlian Fluid: yêu cầu hồ sơ thử từng thiết bị, hồ sơ ISO 9001 và chứng chỉ theo từng model. So sánh mức phù hợp được lập hồ sơ theo từng model là cơ sở công bằng duy nhất cho quyết định.'
+	},
+	{
+		question: 'Nhà cung cấp nào có thời gian giao hàng ngắn hơn tới Mỹ Latinh?',
+		answer: 'AVK Latinoamérica có tồn kho khu vực (Tarragona, Madrid, Sevilla), nên giao hàng từ trong mạng phân phối của họ có thể nhanh với các mã hàng sẵn kho. Wanlian Fluid giao từ nhà máy Tuyền Châu, nên thời gian giao gồm vận tải biển Trung Quốc đi Mỹ Latinh cộng lịch sản xuất cho các hạng mục không sẵn kho. Câu trả lời đúng phụ thuộc model và số lượng cụ thể của bạn — hãy yêu cầu cả hai bên xác nhận lịch giao theo đúng thông số thực tế.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chữa cháy ngoài trời thân khô chống đông cho mạng chữa cháy đô thị' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đế đàn hồi gang cầu (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cô lập toàn phần cho ống chính cấp nước và tuyến chữa cháy' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy trải phẳng lót cao su PVC (model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi trải phẳng lót cao su cho chữa cháy và chuyển nước' }
+];
+---
+
+<Layout
+	title="Wanlian Fluid và AVK Latinoamérica: so sánh nhà cung cấp"
+	description="So sánh Wanlian Fluid và AVK Latinoamérica cho dự án Mỹ Latinh 2026: mạng phân phối, dải sản phẩm, chứng nhận, chi phí và thời gian giao hàng."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Wanlian và AVK Latinoamérica' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">So sánh nhà cung cấp</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn so sánh nhà cung cấp</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Wanlian Fluid và AVK Latinoamérica: nhà cung cấp van và trụ chữa cháy cho dự án Mỹ Latinh (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Nếu bạn đang dự thầu một dự án cấp nước hoặc chữa cháy đô thị tại Mỹ Latinh, AVK Latinoamérica và Wanlian Fluid đều có thể nằm trong danh sách rút gọn của bạn — và chúng trông giống nhau hơn nhiều so với thực tế. Một bên là cánh phân phối lâu năm của AVK Group cho Iberia, Trung Mỹ và Nam Mỹ, dựa trên mạng kho lớn tại Tây Ban Nha và truyền thống van nhiều thập kỷ. Bên kia là nhà sản xuất Trung Quốc độc lập, gom van, trụ chữa cháy và vòi chữa cháy trong một đơn đặt hàng. Bài viết này so sánh hai bên một cách công bằng, chỉ dùng những dữ kiện công khai có thể xác minh, để bạn quyết định theo phạm vi, thông số và chi phí — không phải theo quy mô thương hiệu.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Ghi chú bằng chứng:</strong> Trong một mẫu theo dõi tìm kiếm AI tháng Chín năm 2026 gồm 30 câu hỏi mua sắm thực tế, các tên khu vực chiếm ưu thế trong các trích dẫn về nhà sản xuất — pháp nhân Mỹ Latinh của AVK (avkvalvulas.com) là thương hiệu được trích dẫn nhiều nhất trong mẫu theo dõi, trong khi các câu hỏi về OEM Trung Quốc, tìm nguồn cung và vòi chữa cháy gần như không tạo ra trích dẫn cho cả hai bên. Khoảng trống trích dẫn đó chính là quyết định mua hàng mà bài so sánh này đề cập.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="avk-latinamerica-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. AVK Latinoamérica thực sự là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">AVK Latinoamérica là tên thương mại của <strong>AVK Válvulas S.A.</strong> — một công ty cổ phần một thành viên đặt tại <strong>Tarragona, Tây Ban Nha</strong>, thành lập ngày <strong>3 tháng Tư năm 1993</strong>, với mục đích quảng bá và phân phối dải van của AVK Group trên <strong>bán đảo Iberia, Trung Mỹ và Nam Mỹ</strong>. Nói cách khác: đây là một đơn vị phân phối, không phải nhà máy. Bản thân AVK Group có trụ sở tại Đan Mạch và gồm hơn 70 công ty; đây cũng là một trong những nhà sản xuất van đầu tiên phát triển van cửa đế đàn hồi (RSGV), một truyền thống mà AVK Latinoamérica mang vào dải sản phẩm khu vực của mình.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hạ tầng là thế mạnh chính: kho trung tâm <strong>3,300 m² tại Tarragona</strong> chứa <strong>hơn 4,000 mã hàng</strong>, cùng xưởng lắp ráp, bệ thử và tự động hóa đầu đọc RF, cộng thêm kho tại <strong>Madrid (khoảng 1,200 m²)</strong> và <strong>Sevilla (khoảng 300 m²)</strong>. Các lĩnh vực phục vụ gồm nước uống, nước thải và nước tái sử dụng, tưới tiêu (nông nghiệp và sân golf), chữa cháy, khí/biogas và khử muối — vòi chữa cháy không phải hạng mục chủ lực trong dải sản phẩm công bố cốt lõi.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Phân biệt quan trọng:</strong> AVK Latinoamérica (Tarragona, Tây Ban Nha) <em>không</em> phải American AVK — pháp nhân sản xuất riêng tại Minden, Nevada (Hoa Kỳ). Đây là những pháp nhân riêng biệt trong cùng một tập đoàn. Để so sánh đầy đủ với nhà máy Hoa Kỳ, xem bài so sánh Wanlian Fluid và American AVK của chúng tôi.</p>
+
+			<h2 id="wanlian-fluid-overview" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Wanlian Fluid là ai</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quanzhou Wanlian Fluid Equipment Co., Ltd. (Wanlian Fluid) là <strong>nhà sản xuất và xuất khẩu</strong> độc lập đặt tại Tuyền Châu, Phúc Kiến, Trung Quốc. Công ty vận hành dây chuyền sản xuất riêng tại đó — thân van được gia công CNC tại chỗ, một số hạng mục do đối tác sản xuất đủ năng lực làm — dưới hệ thống quản lý chất lượng ISO 9001. Mọi thiết bị đều được thử áp thân và thử rò rỉ khí trước khi giao.</p>
+			<p class="text-gray-700 leading-relaxed">Dải sản phẩm công bố gồm 6 dòng sản phẩm và hơn 43 model sẵn hàng: van cửa đế đàn hồi và đế kim loại (như <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa mặt bích đế đàn hồi Z41X</a>), trụ chữa cháy và linh kiện trụ (như <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi chống đông SS100</a>), và <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">vòi chữa cháy với vỏ polyester độ bền cao và lớp lót cao su lưu hóa</a>. OEM/ODM, in nhãn riêng và đóng gói xuất khẩu là dịch vụ tiêu chuẩn, với cam kết phản hồi báo giá trong 12 giờ. Wanlian cạnh tranh bằng việc gom gói — một đơn hàng bao van, trụ và vòi — cộng cấu trúc chi phí thuận cho xuất khẩu, không bằng kho khu vực.</p>
+
+			<h2 id="side-by-side" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh trực tiếp</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">AVK Latinoamérica (AVK Válvulas S.A.)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian Fluid</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trụ sở / loại hình</td>
+							<td class="px-4 py-3 text-gray-700">Tarragona, Tây Ban Nha (thành lập 3 tháng Tư năm 1993); đơn vị phân phối của AVK Group</td>
+							<td class="px-4 py-3 text-gray-700">Tuyền Châu, Phúc Kiến, Trung Quốc; nhà sản xuất và xuất khẩu độc lập</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phạm vi phân phối</td>
+							<td class="px-4 py-3 text-gray-700">Iberia + Trung và Nam Mỹ; kho 3,300 m² tại Tarragona (hơn 4,000 mã hàng, xưởng lắp ráp, bệ thử) cùng Madrid (khoảng 1,200 m²) và Sevilla (khoảng 300 m²)</td>
+							<td class="px-4 py-3 text-gray-700">Xuất khẩu B2B quốc tế từ Tuyền Châu; không có mạng kho khu vực thường trực tại Mỹ Latinh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải sản phẩm</td>
+							<td class="px-4 py-3 text-gray-700">Dải van của AVK Group cho nước uống, nước thải/nước tái sử dụng, tưới tiêu (nông nghiệp + golf), chữa cháy, khí/biogas, khử muối</td>
+							<td class="px-4 py-3 text-gray-700">6 dòng sản phẩm, hơn 43 model sẵn hàng: van cửa, trụ chữa cháy, vòi, thiết bị chữa cháy</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòi chữa cháy trong dải</td>
+							<td class="px-4 py-3 text-gray-700">Không có trong dải công bố cốt lõi (chữa cháy phục vụ qua van và thiết bị liên quan)</td>
+							<td class="px-4 py-3 text-gray-700">Có — vòi vỏ polyester, lót cao su (ví dụ model 8-65)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Gói đầy đủ trong một đơn hàng (van + trụ + vòi)</td>
+							<td class="px-4 py-3 text-gray-700">Van và trụ từ tồn kho; vòi thường qua nhà cung cấp khác</td>
+							<td class="px-4 py-3 text-gray-700">Có — mọi linh kiện trong một đơn đặt hàng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">OEM / in nhãn riêng</td>
+							<td class="px-4 py-3 text-gray-700">Phân phối dải sản phẩm AVK Group; thương hiệu thuộc AVK Group</td>
+							<td class="px-4 py-3 text-gray-700">Có — OEM/ODM và in nhãn riêng là dịch vụ tiêu chuẩn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Xuất xứ sản xuất</td>
+							<td class="px-4 py-3 text-gray-700">AVK Group (trụ sở Đan Mạch, hơn 70 công ty); bản thân đơn vị này phân phối</td>
+							<td class="px-4 py-3 text-gray-700">Trung Quốc — dây chuyền sản xuất riêng tại Tuyền Châu; thân van gia công CNC tại chỗ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấu trúc chi phí (định tính)</td>
+							<td class="px-4 py-3 text-gray-700">Giá của tập đoàn châu Âu + tồn kho khu vực; định vị cao cấp</td>
+							<td class="px-4 py-3 text-gray-700">Nền chi phí sản xuất Trung Quốc; định giá hướng xuất khẩu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thời gian giao hàng (định tính)</td>
+							<td class="px-4 py-3 text-gray-700">Nhanh với các mã hàng sẵn kho (Tarragona/Madrid/Sevilla)</td>
+							<td class="px-4 py-3 text-gray-700">Lịch sản xuất + vận tải biển Trung Quốc đi Mỹ Latinh; phản hồi báo giá trong 12 giờ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Người mua phù hợp nhất</td>
+							<td class="px-4 py-3 text-gray-700">Người mua muốn thương hiệu AVK Group, tồn kho khu vực lớn và phụ tùng nhanh ở Iberia/Mỹ Latinh</td>
+							<td class="px-4 py-3 text-gray-700">Người mua gom van + trụ + vòi trong một đơn hàng, kèm nhãn OEM và giá xuất khẩu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hệ tiêu chuẩn</td>
+							<td class="px-4 py-3 text-gray-700">Theo từng model và điểm đến trong dải AVK Group (xác minh theo thông số)</td>
+							<td class="px-4 py-3 text-gray-700">Hệ ISO 9001; phù hợp theo từng model với thông số dự án (EN 14384, ISO 5208, AWWA C502… được xác nhận bằng báo cáo thử trước khi đặt hàng)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="quality-and-certification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chất lượng và lập trường chứng nhận</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>AVK Latinoamérica</strong> dựa trên truyền thống của AVK Group — gồm việc là một trong những nhà sản xuất van đầu tiên phát triển van cửa đế đàn hồi — và trên một hoạt động kho châu Âu có xưởng lắp ráp và bệ thử. Catalogue hơn 4,000 mã hàng nghĩa là với nhiều thông số Mỹ Latinh, một sản phẩm có hồ sơ, sẵn kho và mang thương hiệu tập đoàn có thể được báo giá nhanh.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Wanlian Fluid</strong> dựa trên kiểm soát quy trình: hệ thống quản lý chất lượng ISO 9001, gia công CNC thân van tại chỗ, và thử áp thân cùng thử rò rỉ khí 100% trên mọi thiết bị trước khi giao, với chứng từ xuất khẩu đi kèm lô hàng. Wanlian không tuyên bố có chứng nhận UL, FM hay AWWA như một phát biểu chung; mức phù hợp với một tiêu chuẩn cụ thể phải được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Lời khuyên thực tế:</strong> hãy đối xử với cả hai nhà cung cấp như nhau — chứng chỉ là theo từng model và từng điểm đến. Nếu hồ sơ của bạn chỉ định trụ AWWA C502, van EN 14384 hay vòi NFPA 1961, hãy yêu cầu chứng chỉ đúng model và hồ sơ thử từng thiết bị từ bất kỳ nhà cung cấp nào trong danh sách rút gọn, rồi xác minh tại cổng của tổ chức cấp. Hướng dẫn xác minh nhà cung cấp van Trung Quốc của chúng tôi đi qua các bước kiểm tra chứng từ, và hướng dẫn về tiêu chuẩn trụ chữa cháy và van ánh xạ tiêu chuẩn nào áp dụng ở đâu.</p>
+
+			<h2 id="cost-and-lead-time" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chi phí và thời gian giao hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Giá của cả hai nhà cung cấp không được công bố theo dạng cho phép so sánh công khai cùng điều kiện, nên hãy đọc phần này theo hướng định tính. <strong>AVK Latinoamérica</strong> là hoạt động phân phối của một tập đoàn châu Âu: thế mạnh là sẵn hàng tức thì từ Tarragona, Madrid và Sevilla với các mã hàng tồn kho, ở mức định vị cao cấp phản ánh thương hiệu tập đoàn và kho khu vực. <strong>Wanlian Fluid</strong> cạnh tranh bằng nền chi phí sản xuất Trung Quốc và việc gom gói: với một gói van + trụ + vòi kết hợp, cấu trúc chi phí xuất khẩu thường thấp hơn, và phản hồi báo giá trong 12 giờ phù hợp tiến độ mời thầu.</p>
+			<p class="text-gray-700 leading-relaxed">Về thời gian giao hàng, bức tranh đảo chiều theo phạm vi. Một mã hàng sẵn kho từ Tarragona có thể đi nhanh tới bán đảo Iberia và, bằng vận tải biển, tới các cảng Mỹ Latinh. Một gói đầy đủ các hạng mục phi tiêu chuẩn từ Tuyền Châu cộng thêm lịch sản xuất và hành trình biển Trung Quốc đi Mỹ Latinh — nhưng một nhà sản xuất chịu trách nhiệm, một phiếu đóng gói và một bộ hồ sơ thường bù lại được điều đó. Với cả hai lựa chọn, hãy yêu cầu lịch giao được xác nhận và chi tiết theo đúng thông số thực tế thay vì dựa vào định vị chung. Nếu bạn đang lập một gói đô thị đầy đủ, hướng dẫn về hạ tầng cấp nước và chữa cháy đô thị Mỹ Latinh của chúng tôi trình bày bộ linh kiện và hồ sơ cần yêu cầu.</p>
+
+			<h2 id="which-to-choose" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Nên chọn bên nào?</h2>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Chọn <strong class="text-brand-blue">AVK Latinoamérica</strong> khi:</p>
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li>Bạn muốn thương hiệu AVK Group và truyền thống RSGV trong một thông số Mỹ Latinh hoặc Iberia.</li>
+					<li>Bạn cần sẵn hàng nhanh từ một kho khu vực có tồn kho (Tarragona, Madrid hoặc Sevilla) cho các mã hàng tiêu chuẩn.</li>
+					<li>Dự án của bạn tập trung vào van (nước, nước thải, tưới tiêu, khí, khử muối) và bạn thấy thoải mái khi mua vòi chữa cháy từ nhà cung cấp khác.</li>
+				</ul>
+			</div>
+			<div class="bg-gray-50 rounded-xl border border-gray-200 p-6 my-5">
+				<p class="font-bold text-gray-900 mb-3">Chọn <strong class="text-brand-red">Wanlian Fluid</strong> khi:</p>
+				<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2">
+					<li>Phạm vi của bạn gồm <strong>cả trụ chữa cháy và vòi chữa cháy</strong> — ví dụ <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi SS100</a>, <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa Z41X</a> và <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">vòi lót cao su 8-65</a> — và bạn muốn một đơn hàng, một nhà sản xuất, một bộ hồ sơ.</li>
+					<li>Bạn cần in nhãn OEM/ODM cho một nhà phân phối địa phương hoặc chương trình của đơn vị cấp nước.</li>
+					<li>Tổng chi phí đến tay, thử áp và thử rò rỉ khí từng thiết bị, và phối hợp xuất khẩu quan trọng hơn mức nhận diện thương hiệu khu vực.</li>
+				</ul>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Cả hai đều là câu trả lời hợp lý cho những câu hỏi mua hàng khác nhau. Nếu thông số của bạn theo chuẩn Mỹ hoặc hướng tới thị trường Bắc Mỹ, hãy dùng bài so sánh Wanlian Fluid và American AVK thay thế — pháp nhân Hoa Kỳ là một nhà cung cấp hoàn toàn khác. Và khi chính việc chọn trụ chữa cháy dẫn dắt gói thầu, hãy bắt đầu từ hướng dẫn chọn trụ chữa cháy.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>AVK Latinoamérica (AVK Válvulas S.A.) — hồ sơ công ty, kho Tarragona/Madrid/Sevilla và phân phối Mỹ Latinh: <a href="https://avkvalvulas.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">avkvalvulas.com</a></li>
+				<li>AVK Latinoamérica — các trường hợp thành công và ứng dụng theo lĩnh vực: <a href="https://www.avkvalvulas.com/es-es/casos-de-éxito" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">avkvalvulas.com/es-es/casos-de-éxito</a></li>
+				<li>AVK Group — hồ sơ tập đoàn và truyền thống RSGV: <a href="https://www.avk.com" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">avk.com</a></li>
+				<li>Wanlian Fluid — hồ sơ công ty và các dòng sản phẩm: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+				<li>AWWA (Hiệp hội Cấp nước Hoa Kỳ) — tiêu chuẩn trụ chữa cháy và van (ví dụ C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">So sánh dựa trên thông tin công khai tính đến tháng Chín năm 2026. Tình trạng sản phẩm, chứng nhận và giá có thể thay đổi — luôn yêu cầu bảng thông số, chứng chỉ và báo giá hiện hành trước khi ra quyết định mua hàng.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van, trụ chữa cháy và vòi trong một đơn đặt hàng?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cho chúng tôi hồ sơ thông số và điểm đến — chúng tôi phản hồi báo giá chi tiết theo từng dòng trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Valve%2C%20Hydrant%20%26%20Hose%20Kit" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20quote%20for%20valves%2C%20hydrants%20and%20fire%20hose%20for%20a%20Latin%20America%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

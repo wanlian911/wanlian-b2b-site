@@ -1,0 +1,208 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'step-1-verify-company', label: '1. Xác minh công ty, không phải cuốn catalogue' },
+	{ id: 'step-2-match-standard', label: '2. Khớp sản phẩm với tiêu chuẩn trên đơn đặt hàng' },
+	{ id: 'step-3-demand-testing', label: '3. Yêu cầu thử nghiệm từng chiếc và bên thứ ba' },
+	{ id: 'step-4-counterfeit-red-flags', label: '4. Nhận diện dấu hiệu hàng giả' },
+	{ id: 'step-5-documentation', label: '5. Chốt bộ chứng từ trước khi thanh toán' },
+	{ id: 'wanlian-verification', label: '6. Wanlian Fluid xử lý việc xác minh thế nào' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham chiếu' }
+];
+
+const faq = [
+	{
+		question: 'Chứng chỉ ISO 9001 có đủ để tin một nhà cung cấp Trung Quốc không?',
+		answer: 'Không — đó chỉ là điểm khởi đầu. Hãy xác minh chứng chỉ còn hiệu lực và đúng phạm vi với tổ chức cấp, rồi kết hợp với đánh giá nhà máy trực tiếp và giám định bên thứ ba. ISO 9001 chứng nhận một hệ thống quản lý chất lượng, không chứng nhận mức tuân thủ của bất kỳ sản phẩm đơn lẻ nào.'
+	},
+	{
+		question: 'Trụ chữa cháy phải qua những phép thử nào trước khi xuất hàng?',
+		answer: 'Tối thiểu là thử áp thân và thử đế/thử rò rỉ theo tiêu chuẩn bạn đã chỉ định (ví dụ AWWA C502 hoặc EN 14384). Hãy yêu cầu hồ sơ thử theo từng chiếc và, với dự án quan trọng, thử nghiệm có chứng kiến của bên thứ ba trước khi giao hàng.'
+	},
+	{
+		question: 'Tôi có cần chứng nhận UL hoặc FM để nhập thiết bị chữa cháy từ Trung Quốc không?',
+		answer: 'Chỉ khi thị trường đích hoặc hợp đồng của bạn yêu cầu — thường là với linh kiện hệ chữa cháy cho Hoa Kỳ/Canada. Phần lớn dự án đô thị và công nghiệp quốc tế chạy theo tiêu chuẩn AWWA, EN, BS hoặc ISO.'
+	},
+	{
+		question: 'Làm sao kiểm tra chứng chỉ của một nhà sản xuất Trung Quốc là thật?',
+		answer: 'Hãy yêu cầu số chứng chỉ và xác minh trực tiếp với tổ chức cấp hoặc cơ sở dữ liệu công nhận quốc gia. Hãy coi ảnh chứng chỉ đính kèm email là chưa được xác minh cho đến khi bạn tự kiểm chứng độc lập.'
+	},
+	{
+		question: 'Giám định bên thứ ba tốn bao nhiêu?',
+		answer: 'Thường chỉ là một phần nhỏ giá trị container, tùy tổ chức giám định, phạm vi và địa điểm. Với đơn hàng thiết bị chữa cháy đầu tiên, đây là khoản bảo hiểm rẻ nhất hiện có.'
+	},
+	{
+		question: 'Tôi có thể đặt mẫu hoặc lô đầu tiên nhỏ trước khi cam kết không?',
+		answer: 'Có — các nhà sản xuất có uy tín, trong đó có Wanlian Fluid, hỗ trợ đơn hàng mẫu và đơn hàng đầu tiên theo yêu cầu. Hãy dùng vòng mẫu để chạy chính danh mục kiểm tra của bạn trước khi tăng khối lượng.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chữa cháy ngoài nhà kiểu thân khô chống đông cho mạng chữa cháy đô thị' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa gang cầu đế đàn hồi mặt bích (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cách ly toàn dòng cho tuyến cấp nước và tuyến chữa cháy' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Ống vòi chữa cháy trải phẳng lót cao su PVC (Model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Ống trải phẳng lót cao su cho chữa cháy và chuyển nước' }
+];
+---
+
+<Layout
+	title="Xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc"
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+	description="Xác minh nhà cung cấp van, thiết bị chữa cháy Trung Quốc: kiểm tra hiệu lực ISO 9001, báo cáo thử khớp tiêu chuẩn, giám định bên thứ ba, dấu hiệu hàng giả."
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn xác minh nhà cung cấp</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cách xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc năm 2026: ISO 9001, giám định bên thứ ba và kiểm tra hàng giả</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một nhà cung cấp van hoặc thiết bị chữa cháy Trung Quốc xứng đáng nhận đơn hàng của bạn khi bốn điều có thể kiểm chứng độc lập — (1) một nhà máy thật, có thể đánh giá, với chứng chỉ ISO 9001 còn hiệu lực, (2) báo cáo thử sản phẩm khớp đúng tiêu chuẩn trên đơn đặt hàng, (3) giám định bên thứ ba trước khi giao hàng, và (4) bộ chứng từ bạn kiểm tra được, không phải ảnh chụp màn hình không kiểm chứng được. Giá là biến số cuối cùng bạn nên đàm phán, không phải điều đầu tiên bạn nên tin.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Vì sao có danh mục này:</strong> trong đợt theo dõi tháng Chín năm 2026 của chúng tôi với 30 truy vấn mua hàng thực tế trên tìm kiếm AI, các câu hỏi kiểu “cách xác minh nhà cung cấp Trung Quốc” và “cách tránh trụ chữa cháy giả” gần như không trả về câu trả lời đáng tin ở cấp nhà máy — phần lớn nguồn được trích dẫn là các tổ chức tiêu chuẩn, không phải nhà cung cấp. Trang này biến nỗi lo mơ hồ đó thành một quy trình xác minh bằng văn bản mà bạn có thể đưa thẳng vào RFQ.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="step-1-verify-company" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Xác minh công ty, không phải cuốn catalogue</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy bắt đầu trước khi bạn xem sản phẩm.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xác nhận pháp nhân.</strong> Yêu cầu giấy phép kinh doanh và đối chiếu tên đăng ký với tài khoản ngân hàng xuất hóa đơn cho bạn. Tiền phải chuyển đến pháp nhân, tuyệt đối không chuyển vào tài khoản cá nhân.</li>
+				<li><strong>Kiểm tra chứng chỉ ISO 9001 còn hiệu lực.</strong> Một bức ảnh chứng chỉ không chứng minh được gì. Hãy yêu cầu số chứng chỉ và xác minh trong cơ sở dữ liệu của tổ chức cấp — chứng chỉ do các tổ chức được công nhận cấp đều được liệt kê bởi cơ quan công nhận quốc gia như CNAS ở Trung Quốc hoặc các thành viên IAF trên toàn thế giới. Xác nhận phạm vi chứng chỉ bao đúng sản phẩm bạn mua — phạm vi ISO 9001 ghi “thương mại” khác với phạm vi ghi “sản xuất”.</li>
+				<li><strong>Yêu cầu đánh giá nhà máy trực tiếp.</strong> Nhà sản xuất thật sẽ cho xem qua video khu sản xuất, khu thử nghiệm và khu đóng gói khi được đề nghị. Từ chối nghĩa là có lẽ bạn đang nói chuyện với một bàn thương mại đội lốt nhà máy.</li>
+				<li><strong>Kiểm tra thành tích xuất khẩu.</strong> Yêu cầu vận đơn, tờ khai hải quan hoặc khách hàng tham chiếu trong khu vực của bạn. Ba lô hàng xuất khẩu kiểm chứng được có giá trị hơn mọi lời quảng cáo.</li>
+			</ul>
+
+			<h2 id="step-2-match-standard" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Khớp sản phẩm với tiêu chuẩn trên đơn đặt hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Sai sót mua hàng phổ biến nhất là mua “một trụ chữa cháy” thay vì “một trụ chữa cháy đạt <em>tiêu chuẩn này</em>”. Trước khi so sánh báo giá, hãy ghi ra tiêu chuẩn mà dự án của bạn yêu cầu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Trụ chữa cháy:</strong> AWWA C502 (thân khô, yêu cầu kỹ thuật của đơn vị cấp nước Hoa Kỳ), EN 14384 (trụ trụ đứng, châu Âu), BS 750 (Anh) hoặc tiêu chuẩn tương đương trong quy chuẩn quốc gia của bạn.</li>
+				<li><strong>Ống vòi chữa cháy:</strong> NFPA 1961 (ống tấn công của Hoa Kỳ), EN 14540 hoặc tiêu chuẩn quốc gia tương đương, cộng với tiêu chuẩn khớp nối mà đội chữa cháy của bạn thực sự dùng — ren NH ở Hoa Kỳ, Storz ở phần lớn châu Âu, kiểu instantaneous (BS 336) ở Anh.</li>
+				<li><strong>Van:</strong> AWWA C515 (van cửa đế đàn hồi, Hoa Kỳ), EN 1074 (van cho cấp nước, châu Âu), ISO 5208 (thử rò rỉ van) và cấp áp suất (PN hoặc Class ANSI) mà hệ thống của bạn yêu cầu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Chưa chắc thị trường của bạn theo hệ tiêu chuẩn nào? Bài giải thích tiêu chuẩn trụ chữa cháy, ống vòi và van của chúng tôi trình bày AWWA, NFPA, EN, BS và ISO bằng ngôn ngữ dễ hiểu kèm bảng so sánh tiêu chuẩn.</p>
+			<p class="text-gray-700 leading-relaxed">Sau đó hãy yêu cầu nhà cung cấp <strong>báo cáo thử khớp với tiêu chuẩn đó</strong> — cho đúng model trong báo giá của bạn (ví dụ <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi chống đông SS100</a>, <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa gang cầu đế đàn hồi mặt bích Z41X</a> hoặc <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">ống vòi chữa cháy trải phẳng lót cao su 8-65</a>) — chứ không phải một chứng chỉ chất lượng chung chung.</p>
+
+			<h2 id="step-3-demand-testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Yêu cầu thử nghiệm từng chiếc và bên thứ ba</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tiêu chuẩn quy định các phép thử; nhà cung cấp chọn mức độ chặt chẽ khi thực hiện. Hãy kiên quyết yêu cầu:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Thử áp và thử rò rỉ theo từng chiếc.</strong> Một nhà sản xuất có trách nhiệm thử áp thân từng van và từng trụ chữa cháy, đồng thời chạy thử rò rỉ khí trên từng chiếc — không phải chính sách “lấy mẫu theo lô” giấu trong phần ghi chú nhỏ. Ví dụ Wanlian Fluid công bố thử áp thân và thử rò rỉ khí 100% trên từng chiếc trước khi phủ epoxy và đóng gói.</li>
+				<li><strong>Giám định bên thứ ba trước khi giao hàng.</strong> Hãy chỉ định một tổ chức giám định độc lập (SGS, Bureau Veritas, Intertek, TÜV hoặc một công ty địa phương có uy tín) để chứng kiến thử nghiệm, kiểm tra vật liệu và rà soát chứng từ tại nhà máy trước khi hàng xuất xưởng. Với phần lớn người mua, chi phí này thấp hơn nhiều so với một container hỏng.</li>
+				<li><strong>Lấy mẫu tương xứng với rủi ro.</strong> Nếu tiêu chuẩn bạn mua có quy định mức kiểm tra, hãy theo đúng mức đó. Với thiết bị đô thị hoặc thiết bị chữa cháy quan trọng, nên kiểm tra 100% ở đơn hàng đầu tiên, rồi thống nhất kế hoạch lấy mẫu theo AQL cho các đơn lặp lại.</li>
+			</ul>
+
+			<h2 id="step-4-counterfeit-red-flags" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Nhận diện dấu hiệu hàng giả</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ chữa cháy và van giả là vấn đề đã được ghi nhận trong chuỗi cung ứng thiết bị chữa cháy toàn cầu. Hãy cảnh giác với:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Giá thấp hơn hẳn thị trường</strong> cho cùng một sản phẩm đạt tiêu chuẩn — vật đúc gang cầu đạt chuẩn, lớp bọc EPDM và lớp phủ được chứng nhận đều có mức sàn chi phí thực.</li>
+				<li><strong>Chứng chỉ không khớp sản phẩm.</strong> Sai tên công ty, sai dòng sản phẩm, ngày hết hạn, hoặc chứng chỉ cho một thương hiệu không phải thương hiệu trong báo giá của bạn.</li>
+				<li><strong>Từ chối đánh giá qua video, địa chỉ nhà máy không tồn tại, hoặc “nhà máy ở xa, chúng tôi lo hết”.</strong></li>
+				<li><strong>Cắt bớt nhãn máy và ký hiệu.</strong> Tiêu chuẩn thường yêu cầu ký hiệu vĩnh viễn (số tiêu chuẩn, kích cỡ, cấp áp suất, danh tính nhà sản xuất, khả năng truy xuất sản xuất). Ký hiệu thiếu hoặc không nhất quán là một lỗi sàng lọc.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Nếu bạn tiếp nhận một chuỗi cung ứng đã có sẵn, hãy đối chiếu ký hiệu với tiêu chuẩn, yêu cầu hồ sơ thử của nhà máy cho lô hàng đó, và kiểm tra ngẫu nhiên bằng giám định bên thứ ba trước khi đặt lại hàng.</p>
+
+			<h2 id="step-5-documentation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chốt bộ chứng từ trước khi thanh toán</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một bộ hồ sơ xuất khẩu đầy đủ từ nhà sản xuất Trung Quốc tối thiểu phải gồm: hóa đơn thương mại, phiếu đóng gói, vận đơn, giấy chứng nhận xuất xứ, chứng chỉ ISO 9001 (còn hiệu lực, đã xác minh), báo cáo thử theo lô khớp tiêu chuẩn của bạn, và — nếu bạn đã đặt — báo cáo giám định bên thứ ba. Hãy đưa danh mục chứng từ vào đơn đặt hàng để nó thành nghĩa vụ hợp đồng, không phải một đề nghị lịch sự.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chứng từ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chứng minh điều gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dấu hiệu cảnh báo</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hóa đơn thương mại và phiếu đóng gói</td>
+							<td class="px-4 py-3 text-gray-700">Nội dung, số lượng và đơn giá của lô hàng hợp pháp</td>
+							<td class="px-4 py-3 text-gray-700">Pháp nhân trên hóa đơn khác chủ tài khoản ngân hàng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vận đơn</td>
+							<td class="px-4 py-3 text-gray-700">Hàng thực sự đã gửi, tuyến đường và ngày tháng</td>
+							<td class="px-4 py-3 text-gray-700">Đưa vận đơn “nháp” thay cho vận đơn đã gửi hàng ở đơn đầu tiên</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Giấy chứng nhận xuất xứ</td>
+							<td class="px-4 py-3 text-gray-700">Khai báo xuất xứ cho mục đích hải quan và thuế</td>
+							<td class="px-4 py-3 text-gray-700">Nước xuất xứ không khớp nhà máy bạn đã đánh giá</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chứng chỉ ISO 9001</td>
+							<td class="px-4 py-3 text-gray-700">Hệ thống quản lý chất lượng, còn hiệu lực và đúng phạm vi</td>
+							<td class="px-4 py-3 text-gray-700">Không xác minh được tổ chức cấp hoặc số chứng chỉ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Báo cáo thử theo lô</td>
+							<td class="px-4 py-3 text-gray-700">Sản phẩm đạt tiêu chuẩn ghi trên đơn đặt hàng của bạn</td>
+							<td class="px-4 py-3 text-gray-700">Báo cáo dẫn tiêu chuẩn hoặc model khác báo giá</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Báo cáo giám định bên thứ ba</td>
+							<td class="px-4 py-3 text-gray-700">Bên độc lập chứng kiến việc thử nghiệm và ký hiệu</td>
+							<td class="px-4 py-3 text-gray-700">“Giám định” do chính nhân viên người bán thực hiện</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="wanlian-verification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Wanlian Fluid xử lý việc xác minh thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nếu danh sách rút gọn của bạn có Wanlian Fluid, quy trình xác minh trên chính là cuộc trao đổi mà chúng tôi mong bạn thực hiện với mình. Sản xuất diễn ra trên dây chuyền của chúng tôi tại Tuyền Châu, Phúc Kiến, với một số mặt hàng được sản xuất bởi các đối tác chế tạo đủ năng lực, dưới hệ thống quản lý chất lượng ISO 9001; thân van được gia công CNC tại chỗ và mọi chiếc van, trụ chữa cháy, ống vòi đều được thử áp thân và thử rò rỉ khí 100% trước khi hoàn thiện; báo giá theo yêu cầu bao gồm phiếu thông số và hỗ trợ ứng dụng; còn OEM/ODM, bao bì xuất khẩu và tài liệu sản phẩm được phối hợp cùng đơn hàng. Hãy yêu cầu chúng tôi chứng chỉ và báo cáo thử khớp tiêu chuẩn trên đơn đặt hàng của bạn — chúng tôi coi yêu cầu đó là dấu hiệu của một người mua nghiêm túc.</p>
+			<p class="text-gray-700 leading-relaxed">Về khung đánh giá nhà máy dưới dạng danh mục, mời xem danh mục kiểm tra mua van B2B của chúng tôi; để so sánh một nhà sản xuất phương Tây với chúng tôi trước khi lập danh sách rút gọn, mời đọc bài Wanlian Fluid và American AVK.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham chiếu</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>ISO — quản lý chất lượng và tiêu chuẩn van/chất lỏng: <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>AWWA — tiêu chuẩn trụ chữa cháy và van (ví dụ AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — tiêu chuẩn ống vòi và thiết bị phòng cháy chữa cháy (ví dụ NFPA 1961): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>Wanlian Fluid — hồ sơ công ty, ISO 9001 và chính sách thử nghiệm: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">Yêu cầu xác minh thay đổi theo thị trường đích và yêu cầu kỹ thuật của dự án — luôn xác nhận tiêu chuẩn và chế độ giám định áp dụng với cơ quan chủ quản hợp đồng trước khi đặt hàng. Thông tin cập nhật đến tháng Chín năm 2026.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang chuẩn bị đơn hàng đầu tiên từ nhà cung cấp van hoặc thiết bị chữa cháy Trung Quốc?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi tiêu chuẩn, điểm đến và yêu cầu giám định — chúng tôi phản hồi chứng chỉ, báo cáo thử theo lô và hồ sơ xác minh trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Supplier%20Verification%20%26%20RFQ" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27d%20like%20to%20verify%20your%20factory%20and%20request%20certificates%20and%20test%20reports" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,187 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Van giảm áp thủy lực làm việc thế nào khi không có điện?',
+		answer: 'Van giảm áp thủy lực tự hành dùng một van thí điểm cộng với chính áp lực đường ống làm động lực. Van thí điểm cảm nhận áp phía hạ lưu: khi áp tăng trên giá trị đặt, van thí điểm đóng bớt, áp tích tụ trong buồng màng và van chính tiết giảm; khi áp giảm, van thí điểm xả buồng và van chính mở rộng hơn. Không cần nguồn năng lượng bên ngoài.'
+	},
+	{
+		question: 'Van giảm áp 500X giữ được dải áp hạ lưu nào?',
+		answer: 'Van giảm áp điều chỉnh thủy lực 500X của Wanlian phủ dải DN20-DN600 (3/4 in đến 24 in) với áp hạ lưu điều chỉnh từ 0.1 MPa đến 1.6 MPa. Thân van được định mức áp danh nghĩa 1.0 MPa, 1.6 MPa hoặc 2.5 MPa, nên hãy nêu áp đầu vào và áp đặt yêu cầu khi đề nghị báo giá.'
+	},
+	{
+		question: 'Van giảm áp 500X khác van điều khiển mức nước F745X ở điểm nào?',
+		answer: 'Van giảm áp 500X giữ áp hạ lưu không đổi bất kể lưu lượng dao động. Van điều khiển mức nước thủy lực F745X lại duy trì mức nước đặt trước trong bể chứa, bồn hoặc tháp nước, dùng phao thí điểm để mở và đóng van chính theo mức nước. Cả hai đều là van điều khiển thủy lực tự hành, không cần nguồn điện ngoài.'
+	},
+	{
+		question: 'Khi nào nên chọn F745X thay cho van phao điều khiển từ xa 100X-16P?',
+		answer: 'F745X (DN50-DN400, 1.0/1.6 MPa, gang cầu QT450-10) là lựa chọn tiêu chuẩn cho bể chứa lớn và tháp nước. Van phao điều khiển từ xa 100X-16P (DN40-DN300, 0-1.0 MPa) có thân inox đúc CF8, phù hợp môi chất ăn mòn, yêu cầu vệ sinh cao hơn hoặc công trình gần biển, và có thể vận hành từ xa bằng bộ điều khiển phao thí điểm.'
+	},
+	{
+		question: 'Vì sao nên lắp bộ lọc Y phía trước van điều khiển thủy lực?',
+		answer: 'Van điều khiển thủy lực vận hành bằng thí điểm, và các cửa thí điểm cùng van kim rất nhạy với hạt rắn. Bộ lọc Y ống lồng SGL41H được lắp ở đầu vào của van để lọc tạp chất, với lưới inox 304/316 (18-30 mesh cho nhiệm vụ nước). Khớp ống lồng tích hợp cho phép tháo van đi bảo trì mà không phải cắt đường ống.'
+	},
+	{
+		question: 'Van thủy lực đóng chậm có giúp chống chấn thủy lực không?',
+		answer: 'Có. 500X và F745X được thiết kế đóng êm và chậm để van không đập sập khi dòng ngừng, nhờ đó tránh được các xung áp phá hoại và chấn thủy lực trong mạng. Với tuyến hút của bơm, hãy thêm bộ chống xoáy đầu hút theo EN12845 để ngăn cuốn khí — nguyên nhân gây xâm thực và các đỉnh áp.'
+	}
+];
+
+const toc = [
+	{ id: 'what-is-hydraulic-prv', label: '1. Van giảm áp thủy lực là gì?' },
+	{ id: 'how-pilot-prv-works', label: '2. Van giảm áp tự hành 500X vận hành thế nào' },
+	{ id: 'hydraulic-control-valve-comparison', label: '3. Giảm áp so với điều khiển mức và van phao' },
+	{ id: 'typical-applications', label: '4. Mỗi loại van thuộc về đâu' },
+	{ id: 'installation-and-protection', label: '5. Lắp đặt và bảo vệ' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra kỹ thuật B2B' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp thủy lực 500X', img: '/assets/products/adjustable-pressure-reducing-valve-500x.webp', desc: 'DN20-DN600, điều chỉnh 0.1-1.6 MPa' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước thủy lực F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50-DN400, phao thí điểm, điều khiển mức bồn' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van phao điều khiển từ xa 100X-16P (CF8)', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'Inox, DN40-DN300, 0-1.0 MPa' },
+	{ slug: 'groove-solenoid-control-gate-valve-gkzf1', name: 'Van cửa điều khiển điện từ GKZF-1', img: '/assets/products/groove-solenoid-control-gate-valve-gkzf1.jpg', desc: 'DN50-DN300, AC220V/DC24V, 300 PSI' }
+];
+---
+
+<Layout
+	title="Van giảm áp 500X: hướng dẫn chọn cho hệ cấp nước"
+	description="Cách van giảm áp thủy lực vận hành, khi nào chọn van 500X, van điều khiển mức F745X hay van phao 100X, kèm danh mục kiểm tra kỹ thuật B2B cho hệ cấp nước."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van điều khiển thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn van giảm áp: van giảm áp thủy lực 500X và van điều khiển hệ cấp nước</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van giảm áp thủy lực là van tự hành điều khiển bằng thí điểm, giữ áp hạ lưu ổn định chỉ nhờ áp lực đường ống — không cần điện. Với mạng cấp nước, bạn thường chọn giữa van giảm áp 500X (áp hạ lưu không đổi), van điều khiển mức nước F745X (mức bồn không đổi) và van phao điều khiển từ xa 100X (phương án inox gọn). Bài viết giải thích cách từng loại hoạt động và cách chỉ định.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-is-hydraulic-prv" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van giảm áp thủy lực là gì?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van giảm áp thủy lực (PRV) là van điều khiển tự hành, giảm áp đầu vào cao và dao động xuống một áp hạ lưu thấp hơn, ổn định. Nó được gọi là thủy lực vì van được dẫn động hoàn toàn bằng áp lực đường ống qua một hệ thí điểm — không có điện từ, động cơ hay tủ điều khiển. Nhờ đó nó là một khối cấu thành rẻ và đáng tin cậy cho các vùng cấp nước, trạm tăng áp, mạng tưới và tuyến nước công nghệ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ví dụ kinh điển là <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp điều chỉnh thủy lực 500X</a>: van chính bằng gang cầu (QT450-10) với van thí điểm bằng đồng thau rèn, phủ dải DN20-DN600 với áp hạ lưu điều chỉnh từ 0.1 MPa đến 1.6 MPa. Thân van chính có các mức áp danh nghĩa 1.0 MPa, 1.6 MPa hoặc 2.5 MPa, thiết kế phù hợp tiêu chuẩn ANSI, JIS và GB.</p>
+			<p class="text-gray-700 leading-relaxed">Cụm màng là EPDM gia cường nylon, trục bên trong bằng inox 304, ống dẫn thí điểm bằng đồng hoặc inox — đây chính là những lựa chọn vật liệu quyết định một chiếc van giảm áp còn giữ được điểm đặt sau nhiều năm làm việc hay không.</p>
+
+			<h2 id="how-pilot-prv-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van giảm áp tự hành 500X vận hành thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">500X là van cổng kiểu màng có van thí điểm điều chỉnh được gắn phía trên. Van thí điểm liên tục cảm nhận áp hạ lưu qua một đường tín hiệu. Khi áp hạ lưu tăng trên giá trị đặt, van thí điểm tiết giảm, áp tích trong buồng màng và van chính chuyển về phía đóng. Khi áp hạ lưu giảm dưới giá trị đặt, van thí điểm mở thêm, buồng được xả và van chính mở rộng hơn. Nhờ vậy van điều chỉnh liên tục để giữ áp đặt bất kể lưu lượng hay áp đầu vào thay đổi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vì hoàn toàn tự hành, van vẫn điều chỉnh khi mất điện — một tính chất quan trọng với tuyến nước chữa cháy và mạng cấp nước đô thị, nơi mất áp có thể là nghiêm trọng. Đặc tính đóng êm và chậm cũng tránh được các xung áp cao và chấn thủy lực khi dòng ngừng, đó là lý do van điều khiển thủy lực thường được ưa chuộng hơn van điện tác động nhanh trên các tuyến ống lớn.</p>
+			<p class="text-gray-700 leading-relaxed">Với công trình thực sự cần điều khiển điện từ xa thay vì điều chỉnh liên tục, một thiết bị dùng điện từ như <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">van cửa điều khiển điện từ GKZF-1</a> (AC220V/DC24V, DN50-DN300, 300 PSI) sẽ đóng/mở tự động theo lệnh, trong khi van giảm áp đảm nhiệm việc giữ áp ổn định.</p>
+
+			<h2 id="hydraulic-control-valve-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Giảm áp so với điều khiển mức và van phao</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các van điều khiển thủy lực chia sẻ cùng nguyên lý thí điểm tự hành nhưng điều chỉnh những biến số công nghệ khác nhau. Bảng dưới đây so sánh ba nhiệm vụ phổ biến nhất trong cấp nước.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">So sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van giảm áp 500X</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điều khiển mức F745X</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van phao 100X-16P</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Điều khiển gì</td>
+							<td class="px-4 py-3 text-gray-700">Áp hạ lưu</td>
+							<td class="px-4 py-3 text-gray-700">Mức nước trong bồn/bể chứa</td>
+							<td class="px-4 py-3 text-gray-700">Mức nước (phao thí điểm từ xa)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải kích cỡ</td>
+							<td class="px-4 py-3 text-gray-700">DN20 - DN600</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN400</td>
+							<td class="px-4 py-3 text-gray-700">DN40 - DN300</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp suất</td>
+							<td class="px-4 py-3 text-gray-700">1.0 / 1.6 / 2.5 MPa; đặt 0.1-1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">1.0 / 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">0 - 1.0 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vật liệu thân</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450-10 / thép đúc</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450-10</td>
+							<td class="px-4 py-3 text-gray-700">Inox đúc CF8</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Vùng áp, đầu đẩy trạm tăng áp</td>
+							<td class="px-4 py-3 text-gray-700">Bể chứa, bồn, tháp nước</td>
+							<td class="px-4 py-3 text-gray-700">Bồn chứa môi chất ăn mòn hoặc cần vệ sinh</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Nếu công trình cần vừa điều áp vừa cấp nước vào bồn, kiến trúc tiêu chuẩn là một van giảm áp 500X trên tuyến cấp dẫn tới van phao F745X hoặc 100X ở đầu vào bồn — mỗi van làm đúng nhiệm vụ nó được thiết kế.</p>
+
+			<h2 id="typical-applications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Mỗi loại van thuộc về đâu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Giảm áp (500X):</strong> mọi nơi tuyến áp cao cấp cho một vùng áp thấp hơn — khu đo đếm theo quận, đầu đẩy trạm tăng áp nhà cao tầng, ống góp tưới và nước công nghệ. Đặt áp hạ lưu một lần và van giữ đúng giá trị đó suốt đường cong nhu cầu trong ngày.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Điều khiển mức (F745X):</strong> <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">van điều khiển mức nước thủy lực F745X</a> tự động duy trì mức đặt trong bể chứa, bồn nước và tháp nước bằng phao thí điểm, chống tràn và chống mức quá thấp. Van được dẫn động hoàn toàn bằng áp lực đường ống và đóng chậm, nên phù hợp với kho chứa lớn nơi việc ngắt đột ngột sẽ gây chấn thủy lực cho mạng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Phao từ xa (100X):</strong> <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">van phao điều khiển từ xa 100X-16P</a> làm cùng nhiệm vụ đó nhưng bằng inox đúc (CF8), phủ dải DN40-DN300 ở 0-1.0 MPa với dải nhiệt độ làm việc -50°C đến 100°C — chỉ định cho bồn chứa nước ăn mòn hoặc nước có độ tinh khiết cao, hay cho nhà máy ven biển nơi gỉ sét là kẻ thù.</p>
+			<p class="text-gray-700 leading-relaxed">Với bất kỳ van nào trong số này phục vụ mạng nước uống, hãy đặt một <a href="/vi/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">bộ chống chảy ngược chống ô nhiễm HS41X</a> tại điểm đấu nối để nước trong bồn không bao giờ chảy ngược vào tuyến nước uống — mời đọc bài hướng dẫn chống chảy ngược để có bức tranh đầy đủ về kiểm soát đấu chéo. Các van cân bằng kỹ thuật số như <a href="/vi/products/sp45f-flange-digital-balancing-valve/" class="text-brand-blue font-semibold hover:underline">van cân bằng kỹ thuật số mặt bích SP45F</a> được dùng trên tuyến đầu đẩy bơm và tuyến giữ áp, nơi một điểm đặt được khóa và các điểm thử đọc được giúp giữ điểm cân bằng ổn định sau khi nghiệm thu.</p>
+
+			<h2 id="installation-and-protection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lắp đặt và bảo vệ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển thủy lực chỉ đáng tin cậy bằng chính hệ thí điểm của nó, và các cửa thí điểm rất nhạy với hạt rắn. Hãy lắp bộ lọc ở đầu vào van: <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">bộ lọc Y ống lồng SGL41H</a> được thiết kế riêng để bảo vệ van điều khiển nước thủy lực và máy móc chính xác, kết hợp bộ lọc và khớp giãn nở trong một thân để có thể tháo van bảo trì mà không phải cắt đường ống. Lưới lọc bằng inox 304/316, với 18-30 mesh cho nhiệm vụ nước.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy lắp van cửa cách ly phía trước và phía sau van điều khiển để có thể đi vòng và bảo trì thiết bị mà không phải xả cạn mạng. Với hệ cấp bằng bơm, cần bảo vệ cả phía hút: bộ chống xoáy đầu hút theo EN12845 gắn tại đầu hút bơm sẽ loại bỏ xoáy và cuốn khí, nhờ đó ngăn xâm thực và các đỉnh áp làm hỏng cả bơm lẫn van điều khiển.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy xác nhận hướng lắp và không gian trước khi đặt hàng — van điều khiển thủy lực mặt bích cần lối đi thẳng cho ống thí điểm và chỗ cho các van cách ly. DN và kiểu đầu nối (lỗ khoan mặt bích ANSI/JIS/GB) phải được ghi trên phiếu dữ liệu.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra kỹ thuật B2B</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xác định biến số cần điều khiển</strong> — áp hạ lưu (van giảm áp 500X), mức bồn (F745X / 100X), hay đóng/mở bằng điện (van cửa điện từ GKZF-1). Một tuyến thường cần hai van: van giảm áp cấp cho van điều khiển mức tại bồn.</li>
+				<li><strong>Nêu kích cỡ và áp suất</strong> — DN20-DN600 cho 500X với áp danh nghĩa 1.0/1.6/2.5 MPa; DN50-DN400 ở 1.0/1.6 MPa cho F745X; DN40-DN300 ở 0-1.0 MPa cho 100X-16P. Xác nhận áp đầu vào và áp đặt yêu cầu (500X điều chỉnh 0.1-1.6 MPa).</li>
+				<li><strong>Chọn vật liệu thân theo môi chất</strong> — gang cầu QT450-10 cho nước sạch; inox đúc CF8 (100X-16P) cho nhiệm vụ ăn mòn hoặc cần vệ sinh.</li>
+				<li><strong>Chỉ định tiêu chuẩn đầu nối</strong> — lỗ khoan mặt bích ANSI, JIS hoặc GB phải khớp tuyến ống của bạn; hãy ghi rõ trong yêu cầu báo giá.</li>
+				<li><strong>Thêm phụ kiện bảo vệ</strong> — bộ lọc Y ống lồng SGL41H ở đầu vào, van cửa cách ly, và bộ chống chảy ngược HS41X trên các điểm đấu nối nước uống; bộ chống xoáy đầu hút EN12845 trên đầu hút bơm.</li>
+				<li><strong>Xác minh nhà cung cấp trước</strong> — chất lượng thí điểm không thể thấy qua ảnh. Hãy yêu cầu báo cáo thử thân/đế theo lô và chứng chỉ vật liệu, đồng thời áp danh mục kiểm tra mua van B2B trước khi cam kết với một nhà sản xuất.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van giảm áp hoặc van điều khiển thủy lực?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Cho chúng tôi biết DN, cấp áp suất, áp đặt và tiêu chuẩn đầu nối — kỹ sư của chúng tôi xác nhận cấu hình thí điểm và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Pressure%20Reducing%20Valve%20500X" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20pressure%20reducing%20valves%20for%20water%20supply" class="px-8 py-4 bg-white text-brand-blue font-bold hover:bg-blue-50 transition rounded-lg" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

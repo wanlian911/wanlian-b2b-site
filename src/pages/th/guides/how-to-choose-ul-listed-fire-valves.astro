@@ -1,0 +1,212 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'what-ul-listing-means', label: '1. การรับรอง UL หมายความว่าอย่างไรสำหรับวาล์วดับเพลิง' },
+	{ id: 'fire-valve-types', label: '2. ประเภทวาล์วดับเพลิงที่คุณจะระบุในแบบจริง' },
+	{ id: 'key-specifications', label: '3. ข้อมูลจำเพาะสำคัญที่ต้องเปรียบเทียบ' },
+	{ id: 'ul-vs-fm', label: '4. UL กับ FM: ใบประกวดราคาของคุณระบุอันไหน' },
+	{ id: 'common-mistakes', label: '5. ข้อผิดพลาดที่พบบ่อยในการจัดซื้อวาล์วดับเพลิง' },
+	{ id: 'procurement-checklist', label: '6. เช็กลิสต์ก่อนออกใบสั่งซื้อ' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const faq = [
+	{
+		question: 'การรับรอง UL เป็นข้อบังคับสำหรับวาล์วดับเพลิงหรือไม่',
+		answer: 'ในอเมริกาเหนือและโครงการระหว่างประเทศจำนวนมาก ใช่ — วาล์วระบบป้องกันอัคคีภัยต้องได้รับการขึ้นทะเบียน UL หรือ ULC (หรือผ่านการอนุมัติ FM) เพื่อให้สอดคล้องกับ NFPA และกฎหมายอาคารท้องถิ่น สำหรับตลาดอื่นอาจใช้ CE, LPCB หรือมาตรฐานท้องถิ่น ควรยืนยันกับการรับรองที่ตลาดปลายทางของคุณกำหนดเสมอ'
+	},
+	{
+		question: 'UL listed กับ FM approved ต่างกันอย่างไร',
+		answer: 'ทั้งสองเป็นการรับรองโดยบุคคลที่สามสำหรับผลิตภัณฑ์ป้องกันอัคคีภัย การขึ้นทะเบียน UL ทดสอบวาล์วตามมาตรฐาน UL/ULC ด้านโครงสร้างและสมรรถนะ ส่วนการอนุมัติ FM เพิ่มข้อกำหนดการตรวจโรงงานและการป้องกันความสูญเสีย โครงการจำนวนมากยอมรับได้ทั้งสองแบบ แต่บางข้อกำหนดระบุชื่อไว้อย่างเจาะจง — ตรวจเอกสารประกวดราคาของคุณ'
+	},
+	{
+		question: 'วาล์วดับเพลิงประเภทใดที่มักได้รับการขึ้นทะเบียน UL',
+		answer: 'วาล์วประตู (OS&amp;Y และ NRS), วาล์วผีเสื้อ, วาล์วกันกลับ, วาล์วดีลูจ, วาล์วพรีแอ็กชัน และวาล์วแจ้งเหตุ เป็นประเภทที่ได้รับการขึ้นทะเบียน UL และใช้ในระบบสปริงเกลอร์และระบบท่อส่งน้ำดับเพลิง ในขนาดประมาณ 1½ นิ้ว ถึง 12 นิ้ว'
+	},
+	{
+		question: 'จะตรวจสอบได้อย่างไรว่าใบรับรอง UL ของซัพพลายเออร์เป็นของจริง',
+		answer: 'ขอหมายเลขใบรับรองและหมายเลขแฟ้ม แล้วค้นหาในฐานข้อมูล UL Product iQ อย่างเป็นทางการหรือไดเรกทอรีออนไลน์ของหน่วยรับรอง สำเนาในโบรชัวร์ไม่ใช่หลักฐาน — การขึ้นทะเบียนต้องยังมีผลและครอบคลุมรุ่นและขนาดที่คุณจะซื้อจริง'
+	},
+	{
+		question: 'Wanlian จัดหาวาล์วที่ได้การรับรอง UL ให้โครงการของฉันได้หรือไม่',
+		answer: 'เราไม่ได้ถือการขึ้นทะเบียน UL หรือ FM ในชื่อของเราเอง — การขึ้นทะเบียนจะมอบให้โรงงานที่ผลิตสินค้ารุ่นนั้น สิ่งที่เราทำคือจัดหาสินค้ารุ่นนั้นจากโรงงานที่ถือใบรับรอง และยืนยันเป็นลายลักษณ์อักษรพร้อมใบเสนอราคา ได้แก่ ชื่อนิติบุคคลของผู้ถือใบรับรอง รุ่นและขนาดที่ขึ้นทะเบียน และสำเนาใบรับรอง หากไม่มีสินค้าที่ขึ้นทะเบียนจริงสำหรับข้อกำหนดของคุณ เราจะแจ้งก่อนที่คุณจะตัดสินใจ ดูได้ที่หน้ารับรองมาตรฐาน'
+	}
+];
+
+const valveProducts = [
+	{
+		slug: 'resilient-seat-flanged-gate-valve-z41x',
+		name: 'วาล์วประตูหน้าจานซีทยืดหยุ่น (Z41X)',
+		img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp',
+		desc: 'ลิ่มหุ้ม EPDM ทั้งชิ้น DN50–DN700'
+	},
+	{
+		slug: 'signal-grooved-wafer-butterfly-valve-dn80',
+		name: 'วาล์วผีเสื้อแบบเวเฟอร์มีสัญญาณ',
+		img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp',
+		desc: 'DN80 PN16 พร้อมการตรวจสอบสถานะ'
+	},
+	{
+		slug: 'deluge-alarm-valve-zsfm',
+		name: 'ชุดวาล์วแจ้งเหตุดีลูจ (ZSFM)',
+		img: '/assets/products/deluge-alarm-valve-zsfm.webp',
+		desc: 'ขับด้วยไดอะแฟรม DN50–DN300'
+	},
+	{
+		slug: 'pre-action-alarm-system-zsfy',
+		name: 'ระบบแจ้งเหตุพรีแอ็กชัน (ZSFY)',
+		img: '/assets/products/pre-action-alarm-system-zsfy.jpg',
+		desc: 'ออกแบบทริกเกอร์คู่แบบปลอดภัยเมื่อขัดข้อง'
+	},
+	{
+		slug: 'ul-fm-resilient-seat-osy-gate-valve',
+		name: 'วาล์วประตู OS&Y ซีทยืดหยุ่น UL/FM',
+		img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp',
+		desc: 'วาล์วประตู OS&Y ก้านยก ปลายแบบร่อง 2 นิ้ว ถึง 10 นิ้ว'
+	}
+];
+---
+
+<Layout
+	title="วิธีเลือกวาล์วดับเพลิงที่ได้การรับรอง UL (คู่มือ 2026)"
+	description="คู่มือเลือกวาล์วดับเพลิงที่ได้การรับรอง UL หรือ FM: เปรียบเทียบวาล์วประตู วาล์วผีเสื้อ วาล์วกันกลับ และวาล์วดีลูจ พร้อมวิธีตรวจสอบใบรับรอง"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือเลือกวาล์วป้องกันอัคคีภัย</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">วิธีเลือกวาล์วดับเพลิงที่ได้การรับรอง UL สำหรับโครงการของคุณ (คู่มือ 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">วาล์วป้องกันอัคคีภัยคือชิ้นส่วนที่กำหนดว่าระบบสปริงเกลอร์ของคุณจะทำงานได้ในวันที่มีเหตุเพลิงไหม้จริงหรือไม่ และจะผ่านการตรวจรับก่อนหน้านั้นหรือไม่ การขึ้นทะเบียน UL คือเกณฑ์การยอมรับที่โครงการในอเมริกาเหนือและอีกหลายโครงการระหว่างประเทศใช้ตัดสิน คู่มือนี้จะอธิบายว่าการขึ้นทะเบียน UL หมายถึงอะไรจริง ๆ วาล์วประเภทใดได้รับการขึ้นทะเบียน วิธีตรวจสอบว่าใบรับรองเป็นของแท้ และสิ่งที่ต้องตรวจสอบก่อนออกใบสั่งซื้อ</p>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="what-ul-listing-means" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. การรับรอง UL หมายความว่าอย่างไรสำหรับวาล์วดับเพลิง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">การขึ้นทะเบียน UL (Underwriters Laboratories) คือการรับรองโดยบุคคลที่สามว่าได้ทดสอบวาล์วตามมาตรฐาน UL/ULC ซึ่งครอบคลุมพิกัดแรงดัน ลักษณะการไหล วัสดุ และความทนทานในงานป้องกันอัคคีภัย นี่ไม่ใช่ตราการตลาด แต่เป็นหลักฐานเชิงเอกสารที่ทำให้เจ้าหน้าที่ผู้มีอำนาจ (AHJ) ยอมรับวาล์วเข้าสู่ระบบสปริงเกลอร์หรือระบบท่อส่งน้ำดับเพลิง</p>
+			<p class="text-gray-700 leading-relaxed">เมื่อเอกสารสเปกบอกว่าได้การรับรอง UL ให้ตรวจสอบสามเรื่อง คือ ใบรับรองต้อง <strong>ยังมีผล</strong> (ไม่หมดอายุ) ครอบคลุม <strong>รุ่นและขนาดที่ตรงกัน</strong> กับสิ่งที่จะซื้อ และ <strong>หมายเลขใบรับรอง</strong> ต้องค้นพบในฐานข้อมูลอย่างเป็นทางการของ UL โลโก้ที่พิมพ์บนเอกสารข้อมูลไม่พิสูจน์อะไรเลยด้วยตัวเอง</p>
+
+			<h2 id="fire-valve-types" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ประเภทวาล์วดับเพลิงที่คุณจะระบุในแบบจริง</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">วาล์วประตู — มาตรฐานการปิดกั้นระบบ</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วประตูใช้ปิดกั้นบางส่วนของระบบสปริงเกลอร์เพื่อการบำรุงรักษา <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูหน้าจานซีทยืดหยุ่น Z41X</a> ซึ่งมีลิ่มหุ้ม EPDM ทั้งชิ้นเป็นตัวเลือกหลักที่ใช้งานหนักหน่วง ให้การปิดสนิทแน่นหนา แรงดันสูญเสียน้อยเมื่อเปิดเต็มที่ และขนาดตั้งแต่ DN50 ถึง DN700 ครอบคลุมตั้งแต่ท่อแยกจนถึงท่อเมน รูปแบบ OS&amp;Y (ก้านลอยนอกตัวเรือนพร้อมแอก) แสดงสถานะเปิดหรือปิดได้ในพริบตา ซึ่งเจ้าหน้าที่ผู้มีอำนาจชื่นชอบสำหรับวาล์วแบ่งเขต</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">วาล์วผีเสื้อ — ควบคุมกระชับพร้อมติดตามสถานะ</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">เมื่อพื้นที่จำกัด วาล์วผีเสื้อใช้ความยาวหน้าต่อหน้าเพียงเศษเสี้ยวของวาล์วประตู <a href="/th/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">วาล์วผีเสื้อแบบเวเฟอร์ปลายร่องพร้อมสัญญาณ</a> เพิ่มไมโครสวิตช์ในตัว ทำให้ตู้แจ้งเหตุเพลิงไหม้ทราบสถานะเปิดหรือปิดของวาล์ว ซึ่งเป็นข้อกำหนดสำหรับวาล์วแบ่งเขตที่ต้องติดตามสถานะในระบบสมัยใหม่</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">วาล์วดีลูจและพรีแอ็กชัน — สมองของระบบ</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับระบบดีลูจ (หัวสปริงเกลอร์เปิดหรือหัวพ่น) <a href="/th/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">วาล์วแจ้งเหตุดีลูจ ZSFM</a> กักน้ำในระบบไว้ด้วยแรงดันไดอะแฟรมและเปิดทันทีเมื่อถูกปลดด้วยไฟฟ้า ลม หรือมือ เมื่อต้องหลีกเลี่ยงความเสียหายจากน้ำ เช่น หอจดหมายเหตุ ศูนย์ข้อมูล พิพิธภัณฑ์ <a href="/th/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">ระบบพรีแอ็กชัน ZSFY</a> ต้องมีสัญญาณอิสระสองสัญญาณก่อนจะปล่อยน้ำเข้าท่อ</p>
+
+			<h2 id="key-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ข้อมูลจำเพาะสำคัญที่ต้องเปรียบเทียบ</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ข้อมูลจำเพาะ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เหตุใดจึงสำคัญ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ช่วงขนาด</td>
+							<td class="px-4 py-3 text-gray-700">ให้ตรงกับขนาดท่อ — วาล์วดับเพลิงทั่วไปมีช่วง DN40–DN300 (1½ นิ้ว ถึง 12 นิ้ว)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">พิกัดแรงดัน</td>
+							<td class="px-4 py-3 text-gray-700">PN16 (1.6 MPa) ครอบคลุมโครงข่ายส่วนใหญ่ ใช้ PN25 สำหรับอาคารสูงหรือโซนแรงดันสูง</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">การเชื่อมต่อปลายท่อ</td>
+							<td class="px-4 py-3 text-gray-700">หน้าจานสำหรับท่อเมน แบบร่องสำหรับติดตั้งเร็ว แบบเกลียวสำหรับท่อแยกขนาดเล็ก</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วัสดุตัวเรือน</td>
+							<td class="px-4 py-3 text-gray-700">มาตรฐานคือเหล็กหล่อดักทิล QT450 ใช้ WCB/CF8/CF8M เมื่อต้องการความต้านทานการกัดกร่อนสูงขึ้น</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">การรับรอง</td>
+							<td class="px-4 py-3 text-gray-700">UL/ULC, FM, CE, LPCB — ให้ตรงกับกฎหมายของตลาดปลายทาง</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="ul-vs-fm" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. UL กับ FM: ใบประกวดราคาของคุณระบุอันไหน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ทั้งสองเป็นระบบการรับรองที่ได้รับการยอมรับสำหรับอุปกรณ์ป้องกันอัคคีภัย แต่เอกสารประกวดราคามักเขียนระบุเพียงระบบเดียว การขึ้นทะเบียน UL เป็นเรื่องปกติในงานก่อสร้างเชิงพาณิชย์ของสหรัฐฯ ส่วนการอนุมัติ FM มักถูกกำหนดสำหรับโรงงานที่ทำประกันกับ FM Global และพื้นที่ที่มีความเสี่ยงเชิงอุตสาหกรรม บางโครงการยอมรับได้ทั้งสองแบบ หากข้อกำหนดของคุณเขียนว่าได้การรับรอง UL หรือผ่านการอนุมัติ FM ซัพพลายเออร์ที่มีทั้งสองแบบก็เสนอราคาได้ทั้งสองทาง — แต่ต้องยืนยันความครอบคลุมของรุ่นและขนาดนั้นก่อนเสนอราคา</p>
+
+			<h2 id="common-mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ข้อผิดพลาดที่พบบ่อยในการจัดซื้อวาล์วดับเพลิง</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ซื้อแบบอ้างว่าเป็นไปตาม UL แทนที่จะเป็น UL listed</strong> — คำว่าสอดคล้องไม่ใช่การรับรอง มีเพียงผลิตภัณฑ์ที่ขึ้นทะเบียนพร้อมหมายเลขใบรับรองที่ยังมีผลเท่านั้นที่นับได้</li>
+				<li><strong>ละเลยการติดตามสถานะวาล์ว</strong> — วาล์วแบ่งเขตที่ปิดได้โดยตู้แจ้งเหตุไม่รู้คือความล้มเหลวในการตรวจรับแบบคลาสสิก ใช้สัญญาณหรือวาล์ว OS&amp;Y บนโซนที่ต้องติดตาม</li>
+				<li><strong>พิกัดแรงดันไม่ตรงกัน</strong> — วาล์ว PN10 ในโครงข่าย PN16 จะไม่ผ่านการทดสอบแรงดันน้ำ</li>
+				<li><strong>ระบุประเภทวาล์วผิด</strong> — วาล์วประตูทำงานแทนวาล์วดีลูจไม่ได้และในทางกลับกัน ให้จับคู่วาล์วกับหน้าที่ของระบบ</li>
+				<li><strong>ไม่ตรวจสอบความพร้อมของอะไหล่</strong> — ซีท ก้าน และชุดซ่อมควรได้รับการยืนยันพร้อมกับคำสั่งซื้อ</li>
+			</ul>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์ก่อนออกใบสั่งซื้อ</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>ยืนยันการรับรองที่ตลาดปลายทางต้องการ (UL/ULC, FM, CE, LPCB)</li>
+				<li>ขอหมายเลขใบรับรองและตรวจสอบในฐานข้อมูลอย่างเป็นทางการของ UL หรือ FM</li>
+				<li>จับคู่ DN, PN และการเชื่อมต่อปลายท่อกับขนาดท่อของคุณ</li>
+				<li>สำหรับระบบที่ต้องติดตามสถานะ ให้ระบุวาล์วมีสัญญาณหรือรูปแบบ OS&amp;Y</li>
+				<li>ขอรายงานทดสอบแรงดันน้ำระดับล็อต ไม่ใช่เพียงใบรับรองทั่วไป</li>
+				<li>ยืนยัน MOQ ระยะเวลาผลิต และความพร้อมของอะไหล่ในข้อเสนอทางการค้าฉบับเดียว</li>
+			</ol>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">สำรวจกลุ่มวาล์วดับเพลิงที่ได้การรับรอง UL</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">ดูซีรีส์ทั้งหมด ได้แก่ วาล์วประตู วาล์วผีเสื้อ วาล์วกันกลับ วาล์วดีลูจ และวาล์วพรีแอ็กชัน ซึ่งเผยแพร่ใบรับรองไว้ที่หน้ารับรองมาตรฐานของเรา เราไม่ได้ถือการขึ้นทะเบียน UL หรือ FM ในชื่อของเราเอง — การขึ้นทะเบียนจะมอบให้โรงงานที่ผลิตสินค้ารุ่นนั้น</p>
+			</div>
+
+			<div class="mt-10">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight mb-4">ผลิตภัณฑ์ที่กล่าวถึงในคู่มือนี้</h2>
+				<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+					{valveProducts.map(p => (
+						<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+							<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+							<div class="p-3">
+								<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+								<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">คู่มือที่เกี่ยวข้อง: การตรวจสอบซัพพลายเออร์</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">ต้องการเช็กลิสต์การตรวจสอบ 8 จุดสำหรับตรวจสอบผู้ผลิตวาล์วทุกรายก่อนสั่งซื้อหรือไม่ อ่าน <a href="/th/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">เช็กลิสต์การจัดซื้อวาล์ว B2B</a></p>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">UL เป็นเพียงชิ้นเดียวของภาพรวมการปฏิบัติตามข้อกำหนด — อ่าน <a href="/th/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">มาตรฐานหัวจ่ายน้ำดับเพลิง สายส่งน้ำ และวาล์วดับเพลิง</a> แล้วตรวจสอบโรงงานด้วยขั้นตอนการตรวจสอบซัพพลายเออร์วาล์วและอุปกรณ์ดับเพลิงจากจีน</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการวาล์วดับเพลิงที่ได้การรับรอง UL สำหรับโครงการของคุณหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งประเภทวาล์ว DN/PN และการรับรองที่ต้องการมาให้เรา วิศวกรของเราจะตอบกลับพร้อมเอกสารข้อมูลและใบเสนอราคาฉบับเต็มภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=UL%20Fire%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20UL%20listed%20fire%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชทบน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

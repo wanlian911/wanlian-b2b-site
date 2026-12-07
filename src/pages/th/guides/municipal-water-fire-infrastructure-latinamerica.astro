@@ -1,0 +1,282 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'project-scope', label: '1. ขอบเขตงานน้ำและดับเพลิงเทศบาลประกอบด้วยอะไรจริง' },
+	{ id: 'standards-regimes', label: '2. ระบบมาตรฐานในภูมิภาค: สิ่งที่ประกวดราคาอาจกำหนด' },
+	{ id: 'one-purchase-order', label: '3. ใบสั่งซื้อเดียวลดความเสี่ยงการประสานงานอย่างไร' },
+	{ id: 'selection-matrix', label: '4. เมทริกซ์การเลือก: ชิ้นส่วน ข้อกำหนดทั่วไป รุ่นที่แนะนำ' },
+	{ id: 'specification-documentation', label: '5. ข้อกำหนดและเอกสารที่ควรขอ' },
+	{ id: 'procurement-checklist', label: '6. เช็กลิสต์การจัดซื้อภาคเทศบาล' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' },
+	{ id: 'sources', label: 'แหล่งอ้างอิง' }
+];
+
+const faq = [
+	{
+		question: 'ซัพพลายเออร์รายเดียวครอบคลุมหัวจ่ายน้ำ วาล์ว สายส่งน้ำ และอุปกรณ์ป้องกันน้ำย้อนกลับสำหรับโครงการเทศบาลได้จริงหรือไม่',
+		answer: 'ได้ Wanlian Fluid เดินสายการผลิตของตัวเองในเมืองฉวนโจว โดยสินค้าบางรายการผลิตโดยพันธมิตรการผลิตที่ผ่านการรับรอง และรวมหัวจ่ายน้ำ วาล์วประตูและวาล์วควบคุม สายส่งน้ำดับเพลิง ข้อต่อ และอุปกรณ์ป้องกันน้ำย้อนกลับไว้ภายใต้ใบสั่งซื้อเดียว นั่นหมายถึงเส้นทางเอกสารเดียว จุดตรวจสอบเดียว และผู้ผลิตที่รับผิดชอบรายเดียวสำหรับชุดอุปกรณ์ทั้งหมด'
+	},
+	{
+		question: 'ประกวดราคาในลาตินอเมริกาของฉันจะระบุมาตรฐานใด',
+		answer: 'ขึ้นอยู่กับประเทศและขึ้นอยู่กับว่าขอบเขตงานอ้างอิงระบบสหรัฐฯ ยุโรป หรือมาตรฐานแห่งชาติ ประกวดราคาในเม็กซิโกมักอ้าง NOM บราซิลอ้าง ABNT งานที่ใช้ข้อกำหนดสหรัฐฯ หรือส่งออกต่ออาจอ้าง AWWA, NFPA หรือ UL/FM และหลายโครงการอ้าง EN หรือ ISO ควรอ่านมาตรฐานที่ระบุในข้อกำหนดก่อนเสมอ เพราะการปฏิบัติตามมาตรฐานเฉพาะต้องยืนยันเป็นรายรุ่นด้วยรายงานทดสอบและใบรับรองก่อนสั่งซื้อ'
+	},
+	{
+		question: 'Wanlian Fluid ถือการรับรอง AWWA, NOM หรือ ABNT หรือไม่',
+		answer: 'Wanlian Fluid ดำเนินงานภายใต้ระบบบริหารคุณภาพ ISO 9001 และทดสอบแรงดันทุกหน่วยก่อนจัดส่ง การรับรองเฉพาะมาตรฐานจัดการเป็นรายรุ่น ส่งมาตรฐานที่อยู่ในข้อกำหนดของคุณมา และทีมงานจะยืนยันความสอดคล้องพร้อมรายงานทดสอบและใบรับรองที่ตรงกันสำหรับรุ่นที่คุณสั่งซื้อจริงก่อนที่คุณจะตัดสินใจ'
+	},
+	{
+		question: 'การทดสอบทุกหน่วยหมายถึงอะไรในทางปฏิบัติสำหรับคำสั่งซื้อของฉัน',
+		answer: 'หมายความว่าตัวเรือนของทุกหน่วยถูกทดสอบแรงดันและทดสอบการรั่วซึมของอากาศก่อนบรรจุภัณฑ์ ไม่ใช่การสุ่มตัวอย่างจากล็อต สำหรับอุปกรณ์ดับเพลิงที่สำคัญต่อความปลอดภัย นี่คือมาตรฐานขั้นต่ำที่รับผิดชอบ และมีการบันทึกเป็นรายหน่วยเพื่อให้ผู้ตรวจสอบของคุณสอบทานย้อนกลับได้'
+	},
+	{
+		question: 'ต้องใช้เวลานานเท่าใดจึงจะได้ใบเสนอราคาสำหรับชุดอุปกรณ์ทั้งหมด',
+		answer: 'ส่งข้อกำหนดและปลายทางของคุณมา Wanlian Fluid ให้คำมั่นว่าจะตอบกลับด้วยใบเสนอราคาแยกรายการภายใน 12 ชั่วโมง โดยแยกแต่ละชิ้นส่วน ขนาด ชั้นแรงดัน และการอ้างอิงมาตรฐาน เพื่อให้คุณเทียบกับรายการในประกวดราคาได้ทีละบรรทัด'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'หัวจ่ายน้ำดับเพลิงเหนือพื้นดินกันเยือกแข็ง (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'หัวจ่ายน้ำกลางแจ้งสำหรับเครือข่ายน้ำและดับเพลิงเทศบาล' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'วาล์วประตูหน้าจานซีทยืดหยุ่นเหล็กหล่อดักทิล (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'วาล์วปิดกั้นเต็มหน้าสำหรับท่อเมนน้ำและท่อดับเพลิง' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'สายส่งน้ำดับเพลิงบุยาง PVC แบบวางราบ (รุ่น 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'สายส่งน้ำบุยางสำหรับงานดับเพลิงและลำเลียงน้ำ' }
+];
+---
+
+<Layout
+	title="น้ำและดับเพลิงเทศบาลลาตินอเมริกา: คู่มือจัดซื้อ B2B"
+	description="หัวจ่ายน้ำเทศบาล วาล์วประตู สายส่งน้ำ และการป้องกันน้ำย้อนกลับสำหรับโครงการประปาลาตินอเมริกา: คู่มือจัดซื้อ B2B ปี 2026"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a><span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">โครงสร้างพื้นฐานเทศบาลและการจัดซื้อ B2B</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">โครงสร้างพื้นฐานน้ำและดับเพลิงเทศบาลในลาตินอเมริกา: คู่มือจัดซื้อ B2B</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">โครงการน้ำและดับเพลิงเทศบาลในลาตินอเมริกาไม่ค่อยเป็นการจัดซื้อครั้งเดียว การประกวดราคาหนึ่งครั้งขอหัวจ่ายน้ำเหนือพื้นดินที่หัวมุมถนน วาล์วประตูปิดกั้นในท่อเมน วาล์วลดแรงดันที่ขอบเขตโซน อุปกรณ์ป้องกันน้ำย้อนกลับที่ปกป้องน้ำดื่ม และสายส่งน้ำพร้อมข้อต่อสำหรับหน่วยดับเพลิงท้องถิ่น ซึ่งแต่ละรายการมักเสนอราคาโดยซัพพลายเออร์คนละราย ความกระจัดกระจายนี้คือจุดที่โครงการล่าช้า ทั้งจุดเชื่อมต่อที่ไม่ตรงกัน ความรับผิดที่แยกกัน และเส้นทางเอกสารที่ไม่มีฝ่ายใดเป็นเจ้าของแต่เพียงผู้เดียว คู่มือนี้แสดงวิธีสร้างขอบเขตงานนั้นเป็นชุดที่ประสานกัน วิธีอ่านระบบมาตรฐานที่ประกวดราคาในลาตินอเมริกาอาจระบุจริง และวิธีกำหนดข้อกำหนดและเอกสารเพื่อให้ผู้ผลิตเพียงรายเดียวเสนอราคา ทดสอบ และจัดส่งชุดอุปกรณ์ทั้งหมดภายใต้ใบสั่งซื้อเดียว</p>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="project-scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ขอบเขตงานน้ำและดับเพลิงเทศบาลประกอบด้วยอะไรจริง</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ทั่วเม็กซิโก โคลอมเบีย เปรู ชิลี บราซิล และอเมริกากลาง ชุดงานน้ำและดับเพลิงเทศบาลมักแบ่งเป็นห้ากลุ่มชิ้นส่วน การมองทั้งห้ากลุ่มเป็นชุดที่ประสานกัน แทนที่จะเป็นห้ารายการแยกที่จัดหาตามกำหนดเวลาต่างกัน เป็นวิธีที่มีประสิทธิผลที่สุดในการลดความเสี่ยงของจุดเชื่อมต่อที่ล้มเหลวหน้างาน</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>หัวจ่ายน้ำ</strong> หัวจ่ายน้ำเหนือพื้นดินตามตำแหน่งถนนและบล็อก พร้อมรุ่นกันการชนหรือควบคุมแรงดันในเส้นทางจราจรหนาแน่น สิ่งเหล่านี้เป็นผลงานที่มองเห็นได้ชัดที่สุดในขอบเขตงาน</li>
+				<li><strong>วาล์วปิดกั้น</strong> วาล์วประตู (ซีทยืดหยุ่น เต็มหน้า) ในท่อเมนและที่แยกไปหัวจ่ายน้ำ รวมถึงวาล์วผีเสื้อในจุดที่พื้นที่หรือน้ำหนักเป็นข้อจำกัด</li>
+				<li><strong>การควบคุมแรงดันและโซน</strong> วาล์วลดแรงดันแบบปรับได้ที่ขอบเขตของแต่ละโซนแรงดัน เพื่อให้เครือข่ายอยู่ในช่วงการออกแบบ</li>
+				<li><strong>การป้องกันน้ำย้อนกลับ</strong> อุปกรณ์ป้องกันน้ำย้อนกลับแบบป้องกันมลพิษบนจุดเชื่อมต่อที่อาจดูดกลับหรือดันน้ำกลับเข้าสู่ระบบน้ำดื่ม</li>
+				<li><strong>สายส่งน้ำและข้อต่อ</strong> สายส่งน้ำแบบวางราบสำหรับโจมตีเพลิงพร้อมข้อต่อที่ตรงกับหน่วยดับเพลิงและงานต่อจากหัวจ่ายน้ำถึงรถสูบน้ำ</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">จุดสำคัญไม่ใช่การซื้อทุกอย่างจากแบรนด์เดียว แต่คือการทำให้ทั้งห้ากลุ่มได้รับการออกแบบและจัดทำเอกสารให้ทำงานร่วมกันได้ หัวจ่ายน้ำ วาล์วประตู วาล์วลดแรงดัน อุปกรณ์ป้องกันน้ำย้อนกลับ และสายส่งน้ำ ต่างเชื่อมต่อกับท่อเมนเดียวกันและขั้นตอนปฏิบัติเดียวกัน หน้าจาน เกลียว ชั้นแรงดัน และวัสดุจึงต้องเข้ากันได้ก่อนการหล่อใด ๆ</p>
+
+			<h2 id="standards-regimes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ระบบมาตรฐานในภูมิภาค: สิ่งที่ประกวดราคาอาจกำหนด</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ลาตินอเมริกาเป็นภาพต่อของระบบมาตรฐานหลายระบบ ตัวประกวดราคาเองเป็นผู้ตัดสินว่าระบบใดครอบคลุมขอบเขตงานของคุณ โปรดอ่านข้อกำหนดก่อน แล้วจึงจับคู่แต่ละชิ้นส่วนเข้ากับระบบนั้น ตารางด้านล่างเป็นแผนที่ของระบบที่คุณมีแนวโน้มจะพบ โดยวางกรอบเป็น<em>สิ่งที่ประกวดราคาอาจกำหนด</em> ไม่ใช่รายการรับรองที่ซัพพลายเออร์รายใดถืออยู่</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ระบบ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ปรากฏที่ใด</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">โดยทั่วไปครอบคลุมอะไร</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สิ่งที่คุณยืนยันต่อคำสั่งซื้อ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C502 / C515</td>
+							<td class="px-4 py-3 text-gray-700">โครงการข้อกำหนดสหรัฐฯ การส่งออกต่อ และการประปาเอกชนบางแห่ง</td>
+							<td class="px-4 py-3 text-gray-700">หัวจ่ายน้ำดับเพลิงแบบท่อแห้ง และวาล์วประตูซีทยืดหยุ่น</td>
+							<td class="px-4 py-3 text-gray-700">ความสอดคล้องเป็นรายรุ่น พร้อมรายงานทดสอบและใบรับรองก่อนสั่งซื้อ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NOM / NR (เม็กซิโก)</td>
+							<td class="px-4 py-3 text-gray-700">ประกวดราคาเทศบาลและระดับรัฐบาลกลางของเม็กซิโก</td>
+							<td class="px-4 py-3 text-gray-700">ข้อกำหนดผลิตภัณฑ์น้ำและงานป้องกันอัคคีภัยแห่งชาติ</td>
+							<td class="px-4 py-3 text-gray-700">ข้อ NOM ใดที่ประกวดราคาระบุ และการตรวจสอบรายรุ่นเทียบกับข้อนั้น</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ABNT (บราซิล)</td>
+							<td class="px-4 py-3 text-gray-700">โครงการเทศบาลและอุตสาหกรรมของบราซิล</td>
+							<td class="px-4 py-3 text-gray-700">มาตรฐานบราซิลสำหรับระบบจ่ายน้ำและอุปกรณ์ดับเพลิง</td>
+							<td class="px-4 py-3 text-gray-700">การอ้างอิง ABNT ของแต่ละชิ้นส่วน และการยืนยันรายรุ่นพร้อมรายงาน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN / ISO (EN 14384, ISO 5208, ISO 7165)</td>
+							<td class="px-4 py-3 text-gray-700">โคลอมเบีย เปรู ชิลี และข้อกำหนดที่ที่ปรึกษาเป็นผู้จัดทำ</td>
+							<td class="px-4 py-3 text-gray-700">การออกแบบหัวจ่ายน้ำ และวิธีการทดสอบแรงดันของวาล์ว</td>
+							<td class="px-4 py-3 text-gray-700">ชั้นแรงดันและวิธีทดสอบตรงกับข้อกำหนด</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NFPA 1961 / 13 / 24</td>
+							<td class="px-4 py-3 text-gray-700">การอ้างอิงของหน่วยดับเพลิงและงานติดตั้งหัวจ่ายน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">สมรรถนะสายส่งน้ำ ระบบสปริงเกลอร์ และการติดตั้งหัวจ่ายน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">ชนิดข้อต่อสายส่งน้ำและรายละเอียดการติดตั้งหัวจ่ายน้ำที่ระบุในขอบเขตงาน</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">UL / FM</td>
+							<td class="px-4 py-3 text-gray-700">เมื่อเกี่ยวข้องกับการประกันภัยตามข้อกำหนดสหรัฐฯ หรือการส่งออกต่อ</td>
+							<td class="px-4 py-3 text-gray-700">ผลิตภัณฑ์ป้องกันอัคคีภัยที่ขึ้นทะเบียนหรือได้รับการอนุมัติ</td>
+							<td class="px-4 py-3 text-gray-700">เฉพาะเมื่อสัญญากำหนด และตรวจสอบเป็นรายรุ่นที่หน่วยออกใบรับรอง</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">หลักปฏิบัติใช้เหมือนกันในทุกตลาด คือ <strong>การปฏิบัติตามมาตรฐานเฉพาะต้องยืนยันเป็นรายรุ่นด้วยรายงานทดสอบและใบรับรองก่อนสั่งซื้อ</strong> โบรชัวร์ทั่วไปไม่ได้พิสูจน์ว่าหัวจ่ายน้ำหรือวาล์วรุ่นหนึ่งสอดคล้องกับข้อที่ประกวดราคาของคุณอ้างถึง แต่บันทึกการทดสอบรายรุ่นพิสูจน์ได้ <a href="/th/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือมาตรฐานหัวจ่ายน้ำและวาล์ว</a>ของเราอธิบายวิธีอ่านมาตรฐานเทียบกับรายงานทดสอบทีละบรรทัด</p>
+			<p class="text-gray-700 leading-relaxed">ข้อต่อเพิ่มอีกชั้นหนึ่ง กำหนดจุดเชื่อมต่อที่หน่วยดับเพลิงของคุณใช้จริง ทั้ง Storz (แพร่หลายในภูมิภาค) เกลียว NH หรือแบบเร็ว/BS 336 และให้ซัพพลายเออร์ยืนยันเป็นลายลักษณ์อักษร <a href="/th/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">ข้อต่ออะลูมิเนียม Storz 2.5"</a>ของเราเป็นการจับคู่ที่พบบ่อยสำหรับงานต่อจากหัวจ่ายน้ำถึงรถสูบน้ำ และ<a href="/th/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">คู่มือการเลือกหัวจ่ายน้ำดับเพลิง</a>อธิบายชนิดหัวจ่ายน้ำ ชั้นแรงดัน และมาตรฐานการเชื่อมต่อ</p>
+
+			<h2 id="one-purchase-order" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ใบสั่งซื้อเดียวลดความเสี่ยงการประสานงานอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เมื่อหัวจ่ายน้ำ วาล์ว สายส่งน้ำ และอุปกรณ์ป้องกันน้ำย้อนกลับมาจากผู้ผลิตรายเดียวภายใต้ใบสั่งซื้อเดียว คุณจะขจัดรูปแบบความล้มเหลวที่ทำให้โครงการเทศบาลล่าช้าบ่อยที่สุด:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ผู้รับผิดชอบรายเดียว</strong> หากสาขาหัวจ่ายน้ำและวาล์วปิดกั้นของมันไม่ตรงกัน ข้อพิพาทก็อยู่กับซัพพลายเออร์รายเดียว ไม่ใช่สามราย</li>
+				<li><strong>จุดเชื่อมต่อที่ประสานกัน</strong> หน้าจาน เกลียว ชั้นแรงดัน และวัสดุถูกตรวจเทียบกันทั้งชุดก่อนการผลิต ชิ้นส่วนจึงมาถึงพร้อมต่อ</li>
+				<li><strong>เส้นทางเอกสารเดียว</strong> บันทึกการทดสอบรายหน่วย ใบรับรอง และเอกสารส่งออกอยู่ในแฟ้มเดียวที่ผู้ตรวจสอบของคุณและหน่วยงานว่าจ้างตรวจทานร่วมกันได้</li>
+				<li><strong>ประตูคุณภาพเดียว</strong> ทุกหน่วยในชุดผ่านการทดสอบแรงดันตัวเรือนและการทดสอบการรั่วซึมของอากาศก่อนจัดส่ง ภายใต้ระบบบริหารคุณภาพ ISO 9001</li>
+				<li><strong>จุดตรวจสอบเดียว</strong> การตรวจสอบโดยบุคคลที่สาม (เช่น SGS หรือ Bureau Veritas) สามารถจัดวางเทียบกับการจัดส่งหนึ่งครั้งแทนหลายครั้งได้</li>
+				<li><strong>ตัวเลือก OEM และการสร้างแบรนด์</strong> เมื่อประกวดราคาต้องการแบรนด์ของหน่วยงานว่าจ้างหรือแบรนด์ของคุณ การสร้างแบรนด์เฉพาะและบรรจุภัณฑ์ส่งออกได้รับการประสานงานบนใบสั่งซื้อเดียวกัน</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ไม่มีข้อใดข้างต้นขึ้นอยู่กับการอ้างการรับรองใดเพียงอย่างเดียว แต่ขึ้นอยู่กับผู้ผลิตที่สร้างและทดสอบทั้งชุดจริง นั่นคือสิ่งที่สายการผลิตของ Wanlian Fluid ซึ่งสินค้าบางรายการผลิตโดยพันธมิตรที่ผ่านการรับรองและตัวเรือนวาล์วกลึง CNC ในโรงงานเอง ถูกตั้งขึ้นมาเพื่อทำ โดยมีกลุ่มผลิตภัณฑ์ที่ประกาศไว้ 6 กลุ่มและรุ่นพร้อมสต็อก 43+ รุ่น หากต้องการเข้าใจฝั่งผู้ขายในเรื่องนี้ โปรดอ่าน<a href="/th/guides/how-to-verify-chinese-valve-supplier/" class="text-brand-blue font-semibold hover:underline">คู่มือการตรวจสอบซัพพลายเออร์วาล์วและอุปกรณ์ดับเพลิงจากจีน</a>ของเรา</p>
+
+			<h2 id="selection-matrix" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. เมทริกซ์การเลือก: ชิ้นส่วน ข้อกำหนดทั่วไป รุ่นที่แนะนำ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ใช้เมทริกซ์นี้เป็นจุดเริ่มต้นสำหรับใบขอเสนอราคา แต่ละแถวจับคู่ชิ้นส่วนในขอบเขตงานกับลักษณะข้อกำหนดที่ประกวดราคาในลาตินอเมริกามักระบุ และรุ่นของ Wanlian Fluid ที่ตอบโจทย์นั้น โปรดยืนยันขนาด ชั้นแรงดัน และการอ้างอิงมาตรฐานกับข้อกำหนด<em>ของคุณ</em> หมายเหตุเรื่องการรับรองรายรุ่นใช้กับทุกแถว</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ชิ้นส่วน</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ข้อกำหนดทั่วไปในประกวดราคา</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">รุ่น Wanlian ที่แนะนำ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หมายเหตุ</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">หัวจ่ายน้ำเหนือพื้นดิน</td>
+							<td class="px-4 py-3 text-gray-700">เหล็กหล่อดักทิล กลางแจ้ง ตำแหน่งถนน/บล็อก</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำดับเพลิงเหนือพื้นดินกันเยือกแข็ง (SS100/65)</a></td>
+							<td class="px-4 py-3 text-gray-700">กรอบอ้างอิง AWWA C502 / EN 14384 เป็นรายรุ่น</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">หัวจ่ายน้ำกันการชน / ควบคุมแรงดัน</td>
+							<td class="px-4 py-3 text-gray-700">เส้นทางจราจรหนาแน่น การป้องกันจากยานพาหนะ</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำกลางแจ้งควบคุมแรงดันกันการชน (SSFT100/65)</a></td>
+							<td class="px-4 py-3 text-gray-700">ยืนยันข้อกำหนดการรับแรงกระแทกและการควบคุมแรงดันเป็นรายรุ่น</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">หัวจ่ายน้ำที่ติดตามสถานะ / อัจฉริยะ</td>
+							<td class="px-4 py-3 text-gray-700">การติดตามสภาพเครือข่าย</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำเหนือพื้นดินอัจฉริยะ IoT (SS100/65-1.6ZN)</a></td>
+							<td class="px-4 py-3 text-gray-700">ยืนยันขอบเขตการสื่อสารและเทเลเมทรี</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วประตูปิดกั้น</td>
+							<td class="px-4 py-3 text-gray-700">เหล็กหล่อดักทิล ซีทยืดหยุ่น เต็มหน้า PN16 หรือ ANSI</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูหน้าจานซีทยืดหยุ่นเหล็กหล่อดักทิล (Z41X)</a></td>
+							<td class="px-4 py-3 text-gray-700">วิธีทดสอบ ISO 5208 และชั้นที่จับคู่กับแรงดันระบบ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">วาล์วลดแรงดัน</td>
+							<td class="px-4 py-3 text-gray-700">ไฮดรอลิก ปรับได้ ที่ขอบเขตโซน</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">วาล์วลดแรงดันไฮดรอลิกแบบปรับได้ (500X)</a></td>
+							<td class="px-4 py-3 text-gray-700">กำหนดช่วงแรงดันขาเข้า/ขาออกจากงานออกแบบเครือข่าย</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">อุปกรณ์ป้องกันน้ำย้อนกลับ</td>
+							<td class="px-4 py-3 text-gray-700">ป้องกันมลพิษ ปกป้องน้ำดื่ม</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">อุปกรณ์ป้องกันน้ำย้อนกลับแบบป้องกันมลพิษ (HS41X-16)</a></td>
+							<td class="px-4 py-3 text-gray-700">ยืนยันประเภทการย้อนกลับที่ประกวดราคาต้องการ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">สายส่งน้ำดับเพลิง</td>
+							<td class="px-4 py-3 text-gray-700">เปลือกโพลีเอสเตอร์ บุยางวัลคาไนซ์ แบบวางราบ</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">สายส่งน้ำดับเพลิงบุยาง PVC แบบวางราบ (รุ่น 8-65)</a></td>
+							<td class="px-4 py-3 text-gray-700">กรอบอ้างอิง NFPA 1961 และระบุชนิดข้อต่อ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ข้อต่อ</td>
+							<td class="px-4 py-3 text-gray-700">Storz (มาตรฐานเยอรมัน) 2.5"</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/th/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">ข้อต่ออะลูมิเนียม Storz 2.5" (มาตรฐานเยอรมัน)</a></td>
+							<td class="px-4 py-3 text-gray-700">ต้องตรงกับปลายสายและอุปกรณ์ของหน่วยดับเพลิง</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ทุกรุ่นในเมทริกซ์นี้อยู่ภายใต้กฎเดียวกัน คือ <strong>การปฏิบัติตามมาตรฐานเฉพาะต้องยืนยันเป็นรายรุ่นด้วยรายงานทดสอบและใบรับรองก่อนสั่งซื้อ</strong> ส่งข้อและขนาดที่แน่นอนจากประกวดราคาของคุณมา แล้วทีมวิศวกรจะตอบกลับด้วยการยืนยันทีละบรรทัดแทนการสันนิษฐาน</p>
+
+			<h2 id="specification-documentation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ข้อกำหนดและเอกสารที่ควรขอ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">สำหรับชุดงานเทศบาล ให้ใส่รายการเหล่านี้ไว้ในใบสั่งซื้อเพื่อให้เป็นหน้าที่ตามสัญญา ไม่ใช่สิ่งที่เพิ่มเติมภายหลังตามอัธยาศัย:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>บันทึกการทดสอบรายหน่วย</strong> ผลทดสอบแรงดันตัวเรือนและทดสอบการรั่วซึมของอากาศของแต่ละหน่วย สอบทานย้อนกลับได้ถึงซีเรียล/ล็อต เพื่อให้ผู้ตรวจสอบของคุณจับคู่บันทึกกับชิ้นงานจริงได้</li>
+				<li><strong>ใบรับรอง ISO 9001</strong> ตรวจสอบกับหน่วยออกใบรับรองและยืนยันว่าขอบเขตครอบคลุมหมวดผลิตภัณฑ์ในคำสั่งซื้อของคุณ</li>
+				<li><strong>การยืนยันมาตรฐานรายรุ่น</strong> เมื่อประกวดราคาอ้าง AWWA, NOM, ABNT, EN หรือ NFPA ให้มีคำแถลงความสอดคล้องเป็นลายลักษณ์อักษรเทียบกับข้อที่ระบุสำหรับแต่ละรุ่น</li>
+				<li><strong>เอกสารวัสดุ</strong> วัสดุตัวเรือน (เช่น เหล็กหล่อดักทิลเทียบกับเหล็กหล่อ) และรายละเอียดการบุ ซึ่งเป็นตัวกำหนดราคาและอายุการใช้งาน และควรระบุไว้ไม่ใช่ปล่อยให้เข้าใจเอง</li>
+				<li><strong>การยืนยัน OEM และการสร้างแบรนด์</strong> การสร้างแบรนด์เฉพาะ เครื่องหมาย และบรรจุภัณฑ์ส่งออก ตรงตามที่ประกวดราคาหรือแบรนด์ของคุณกำหนด</li>
+				<li><strong>เอกสารส่งออก</strong> ใบกำกับสินค้า ใบรายการบรรจุ และเอกสารการขนส่งที่ปลายทางต้องการ ประสานงานบนใบสั่งซื้อเดียวกัน</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">วินัยด้านเอกสารเดียวกันนี้ปกป้องคุณเมื่อคุณตรวจสอบซัพพลายเออร์เองด้วย <a href="/th/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">เช็กลิสต์การจัดซื้อวาล์ว B2B</a>ของเราแสดงรายการตรวจสอบระดับผู้ขาย ทั้งนิติบุคคล ขอบเขต ISO การทดสอบรายหน่วย และการตรวจสอบโดยบุคคลที่สาม ซึ่งอยู่เบื้องหลังรายการนี้</p>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์การจัดซื้อภาคเทศบาล</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ก่อนออกใบสั่งซื้อ ให้ไล่ตรวจรายการนี้ ซึ่งออกแบบมาเพื่อจับความล้มเหลวด้านการประสานงานที่ทำให้โครงการเทศบาลเสียเวลามากที่สุด:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>กลุ่มชิ้นส่วนทั้งห้ากลุ่มระบุขนาด ชั้นแรงดัน และจำนวนครบแล้ว</li>
+				<li>มาตรฐานที่ประกวดราคาระบุถูกระบุสำหรับแต่ละชิ้นส่วน ไม่ใช่สันนิษฐาน</li>
+				<li>จุดเชื่อมต่อ (หน้าจาน เกลียว ข้อต่อ) ถูกตรวจเทียบกันทั้งหัวจ่ายน้ำ วาล์ว และสายส่งน้ำ</li>
+				<li>ระบุผู้ผลิตรายเดียวสำหรับชุดที่ประสานกัน หรือยืนยันความเข้ากันได้เป็นลายลักษณ์อักษรข้ามซัพพลายเออร์</li>
+				<li>บันทึกการทดสอบรายหน่วยและใบรับรอง ISO 9001 ถูกเขียนไว้ในสัญญาเป็นสิ่งส่งมอบ</li>
+				<li>การตรวจสอบโดยบุคคลที่สามถูกจัดวางเทียบกับการจัดส่งหนึ่งครั้งก่อนการส่งออก</li>
+				<li>OEM/การสร้างแบรนด์และบรรจุภัณฑ์ส่งออกได้รับการยืนยันในกรณีที่ประกวดราคากำหนด</li>
+				<li>ข้อผูกพันเรื่องการตอบกลับใบเสนอราคาและระยะเวลาส่งมอบถูกบันทึกไว้ในใบสั่งซื้อ</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ประกวดราคาที่กำหนดทั้งชุด ระบุมาตรฐาน และเรียกร้องเอกสาร คือประกวดราคาที่ผู้ผลิตรายเดียวชนะได้ทั้งด้านการประสานงานและราคา นั่นคือตำแหน่งที่ Wanlian Fluid ถูกสร้างขึ้นมาเพื่อทำ คือเสนอราคาทั้งชุด ทดสอบทุกหน่วย และจัดส่งภายใต้ใบสั่งซื้อเดียว</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">แหล่งอ้างอิง</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>AWWA — มาตรฐานหัวจ่ายน้ำและวาล์ว (AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — มาตรฐานสายส่งน้ำ สปริงเกลอร์ และการติดตั้งหัวจ่ายน้ำ (NFPA 1961, 13, 24): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>ISO — มาตรฐานการทดสอบวาล์วและคุณภาพ (ISO 5208, ISO 7165, ISO 9001): <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>Wanlian Fluid — กลุ่มผลิตภัณฑ์ การทดสอบรายหน่วย และเอกสารส่งออก: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">การอ้างอิงมาตรฐานและระบบต่าง ๆ เป็นคู่มือผู้ซื้อทั่วไป ณ ปี 2026 โปรดยืนยันฉบับปัจจุบันและความใช้ได้กับหน่วยงานว่าจ้างและผู้จัดทำข้อกำหนดของคุณก่อนการจัดซื้อ</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังสร้างขอบเขตงานน้ำและดับเพลิงเทศบาลสำหรับลาตินอเมริกาหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งข้อกำหนดและปลายทางของคุณมา เราจะตอบกลับด้วยใบเสนอราคาแยกรายการภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=LatAm%20Municipal%20Water%20%26%20Fire%20Kit" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20quote%20for%20a%20municipal%20water%20and%20fire%20kit%20for%20a%20LatAm%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

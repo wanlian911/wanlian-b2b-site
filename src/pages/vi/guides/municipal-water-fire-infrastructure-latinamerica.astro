@@ -1,0 +1,283 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'project-scope', label: '1. Phạm vi cấp nước và chữa cháy đô thị thực sự gồm những gì' },
+	{ id: 'standards-regimes', label: '2. Các hệ tiêu chuẩn trong khu vực: hồ sơ mời thầu có thể yêu cầu gì' },
+	{ id: 'one-purchase-order', label: '3. Một đơn đặt hàng giúp giảm rủi ro phối hợp thế nào' },
+	{ id: 'selection-matrix', label: '4. Ma trận chọn: linh kiện, thông số điển hình, model đề xuất' },
+	{ id: 'specification-documentation', label: '5. Thông số và hồ sơ cần yêu cầu' },
+	{ id: 'procurement-checklist', label: '6. Danh mục kiểm tra mua hàng đô thị' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'Một nhà cung cấp có thực sự bao được trụ chữa cháy, van, vòi và chống chảy ngược cho dự án đô thị không?',
+		answer: 'Có. Wanlian Fluid vận hành dây chuyền sản xuất riêng tại Tuyền Châu, với một số hạng mục do các đối tác sản xuất đủ năng lực làm, và gom trụ chữa cháy, van cửa và van điều khiển, vòi chữa cháy, khớp nối và thiết bị chống chảy ngược vào một đơn đặt hàng duy nhất. Nhờ đó chỉ có một bộ hồ sơ, một điểm kiểm tra và một nhà sản xuất chịu trách nhiệm cho toàn bộ gói.'
+	},
+	{
+		question: 'Hồ sơ mời thầu ở Mỹ Latinh của tôi thực sự sẽ nêu tiêu chuẩn nào?',
+		answer: 'Điều đó phụ thuộc quốc gia và việc phạm vi theo tham chiếu Mỹ, châu Âu hay tiêu chuẩn quốc gia. Hồ sơ mời thầu Mexico thường viện dẫn NOM; Brazil viện dẫn ABNT; các công việc theo thông số Mỹ hoặc tái xuất có thể viện dẫn AWWA, NFPA hay UL/FM; nhiều dự án tham chiếu EN hoặc ISO. Hãy luôn đọc tiêu chuẩn được nêu trong hồ sơ trước — tuân thủ một tiêu chuẩn cụ thể phải được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng.'
+	},
+	{
+		question: 'Wanlian Fluid có chứng nhận AWWA, NOM hay ABNT không?',
+		answer: 'Wanlian Fluid vận hành theo hệ thống quản lý chất lượng ISO 9001 và thử áp từng thiết bị trước khi giao. Việc đáp ứng theo tiêu chuẩn được xử lý theo từng model: hãy gửi tiêu chuẩn trong hồ sơ của bạn và đội ngũ sẽ xác nhận mức phù hợp, kèm báo cáo thử và chứng chỉ tương ứng, cho đúng các model bạn đặt trước khi bạn cam kết.'
+	},
+	{
+		question: 'Thử từng thiết bị nghĩa là gì trong thực tế với đơn hàng của tôi?',
+		answer: 'Nghĩa là phần thân của từng thiết bị đều được thử áp và sau đó thử rò rỉ khí trước khi đóng gói — không phải lấy mẫu từ lô. Với thiết bị chữa cháy quan trọng về an toàn, đây là mức tối thiểu có trách nhiệm, và được ghi nhận theo từng thiết bị để kiểm định viên của bạn truy xuất được.'
+	},
+	{
+		question: 'Bao lâu thì có báo giá cho một gói đầy đủ?',
+		answer: 'Hãy gửi hồ sơ thông số và điểm đến. Wanlian Fluid cam kết phản hồi báo giá chi tiết theo từng dòng trong 12 giờ, tách rõ từng linh kiện, cỡ, cấp áp và tham chiếu tiêu chuẩn để bạn so sánh với từng dòng trong hồ sơ mời thầu.'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chữa cháy ngoài trời cho mạng cấp nước và chữa cháy đô thị' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đế đàn hồi gang cầu (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cô lập toàn phần cho ống chính cấp nước và tuyến chữa cháy' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy tráng cao su PVC (model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi trải phẳng tráng cao su cho chữa cháy và chuyển nước' }
+];
+---
+
+<Layout
+	title="Hạ tầng cấp nước và chữa cháy đô thị Mỹ Latinh"
+	description="Hướng dẫn mua hàng B2B cho dự án cấp nước và chữa cháy đô thị Mỹ Latinh: trụ chữa cháy, van cửa, vòi chữa cháy, chống chảy ngược và hồ sơ thông số."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Cấp nước và chữa cháy đô thị, Mỹ Latinh' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a><span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span><span>/</span>
+			<span class="text-gray-600">Cấp nước và chữa cháy đô thị, Mỹ Latinh</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hạ tầng đô thị và mua hàng B2B</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hạ tầng cấp nước và chữa cháy đô thị tại Mỹ Latinh: hướng dẫn mua hàng B2B (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một dự án cấp nước và chữa cháy đô thị tại Mỹ Latinh hiếm khi là một lần mua duy nhất. Một gói thầu yêu cầu trụ chữa cháy nổi ở các góc phố, van cửa cô lập trên ống chính, van giảm áp tại ranh giới các vùng áp, thiết bị chống chảy ngược bảo vệ nguồn nước uống, và vòi chữa cháy kèm khớp nối cho đội chữa cháy địa phương — mỗi hạng mục thường do một nhà cung cấp khác nhau báo giá. Sự phân mảnh đó là nơi dự án bị chậm: giao diện lắp ghép lệch nhau, trách nhiệm bị chia cắt và một bộ hồ sơ không ai làm chủ toàn bộ. Bài viết này chỉ cách xây phạm vi đó thành một bộ phối hợp, cách đọc các hệ tiêu chuẩn mà hồ sơ mời thầu Mỹ Latinh có thể thực sự nêu, và cách chỉ định cùng lập hồ sơ để một nhà sản xuất có thể báo giá, thử và giao cả gói trong một đơn đặt hàng.</p>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="project-scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Phạm vi cấp nước và chữa cháy đô thị thực sự gồm những gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trên khắp Mexico, Colombia, Peru, Chile, Brazil và Trung Mỹ, một gói cấp nước và chữa cháy đô thị thường chia thành năm nhóm linh kiện. Xem chúng như một bộ phối hợp — thay vì năm dòng hạng mục mua theo các tiến độ khác nhau — là cách hiệu quả nhất để giảm rủi ro hỏng giao diện lắp ghép tại công trường:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Trụ chữa cháy.</strong> Trụ nổi tại các vị trí phố và lô phố, kèm biến thể chống va đập hoặc điều chỉnh áp trên các trục giao thông đông.</li>
+				<li><strong>Van cô lập.</strong> Van cửa (đế đàn hồi, toàn phần) trên ống chính và tại các nhánh trụ, và van bướm ở nơi không gian hoặc trọng lượng là ràng buộc.</li>
+				<li><strong>Điều áp và phân vùng.</strong> Van giảm áp điều chỉnh được tại ranh giới mỗi vùng áp để mạng luôn nằm trong dải thiết kế.</li>
+				<li><strong>Chống chảy ngược.</strong> Thiết bị chống chảy ngược chống ô nhiễm trên các điểm nối có thể hút ngược hoặc tạo áp ngược vào nguồn nước uống.</li>
+				<li><strong>Vòi chữa cháy và khớp nối.</strong> Vòi tấn công trải phẳng với khớp nối tương thích cho đội chữa cháy và cho thao tác từ trụ sang xe bơm.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Điểm mấu chốt không phải mua mọi thứ từ một thương hiệu — mà là bảo đảm năm nhóm được <em>thiết kế và lập hồ sơ để làm việc cùng nhau</em>. Một trụ chữa cháy, một van cửa, một van giảm áp, một thiết bị chống chảy ngược và một đoạn vòi đều nối vào cùng ống chính và cùng quy trình vận hành, nên mặt bích, ren, cấp áp và vật liệu của chúng phải tương thích trước khi bất cứ chi tiết nào được đúc.</p>
+
+			<h2 id="standards-regimes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Các hệ tiêu chuẩn trong khu vực: hồ sơ mời thầu có thể yêu cầu gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mỹ Latinh là một mảnh ghép của nhiều hệ tiêu chuẩn. Chính hồ sơ mời thầu quyết định hệ nào chi phối phạm vi của bạn — hãy đọc phần thông số trước, rồi ánh xạ từng linh kiện vào đó. Bảng dưới đây là bản đồ các hệ bạn có khả năng gặp, được trình bày như <em>những gì hồ sơ có thể yêu cầu</em>, không phải danh sách chứng nhận mà bất kỳ nhà cung cấp nào đang có:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Hệ tiêu chuẩn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Xuất hiện ở đâu</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thường bao gồm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bạn xác nhận gì mỗi đơn hàng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">AWWA C502 / C515</td>
+							<td class="px-4 py-3 text-gray-700">Dự án theo thông số Mỹ, tái xuất, một số đơn vị cấp nước tư nhân</td>
+							<td class="px-4 py-3 text-gray-700">Trụ chữa cháy thân khô; van cửa đế đàn hồi</td>
+							<td class="px-4 py-3 text-gray-700">Mức phù hợp theo từng model, kèm báo cáo thử và chứng chỉ trước khi đặt hàng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NOM / NR (Mexico)</td>
+							<td class="px-4 py-3 text-gray-700">Hồ sơ mời thầu đô thị và liên bang Mexico</td>
+							<td class="px-4 py-3 text-gray-700">Yêu cầu quốc gia về sản phẩm cấp nước và chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Hồ sơ nêu điều khoản NOM nào; kiểm chứng theo từng model với điều khoản đó</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ABNT (Brazil)</td>
+							<td class="px-4 py-3 text-gray-700">Dự án đô thị và công nghiệp Brazil</td>
+							<td class="px-4 py-3 text-gray-700">Tiêu chuẩn Brazil cho cấp nước và thiết bị chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Tham chiếu ABNT theo từng linh kiện; xác nhận theo model kèm báo cáo</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN / ISO (EN 14384, ISO 5208, ISO 7165)</td>
+							<td class="px-4 py-3 text-gray-700">Colombia, Peru, Chile và hồ sơ do tư vấn chỉ định</td>
+							<td class="px-4 py-3 text-gray-700">Thiết kế trụ chữa cháy; phương pháp thử van và cấp áp</td>
+							<td class="px-4 py-3 text-gray-700">Cấp áp và phương pháp thử khớp với hồ sơ thông số</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NFPA 1961 / 13 / 24</td>
+							<td class="px-4 py-3 text-gray-700">Tham chiếu cho đội chữa cháy và lắp đặt trụ</td>
+							<td class="px-4 py-3 text-gray-700">Tính năng vòi chữa cháy; hệ sprinkler; lắp đặt trụ chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu khớp nối vòi và chi tiết lắp đặt trụ được nêu trong phạm vi</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">UL / FM</td>
+							<td class="px-4 py-3 text-gray-700">Khi có bảo hiểm theo thông số Mỹ hoặc tái xuất</td>
+							<td class="px-4 py-3 text-gray-700">Sản phẩm chữa cháy có liệt kê/phê duyệt</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ khi hợp đồng yêu cầu; kiểm chứng theo từng model tại tổ chức cấp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Nguyên tắc thực tế giống nhau ở mọi thị trường: <strong>tuân thủ một tiêu chuẩn cụ thể phải được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng.</strong> Một cuốn catalogue chung không chứng minh được một trụ hay van cụ thể đáp ứng điều khoản mà hồ sơ của bạn viện dẫn — hồ sơ thử theo model thì chứng minh được. Hướng dẫn về tiêu chuẩn trụ chữa cháy và van của chúng tôi giải thích cách đọc một tiêu chuẩn đối chiếu với báo cáo thử theo từng dòng.</p>
+			<p class="text-gray-700 leading-relaxed">Khớp nối thêm một lớp nữa. Hãy chỉ định giao diện mà đội của bạn thực sự dùng — Storz (phổ biến trong khu vực), ren NH, hoặc kiểu nối nhanh/BS 336 — và yêu cầu nhà cung cấp xác nhận bằng văn bản. Khớp nối Storz nhôm 2.5 in của chúng tôi là lựa chọn phổ biến cho thao tác từ trụ sang xe bơm; hướng dẫn chọn trụ chữa cháy đi qua các kiểu trụ, cấp áp và tiêu chuẩn kết nối.</p>
+
+			<h2 id="one-purchase-order" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Một đơn đặt hàng giúp giảm rủi ro phối hợp thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi trụ chữa cháy, van, vòi và thiết bị chống chảy ngược đến từ một nhà sản xuất trong một đơn đặt hàng, bạn loại bỏ những kiểu hỏng thường làm chậm dự án đô thị nhất:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Một bên chịu trách nhiệm.</strong> Nếu nhánh trụ và van cô lập của nó không khớp, tranh chấp chỉ với một nhà cung cấp — không phải ba.</li>
+				<li><strong>Giao diện được phối hợp.</strong> Mặt bích, ren, cấp áp và vật liệu được đối chiếu chéo cho cả gói trước khi sản xuất, nên linh kiện về tới là lắp được.</li>
+				<li><strong>Một bộ hồ sơ.</strong> Hồ sơ thử từng thiết bị, chứng chỉ và chứng từ xuất khẩu nằm trong một tập để kiểm định viên và chủ đầu tư cùng xem.</li>
+				<li><strong>Một cửa kiểm soát chất lượng.</strong> Mọi thiết bị trong gói đều được thử áp thân và thử rò rỉ khí trước khi giao, dưới hệ thống quản lý chất lượng ISO 9001.</li>
+				<li><strong>Một điểm kiểm tra.</strong> Kiểm tra bên thứ ba (ví dụ SGS hoặc Bureau Veritas) có thể bố trí cho một lô hàng thay vì nhiều lô.</li>
+				<li><strong>Tùy chọn OEM và thương hiệu.</strong> Khi hồ sơ yêu cầu thương hiệu của chủ đầu tư hoặc của bạn, việc in nhãn riêng và đóng gói xuất khẩu được phối hợp trên cùng đơn hàng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Không điều nào trong số này phụ thuộc vào một tuyên bố chứng nhận đơn lẻ. Nó phụ thuộc vào việc nhà sản xuất thực sự chế tạo và thử cả bộ. Đó là việc các dây chuyền sản xuất của Wanlian Fluid — với một số hạng mục do đối tác đủ năng lực làm và thân van được gia công CNC tại chỗ — được thiết lập để làm, với dải sản phẩm công bố gồm 6 dòng sản phẩm và hơn 43 model sẵn hàng. Để hiểu phía nhà cung cấp, hãy đọc hướng dẫn xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc của chúng tôi.</p>
+
+			<h2 id="selection-matrix" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Ma trận chọn: linh kiện, thông số điển hình, model đề xuất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy dùng ma trận này làm điểm khởi đầu cho yêu cầu báo giá. Mỗi dòng ghép một linh kiện trong phạm vi với kiểu thông số mà hồ sơ Mỹ Latinh thường nêu và một model Wanlian Fluid đáp ứng. Cần xác nhận cỡ, cấp áp và tham chiếu tiêu chuẩn theo <em>hồ sơ của bạn</em> — ghi chú về đáp ứng theo model áp dụng cho mọi dòng:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Linh kiện</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thông số điển hình trong hồ sơ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Model Wanlian đề xuất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ghi chú</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trụ chữa cháy nổi</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, ngoài trời, vị trí phố/lô phố</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy nổi chống đông (SS100/65)</a></td>
+							<td class="px-4 py-3 text-gray-700">Khung AWWA C502 / EN 14384 theo từng model</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trụ chống va đập / điều chỉnh áp</td>
+							<td class="px-4 py-3 text-gray-700">Trục giao thông đông, bảo vệ trước xe cộ</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy ngoài trời chống va đập điều chỉnh áp (SSFT100/65)</a></td>
+							<td class="px-4 py-3 text-gray-700">Xác nhận thông số va đập và điều áp theo từng model</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Trụ có giám sát / trụ thông minh</td>
+							<td class="px-4 py-3 text-gray-700">Giám sát tình trạng mạng</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy mặt đất thông minh IoT (SS100/65-1.6ZN)</a></td>
+							<td class="px-4 py-3 text-gray-700">Xác nhận phạm vi truyền thông và đo xa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cửa cô lập</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, đế đàn hồi, toàn phần, PN16 hoặc ANSI</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Van cửa mặt bích đế đàn hồi gang cầu (Z41X)</a></td>
+							<td class="px-4 py-3 text-gray-700">Phương pháp thử ISO 5208; cấp khớp với áp hệ thống</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van giảm áp</td>
+							<td class="px-4 py-3 text-gray-700">Thủy lực, điều chỉnh được, tại ranh giới vùng áp</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">Van giảm áp thủy lực điều chỉnh được (500X)</a></td>
+							<td class="px-4 py-3 text-gray-700">Đặt dải áp vào/ra theo thiết kế mạng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thiết bị chống chảy ngược</td>
+							<td class="px-4 py-3 text-gray-700">Chống ô nhiễm, bảo vệ nước uống</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">Thiết bị chống chảy ngược chống ô nhiễm (HS41X-16)</a></td>
+							<td class="px-4 py-3 text-gray-700">Xác nhận cấp chống chảy ngược mà hồ sơ yêu cầu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vòi chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Vỏ polyester, lót cao su lưu hóa, trải phẳng</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">Vòi chữa cháy tráng cao su PVC (model 8-65)</a></td>
+							<td class="px-4 py-3 text-gray-700">Khung NFPA 1961; kiểu khớp nối được chỉ định</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khớp nối</td>
+							<td class="px-4 py-3 text-gray-700">Storz (tiêu chuẩn Đức), 2.5 in</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">Khớp nối Storz nhôm 2.5 in (tiêu chuẩn Đức)</a></td>
+							<td class="px-4 py-3 text-gray-700">Phải khớp đầu vòi và thiết bị của đội chữa cháy</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Mọi model trong ma trận này đều theo cùng một nguyên tắc: <strong>tuân thủ một tiêu chuẩn cụ thể phải được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng.</strong> Hãy gửi đúng điều khoản và cỡ từ hồ sơ của bạn và đội kỹ thuật sẽ trả lời xác nhận theo từng dòng thay vì giả định.</p>
+
+			<h2 id="specification-documentation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Thông số và hồ sơ cần yêu cầu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Với một gói đô thị, hãy đưa những mục sau vào đơn đặt hàng để chúng thành nghĩa vụ hợp đồng — không phải phần bổ sung tùy ý:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Hồ sơ thử từng thiết bị.</strong> Thử áp thân và thử rò rỉ khí cho từng thiết bị, truy xuất được theo số sê-ri/lô, để kiểm định viên của bạn đối chiếu hồ sơ với hàng thực tế.</li>
+				<li><strong>Chứng chỉ ISO 9001.</strong> Xác minh với tổ chức cấp và xác nhận phạm vi bao gồm các nhóm sản phẩm trong đơn hàng.</li>
+				<li><strong>Xác nhận tiêu chuẩn theo model.</strong> Khi hồ sơ viện dẫn AWWA, NOM, ABNT, EN hoặc NFPA, cần một văn bản xác nhận phù hợp với điều khoản được nêu cho từng model.</li>
+				<li><strong>Hồ sơ vật liệu.</strong> Vật liệu thân (ví dụ gang cầu so với gang đúc) và chi tiết lớp lót — những yếu tố quyết định giá và tuổi thọ, cần được nêu rõ chứ không ngầm hiểu.</li>
+				<li><strong>Xác nhận OEM và thương hiệu.</strong> Nhãn riêng, ký mã hiệu và đóng gói xuất khẩu đúng như hồ sơ hoặc thương hiệu của bạn yêu cầu.</li>
+				<li><strong>Chứng từ xuất khẩu.</strong> Hóa đơn thương mại, phiếu đóng gói và chứng từ vận tải theo yêu cầu của điểm đến, phối hợp trên cùng đơn hàng.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Cùng cách kỷ luật hồ sơ đó bảo vệ bạn khi xác minh chính nhà cung cấp. Danh mục kiểm tra mua van B2B của chúng tôi liệt kê các bước kiểm tra ở cấp nhà cung cấp — pháp nhân, phạm vi ISO, thử từng thiết bị, kiểm tra bên thứ ba — nằm sau danh sách này.</p>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra mua hàng đô thị</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trước khi phát hành đơn đặt hàng, hãy đi qua danh sách này. Nó được thiết kế để bắt những lỗi phối hợp khiến dự án đô thị mất thời gian nhiều nhất:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Mỗi nhóm trong năm nhóm linh kiện đều được nêu rõ cỡ, cấp áp và số lượng.</li>
+				<li>Tiêu chuẩn được nêu trong hồ sơ mời thầu được xác định cho từng linh kiện, không giả định.</li>
+				<li>Giao diện (mặt bích, ren, khớp nối) được đối chiếu chéo giữa trụ, van và vòi.</li>
+				<li>Một nhà sản xuất được chỉ định cho cả bộ phối hợp, hoặc tính tương thích được xác nhận bằng văn bản giữa các nhà cung cấp.</li>
+				<li>Hồ sơ thử từng thiết bị và chứng chỉ ISO 9001 được ghi vào hợp đồng như hạng mục bàn giao.</li>
+				<li>Kiểm tra bên thứ ba được bố trí cho một lô hàng, trước khi giao.</li>
+				<li>OEM/nhãn riêng và đóng gói xuất khẩu được xác nhận ở nơi hồ sơ yêu cầu.</li>
+				<li>Cam kết về thời gian phản hồi báo giá và thời gian giao hàng được ghi trong đơn đặt hàng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Một hồ sơ mời thầu chỉ định cả bộ, nêu rõ tiêu chuẩn và yêu cầu hồ sơ là hồ sơ mà một nhà sản xuất có thể thắng nhờ phối hợp cũng như nhờ giá. Đó là vị thế mà Wanlian Fluid được xây dựng cho: báo giá cả bộ, thử từng thiết bị và giao trong một đơn đặt hàng.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>AWWA — tiêu chuẩn trụ chữa cháy và van (AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — tiêu chuẩn vòi chữa cháy, sprinkler và lắp đặt trụ (NFPA 1961, 13, 24): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>ISO — tiêu chuẩn thử van và chất lượng (ISO 5208, ISO 7165, ISO 9001): <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>Wanlian Fluid — dòng sản phẩm, thử từng thiết bị và hồ sơ xuất khẩu: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">Các tham chiếu tiêu chuẩn và hệ tiêu chuẩn là hướng dẫn chung cho người mua tính đến năm 2026 — luôn xác nhận phiên bản hiện hành và khả năng áp dụng với chủ đầu tư và đơn vị lập thông số trước khi mua hàng.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang xây phạm vi cấp nước và chữa cháy đô thị cho Mỹ Latinh?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cho chúng tôi hồ sơ thông số và điểm đến — chúng tôi phản hồi báo giá chi tiết theo từng dòng trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=LatAm%20Municipal%20Water%20%26%20Fire%20Kit" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20quote%20for%20a%20municipal%20water%20and%20fire%20kit%20for%20a%20LatAm%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

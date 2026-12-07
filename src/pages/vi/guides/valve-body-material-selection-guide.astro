@@ -1,0 +1,203 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Gang cầu có phải là gang xám không?',
+		answer: 'Không, và khác biệt nằm ở cấu trúc. Gang xám chứa graphite dạng vảy, đóng vai trò điểm tập trung ứng suất và làm vật liệu giòn khi chịu kéo. Gang cầu được xử lý để graphite kết thành nốt cầu, nhờ đó vừa giữ được độ bền vừa có độ giãn dài: mác QT450-10 trong van nước của chúng tôi quy định độ bền kéo tối thiểu 450 MPa và độ giãn dài tối thiểu 10%.'
+	},
+	{
+		question: 'Có dùng được van gang cầu cho nước biển không?',
+		answer: 'Không dùng khi chưa có lớp lót, và cũng không phải lựa chọn đầu tiên. Gang ăn mòn trong nước biển với tốc độ biến tổn thất thành miệng thành một hạng mục bảo trì. Inox CF8M (316) là mức tối thiểu thông thường cho nước lợ và nước biển nhẹ, đi kèm đế PTFE hoặc đế kim loại; nước biển liên tục ở vận tốc cao thường cần inox hợp kim cao hơn hoặc thân có lớp lót cao su. Người thiết kế đường ống quyết định, không phải catalogue.'
+	},
+	{
+		question: 'Đường hơi nên chọn WCB hay CF8M?',
+		answer: 'Với hơi bão hòa khô hoặc hơi quá nhiệt, lựa chọn thông thường là thép carbon đúc như WCB với đế kim loại, đúng như van cửa bít kín ống thổi mặt bích của chúng tôi được chế tạo cho dải -29°C đến 425°C. Inox austenit giãn nở nhiều hơn và dễ bị nứt ăn mòn ứng suất do clorua, nên không phải cứ nâng cấp là tốt. Với hơi ẩm hoặc hơi ăn mòn, hợp kim của chi tiết trong và ống thổi thường quan trọng hơn mác thân.'
+	},
+	{
+		question: 'EPDM có phù hợp với nước nóng không?',
+		answer: 'Trong giới hạn cho phép. Nêm EPDM trong van cửa Z41X của chúng tôi được định mức cho môi chất từ 0°C đến 80°C, đủ cho nước nóng sinh hoạt, HVAC và phần lớn công trình phòng cháy nhưng không dùng cho hơi hoặc nước công nghệ nhiệt độ cao. Vượt mức đó phải chuyển sang PTFE hoặc đế kim loại, và EPDM tuyệt đối không dùng với dầu hay dung môi hydrocarbon.'
+	},
+	{
+		question: 'Lớp phủ bên trong có quan trọng với nước uống không?',
+		answer: 'Nhiều khi còn quan trọng hơn vật liệu thân. Lớp phủ tiếp xúc nước uống phải được chứng nhận theo chương trình mà dự án áp dụng, thi công đúng độ dày màng khô quy định, được kiểm tra lỗ thủng (holiday test) và che chắn tại mặt đế và mặt bích để không làm thay đổi kích thước làm kín. Hãy yêu cầu phiếu dữ liệu lớp phủ và mã chứng nhận; epoxy không được chứng nhận sẽ bị loại khi chạy thử nghiệm thu.'
+	},
+	{
+		question: 'Vì sao không chỉ định inox cho tất cả?',
+		answer: 'Chi phí và thời gian giao hàng là lý do dễ thấy nhất, nhưng không phải duy nhất. Inox austenit đắt hơn theo kilogam, gia công chậm hơn, khó có hàng ở cỡ trên DN300 và mang theo rủi ro riêng: nứt ăn mòn ứng suất do clorua trong nước nóng, ăn mòn galvanic khi ghép với thép carbon, và hiện tượng xước dính (galling) ở mối ren. Ghép vật liệu đúng với môi chất thường cho một chiếc van rẻ hơn mà lại bền hơn.'
+	}
+];
+
+const toc = [
+	{ id: 'why-body-material', label: '1. Vì sao vật liệu thân quyết định tuổi thọ' },
+	{ id: 'body-materials', label: '2. Năm loại vật liệu thân van' },
+	{ id: 'seat-and-trim', label: '3. Vật liệu đế và chi tiết trong' },
+	{ id: 'coatings-and-linings', label: '4. Lớp phủ và lớp lót' },
+	{ id: 'media-matching', label: '5. Ghép vật liệu với môi chất' },
+	{ id: 'cost-and-checklist', label: '6. Chi phí, thời gian giao hàng và danh mục kiểm tra' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa gang cầu Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Thân QT450-10, nêm EPDM, PN10 / PN16' },
+	{ slug: 'z85x-stainless-steel-grooved-gate-valve', name: 'Van cửa kiểu rãnh inox Z85X', img: '/assets/products/z85x-stainless-steel-grooved-gate-valve.webp', desc: 'Thân CF8M, DN40-DN300, kiểu rãnh' },
+	{ slug: 'brass-gate-valve-z15w-16t', name: 'Van cửa đồng thau rèn Z15W-16T', img: '/assets/products/brass-gate-valve-z15w-16t.webp', desc: 'DN15-DN100, 200 WOG, đầu ren NPT' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van điều khiển phao 100X-16P', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'Thân CF8, DN40-DN300, -50°C đến 100°C' }
+];
+---
+
+<Layout
+	title="Chọn vật liệu thân van cho nước và hệ chữa cháy"
+	description="Chọn vật liệu thân van cho nước và chữa cháy: gang xám, gang cầu QT450-10, WCB, CF8/CF8M, đồng thau, cùng cách chọn đế và lớp phủ."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn chọn vật liệu</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn vật liệu thân van cho hệ nước và hệ phòng cháy chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: vật liệu thân quyết định chiếc van chịu được gì, còn vật liệu đế quyết định van có còn kín sau vài trăm lần đóng mở hay không. Làm đúng cả hai thường rẻ hơn nâng cấp toàn bộ. Bài viết này đi qua gang xám, gang cầu, thép carbon đúc, inox và đồng thau, các phương án đế elastomer và đế kim loại, cách lớp phủ vận hành, và cách ghép một bộ vật liệu với môi chất trong đường ống.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-body-material" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao vật liệu thân quyết định tuổi thọ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van hỏng theo một trong hai cách: đế ngừng làm kín, tức là bài toán mài mòn, hoặc thân không còn giữ được môi chất, tức là bài toán an toàn. Cách thứ hai do vật liệu thân quyết định, và đó là lý do việc chọn vật liệu là một quyết định thiết kế chứ không phải sở thích mua hàng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Nước là môi chất ôn hòa nhưng kiên nhẫn. Ăn mòn hiếm khi làm vỡ van ngay năm đầu; nó mỏng dần thành van, rỗ một chỗ trên vật đúc và tạo lỗ kim đúng lúc tệ nhất. Hư hỏng cơ học thì nhanh hơn — chấn thủy lực do van đóng nhanh, khởi động bơm với van một chiều đập mạnh, lún nền trên tuyến ngầm. Thân giòn không chịu được trường hợp nào một cách êm thấm; thân dẻo thì biến dạng và vẫn nguyên khối.</p>
+			<p class="text-gray-700 leading-relaxed">Hệ chữa cháy có biên an toàn mỏng hơn. Van trên một cụm ống đứng ít khi được vận hành, nằm đó nhiều năm và phải làm việc ngay lần đầu, nên những lựa chọn vật liệu tối ưu cho chế độ làm việc liên tục không mặc nhiên đúng. Đó là lý do van chữa cháy được chế tạo bằng gang cầu với đế đàn hồi và có chứng nhận — và cũng là lý do <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa đế đàn hồi Z41X</a> giữ nguyên thân QT450-10 và nêm EPDM suốt dải DN50 đến DN700 thay vì đổi vật liệu tại một ngưỡng kích thước nào đó.</p>
+
+			<h2 id="body-materials" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Năm loại vật liệu thân van</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Gang xám.</strong> Rẻ, dễ đúc và đủ dùng cho nước áp thấp tĩnh trong mạch sưởi và HVAC. Graphite dạng vảy khiến vật liệu gần như không có độ giãn dài, nên nó nứt chứ không uốn khi bị va đập, khi chịu chu kỳ nhiệt hoặc khi siết bu lông không đều. Phù hợp với phòng máy có sưởi, không phù hợp với tuyến chữa cháy, tuyến ngầm hay bất cứ đâu có thể xuất hiện sóng áp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Gang cầu, QT450-10.</strong> Lựa chọn mặc định cho van nước và van chữa cháy ở những cỡ mà phần lớn dự án sử dụng. Mác vật liệu chính là bảo đảm: độ bền kéo tối thiểu 450 MPa và độ giãn dài 10%, cho phép thân hấp thụ sóng áp và va chạm khi bốc xếp mà không nứt. Vật liệu gia công tốt, nhận lớp lót epoxy sạch và giữ cấp áp suất thoải mái. <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">Bộ lọc Y ống lồng SGL41H</a> của chúng tôi dùng cùng vật đúc QT450-10 với lớp phủ epoxy, đúng như cách một gói thiết bị nước thường được xây từ một họ thân van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thép carbon đúc, WCB.</strong> Bền và dai hơn gang, và quan trọng nhất là chịu được nhiệt độ: van cửa bít kín ống thổi mặt bích mà chúng tôi chế tạo bằng WCB hoặc A105 rèn được định mức -29°C đến 425°C cho hơi, dầu tải nhiệt và nước nhiệt độ cao. Đây không phải vật liệu của van nước thông thường — thép carbon không được bảo vệ sẽ gỉ — nên nó thuộc về môi chất khô, nóng, không ăn mòn, nơi nhiệt độ chính là lý do chọn nó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Inox đúc, CF8 và CF8M.</strong> CF8 tương đương 304 đúc; CF8M là 316 đúc có molypden để chịu clorua. Cả hai xuất hiện ở nơi môi chất tấn công gang: nước khử khoáng, nước công nghệ hóa chất, dịch vụ thực phẩm, nước lợ và nước biển nhẹ. <a href="/vi/products/z85x-stainless-steel-grooved-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa kiểu rãnh Z85X</a> bằng CF8M và <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">van phao 100X-16P</a> bằng CF8 được chọn vì môi chất chứ không vì áp suất. Inox không tự động tốt hơn: nó bị nứt ăn mòn ứng suất do clorua trong nước nóng, bị xước dính ở ren và ghép rất xấu với thép carbon trong môi trường ẩm.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Đồng thau rèn.</strong> Với tuyến nước, dầu và khí cỡ nhỏ đến DN100, thân đồng thau rèn như <a href="/vi/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">Z15W-16T</a> gọn, ổn định và dễ cắt ren, định mức 1.6 MPa (200 WOG) với đầu ren NPT. Hai lưu ý quyết định độ phù hợp: hiện tượng khử kẽm (dezincification) trong nước ăn mòn hoặc nhiều clorua, phải dùng mác chống khử kẽm, và hàm lượng chì bị giới hạn cho nước uống ở nhiều thị trường.</p>
+
+			<h2 id="seat-and-trim" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Vật liệu đế và chi tiết trong</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thân giữ được áp suất; đế quyết định van có hoàn thành nhiệm vụ hay không. Đây là nơi phần lớn lỗi chỉ định rơi vào, vì cụm từ đế đàn hồi trên phiếu dữ liệu nói với bạn rất ít.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>EPDM.</strong> Loại phổ biến nhất cho nước: độ nén dư tốt, dung sai rộng, đóng kín bọt khí trên đế đã gia công chỉ với mô-men vừa phải. Không dùng cho dầu hay dung môi hydrocarbon, và giới hạn trên trong các sản phẩm này khoảng 80°C.</li>
+				<li><strong>NBR.</strong> Chọn cho dầu, nhiên liệu và mỡ, nơi EPDM sẽ trương. Lựa chọn kém hơn cho nước nóng, và lão hóa nhanh dưới ozone.</li>
+				<li><strong>PTFE.</strong> Trơ hóa học trên dải rộng và dùng được ở nhiệt độ cao hơn elastomer, nên hợp với môi chất ăn mòn và những đế không được phép dính. Nhược điểm là biến dạng chảy dưới tải duy trì và lực tỳ làm kín cao hơn.</li>
+				<li><strong>Đế kim loại.</strong> Mặt Stellite hoặc inox tôi cứng dùng ở nơi cả elastomer lẫn PTFE đều không trụ được: hơi, dầu tải nhiệt, mài mòn. Đế kim loại không biến dạng theo mặt đế, nên có rò rỉ nhỏ là bình thường và phải được thống nhất ngay từ lúc đặt hàng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Chi tiết trong đi theo một cấp thấp hơn. Trục van và đai ốc trục là những chi tiết âm thầm ăn mòn bên trong chiếc van không ai mở: van nước gang cầu của chúng tôi dùng trục 2Cr13 hoặc 304 với đai ốc trục bằng đồng, còn van bít kín ống thổi dùng ống thổi 304 hoặc 316Ti với đĩa hàn cứng Stellite hoặc 304. Trên tuyến nóng, hợp kim ống thổi và mối hàn của nó quan trọng hơn mác thân, vì ống thổi hỏng là phát thải rò rỉ chứ không chỉ là một giọt nước.</p>
+
+			<h2 id="coatings-and-linings" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Lớp phủ và lớp lót</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trên van gang, lớp phủ là một phần của hệ bảo vệ chống ăn mòn chứ không phải trang trí. Lớp lót <strong>epoxy</strong> dạng lỏng hoặc liên kết nóng chảy cho lòng van nhẵn, hạn chế cặn gỉ và bảo vệ vật đúc bên trong; ở mặt ngoài nó chống ẩm phòng máy. Với nước uống, lớp phủ phải được chứng nhận theo chương trình mà dự án áp dụng, và độ dày màng khô cùng kết quả thử lỗ thủng phải được ghi lại — một chỉ định lớp phủ không kèm số đo độ dày chỉ là một lời hứa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Lớp phủ bột <strong>polyester</strong> là lựa chọn thực tế cho bảo vệ bên ngoài và mã hóa màu, đó là lý do thiết bị chữa cháy thường sơn đỏ. Lớp này cứng và ổn định UV hơn sơn lỏng mỏng, nhưng cũng dày hơn, nên không được để tích tụ trên mặt bích hoặc lấn qua mép đế.</p>
+			<p class="text-gray-700 leading-relaxed">Hai chi tiết phân biệt một công việc phủ tốt và một công việc tồi. Lớp phủ phải được che tại mặt bích, mặt gioăng và mặt đế, vì vài phần mười milimét cũng làm thay đổi mối ghép và kích thước làm kín. Và báo cáo thử áp phải có ngày sau ngày phủ, để một chỗ rò không bị sơn lấp lên. Với môi chất thực sự ăn mòn — nước biển, nước muối, một số hóa chất — lớp phủ là không đủ; thân có lót cao su hoặc thân inox mới là câu trả lời đúng, vì sơn không khôi phục được khả năng chống ăn mòn của kim loại bên dưới một khi màng đã hỏng.</p>
+
+			<h2 id="media-matching" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Ghép vật liệu với môi chất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây là điểm khởi đầu cho một cuộc trao đổi kỹ thuật, không thay thế cuộc trao đổi đó. Lựa chọn cuối cùng thuộc về người thiết kế đường ống cùng kết quả phân tích nước, và thuộc về cơ quan có thẩm quyền đối với hệ chữa cháy.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Môi chất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thân thông dụng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đế / chi tiết trong</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điều cần lưu ý</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nước uống</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu phủ epoxy được chứng nhận; CF8/CF8M; đồng thau ít chì ở cỡ nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">Đế EPDM, trục inox</td>
+							<td class="px-4 py-3 text-gray-700">Chứng nhận lớp phủ, chì trong đồng thau, ứ đọng và màng sinh học</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nước chữa cháy (ướt)</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, có chứng nhận chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Đế đàn hồi EPDM, trục nâng</td>
+							<td class="px-4 py-3 text-gray-700">Chứng nhận phải bao đúng model; đầu kiểu rãnh hay mặt bích</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nước biển / nước lợ</td>
+							<td class="px-4 py-3 text-gray-700">Tối thiểu CF8M; gang lót cao su ở cỡ lớn</td>
+							<td class="px-4 py-3 text-gray-700">PTFE hoặc EPDM, ưu tiên chi tiết trong phi kim</td>
+							<td class="px-4 py-3 text-gray-700">Clorua, vận tốc, ăn mòn khe, cặp galvanic</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hơi / dầu tải nhiệt</td>
+							<td class="px-4 py-3 text-gray-700">WCB hoặc A105 rèn, bít kín ống thổi</td>
+							<td class="px-4 py-3 text-gray-700">Đế kim loại Stellite hoặc inox tôi cứng; ống thổi inox</td>
+							<td class="px-4 py-3 text-gray-700">Định mức nhiệt độ, ăn mòn nước ngưng, phát thải rò rỉ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">HVAC nóng và lạnh</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu; gang xám trong vòng kín áp thấp</td>
+							<td class="px-4 py-3 text-gray-700">Lớp lót hoặc đế EPDM</td>
+							<td class="px-4 py-3 text-gray-700">Nồng độ glycol, chu kỳ nhiệt, lớp bảo ôn che mất chỗ rò</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nước thải / bùn</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, thiết kế đáy phẳng hoặc chống tắc</td>
+							<td class="px-4 py-3 text-gray-700">EPDM hoặc NBR, chịu mài mòn</td>
+							<td class="px-4 py-3 text-gray-700">Giữ hạt rắn, mài mòn elastomer, cặn lắng ở mặt đế</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Ở dòng nước chữa cháy, vật liệu và chứng nhận đi cùng nhau. Một van cửa gang cầu đúng mác nhưng không có chứng nhận chữa cháy không thay thế được van có chứng nhận, và cơ quan có thẩm quyền sẽ coi đó là thiết bị chưa được duyệt. Hướng dẫn chọn van chữa cháy có chứng nhận UL trình bày rõ chứng nhận bao những gì.</p>
+
+			<h2 id="cost-and-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Chi phí, thời gian giao hàng và danh mục kiểm tra</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chi phí vật liệu xếp theo thứ tự dễ đoán: gang xám thấp nhất, gang cầu tiếp theo, đồng thau rèn và thép carbon đúc ở giữa, inox đúc cao nhất. Điều khiến người mua bất ngờ là phần lớn tổng chi phí lại do gia công và khả năng cung ứng quyết định chứ không phải kim loại. Inox gia công chậm hơn, mài mòn dụng cụ nhanh hơn và chỉ có dải kích thước hẹp hơn, nên phần phạt về thời gian giao hàng có khi còn lớn hơn chênh lệch giá.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai đánh đổi cần cân nhắc. Nâng cấp thân hiếm khi chữa được lỗi của đế: nếu van rò vì elastomer không hợp nhiệt độ, thân inox cũng rò y như vậy. Và vượt quá yêu cầu quá xa lại tạo rủi ro nguồn hàng — một van cửa inox DN500 là bài toán mua hàng khác hẳn một van cửa gang cầu DN500. Hãy chỉ định đúng thứ môi chất cần và dồn tiền vào những chi tiết hay hỏng.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Môi chất và phân tích.</strong> Không chỉ ghi nước, mà là nước uống, nước thô, nước lợ hay nước biển, kèm hàm lượng clorua và pH nếu biết.</li>
+				<li><strong>Nhiệt độ và chu kỳ.</strong> Giá trị nhỏ nhất, lớn nhất và tần suất tuyến dao động giữa hai giá trị đó.</li>
+				<li><strong>Áp suất và sóng áp.</strong> Áp làm việc, cộng thêm việc tuyến có khả năng xuất hiện chấn thủy lực hay không.</li>
+				<li><strong>Mác thân theo ký hiệu.</strong> QT450-10, WCB, CF8, CF8M — không ghi chung là gang hay inox.</li>
+				<li><strong>Đế, chi tiết trong và nhiệt độ đi cùng nhau.</strong> EPDM, NBR, PTFE hay kim loại, kèm mác trục van.</li>
+				<li><strong>Lớp phủ và chứng nhận.</strong> Loại lớp lót, độ dày màng khô, mã chứng nhận nước uống.</li>
+				<li><strong>Tiêu chuẩn và tài liệu.</strong> Tiêu chuẩn thiết kế, chứng nhận chữa cháy khi có liên quan, và bộ chứng chỉ theo danh mục kiểm tra mua hàng van B2B của chúng tôi.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Với hơi hoặc dầu tải nhiệt thay vì nước, hướng dẫn van cửa bít kín ống thổi giải thích vì sao thiết kế đó thay thế được hộp nhồi, còn hướng dẫn các loại van một chiều cho thấy kiểu đóng của van làm thay đổi bài toán vật liệu trên đầu đẩy bơm như thế nào.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần tư vấn ghép vật liệu với môi chất?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi môi chất, hàm lượng clorua, dải nhiệt độ và cấp áp suất — chúng tôi xác nhận tổ hợp thân, đế và lớp phủ phù hợp.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Valve%20Body%20Material%20Selection" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20help%20choosing%20valve%20body%20and%20seat%20materials" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

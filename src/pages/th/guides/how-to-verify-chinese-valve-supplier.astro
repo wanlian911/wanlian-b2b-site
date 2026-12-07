@@ -1,0 +1,208 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'step-1-verify-company', label: '1. ตรวจสอบบริษัท ไม่ใช่โบรชัวร์' },
+	{ id: 'step-2-match-standard', label: '2. จับคู่สินค้ากับมาตรฐานบนใบสั่งซื้อ' },
+	{ id: 'step-3-demand-testing', label: '3. กำหนดการทดสอบรายชิ้นและการทดสอบโดยบุคคลที่สาม' },
+	{ id: 'step-4-counterfeit-red-flags', label: '4. รู้จักสัญญาณสินค้าปลอม' },
+	{ id: 'step-5-documentation', label: '5. ล็อกเอกสารให้ครบก่อนชำระเงิน' },
+	{ id: 'wanlian-verification', label: '6. Wanlian Fluid จัดการการตรวจสอบอย่างไร' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' },
+	{ id: 'sources', label: 'แหล่งอ้างอิง' }
+];
+
+const faq = [
+	{
+		question: 'ใบรับรอง ISO 9001 เพียงพอที่จะไว้วางใจซัพพลายเออร์จีนได้หรือไม่',
+		answer: 'ไม่ เพียงพอ — เป็นเพียงจุดเริ่มต้น ต้องตรวจว่าใบรับรองยังมีผลและอยู่ในขอบเขตกับหน่วยออกใบรับรอง แล้วนำไปประกอบกับการตรวจโรงงานสดและการตรวจสอบโดยบุคคลที่สาม ISO 9001 รับรองระบบบริหารคุณภาพ ไม่ได้รับรองการสอดคล้องของสินค้าใดสินค้าหนึ่ง'
+	},
+	{
+		question: 'หัวจ่ายน้ำดับเพลิงควรผ่านการทดสอบใดก่อนจัดส่งออก',
+		answer: 'อย่างน้อยที่สุดคือการทดสอบแรงดันตัวเรือนและการทดสอบซีทหรือการรั่วตามมาตรฐานที่คุณกำหนด (เช่น AWWA C502 หรือ EN 14384) ขอบันทึกการทดสอบเป็นรายชิ้น และสำหรับโครงการสำคัญให้ขอการทดสอบที่มีบุคคลที่สามร่วมเป็นพยานก่อนจัดส่ง'
+	},
+	{
+		question: 'จำเป็นต้องมีการรับรอง UL หรือ FM เพื่อนำเข้าอุปกรณ์ดับเพลิงจากจีนหรือไม่',
+		answer: 'จำเป็นเฉพาะเมื่อตลาดปลายทางหรือสัญญาของคุณกำหนด โดยทั่วไปสำหรับชิ้นส่วนระบบป้องกันอัคคีภัยในสหรัฐฯ และแคนาดา โครงการเทศบาลและอุตสาหกรรมระหว่างประเทศส่วนใหญ่ใช้ข้อกำหนด AWWA, EN, BS หรือ ISO แทน'
+	},
+	{
+		question: 'จะตรวจสอบได้อย่างไรว่าใบรับรองของผู้ผลิตจีนเป็นของจริง',
+		answer: 'ขอหมายเลขใบรับรองและตรวจสอบโดยตรงกับหน่วยออกใบรับรองหรือฐานข้อมูลการรับรองระดับชาติ ให้ถือว่ารูปภาพใบรับรองที่แนบมากับอีเมลยังไม่ได้รับการยืนยันจนกว่าคุณจะตรวจสอบได้เองอย่างเป็นอิสระ'
+	},
+	{
+		question: 'การตรวจสอบโดยบุคคลที่สามมีค่าใช้จ่ายเท่าใด',
+		answer: 'โดยทั่วไปเป็นสัดส่วนเล็กน้อยของมูลค่าตู้คอนเทนเนอร์ ขึ้นกับหน่วยงาน ขอบเขตงาน และสถานที่ สำหรับการสั่งซื้ออุปกรณ์ป้องกันอัคคีภัยครั้งแรก ถือเป็นการประกันที่ถูกที่สุดที่มีอยู่'
+	},
+	{
+		question: 'สั่งตัวอย่างหรือล็อตแรกจำนวนน้อยก่อนตัดสินใจได้หรือไม่',
+		answer: 'ได้ ผู้ผลิตที่มีชื่อเสียงรวมถึง Wanlian Fluid รองรับการสั่งตัวอย่างและการสั่งซื้อครั้งแรกตามการสอบถาม ใช้รอบตัวอย่างนี้เพื่อทดลองเช็กลิสต์การตรวจสอบของคุณเองก่อนขยายปริมาณ'
+	}
+];
+
+const productRows = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'หัวจ่ายน้ำดับเพลิงกันเยือกแข็งแบบเหนือดิน (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'หัวจ่ายน้ำกลางแจ้งแบบท่อแห้งกันเยือกแข็งสำหรับโครงข่ายดับเพลิงเทศบาล' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'วาล์วประตูหน้าจานซีทยืดหยุ่นเหล็กหล่อดักทิล (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'วาล์วปิดกั้นเต็มขนาดสำหรับท่อเมนน้ำและท่อดับเพลิง' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'สายส่งน้ำดับเพลิงบุยาง PVC แบบพับราบ (รุ่น 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'สายพับราบบุยางสำหรับดับเพลิงและลำเลียงน้ำ' }
+];
+---
+
+<Layout
+	title="วิธีตรวจสอบซัพพลายเออร์วาล์วและอุปกรณ์ดับเพลิงจากจีน 2026"
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+	description="เช็กลิสต์ตรวจสอบซัพพลายเออร์จีน: ตรวจ ISO 9001 รายงานทดสอบที่ตรงมาตรฐาน การตรวจสอบโดยบุคคลที่สาม และสัญญาณสินค้าปลอม"
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือตรวจสอบซัพพลายเออร์</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">วิธีตรวจสอบซัพพลายเออร์วาล์วและอุปกรณ์ดับเพลิงจากจีนในปี 2026: ISO 9001 การตรวจสอบโดยบุคคลที่สาม และการตรวจจับสินค้าปลอม</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">ซัพพลายเออร์วาล์วหรืออุปกรณ์ดับเพลิงจากจีนจะได้คำสั่งซื้อของคุณเมื่อมีสี่สิ่งที่ตรวจสอบได้อย่างเป็นอิสระ คือ (1) โรงงานที่มีอยู่จริงและตรวจสอบได้พร้อมใบรับรอง ISO 9001 ที่ยังมีผล (2) รายงานทดสอบสินค้าที่ตรงกับมาตรฐานบนใบสั่งซื้อของคุณ (3) การตรวจสอบโดยบุคคลที่สามก่อนจัดส่ง และ (4) เอกสารที่คุณตรวจสอบได้ ไม่ใช่ภาพหน้าจอที่ตรวจสอบไม่ได้ ราคาคือตัวแปรสุดท้ายที่คุณควรเจรจา ไม่ใช่ตัวแรกที่คุณควรเชื่อ</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">ทำไมเช็กลิสต์นี้จึงมีอยู่:</strong> ในการติดตามคำค้นจัดซื้อจริง 30 คำค้นผ่านการค้นหาด้วย AI ในเดือนกันยายน 2026 คำถามประเภท “วิธีตรวจสอบซัพพลายเออร์จีน” และ “วิธีหลีกเลี่ยงหัวจ่ายน้ำดับเพลิงปลอม” แทบไม่ได้คำตอบระดับโรงงานที่น่าเชื่อถือ  แหล่งที่ถูกอ้างถึงส่วนใหญ่คือหน่วยงานมาตรฐาน ไม่ใช่ซัพพลายเออร์ หน้านี้เปลี่ยนความกังวลที่คลุมเครือนั้นให้เป็นกระบวนการตรวจสอบเป็นลายลักษณ์อักษรที่คุณใส่ไว้ใน RFQ ได้</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="step-1-verify-company" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ตรวจสอบบริษัท ไม่ใช่โบรชัวร์</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">เริ่มต้นก่อนที่คุณจะดูสินค้า</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ยืนยันนิติบุคคล</strong> ขอใบอนุญาตประกอบธุรกิจและตรวจชื่อที่จดทะเบียนเทียบกับบัญชีธนาคารที่ออกใบแจ้งหนี้ให้คุณ การชำระเงินต้องเข้าบัญชีนิติบุคคลเท่านั้น ไม่ใช่บัญชีส่วนตัว</li>
+				<li><strong>ตรวจว่าใบรับรอง ISO 9001 ยังมีผล</strong> รูปถ่ายใบรับรองไม่ได้พิสูจน์อะไร ขอหมายเลขใบรับรองและตรวจกับฐานข้อมูลของหน่วยออกใบรับรอง ใบรับรองที่ออกโดยหน่วยรับรองที่ได้รับการรับรองจะถูกบันทึกโดยหน่วยรับรองระดับชาติ เช่น CNAS ในจีน หรือสมาชิก IAF ทั่วโลก ยืนยันว่าขอบเขตในใบรับรองครอบคลุมสินค้าที่คุณซื้อ ขอบเขต ISO 9001 ที่ระบุว่า “การค้า” ต่างจากที่ระบุว่า “การผลิต”</li>
+				<li><strong>ขอการตรวจโรงงานสด</strong> ผู้ผลิตจริงจะพาชมไลฟ์วิดีโอพื้นที่ผลิต การทดสอบ และการบรรจุเมื่อได้รับการร้องขอ การปฏิเสธหมายความว่าคุณอาจกำลังคุยกับโต๊ะการค้าที่แสร้งเป็นโรงงาน</li>
+				<li><strong>ตรวจประวัติการส่งออก</strong> ขอใบตราส่ง (bill of lading) ใบขนสินค้า หรือข้อมูลอ้างอิงลูกค้าในภูมิภาคของคุณ การจัดส่งออกที่ตรวจสอบได้สามครั้งมีค่ามากกว่าคำกล่าวอ้างทางการตลาดจำนวนเท่าใดก็ตาม</li>
+			</ul>
+
+			<h2 id="step-2-match-standard" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. จับคู่สินค้ากับมาตรฐานบนใบสั่งซื้อ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ข้อผิดพลาดในการจัดหาที่พบบ่อยที่สุดคือการซื้อ “หัวจ่ายน้ำดับเพลิง” แทนที่จะเป็น “หัวจ่ายน้ำดับเพลิงที่ผ่าน<em>มาตรฐานนี้</em>” ก่อนเปรียบเทียบใบเสนอราคา ให้เขียนมาตรฐานที่โครงการของคุณกำหนดลงไปก่อน</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>หัวจ่ายน้ำดับเพลิง:</strong> AWWA C502 (แบบท่อแห้ง ข้อกำหนดการประปาสหรัฐฯ), EN 14384 (หัวจ่ายน้ำแบบเสา ยุโรป), BS 750 (สหราชอาณาจักร) หรือมาตรฐานเทียบเท่าในรหัสประเทศของคุณ</li>
+				<li><strong>สายส่งน้ำดับเพลิง:</strong> NFPA 1961 (สายดับเพลิงโจมตีของสหรัฐฯ), EN 14540 หรือมาตรฐานเทียบเท่าระดับประเทศ บวกกับมาตรฐานข้อต่อที่หน่วยดับเพลิงของคุณใช้จริง ได้แก่ เกลียว NH ในสหรัฐฯ, Storz ในหลายส่วนของยุโรป, แบบข้อต่อเร็ว (BS 336) ในสหราชอาณาจักร</li>
+				<li><strong>วาล์ว:</strong> AWWA C515 (วาล์วประตูซีทยืดหยุ่น สหรัฐฯ), EN 1074 (วาล์วสำหรับระบบจ่ายน้ำ ยุโรป), ISO 5208 (การทดสอบการรั่วของวาล์ว) และชั้นพิกัดแรงดัน (PN หรือ ANSI class) ที่ระบบของคุณกำหนด</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">ไม่แน่ใจว่าตลาดของคุณอยู่ภายใต้กรอบมาตรฐานใด <a href="/th/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">คู่มือมาตรฐานหัวจ่ายน้ำดับเพลิง สายส่งน้ำ และวาล์ว</a> ของเราอธิบาย AWWA, NFPA, EN, BS และ ISO ด้วยภาษาที่เข้าใจง่ายพร้อมตารางเปรียบเทียบมาตรฐาน</p>
+			<p class="text-gray-700 leading-relaxed">จากนั้นขอให้ซัพพลายเออร์แสดง<strong>รายงานทดสอบที่ตรงกับมาตรฐานนั้น</strong> สำหรับรุ่นที่ระบุในใบเสนอราคาของคุณ (เช่น <a href="/th/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">หัวจ่ายน้ำดับเพลิงกันเยือกแข็งแบบเหนือดิน SS100</a>, <a href="/th/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">วาล์วประตูหน้าจานซีทยืดหยุ่น Z41X</a> หรือ <a href="/th/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">สายส่งน้ำดับเพลิงบุยางแบบพับราบ 8-65</a>) ไม่ใช่ใบรับรองคุณภาพแบบทั่วไป</p>
+
+			<h2 id="step-3-demand-testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. กำหนดการทดสอบรายชิ้นและการทดสอบโดยบุคคลที่สาม</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">มาตรฐานกำหนดการทดสอบ ซัพพลายเออร์เลือกว่าจะทำเข้มงวดเพียงใด ให้ยืนกรานในเรื่องต่อไปนี้</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>การทดสอบแรงดันและการรั่วเป็นรายชิ้น</strong> ผู้ผลิตที่รับผิดชอบจะทดสอบแรงดันตัวเรือนของวาล์วและหัวจ่ายน้ำทุกตัว และทดสอบการรั่วของอากาศทุกชิ้น ไม่ใช่นโยบาย “สุ่มตัวอย่างต่อล็อต” ที่ซ่อนอยู่ในตัวอักษรเล็ก Wanlian Fluid เป็นตัวอย่างที่ระบุว่าทดสอบแรงดันตัวเรือนและการรั่วอากาศ 100% ทุกชิ้นก่อนการเคลือบอีพ็อกซี่และการบรรจุ</li>
+				<li><strong>การตรวจสอบโดยบุคคลที่สามก่อนจัดส่ง</strong> แต่งตั้งหน่วยตรวจสอบอิสระ (SGS, Bureau Veritas, Intertek, TÜV หรือบริษัทท้องถิ่นที่มีชื่อเสียง) เพื่อร่วมเป็นพยานการทดสอบ ตรวจวัสดุ และทบทวนเอกสารที่โรงงานก่อนสินค้าออก สำหรับผู้ซื้อส่วนใหญ่ ค่าใช้จ่ายนี้ต่ำกว่าความเสียหายจากตู้คอนเทนเนอร์ที่ผิดพลาดหนึ่งตู้มาก</li>
+				<li><strong>การสุ่มตัวอย่างที่ตรงกับความเสี่ยงของคุณ</strong> หากมาตรฐานที่คุณซื้อกำหนดระดับการตรวจสอบ ให้ปฏิบัติตาม สำหรับอุปกรณ์เทศบาลหรือความปลอดภัยจากอัคคีภัยที่สำคัญ ควรเลือกการตรวจ 100% ในการสั่งซื้อครั้งแรก แล้วตกลงแผนการสุ่มตาม AQL ในการสั่งซื้อซ้ำ</li>
+			</ul>
+
+			<h2 id="step-4-counterfeit-red-flags" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. รู้จักสัญญาณสินค้าปลอม</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวจ่ายน้ำและวาล์วปลอมเป็นปัญหาที่มีบันทึกไว้ในห่วงโซ่อุปทานความปลอดภัยจากอัคคีภัยทั่วโลก ให้สังเกต</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ราคาต่ำกว่าตลาดมาก</strong> สำหรับสินค้าที่สอดคล้องมาตรฐานเดียวกัน งานหล่อเหล็กหล่อดักทิลที่สอดคล้อง การหุ้ม EPDM และการเคลือบที่ได้รับการรับรอง ล้วนมีต้นทุนขั้นต่ำที่แท้จริง</li>
+				<li><strong>ใบรับรองที่ไม่ตรงกับสินค้า</strong> ชื่อบริษัทผิด สายผลิตภัณฑ์ผิด วันที่หมดอายุ หรือใบรับรองที่เป็นของชื่อแบรนด์อื่นที่ไม่ใช่แบรนด์ในใบเสนอราคาของคุณ</li>
+				<li><strong>การปฏิเสธการตรวจด้วยวิดีโอ ที่อยู่โรงงานที่ไม่มีอยู่จริง หรือข้ออ้างว่า “โรงงานอยู่ไกลมาก เราจัดการทุกอย่างให้”</strong></li>
+				<li><strong>การย่อป้ายชื่อและเครื่องหมาย</strong> มาตรฐานมักกำหนดให้มีเครื่องหมายถาวร (หมายเลขมาตรฐาน ขนาด พิกัดแรงดัน ตัวตนผู้ผลิต และการสอบกลับการผลิต) เครื่องหมายที่หายไปหรือไม่สอดคล้องกันคือความล้มเหลวตั้งแต่ขั้นคัดกรอง</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">หากคุณรับช่วงห่วงโซ่อุปทานเดิมมา ให้ตรวจเครื่องหมายเทียบกับมาตรฐาน ขอบันทึกการทดสอบของโรงงานสำหรับล็อตนั้น และตรวจสอบแบบสุ่มด้วยบุคคลที่สามก่อนสั่งซื้อซ้ำ</p>
+
+			<h2 id="step-5-documentation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ล็อกเอกสารให้ครบก่อนชำระเงิน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ชุดเอกสารส่งออกที่สมบูรณ์จากผู้ผลิตจีนควรมีอย่างน้อย ได้แก่ ใบแจ้งหนี้ทางการค้า ใบรายการบรรจุ ใบตราส่ง หนังสือรับรองถิ่นกำเนิดสินค้า ใบรับรอง ISO 9001 (ฉบับปัจจุบันที่ตรวจสอบแล้ว) รายงานทดสอบรายล็อตที่ตรงกับมาตรฐานของคุณ และหากคุณสั่งไว้ ก็คือรายงานการตรวจสอบโดยบุคคลที่สาม ให้ระบุรายการเอกสารไว้ในใบสั่งซื้อ เพื่อให้เป็นหน้าที่ตามสัญญา ไม่ใช่คำขอที่สุภาพ</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">เอกสาร</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สิ่งที่พิสูจน์</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">สัญญาณเตือนในการคัดกรอง</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ใบแจ้งหนี้ทางการค้าและใบรายการบรรจุ</td>
+							<td class="px-4 py-3 text-gray-700">เนื้อหา ปริมาณ และราคาต่อหน่วยของการจัดส่งตามกฎหมาย</td>
+							<td class="px-4 py-3 text-gray-700">นิติบุคคลบนใบแจ้งหนี้ต่างจากผู้ถือบัญชีธนาคาร</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ใบตราส่ง</td>
+							<td class="px-4 py-3 text-gray-700">สินค้าที่จัดส่งจริง เส้นทาง และวันที่</td>
+							<td class="px-4 py-3 text-gray-700">แสดงใบตราส่ง “ฉบับร่าง” แทนฉบับที่จัดส่งแล้วในการสั่งซื้อครั้งแรก</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">หนังสือรับรองถิ่นกำเนิดสินค้า</td>
+							<td class="px-4 py-3 text-gray-700">การอ้างถิ่นกำเนิดเพื่อการศุลกากรและภาษี</td>
+							<td class="px-4 py-3 text-gray-700">ประเทศกำเนิดไม่ตรงกับโรงงานที่คุณตรวจสอบ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ใบรับรอง ISO 9001</td>
+							<td class="px-4 py-3 text-gray-700">ระบบบริหารคุณภาพ ฉบับปัจจุบันและอยู่ในขอบเขต</td>
+							<td class="px-4 py-3 text-gray-700">ผู้ออกหรือหมายเลขใบรับรองที่ตรวจสอบกับหน่วยออกใบรับรองไม่ได้</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">รายงานทดสอบรายล็อต</td>
+							<td class="px-4 py-3 text-gray-700">สินค้าผ่านมาตรฐานที่ระบุในใบสั่งซื้อของคุณ</td>
+							<td class="px-4 py-3 text-gray-700">รายงานอ้างมาตรฐานหรือรุ่นที่ต่างจากใบเสนอราคาของคุณ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">รายงานการตรวจสอบโดยบุคคลที่สาม</td>
+							<td class="px-4 py-3 text-gray-700">พยานอิสระของการทดสอบและเครื่องหมาย</td>
+							<td class="px-4 py-3 text-gray-700">“การตรวจสอบ” ที่ดำเนินการโดยพนักงานของผู้ขายเอง</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="wanlian-verification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Wanlian Fluid จัดการการตรวจสอบอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หากรายชื่อที่คุณคัดเลือกมี Wanlian Fluid กระบวนการตรวจสอบข้างต้นคือบทสนทนาที่เราคาดหวังว่าจะมีกับเรา การผลิตดำเนินการบนสายการผลิตของเราเองในเมืองฉวนโจว มณฑลฝูเจี้ยน โดยบางรายการผลิตโดยพันธมิตรการผลิตที่ผ่านการคัดสรร ภายใต้ระบบบริหารคุณภาพ ISO 9001 ตัวเรือนวาล์วกลึง CNC ภายในโรงงาน และวาล์ว หัวจ่ายน้ำ และสายส่งน้ำทุกชิ้นผ่านการทดสอบแรงดันตัวเรือน 100% และทดสอบการรั่วของอากาศก่อนการตกแต่ง ใบเสนอราคาตามการสอบถามมาพร้อมเอกสารข้อมูลและการสนับสนุนด้านการใช้งาน และบริการ OEM/ODM บรรจุภัณฑ์ส่งออก และเอกสารสินค้าจะประสานกับคำสั่งซื้อ ขอใบรับรองและรายงานทดสอบที่ตรงกับมาตรฐานบนใบสั่งซื้อของคุณจากเรา เราถือว่าคำขอนั้นเป็นสัญญาณของผู้ซื้อที่จริงจัง</p>
+			<p class="text-gray-700 leading-relaxed">สำหรับกรอบการตรวจโรงงานในรูปแบบเช็กลิสต์ โปรดดู<a href="/th/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">เช็กลิสต์การจัดซื้อวาล์ว B2B</a> ของเรา และหากต้องการเทียบผู้ผลิตตะวันตกกับเราก่อนคัดรายชื่อ โปรดอ่าน <a href="/th/guides/wanlian-fluid-vs-american-avk/" class="text-brand-blue font-semibold hover:underline">Wanlian Fluid กับ American AVK</a></p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">แหล่งอ้างอิง</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>ISO — การบริหารคุณภาพและมาตรฐานวาล์ว/ของไหล: <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>AWWA — มาตรฐานหัวจ่ายน้ำและวาล์ว (เช่น AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — มาตรฐานสายส่งน้ำดับเพลิงและอุปกรณ์ป้องกันอัคคีภัย (เช่น NFPA 1961): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>Wanlian Fluid — ข้อมูลบริษัท ISO 9001 และนโยบายการทดสอบ: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">ข้อกำหนดการตรวจสอบแตกต่างกันตามตลาดปลายทางและข้อกำหนดโครงการ โปรดยืนยันมาตรฐานและแนวทางการตรวจสอบที่ใช้บังคับกับหน่วยงานว่าจ้างของคุณก่อนสั่งซื้อ ข้อมูลเป็นปัจจุบัน ณ เดือนกันยายน 2026</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">กำลังวางแผนสั่งซื้อครั้งแรกจากซัพพลายเออร์วาล์วหรืออุปกรณ์ดับเพลิงจีนหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งมาตรฐาน ประเทศปลายทาง และข้อกำหนดการตรวจสอบมาให้เรา เราจะตอบกลับพร้อมใบรับรอง รายงานทดสอบรายล็อต และแฟ้มเอกสารการตรวจสอบภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=Supplier%20Verification%20%26%20RFQ" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%27d%20like%20to%20verify%20your%20factory%20and%20request%20certificates%20and%20test%20reports" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชทบน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

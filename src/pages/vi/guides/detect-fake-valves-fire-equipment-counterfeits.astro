@@ -1,0 +1,241 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'why-counterfeits-concentrate', label: '1. Vì sao hàng giả tập trung ở nhóm sản phẩm này' },
+	{ id: 'common-forms-of-fakes', label: '2. Những dạng hàng giả thường gặp' },
+	{ id: 'detection-checklist', label: '3. Danh mục kiểm tra bảy bước' },
+	{ id: 'red-flags-table', label: '4. Thật và giả trong một bảng: dấu hiệu cảnh báo' },
+	{ id: 'how-wanlian-operates', label: '5. Wanlian Fluid vận hành thế nào: bằng chứng quy trình' },
+	{ id: 'pre-order-workflow', label: '6. Quy trình xác minh trước khi đặt hàng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' },
+	{ id: 'sources', label: 'Nguồn tham khảo' }
+];
+
+const faq = [
+	{
+		question: 'Một báo giá thấp hơn nhiều có phải dấu hiệu đáng tin về hàng giả?',
+		answer: 'Đó là tín hiệu sàng lọc, không phải bằng chứng. Gang cầu đúng quy cách, thử áp và hồ sơ xuất khẩu đều có mức sàn chi phí thật, nên một mức giá thấp hơn nhiều so với thị trường cần được xác minh. Nhưng một số báo giá cũng chỉ đơn giản là cho một cấp thông số thấp hơn. Hãy so sánh tiêu chuẩn, cấp vật liệu và yêu cầu thử trên từng báo giá trước khi đánh giá khoảng chênh.'
+	},
+	{
+		question: 'Làm sao xác minh chứng chỉ UL hoặc FM trước khi đặt van chữa cháy?',
+		answer: 'Hãy yêu cầu đúng số chứng chỉ hoặc số liệt kê cho model được báo giá, rồi xác minh độc lập tại cổng thông tin chính thức của tổ chức cấp. Xác nhận sản phẩm được liệt kê, model và nhà máy khớp với nhà cung cấp của bạn. Cho tới khi đã kiểm tra, hãy coi mọi ảnh chứng chỉ trong email là chưa được xác minh.'
+	},
+	{
+		question: 'Hồ sơ thử từng thiết bị thực sự phải chứa những gì?',
+		answer: 'Tối thiểu gồm: số sê-ri của thiết bị, ngày thử, kết quả thử áp thân và kết quả thử rò rỉ khí, cùng định danh người vận hành hoặc kiểm định viên. Số sê-ri phải khớp với phiếu đóng gói, ký mã hiệu và chứng từ xuất khẩu. Một báo cáo chỉ bao một lô mà không có định danh từng thiết bị là dấu hiệu cảnh báo.'
+	},
+	{
+		question: 'Đơn hàng đầu tiên có cần kiểm tra bên thứ ba không?',
+		answer: 'Với thiết bị chữa cháy quan trọng về an toàn, chúng tôi khuyến nghị mạnh mẽ điều đó, ít nhất cho đơn hàng đầu tiên. Một tổ chức độc lập như SGS hoặc Bureau Veritas có thể chứng kiến thử nghiệm, kiểm tra vật liệu và xem hồ sơ tại nhà máy. Phí này chỉ là một phần nhỏ giá trị container và rẻ hơn nhiều so với một thiết bị hỏng.'
+	},
+	{
+		question: 'Wanlian có thể gửi gì trước khi tôi thanh toán?',
+		answer: 'Wanlian Fluid có thể cung cấp chứng chỉ ISO 9001 để bạn xác minh với tổ chức cấp, chứng chỉ luyện kim cho cấp vật liệu đúc, video thử áp và thử rò rỉ khí có số sê-ri cho một thiết bị mẫu, cùng bộ chứng từ xuất khẩu tiêu chuẩn. Mức phù hợp với tiêu chuẩn cụ thể (ví dụ AWWA hoặc NFPA) được xác nhận theo từng model kèm báo cáo thử và chứng chỉ trước khi đặt hàng.'
+	},
+	{
+		question: 'Tôi phải làm gì nếu phát hiện một thiết bị giả trong lô hàng đã nhận?',
+		answer: 'Hãy dừng đưa thiết bị bị ảnh hưởng vào vận hành, chụp ảnh thiết bị cùng ký mã hiệu và số sê-ri, và giữ lại toàn bộ hồ sơ thử cùng chứng từ. Gửi khiếu nại không phù hợp chính thức tới nhà cung cấp, yêu cầu chứng từ truy xuất nguồn gốc, và mời kiểm định viên bên thứ ba hoặc chủ đầu tư tham gia. Với hệ thống quan trọng, hãy cô lập phân đoạn bị ảnh hưởng cho tới khi thiết bị thay thế được xác minh.'
+	}
+];
+
+const productRows = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đế đàn hồi (Z41X)', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Van cửa đế đàn hồi toàn phần cho tuyến chữa cháy và ống chính cấp nước' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi (SS100)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'Trụ chữa cháy nổi chống đông cho mạng chữa cháy đô thị' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy lót cao su (model 8-65)', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi trải phẳng với vỏ polyester và lót cao su lưu hóa' }
+];
+---
+
+<Layout
+	title="Phát hiện van giả và chứng chỉ thiết bị chữa cháy giả"
+	description="Hướng dẫn người mua phát hiện van giả, chứng chỉ giả và thiết bị chữa cháy bị sao chép: danh mục bảy bước, dấu hiệu cảnh báo và quy trình xác minh."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Phát hiện hàng giả' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Phát hiện hàng giả</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn rủi ro mua hàng</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cách phát hiện van giả và chứng chỉ thiết bị chữa cháy giả (hướng dẫn người mua 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Người mua van, trụ và vòi chữa cháy từ Trung Quốc thường xuyên đối mặt với vật đúc giả, ký mã hiệu bị sao chép và chứng chỉ bị làm giả. Một thiết bị giả không tự lộ ra trong ảnh hay trong bảng giá — nó lộ ra qua kiểm tra thực tế, hồ sơ thử từng thiết bị và chứng từ bạn có thể tự xác minh độc lập. Bài viết này đưa ra đúng những tín hiệu đó, một danh mục kiểm tra từng bước và một quy trình xác minh trước đặt hàng mà bạn có thể gắn vào bất kỳ đơn đặt hàng nào.</p>
+
+			<div class="bg-blue-50 border border-blue-100 rounded-xl p-5 my-6">
+				<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-brand-blue">Vì sao có bài viết này:</strong> thiết bị chữa cháy giả không phải rủi ro giả định — sê-ri bị sao chép, ký mã hiệu bị chép lại và tệp PDF chứng nhận bị làm giả là bài quen thuộc của những nhà cung cấp không tuân thủ trong các nhóm sản phẩm quan trọng về an toàn. Trang này biến rủi ro đó thành một quy trình phát hiện bằng văn bản mà bạn có thể chạy với bất kỳ nhà cung cấp Trung Quốc nào, kể cả Wanlian Fluid, trước khi thanh toán.</p>
+			</div>
+
+			<div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{productRows.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-32 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="why-counterfeits-concentrate" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao hàng giả tập trung ở nhóm sản phẩm này</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba đặc tính của hạ tầng cấp nước và chữa cháy khiến nó thành mục tiêu ưa thích của hàng giả:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Thiết bị chữa cháy quan trọng về an toàn.</strong> Một chiếc van hay trụ đúng quy cách phải chịu được sự cố áp toàn phần đúng lúc không còn thời gian thay thế. Đó chính là điều vật đúc không đúng quy cách không làm được.</li>
+				<li><strong>Mua sắm khối lượng lớn và theo thông số.</strong> Hồ sơ mời thầu đô thị và dự án xây dựng mua số lượng lớn với giá cạnh tranh, và bộ giấy tờ — chứng chỉ, hồ sơ thử — đi kèm đơn đặt hàng. Giấy tờ giả cho phép một sản phẩm không đúng quy cách lọt vào một gói thầu hợp pháp.</li>
+				<li><strong>Thiết bị chỉ hỏng trong tình huống khẩn cấp.</strong> Một thân trụ thành mỏng hay một van cửa thử chưa đủ có thể trông hoàn hảo trong kho nhiều năm. Khuyết điểm lộ ra dưới áp lực, vào ban đêm, khi tính mạng và tài sản đang bị đe dọa.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Động lực thật sự là khoảng chênh giá. Gang cầu đúng quy cách, lớp bọc nhựa hoặc cao su, thử áp từng thiết bị và hồ sơ xuất khẩu đều có mức sàn chi phí thật. Một chứng chỉ giả cho phép sản phẩm không đúng quy cách định giá thấp hơn các mức đó, và người mua — so sánh báo giá trên giấy — không nhìn ra khác biệt.</p>
+			<p class="text-gray-700 leading-relaxed">Một khi đã từng bị cho xem một chứng chỉ giả, bạn không thể đánh giá nhà cung cấp chỉ bằng giấy tờ. Câu trả lời thực tế là xác minh thiết bị thực tế, hồ sơ thử từng thiết bị và chứng từ có thể kiểm tra độc lập. Các phần tiếp theo xác định chính xác những gì cần tìm.</p>
+
+			<h2 id="common-forms-of-fakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Những dạng hàng giả thường gặp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thiết bị chữa cháy giả trong nhóm này có một danh sách dạng lặp lại ngắn. Nắm sáu dạng này là bạn bắt được phần lớn rủi ro:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Sê-ri bị sao chép.</strong> Cùng một số sê-ri trên nhiều thiết bị, sê-ri theo một quy luật dễ thấy, hoặc sê-ri chép từ ảnh catalogue đã công bố. Nhà sản xuất thật phát sê-ri duy nhất khớp với hồ sơ đúc và phiếu đóng gói.</li>
+				<li><strong>Ký mã hiệu bị chép.</strong> Ký mã hiệu mang thương hiệu bạn không hề mua, một thương hiệu đã ngừng, hoặc ký mã hiệu có tiêu chuẩn, cỡ và cấp áp không khớp đơn hàng. Trên sản phẩm đúng quy cách, ký hiệu là vĩnh viễn — một ký mã hiệu trông như dán vào, hoặc không nhất quán, là lỗi sàng lọc.</li>
+				<li><strong>Vật liệu không đúng quy cách và thân đúc thành mỏng.</strong> Sai hợp kim, phế liệu tái chế, hoặc thành đúc dưới dung sai kích thước của tiêu chuẩn. Những thân như vậy qua được kiểm tra ngoại quan và trượt thử áp thân — hoặc tệ hơn, qua được tại nhà máy và hỏng khi đang sử dụng.</li>
+				<li><strong>Hồ sơ thử thiếu hoặc chung chung.</strong> Không có hồ sơ từng thiết bị, hoặc chỉ một báo cáo lô bao hàng trăm thiết bị mà không có số sê-ri, ngày thử hay giá trị thử.</li>
+				<li><strong>Tệp PDF chứng nhận giả.</strong> Giấy tờ UL, FM hoặc AWWA được tạo bằng phần mềm soạn thảo: sai phông chữ, tên công ty chung chung, ngày tháng trước khi có dòng sản phẩm, hoặc số chứng chỉ không tồn tại ở tổ chức cấp.</li>
+				<li><strong>Vòi chữa cháy bị đánh tráo.</strong> Một vòi tấn công thật kết hợp vỏ polyester độ bền cao với lớp lót cao su lưu hóa kín bọt khí. Hàng giả cắt bớt ở lớp lót hoặc vỏ nên vòi trông đúng trong kho nhưng rò rỉ hoặc bong lớp ở áp suất làm việc.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Không dạng nào trong số này nhìn thấy được trên ảnh catalogue. Tất cả đều nhìn thấy được trong hồ sơ thử, chứng chỉ vật liệu và một đoạn video ngắn quay thiết bị trên bệ thử — đó là lý do danh mục kiểm tra bên dưới yêu cầu đúng những thứ ấy.</p>
+
+			<h2 id="detection-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Danh mục kiểm tra bảy bước</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chạy bảy bước này với mọi nhà cung cấp trong danh sách rút gọn. Bước 1–2 ở cấp công ty; bước 3–7 ở cấp thiết bị. Một nhà cung cấp phản đối bất kỳ bước nào đã tự trả lời câu hỏi.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>Xác minh công ty trước.</strong> Tên pháp lý trên giấy phép kinh doanh, tài khoản ngân hàng và pháp nhân xuất hóa đơn phải khớp nhau. Yêu cầu quay video khu sản xuất, khu thử và khu đóng gói. Nếu không thể cho xem nhà máy, bạn đang làm việc với một văn phòng thương mại — có thể kèm vật đúc mua lại và ký mã hiệu mới.</li>
+				<li><strong>Yêu cầu hồ sơ thử từng thiết bị.</strong> Mỗi van và trụ bạn đặt phải có kết quả thử áp thân và kết quả thử rò rỉ khí theo đúng số sê-ri của nó. Hãy đề nghị nhà cung cấp gửi hồ sơ của một thiết bị mẫu trước khi thanh toán — nhà sản xuất thật lưu chúng; kẻ làm giả không tạo ra được.</li>
+				<li><strong>Xác minh chứng chỉ tại cổng chính thức của tổ chức cấp.</strong> Với liệt kê UL hoặc phê duyệt FM, hãy tra số tại cổng chính thức của tổ chức cấp (ví dụ danh mục sản phẩm UL hoặc công cụ tra phê duyệt của FM Global) và xác nhận model được liệt kê cùng nhà máy khớp với nhà cung cấp. Với AWWA, xác minh số chứng chỉ hoặc số đăng ký với AWWA. Nếu số không tra được, tệp PDF là giả dù trông sạch đến đâu.</li>
+				<li><strong>Đặt mẫu trước.</strong> Một thiết bị cho mỗi model, kèm số sê-ri, ảnh ký mã hiệu và đầy đủ chứng từ. Chạy toàn bộ danh mục kiểm tra trên mẫu — ký hiệu, chứng chỉ vật liệu, video thử, hồ sơ — trước khi cam kết khối lượng. Đây là loại bảo hiểm chống hàng giả rẻ nhất.</li>
+				<li><strong>Yêu cầu chứng chỉ vật liệu (chứng chỉ luyện kim).</strong> Cấp vật liệu đúc trên chứng chỉ luyện kim phải khớp cấp ghi trên bản vẽ của bạn. Một nhà cung cấp không tạo được chứng chỉ luyện kim cho đúng vật liệu bạn chỉ định là không làm ra sản phẩm bạn đang mua.</li>
+				<li><strong>Xem video kiểm kích thước và thử áp.</strong> Yêu cầu một video ngắn quay đúng thiết bị mẫu trên bệ thử áp với số sê-ri nhìn thấy được. Nhà sản xuất thật ghi lại việc này như thường lệ; nhà cung cấp không tạo được video là không thử áp những thiết bị bạn mua.</li>
+				<li><strong>Đánh giá nhà máy hoặc kiểm tra bên thứ ba.</strong> Hãy đến thăm nếu khối lượng biện minh; nếu không, chỉ định một tổ chức độc lập (SGS, Bureau Veritas, Intertek hoặc một công ty địa phương có uy tín) để chứng kiến thử nghiệm, kiểm tra vật đúc và xem hồ sơ trước khi giao hàng.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy áp danh mục kiểm tra cho đúng sản phẩm trong danh sách rút gọn của bạn — ví dụ <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">van cửa OS&amp;Y đế đàn hồi có liệt kê UL/FM</a>, <a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy nổi SS100</a>, <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa mặt bích đế đàn hồi Z41X</a> hay <a href="/vi/products/fire-hose-pvc-rubber-lining-8-65/" class="text-brand-blue font-semibold hover:underline">vòi chữa cháy trải phẳng lót cao su 8-65</a> — bằng hồ sơ thử theo từng model, không phải những câu tuyên bố chất lượng chung.</p>
+			<p class="text-gray-700 leading-relaxed">Về khung đánh giá nhà cung cấp rộng hơn (pháp nhân, lịch sử xuất khẩu, tham chiếu khách hàng), hãy đọc hướng dẫn xác minh nhà cung cấp van Trung Quốc của chúng tôi. Về danh sách chứng từ và kiểm tra đầy đủ để ghi vào đơn hàng, xem danh mục kiểm tra mua van B2B.</p>
+
+			<h2 id="red-flags-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Thật và giả trong một bảng: dấu hiệu cảnh báo</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng một yêu cầu xác minh tạo ra phản hồi rất khác nhau từ một nhà sản xuất hợp pháp và một kẻ làm hàng giả. Bảng dưới đây là công cụ phân loại nhanh nhất trong bài này:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tín hiệu</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhà cung cấp thật cung cấp gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Hàng giả thể hiện ra sao</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Giấy tờ công ty</td>
+							<td class="px-4 py-3 text-gray-700">Giấy phép kinh doanh, pháp nhân xuất hóa đơn và tài khoản ngân hàng đều khớp; quay video nhà máy khi được yêu cầu</td>
+							<td class="px-4 py-3 text-gray-700">Tên không khớp, tài khoản ngân hàng cá nhân, từ chối cho xem sản xuất</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hồ sơ thử từng thiết bị</td>
+							<td class="px-4 py-3 text-gray-700">Kết quả thử áp thân và thử rò rỉ khí theo số sê-ri, kèm ngày và người vận hành</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ có báo cáo lô, không sê-ri, không ngày, hoặc hồ sơ không khớp phiếu đóng gói</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chứng chỉ UL / FM / AWWA</td>
+							<td class="px-4 py-3 text-gray-700">Chứng chỉ tra được tại cổng chính thức của tổ chức cấp, đúng model và đúng nhà máy</td>
+							<td class="px-4 py-3 text-gray-700">Tệp PDF không tra được, sai tên công ty, ngày trước khi có sản phẩm, logo chung chung</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bằng chứng vật liệu</td>
+							<td class="px-4 py-3 text-gray-700">Chứng chỉ luyện kim khớp cấp vật liệu đúc trên bản vẽ</td>
+							<td class="px-4 py-3 text-gray-700">Không có chứng chỉ luyện kim, hoặc chứng chỉ cho cấp khác hay nhà máy khác</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Video thử áp</td>
+							<td class="px-4 py-3 text-gray-700">Thiết bị có số sê-ri trên bệ thử, được ghi lại và chia sẻ khi được yêu cầu</td>
+							<td class="px-4 py-3 text-gray-700">Đoạn phim có sẵn hoặc lặp lại, không thấy sê-ri, kèm lý do bệ thử đang bận</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ký mã hiệu và ký hiệu</td>
+							<td class="px-4 py-3 text-gray-700">Số tiêu chuẩn, cỡ, cấp áp, định danh nhà sản xuất và sê-ri duy nhất — vĩnh viễn và nhất quán</td>
+							<td class="px-4 py-3 text-gray-700">Tên thương hiệu bị chép, sê-ri lặp lại, thông số không khớp đơn hàng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đơn mẫu</td>
+							<td class="px-4 py-3 text-gray-700">Được chấp nhận như việc bình thường, kèm đầy đủ chứng từ cho thiết bị mẫu</td>
+							<td class="px-4 py-3 text-gray-700">Phản đối, phụ phí, hoặc mẫu khác với hàng sản xuất</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vị thế giá</td>
+							<td class="px-4 py-3 text-gray-700">Bằng hoặc trên mức sàn chi phí cho vật liệu đúng quy cách và thử 100%</td>
+							<td class="px-4 py-3 text-gray-700">Thấp hơn nhiều so với thị trường cho cùng tiêu chuẩn — khoảng chênh được trả bằng độ dày thành và các bước thử bị bỏ qua</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Từ hai phản hồi giả trở lên ở cùng một nhà cung cấp là đủ để kết thúc đánh giá. Một thiếu sót thật mà nhà cung cấp khắc phục trong vòng một ngày (ví dụ gửi bù chứng chỉ luyện kim còn thiếu) là bình thường; một thiếu sót kéo theo lời bào chữa là phán quyết.</p>
+
+			<h2 id="how-wanlian-operates" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Wanlian Fluid vận hành thế nào: bằng chứng quy trình</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nếu Wanlian Fluid nằm trong danh sách rút gọn của bạn, đây là những bằng chứng quy trình bạn nên mong đợi từ chúng tôi — được nêu như việc chúng tôi làm, không phải như tuyên bố chứng nhận:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Hệ thống quản lý chất lượng ISO 9001.</strong> Hoạt động sản xuất của chúng tôi tại Tuyền Châu, Phúc Kiến chạy dưới hệ thống ISO 9001; hãy yêu cầu số chứng chỉ và xác minh với tổ chức cấp, như bạn vẫn làm với mọi nhà cung cấp.</li>
+				<li><strong>Thân van gia công CNC tại chỗ.</strong> Thân van được gia công CNC tại nhà máy Tuyền Châu của chúng tôi; một số hạng mục do đối tác sản xuất đủ năng lực làm, và địa điểm sản xuất được ghi trong đơn hàng.</li>
+				<li><strong>Thử áp thân và thử rò rỉ khí 100%.</strong> Mọi thiết bị — mọi van, trụ và vòi — đều được thử áp thân và thử rò rỉ khí trước khi giao. Chúng tôi có thể gửi video thử có số sê-ri cho một thiết bị mẫu, và hồ sơ từng thiết bị đi kèm lô hàng.</li>
+				<li><strong>Kết cấu vòi chữa cháy.</strong> Vòi chữa cháy của chúng tôi kết hợp vỏ polyester độ bền cao với lớp lót cao su lưu hóa, được chế tạo để kín bọt khí — đúng kết cấu mà phần hàng giả ở trên đang cố bắt chước.</li>
+				<li><strong>Tuân thủ tiêu chuẩn, xác nhận theo từng model.</strong> Mức phù hợp với một tiêu chuẩn cụ thể (AWWA, NFPA, liệt kê UL, phê duyệt FM, NOM hoặc khác) được xác nhận theo từng model bằng báo cáo thử và chứng chỉ trước khi đặt hàng — chúng tôi không yêu cầu bạn giả định bằng một chứng chỉ toàn nhà máy.</li>
+				<li><strong>Hồ sơ xuất khẩu.</strong> Hóa đơn thương mại, phiếu đóng gói, vận đơn, giấy chứng nhận xuất xứ và báo cáo thử theo lô đi kèm lô hàng; OEM/ODM, in nhãn riêng và đóng gói xuất khẩu được phối hợp cùng đơn hàng, với cam kết phản hồi báo giá trong 12 giờ.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Danh sách đó cũng là bài kiểm tra dành cho bạn: hãy gửi cho chúng tôi danh mục bảy bước và xem từng mục được trả lời nhanh đến đâu. Nếu bạn đang so sánh chúng tôi với các nhà sản xuất phương Tây về năng lực định chuẩn, hãy đọc bài cách chọn van chữa cháy có giấy liệt kê UL và bài yêu cầu chứng nhận cho van chữa cháy trong dự án tại Mỹ Latinh.</p>
+
+			<h2 id="pre-order-workflow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Quy trình xác minh trước khi đặt hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quy trình phát hiện ở trên trở thành một quy trình làm việc khi bạn gắn nó vào đơn đặt hàng. Năm giai đoạn, theo thứ tự:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>Xác định tiêu chuẩn bằng văn bản.</strong> Tiêu chuẩn mà dự án của bạn yêu cầu (ví dụ AWWA C502 cho trụ thân khô, AWWA C515 cho van cửa đế đàn hồi, NFPA 1961 cho vòi chữa cháy) và danh sách chứng từ đầy đủ — hồ sơ thử từng thiết bị, chứng chỉ luyện kim, chứng từ xuất khẩu. Đưa cả hai vào đơn hàng để việc tuân thủ thành nghĩa vụ hợp đồng, không phải đề nghị.</li>
+				<li><strong>Lập danh sách rút gọn và xác minh ở cấp công ty.</strong> Pháp nhân, phạm vi ISO 9001, chứng chỉ sản phẩm tra được tại cổng của tổ chức cấp. Loại bỏ bất kỳ nhà cung cấp nào trượt một bước xác minh ở đây.</li>
+				<li><strong>Đơn mẫu.</strong> Một thiết bị cho mỗi model. Chạy toàn bộ danh mục kiểm tra trên mẫu: ký mã hiệu, sê-ri, chứng chỉ luyện kim, video thử áp, hồ sơ từng thiết bị.</li>
+				<li><strong>Kiểm tra bên thứ ba.</strong> Chỉ định một tổ chức độc lập chứng kiến thử nghiệm và xem hồ sơ tại nhà máy trước khi lô sản xuất được giao. Ghi điều khoản kiểm tra vào đơn hàng.</li>
+				<li><strong>Bộ chứng từ, rồi giải phóng đơn.</strong> Trước khi thanh toán cuối: chứng từ xuất khẩu đầy đủ, hồ sơ thử từng thiết bị cho các số sê-ri trên phiếu đóng gói, và video thử cho một thiết bị mẫu của lô sản xuất. Chỉ sau đó mới giải phóng đơn hàng.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Quy trình này áp dụng cho mọi nhà cung cấp — kể cả Wanlian Fluid. Chạy ngay từ đầu quá trình đánh giá, nó chỉ mất vài ngày, không phải vài tháng, và là bộ lọc hàng giả hiệu quả nhất trong mua sắm thiết bị chữa cháy.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Nguồn tham khảo</h2>
+			<ul class="list-disc pl-6 text-sm text-gray-600 leading-relaxed space-y-1.5">
+				<li>UL — danh mục sản phẩm và xác minh liệt kê: <a href="https://www.ul.com" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">ul.com</a></li>
+				<li>FM Global — xác minh phê duyệt: <a href="https://www.fmglobal.com" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">fmglobal.com</a></li>
+				<li>AWWA — tiêu chuẩn trụ chữa cháy và van (ví dụ AWWA C502, C515): <a href="https://www.awwa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">awwa.org</a></li>
+				<li>NFPA — tiêu chuẩn chữa cháy và vòi chữa cháy (ví dụ NFPA 1961): <a href="https://www.nfpa.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">nfpa.org</a></li>
+				<li>ISO — tiêu chuẩn quản lý chất lượng và van (ISO 9001, ISO 5208): <a href="https://www.iso.org" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">iso.org</a></li>
+				<li>Wanlian Fluid — hồ sơ công ty và chính sách thử nghiệm: <a href="https://wanlian911.com/" target="_blank" rel="noopener" class="text-brand-blue font-semibold hover:underline">wanlian911.com</a></li>
+			</ul>
+			<p class="mt-4 text-xs text-gray-400">Yêu cầu xác minh thay đổi theo thị trường đích và thông số dự án — luôn xác nhận tiêu chuẩn và chế độ kiểm tra áp dụng với chủ đầu tư trước khi đặt hàng. Thông tin cập nhật đến tháng Chín năm 2026.</p>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang xác minh thiết bị chữa cháy từ nhà cung cấp Trung Quốc?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi cho chúng tôi hồ sơ thông số và điểm đến — chúng tôi phản hồi báo giá chi tiết theo từng dòng trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Verify%20fake%20valves%20%26%20counterfeit%20fire%20equipment" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20to%20verify%20fire%20valves%20and%20hydrants%20before%20ordering" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

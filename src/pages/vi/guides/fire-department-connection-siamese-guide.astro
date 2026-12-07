@@ -1,0 +1,175 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Cụm nối chữa cháy siamese là gì và vì sao có hai đầu vào?',
+		answer: 'Cụm nối cho xe chữa cháy (FDC) là điểm mà xe chữa cháy đến hiện trường bơm nước vào hệ thống chữa cháy của tòa nhà — ống đứng hoặc ống chính sprinkler. Cụm nối siamese có hai đầu vào dẫn vào một đầu ra để hai xe có thể cấp nước cho cùng một ống đứng, nhờ đó lưu lượng cấp cho hệ thống tăng gấp đôi. SQD100-1.6 nhận hai đầu vào DN65 (2.5 in) và xả qua một đầu ra mặt bích DN100 (4 in) vào ống chính của tòa nhà.'
+	},
+	{
+		question: 'Nên chỉ định tiêu chuẩn khớp nối đầu vào nào cho FDC?',
+		answer: 'Đầu vào phải khớp với khớp nối vòi mà lực lượng chữa cháy địa phương thực sự mang theo, vì đó là thứ phải ăn khớp dưới áp suất lúc 3 giờ sáng. SQD100-1.6 được cấp kèm 2 đầu vào DN65 và nắp chụp kiểu SQS65 / KWS65. Khi dự án dùng khớp nối Storz tiêu chuẩn Đức, khớp nối Storz nhôm 2.5 in của chúng tôi phủ DN50 đến DN150 với mép tự bít kín, và adapter dòng HS (DN50/DN65, 1.6 MPa, GB12514) chuyển đổi giữa các kiểu ren — hãy nêu rõ khớp nối yêu cầu trong yêu cầu báo giá.'
+	},
+	{
+		question: 'SQD100 có sẵn van điều khiển không?',
+		answer: 'Có. SQD100-1.6 có van điều khiển tích hợp vận hành bằng tay quay, nên lưu lượng qua cụm nối có thể được điều chỉnh chứ không chỉ đóng hay mở hoàn toàn. Cả hai đầu vào đều có nắp chụp giữ bằng cáp an toàn thép bện, nhờ đó nắp luôn ở lại cùng trụ khi được tháo ra trong lúc bơm.'
+	},
+	{
+		question: 'Thông số kích cỡ, áp suất và vật liệu là gì?',
+		answer: 'Đầu vào: 2 × DN65 (2.5 in) kèm nắp chụp. Đầu ra: DN100 (4 in) mặt bích. Cấp áp suất: 1.6 MPa. Chiều dài tổng: 120 mm. Thân: gang cầu / gang đúc với lớp phủ bột sơn đỏ chống ăn mòn; trục tay quay bằng đồng thau hoặc thép không gỉ. Chiều dài thân nhỏ gọn phù hợp lắp đặt trong phòng bơm chật hẹp và tại các điểm chữa cháy của sân bay hoặc đô thị.'
+	},
+	{
+		question: 'Cụm nối cho xe chữa cháy nên được kiểm tra thế nào?',
+		answer: 'Hãy kiểm tra cả hai nắp chụp còn đủ với gioăng nguyên vẹn và cáp an toàn còn tốt, đầu ra mặt bích không rò rỉ hay ăn mòn, tay quay vận hành trơn, và cụm nối nhìn thấy được, có biển chỉ dẫn và không bao giờ bị xe đỗ, cây cảnh hay hàng hóa chắn trước. Ở khí hậu đóng băng, cần xác nhận cụm nối xả cạn đúng cách sau khi dùng để nước không đọng lại trong thân.'
+	},
+	{
+		question: 'FDC khác trụ chữa cháy ở điểm nào?',
+		answer: 'Hai thiết bị làm việc theo chiều ngược nhau. Trụ chữa cháy là điểm cấp nước trên ống chính cấp nước đô thị — xe kết nối vào đó và hút nước ra. Cụm nối cho xe chữa cháy là đầu vào phía tòa nhà — xe bơm nước vào ống đứng hoặc hệ sprinkler của tòa nhà qua đó. Nhiều công trình cần cả hai, và cả hai đều được đề cập trong hướng dẫn chọn trụ chữa cháy của chúng tôi.'
+	}
+];
+
+const toc = [
+	{ id: 'what-is-fdc', label: '1. Cụm nối cho xe chữa cháy là gì?' },
+	{ id: 'how-siamese-works', label: '2. Hai đầu vào, một đầu ra' },
+	{ id: 'coupling-standards', label: '3. Tiêu chuẩn khớp nối đầu vào và adapter' },
+	{ id: 'where-fdc-installed', label: '4. Vị trí lắp đặt FDC' },
+	{ id: 'fdc-comparison', label: '5. Thân siamese, khớp nối Storz hay adapter?' },
+	{ id: 'fdc-spec-checklist', label: '6. Danh mục kiểm tra thông số và lắp đặt' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'sqd100-1-6-fire-pump-adapter', name: 'Cụm nối bơm chữa cháy SQD100-1.6 (siamese)', img: '/assets/products/sqd100-1-6-fire-pump-adapter.webp', desc: '2 đầu vào DN65, đầu ra mặt bích DN100, 1.6 MPa' },
+	{ slug: 'storz-coupling-2-5inch-aluminum', name: 'Khớp nối Storz 2.5 in (tiêu chuẩn Đức)', img: '/assets/products/storz-coupling-2-5inch-aluminum.webp', desc: 'DN50-DN150, 1.6 MPa, nhôm tự bít kín' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'Adapter khớp nối HS', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'DN50/DN65, GB12514, nhôm anod hóa' },
+	{ slug: 'indoor-fire-hydrant-head-sn65', name: 'Đầu trụ chữa cháy trong nhà (SN65)', img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg', desc: 'Đầu trụ trong nhà DN65 cho các đầu ra ống đứng' }
+];
+---
+
+<Layout
+	title="Cụm nối chữa cháy siamese: đầu vào đôi và khớp nối"
+	description="Hướng dẫn FDC: hai đầu vào DN65, đầu ra DN100, tùy chọn khớp nối SQS65/KWS65 và Storz, van điều khiển tích hợp và tiêu chuẩn lắp đặt."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Cụm nối chữa cháy' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Cụm nối chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn phòng cháy chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn cụm nối chữa cháy: đầu vào siamese và khớp nối</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: cụm nối cho xe chữa cháy (FDC) là đầu vào nơi xe chữa cháy đến hiện trường bơm nước vào ống đứng hoặc hệ sprinkler của tòa nhà. Bản siamese có hai đầu vào dẫn vào một đầu ra để hai xe có thể cấp nước cho cùng một ống đứng, và các đầu vào phải khớp với khớp nối vòi mà lực lượng chữa cháy địa phương mang theo. Bài viết này trình bày cụm nối siamese SQD100-1.6, các tùy chọn khớp nối đi kèm và những điểm cần kiểm tra trước khi đặt hàng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-is-fdc" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Cụm nối cho xe chữa cháy là gì?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cụm nối cho xe chữa cháy là giao diện phía tòa nhà dành cho lực lượng chữa cháy. Khi nguồn nước của chính tòa nhà không đủ — hoặc khi hệ sprinkler đã bị cô lập — xe đến hiện trường kết nối vòi vào FDC và bơm nước vào ống đứng hoặc ống chính sprinkler. Vì vậy cụm nối là một điểm đưa áp vào tòa nhà, không phải một nguồn nước.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bởi nó được dùng trong điều kiện sự cố, FDC được đánh giá bằng ba câu hỏi thực tế: lực lượng chữa cháy có kết nối nhanh được bằng loại khớp nối họ mang theo hay không, có thể đưa đủ nước qua đó hay không, và cụm nối có tiếp cận được khi tòa nhà đầy khói và xe chữa cháy hay không. Mọi nội dung trong bài này đều xuất phát từ ba câu hỏi đó.</p>
+			<p class="text-gray-700 leading-relaxed">Cụm nối <strong>siamese</strong> trả lời câu hỏi lưu lượng bằng hai đầu vào. Một xe có thể tự cấp cho hệ thống nếu cần; khi xe thứ hai đến, cả hai đầu vào cùng được dùng và lưu lượng vào ống đứng tăng gần gấp đôi mà không bơm nào phải chạy ở điểm bất lợi trên đường đặc tính.</p>
+
+			<h2 id="how-siamese-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Hai đầu vào, một đầu ra</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/sqd100-1-6-fire-pump-adapter/" class="text-brand-blue font-semibold hover:underline">Cụm nối bơm chữa cháy SQD100-1.6</a> là một thân siamese nhỏ gọn: hai đầu vào DN65 (2.5 in) có nắp chụp ở một phía, và một đầu ra mặt bích DN100 (4 in) ở phía kia để bắt bu lông vào ống chính của tòa nhà. Áp suất làm việc 1.6 MPa và thân chỉ dài 120 mm, điều này quan trọng trong phòng bơm và hầm chìm nơi không gian chật.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai chi tiết thiết kế đáng nêu cho người mua. Thứ nhất, thân có van điều khiển tích hợp vận hành bằng tay quay, nên lưu lượng qua cụm nối có thể điều chỉnh chứ không chỉ đóng hay mở. Thứ hai, nắp đầu vào được giữ bằng cáp an toàn thép bện — một chi tiết nhỏ giúp tránh cảnh thường gặp nhất tại hiện trường thật, khi nắp bị đặt xuống trong lúc bơm rồi thất lạc.</p>
+			<p class="text-gray-700 leading-relaxed">Kết cấu là gang cầu / gang đúc với lớp phủ bột sơn đỏ chống ăn mòn, trục tay quay bằng đồng thau hoặc thép không gỉ. Bố cục hai đầu vào — một đầu ra chính là điểm phân biệt cụm siamese với cụm nối một đầu vào, vốn sẽ giới hạn hệ thống ở một xe bơm.</p>
+
+			<h2 id="coupling-standards" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Tiêu chuẩn khớp nối đầu vào và adapter</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đây là điểm chỉ định quyết định FDC có dùng được vào đúng ngày cần hay không. Khớp nối vòi mang tính khu vực: một cụm nối khớp với thiết bị của một đội chữa cháy có thể vô dụng với đội khác. SQD100-1.6 được cấp kèm 2 đầu vào DN65 và nắp chụp kiểu <strong>SQS65 / KWS65</strong>, và kiểu khớp nối cần được xác nhận với đội chữa cháy địa phương trước khi đặt hàng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi dự án dùng khớp nối tiêu chuẩn Đức, <a href="/vi/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">khớp nối Storz nhôm 2.5 in</a> phủ DN50 đến DN150 với mép tự bít kín và hình học kết nối nhanh Storz, bằng nhôm với tùy chọn đồng thau hoặc mạ crom và cấp 1.6 MPa — phù hợp cho nước sạch và hỗn hợp bọt.</p>
+			<p class="text-gray-700 leading-relaxed">Để chuyển đổi giữa ren và khớp nối tại công trường, <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">adapter khớp nối dòng HS</a> (DN50 / DN65, 1.6 MPa / 232 PSI) dùng hợp kim nhôm anod hóa với ren trong và ren ngoài tiêu chuẩn theo GB12514 hoặc tiêu chuẩn nhà máy, nên vòi và đầu ra trụ chữa cháy hay FDC có thể khớp nhau mà không rò rỉ. Khi hệ kết nối được chỉ định theo tiêu chuẩn dự án, hướng dẫn tuân thủ CE và EN 12845 của chúng tôi giải thích cách các hệ Storz, KWS và ren được xử lý trong hồ sơ kỹ thuật châu Âu.</p>
+
+			<h2 id="where-fdc-installed" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vị trí lắp đặt FDC</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">FDC được lắp trên mặt ngoài của tòa nhà mà nó bảo vệ, tại vị trí lực lượng chữa cháy có thể với tới bằng vòi từ đường hoặc bãi đỗ cứng — không vướng cánh cửa, cây cảnh, biển báo và bất cứ thứ gì sau này có thể thành chỗ đỗ xe. Thông thường cụm nối đi kèm biển nhận diện hệ thống mà nó phục vụ, để đội đến một công trình lớn biết mình đang tăng áp cho ống đứng nào.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Về phía tòa nhà, cụm nối cấp cho mạng ống đứng: hệ ống đứng phục vụ các van cấp tầng và <a href="/vi/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">đầu trụ chữa cháy trong nhà</a>, và/hoặc ống chính sprinkler. Vì thế FDC thuộc về cuộc trao đổi thông số cùng với thiết bị trụ và ống đứng của tòa nhà, chứ không phải một hạng mục mua riêng lẻ.</p>
+			<p class="text-gray-700 leading-relaxed">Hai thói quen lắp đặt giúp tránh phần lớn sự cố. Giữ mặt bích đầu ra và thân thoát nước được để nước không đọng trong cụm nối khi thời tiết đóng băng, và bảo đảm cụm nối không bao giờ bị chắn — một FDC khuất sau xe tải giao hàng đang đỗ là vắng mặt về mặt chức năng, và đây là lỗi phổ biến nhất ghi nhận khi khảo sát công trình.</p>
+
+			<h2 id="fdc-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Thân siamese, khớp nối Storz hay adapter?</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Linh kiện</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chức năng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cỡ và cấp áp</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vật liệu / ghi chú</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thân siamese SQD100-1.6</td>
+							<td class="px-4 py-3 text-gray-700">Hai xe bơm vào một ống chính của tòa nhà</td>
+							<td class="px-4 py-3 text-gray-700">2 đầu vào DN65, đầu ra mặt bích DN100, 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, phủ bột sơn đỏ, dài 120 mm, van điều khiển tích hợp, đầu vào có nắp và cáp an toàn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khớp nối Storz 2.5 in</td>
+							<td class="px-4 py-3 text-gray-700">Kết nối nhanh vòi-với-vòi / vòi-với-đầu vào</td>
+							<td class="px-4 py-3 text-gray-700">DN50 – DN150, 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">Nhôm (tùy chọn đồng thau / crom), tiêu chuẩn Storz Đức, mép tự bít kín, nước và bọt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Adapter khớp nối HS</td>
+							<td class="px-4 py-3 text-gray-700">Chuyển kiểu ren sang khớp nối vòi tại công trường</td>
+							<td class="px-4 py-3 text-gray-700">DN50 / DN65, 1.6 MPa (232 PSI)</td>
+							<td class="px-4 py-3 text-gray-700">Hợp kim nhôm anod hóa, GB12514 / tiêu chuẩn nhà máy, ren trong và ren ngoài</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Ba hạng mục giải quyết ba vấn đề khác nhau: thân siamese chính là FDC, khớp nối Storz là hệ kết nối khi dự án chỉ định tiêu chuẩn Đức, và adapter là giải pháp tại chỗ giúp ren và khớp nối lệch nhau vẫn làm việc được. Một dự án được chỉ định tốt thường chỉ cần thân và một hệ khớp nối — adapter nên là ngoại lệ, không phải phương án chính.</p>
+
+			<h2 id="fdc-spec-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra thông số và lắp đặt</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Xác nhận khớp nối với lực lượng chữa cháy</strong> — khớp kiểu đầu vào với khớp nối mà xe địa phương thực sự mang theo (SQS65 / KWS65 như cấp sẵn, hoặc Storz khi dự án chỉ định) trước khi đặt hàng.</li>
+				<li><strong>Kiểm tra đường dòng chảy</strong> — 2 đầu vào DN65 vào một đầu ra mặt bích DN100 ở áp suất làm việc 1.6 MPa; xác nhận mặt bích đầu ra khớp với kết nối ống đứng trên bản vẽ thi công.</li>
+				<li><strong>Quyết định chi tiết van và nắp</strong> — SQD100-1.6 gồm van điều khiển tay quay tích hợp và đầu vào có nắp cùng cáp an toàn thép bện.</li>
+				<li><strong>Bố trí vị trí</strong> — mặt ngoài tòa nhà, vòi với tới được từ đường, có biển nhận diện, nhìn thấy được và được bảo vệ khỏi chỗ đỗ xe hay cây cảnh sau này; chỉ định loại thân thoát nước được để nước không đọng khi đóng băng.</li>
+				<li><strong>Chỉ định lớp phủ và vật liệu</strong> — thân gang cầu / gang đúc phủ bột sơn đỏ, trục tay quay bằng đồng thau hoặc thép không gỉ, chiều dài thân 120 mm nhỏ gọn cho nơi lắp chật.</li>
+				<li><strong>Yêu cầu hồ sơ</strong> — báo cáo thử áp theo lô và chứng chỉ vật liệu cho cụm lắp, và chạy danh mục kiểm tra mua van B2B của chúng tôi trước khi cam kết với nhà cung cấp. Về phía cấp nước của cùng dự án, xem bài cách chọn trụ chữa cháy.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần cụm nối chữa cháy cho dự án của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Cho chúng tôi biết kiểu khớp nối đầu vào mà lực lượng chữa cháy yêu cầu, cỡ mặt bích đầu ra và tiêu chuẩn dự án — kỹ sư của chúng tôi xác nhận cụm nối siamese và gửi báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Department%20Connection%20(SQD100)" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20siamese%20fire%20department%20connection" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

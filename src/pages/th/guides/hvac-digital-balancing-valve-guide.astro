@@ -1,0 +1,128 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'วาล์วปรับสมดุลดิจิทัล HVAC ทำหน้าที่อะไร',
+		answer: 'วาล์วปรับสมดุลกำหนดและตรวจสอบอัตราการไหลตามการออกแบบในแต่ละสาขาของระบบ HVAC แบบน้ำ SP45F ใช้ตัวเรือนแบบโกลบรูปตัว Y จอแสดงการล็อกแบบดิจิทัล และจุดวัดแรงดันสองจุด วิศวกรจึงปรับวาล์วและวัดแรงดันแตกต่างได้โดยไม่ต้องเปลี่ยนวาล์วเป็นเครื่องวัดการไหลแยกต่างหาก'
+	},
+	{
+		question: 'วาล์วปรับสมดุลดิจิทัล SP45F มีช่วงขนาดใดบ้าง',
+		answer: 'วาล์วปรับสมดุลดิจิทัลแบบหน้าจาน SP45F ระบุช่วงขนาด DN50 ถึง DN300 ตัวเรือนเป็นเหล็กหล่อดักทิล QT450 พร้อมจุดวัดแรงดันสแตนเลสและพวงมาลัยเหล็กหล่อดักทิล โปรดระบุขนาดระบุ มาตรฐานหน้าจาน และตัวกลางที่ต้องการในใบสอบถาม'
+	},
+	{
+		question: 'ทำไมจุดวัดแรงดันสองจุดจึงสำคัญต่อการปรับสมดุลระบบน้ำ',
+		answer: 'จุดวัดคู่หนึ่งช่วยให้วิศวกรทดสอบระบบวัดแรงดันด้านหน้าและด้านหลังวาล์วได้ แรงดันแตกต่างนี้ เมื่อใช้ร่วมกับการตั้งค่าวาล์วและข้อมูลการไหลของผู้ผลิต จะใช้ตรวจสอบอัตราการไหลของสาขา และระบุวงจรที่ได้รับน้ำน้อยเกินไปหรือมากเกินไป'
+	},
+	{
+		question: 'วาล์วปรับสมดุลใช้แทนวาล์วลดแรงดันได้หรือไม่',
+		answer: 'ไม่ได้ วาล์วปรับสมดุลควบคุมและตรวจสอบอัตราการไหลในสาขา ไม่ได้ออกแบบมาเพื่อรักษาแรงดันด้านหลังให้คงที่เมื่อสภาพเครือข่ายเปลี่ยนไป วาล์วลดแรงดันไฮดรอลิก 500X ทำหน้าที่ควบคุมแรงดันนั้น เลือกวาล์วตามวัตถุประสงค์การควบคุม ไม่ใช่ตามรูปลักษณ์'
+	},
+	{
+		question: 'ควรติดตั้งสเตรนเนอร์ที่ใดในวงจรปรับสมดุล HVAC',
+		answer: 'ติดตั้งสเตรนเนอร์ที่เหมาะสมด้านหน้าวาล์วควบคุมความละเอียดและวาล์วปรับสมดุล เมื่อท่ออาจมีเศษเชื่อมหรืออนุภาคปนอยู่ สเตรนเนอร์ Y แบบยืดหด SGL41H รวมการกรองเข้ากับปลอกขยายตัว และตะแกรง SS304 หรือ SS316 กับตัวเรือนที่ถอดได้ช่วยให้บำรุงรักษาง่ายขึ้น'
+	},
+	{
+		question: 'ควรใส่ข้อมูลอะไรในใบสอบถามราคาวาล์วปรับสมดุล HVAC',
+		answer: 'ระบุ DN มาตรฐานการเจาะรูหน้าจาน ตัวกลาง อุณหภูมิออกแบบ แรงดันออกแบบ อัตราการไหลเป้าหมาย แรงดันแตกต่างที่มีอยู่ วัสดุตัวเรือน จุดวัดค่า ข้อกำหนดแอคชูเอเตอร์หรือพวงมาลัย และเอกสารการทดสอบระบบที่ต้องการ สำหรับการเสนอราคา โปรดระบุด้วยว่าต้องการการตีแบรนด์แบบ OEM หรือ ODM'
+	}
+];
+
+const toc = [
+	{ id: 'what-is-balancing', label: '1. วาล์วปรับสมดุล HVAC คืออะไร' },
+	{ id: 'how-digital-balancing-works', label: '2. วาล์วดิจิทัล SP45F ทำงานอย่างไร' },
+	{ id: 'balancing-vs-pressure-control', label: '3. วาล์วปรับสมดุลกับวาล์วลดแรงดัน' },
+	{ id: 'where-to-install', label: '4. ติดตั้งที่ใดและป้องกันอย่างไร' },
+	{ id: 'valve-comparison', label: '5. SP45F กับตัวเลือกควบคุมไฮดรอลิก' },
+	{ id: 'rfq-checklist', label: '6. เช็กลิสต์ RFQ วาล์วปรับสมดุล HVAC' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const products = [
+	{ slug: 'sp45f-flange-digital-balancing-valve', name: 'วาล์วปรับสมดุลดิจิทัล SP45F', img: '/assets/products/sp45f-flange-digital-balancing-valve.webp', desc: 'DN50-DN300, ตัวเรือน QT450, ล็อกดิจิทัลและจุดวัดแรงดัน' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'สเตรนเนอร์ Y แบบยืดหด SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50-DN600, ตะแกรง SS304/316, เข้าถึงเพื่อบำรุงรักษา' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'วาล์วลดแรงดัน 500X', img: '/assets/products/adjustable-pressure-reducing-valve-500x.webp', desc: 'DN20-DN600, ควบคุมแรงดันขาออกด้วยไพลอต' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'ประตูน้ำแบบยืดหด Z41X-T', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50-DN600, ลิ่ม EPDM และชดเชยการขยายตัว' }
+];
+---
+
+<Layout
+	title="คู่มือวาล์วปรับสมดุลดิจิทัล HVAC: การเลือก SP45F"
+	description="คู่มือวาล์วปรับสมดุลดิจิทัล HVAC: จุดวัดแรงดันและล็อกดิจิทัลของ SP45F ช่วยการทดสอบระบบน้ำ ข้อมูล RFQ และการเปรียบเทียบวาล์วปรับสมดุล"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a><span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือวาล์ว HVAC</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">คู่มือวาล์วปรับสมดุลดิจิทัล HVAC: การเลือก SP45F</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">สรุปสั้น ๆ วาล์วปรับสมดุล HVAC กำหนดอัตราการไหลของสาขา เพื่อให้ระบบน้ำทำผลงานได้ตามที่ออกแบบ SP45F รวมตัวเรือนแบบโกลบรูปตัว Y เข้ากับจอแสดงการล็อกแบบดิจิทัลและจุดวัดแรงดันคู่ ทำให้ทีมทดสอบระบบมีวิธีปรับ วัด และบันทึกการปรับสมดุลของสาขาได้ซ้ำได้ คู่มือนี้อธิบายวัตถุประสงค์การควบคุม จุดติดตั้ง และข้อมูล RFQ ที่ต้องระบุ</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3"><p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p><p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p></div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-is-balancing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. วาล์วปรับสมดุล HVAC คืออะไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ระบบ HVAC แบบน้ำจ่ายน้ำเย็นหรือน้ำร้อนผ่านหลายสาขา หากไม่ปรับสมดุล สาขาที่ใกล้ปั๊มที่สุดอาจรับน้ำมากกว่าที่ออกแบบไว้ ขณะที่ขดทำความเย็นที่อยู่ไกลได้รับน้ำน้อยเกินไป ผลคืออุณหภูมิห้องไม่สม่ำเสมอ วาล์วควบคุมมีเสียงรบกวน และปั๊มทำงานหนักกว่าที่การออกแบบกำหนด</p>
+			<p class="text-gray-700 leading-relaxed">วาล์วปรับสมดุลเพิ่มความต้านทานที่ควบคุมได้ให้แต่ละสาขา ในระหว่างการทดสอบระบบ วิศวกรตั้งวาล์วไปที่ตำแหน่งออกแบบ วัดความต่างของแรงดัน และตรวจสอบอัตราการไหลที่ได้ วัตถุประสงค์คือการกระจายการไหลและการวัด ไม่ใช่การปิดกั้น และไม่ใช่การลดแรงดันของเครือข่ายทั้งหมดโดยอัตโนมัติ</p>
+
+			<h2 id="how-digital-balancing-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. วาล์วดิจิทัล SP45F ทำงานอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/th/products/sp45f-flange-digital-balancing-valve/" class="text-brand-blue font-semibold hover:underline">วาล์วปรับสมดุลดิจิทัลแบบหน้าจาน SP45F</a> ใช้โครงสร้างโกลบรูปตัว Y กับตัวเรือนเหล็กหล่อดักทิล QT450 จอแสดงการล็อกแบบดิจิทัลบันทึกการตั้งค่าวาล์ว ขณะที่จุดวัดแรงดันสแตนเลสสองจุดเป็นจุดเชื่อมต่อการวัดสำหรับเครื่องมือทดสอบระบบ</p>
+			<p class="text-gray-700 leading-relaxed mb-4">ช่วงขนาดที่ระบุคือ DN50 ถึง DN300 เมื่อเลือกวาล์ว ให้จับคู่ขนาดระบุและการเจาะรูหน้าจานกับแบบสาขา แล้วยืนยันอัตราการไหลออกแบบและแรงดันแตกต่างที่มีอยู่ จอแสดงผลแบบดิจิทัลช่วยให้ทำซ้ำได้ดีขึ้นระหว่างการติดตั้งกับการซ่อมบำรุงในภายหลัง เพราะสามารถบันทึกการตั้งค่าไว้ได้ แทนการคาดคะเนจากตำแหน่งพวงมาลัย</p>
+			<p class="text-gray-700 leading-relaxed">ในข้อมูลสินค้า วาล์วนี้ระบุสำหรับตัวกลางประเภทน้ำ น้ำมัน และก๊าซ สำหรับโครงการ HVAC โปรดระบุตัวกลางและอุณหภูมิจริงในใบสอบถาม เพื่อให้มีการทบทวนวัสดุซีล พิกัดตัวเรือน และเอกสารการทดสอบให้เหมาะกับการใช้งานที่ตั้งใจ</p>
+
+			<h2 id="balancing-vs-pressure-control" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. วาล์วปรับสมดุลกับวาล์วลดแรงดัน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">วาล์วทั้งสองแบบอาจอยู่ในห้องเครื่องเดียวกัน แต่แก้ปัญหาต่างกัน วาล์วปรับสมดุลกำหนดอัตราการไหลของสาขาและรองรับการวัด ส่วนวาล์วลดแรงดันจะรักษาแรงดันด้านหลังให้ต่ำลงโดยอัตโนมัติเมื่อแรงดันทางเข้าหรืออัตราการไหลเปลี่ยน การใช้แบบหนึ่งแทนอีกแบบจะได้ข้อกำหนดที่ไม่ตรงกับวัตถุประสงค์การควบคุมของระบบ</p>
+			<p class="text-gray-700 leading-relaxed"><a href="/th/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">วาล์วลดแรงดันไฮดรอลิก 500X</a> ทำงานด้วยไพลอตและทำงานด้วยตัวเอง โดยมีการปรับแรงดันด้านหลังที่ระบุไว้ตั้งแต่ 0.1 MPa ถึง 1.6 MPa ใช้เมื่อต้องลดและรักษาแรงดันของเครือข่ายให้คงที่ ใช้ SP45F เมื่อทีมทดสอบระบบต้องการความต้านทานสาขาที่ควบคุมได้ การตั้งค่าที่บันทึกได้ และการวัดแรงดันแตกต่าง</p>
+
+			<h2 id="where-to-install" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. ติดตั้งที่ใดและป้องกันอย่างไร</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ติดตั้งวาล์วปรับสมดุลบนสาขาตามที่ระบุในแบบระบบน้ำ โดยมีระยะห่างพอที่จะอ่านจอแสดงผลและต่อหัววัดได้ ปฏิบัติตามแบบโครงการเรื่องข้อกำหนดท่อตรง และรักษาให้จุดวัดเข้าถึงได้หลังหุ้มฉนวนและปิดฝ้าเพดานแล้ว</p>
+			<p class="text-gray-700 leading-relaxed mb-4">กำจัดเศษเชื่อมและสิ่งสกปรกจากการก่อสร้างก่อนการทดสอบระบบ <a href="/th/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">สเตรนเนอร์ Y แบบยืดหด SGL41H</a> รวมสเตรนเนอร์รูปตัว Y เข้ากับปลอกขยายตัว และระบุตะแกรง SS304/SS316 ครอบคลุม DN50 ถึง DN600 เมื่อใช้ด้านหน้าในตำแหน่งที่เหมาะสม จะปกป้องพอร์ตไพลอต เครื่องมือวัด และซีทวาล์วจากอนุภาค ขณะที่ยังเหลือทางสำหรับบำรุงรักษา</p>
+			<p class="text-gray-700 leading-relaxed">หากสาขายังต้องมีการปิดกั้นและการชดเชยการขยายตัวด้วย <a href="/th/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">ประตูน้ำแบบยืดหดซีทอิลาสติก Z41X-T</a> ให้การปิดกั้นพร้อมช่วงยืดหดที่ระบุไว้ +/- 25 mm โปรดแยกหน้าที่การปิดกั้นออกจากหน้าที่การปรับสมดุลในรายการวัสดุ</p>
+
+			<h2 id="valve-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. SP45F กับตัวเลือกควบคุมไฮดรอลิก</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5"><table class="min-w-full divide-y divide-gray-200 text-sm">
+				<thead class="bg-gray-50"><tr><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">วาล์ว / ชิ้นส่วน</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">หน้าที่หลัก</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ข้อมูลที่ระบุ</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การตรวจตอนทดสอบระบบ</th></tr></thead>
+				<tbody class="bg-white divide-y divide-gray-200">
+					<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วปรับสมดุลดิจิทัล SP45F</td><td class="px-4 py-3 text-gray-700">กำหนดและตรวจสอบอัตราการไหลของสาขา</td><td class="px-4 py-3 text-gray-700">DN50-DN300, QT450, จุดวัดคู่</td><td class="px-4 py-3 text-gray-700">บันทึกการตั้งค่าและแรงดันแตกต่าง</td></tr>
+					<tr><td class="px-4 py-3 font-bold text-gray-900">วาล์วลดแรงดัน 500X</td><td class="px-4 py-3 text-gray-700">รักษาแรงดันด้านหลัง</td><td class="px-4 py-3 text-gray-700">DN20-DN600, ปรับได้ 0.1-1.6 MPa</td><td class="px-4 py-3 text-gray-700">ตรวจแรงดันที่ตั้งไว้เมื่ออัตราการไหลเปลี่ยน</td></tr>
+					<tr><td class="px-4 py-3 font-bold text-gray-900">สเตรนเนอร์ Y SGL41H</td><td class="px-4 py-3 text-gray-700">ปกป้องวาล์วและเครื่องมือวัด</td><td class="px-4 py-3 text-gray-700">DN50-DN600, ตะแกรงน้ำ 18-30 mesh</td><td class="px-4 py-3 text-gray-700">ตรวจตะแกรงและแรงดันแตกต่างที่สะอาด</td></tr>
+				</tbody>
+			</table></div>
+			<p class="text-gray-700 leading-relaxed">สาขาทั่วไปอาจใช้ชิ้นส่วนเหล่านี้มากกว่าหนึ่งอย่าง สเตรนเนอร์ปกป้องวงจร วาล์วปิดกั้นช่วยให้ซ่อมบำรุงได้ วาล์วปรับสมดุลกำหนดอัตราการไหล และวาล์วควบคุมแรงดันดูแลเขตแรงดันอีกเขตหนึ่ง เลือกแต่ละรายการตามหน้าที่ และยืนยันว่าแรงดันสูญเสียรวมยังอยู่ในเกณฑ์ที่รับได้</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์ RFQ วาล์วปรับสมดุล HVAC</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>ระบุจุดออกแบบ</strong> - อัตราการไหลเป้าหมาย แรงดันแตกต่างที่มีอยู่ และวาล์วนี้ใช้กับน้ำเย็น น้ำร้อน หรือตัวกลางอื่น</li>
+				<li><strong>ยืนยันขนาด</strong> - DN มาตรฐานการเจาะรูหน้าจาน ระยะหน้าจานถึงหน้าจาน และระยะห่างสำหรับฉนวน ช่วงของ SP45F คือ DN50 ถึง DN300</li>
+				<li><strong>ระบุการวัด</strong> - กำหนดให้มีจุดวัดแรงดันคู่ จอแสดงการตั้งค่าแบบดิจิทัล และเอกสารข้อมูลการทดสอบระบบที่ต้องใช้ในการส่งมอบ</li>
+				<li><strong>ปกป้องวงจร</strong> - ระบุสเตรนเนอร์ด้านหน้า ขั้นตอนการล้างท่อ และช่องทางเข้าสำหรับบำรุงรักษาตะแกรงและวาล์ว</li>
+				<li><strong>แยกหน้าที่</strong> - ระบุการปิดกั้น การปรับสมดุล การลดแรงดัน และการชดเชยการขยายตัวเป็นข้อกำหนดแยกกัน แทนการใช้คำอธิบายวาล์วแบบกว้างเพียงข้อเดียว</li>
+				<li><strong>ขอหลักฐาน</strong> - ขอข้อมูลวัสดุของ QT450 และจุดวัดสแตนเลส แบบทางวิศวกรรม เอกสารการทดสอบแรงดัน และข้อกำหนดการตีแบรนด์ OEM/ODM ก่อนยืนยันคำสั่งซื้อ</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">{faq.map(item => (<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30"><summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none"><span>{item.question}</span><span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span></summary><p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p></details>))}</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden"><div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+				<h2 class="text-2xl font-black text-white tracking-tight">ต้องการวาล์วปรับสมดุล HVAC รุ่น SP45F หรือไม่</h2>
+				<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่ง DN มาตรฐานหน้าจาน อัตราการไหลเป้าหมาย และตัวกลางของโครงการมาให้เรา วิศวกรของเราจะยืนยันการกำหนดค่าวาล์วปรับสมดุลและเสนอราคาภายใน 12 ชั่วโมง</p>
+				<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4"><a href="/th/contact/?product=SP45F%20Digital%20Balancing%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a><a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20an%20SP45F%20HVAC%20digital%20balancing%20valve" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชททาง WhatsApp</a></div>
+			</div></div>
+		</article>
+	</main>
+</Layout>

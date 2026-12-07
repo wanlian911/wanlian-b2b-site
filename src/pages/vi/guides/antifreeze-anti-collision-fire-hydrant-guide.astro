@@ -1,0 +1,197 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Trụ chữa cháy chống đông tránh đóng băng vào mùa đông thế nào?',
+		answer: 'Trụ chống đông là thiết kế thân khô: van chính nằm dưới đường băng giá và phần thân phía trên tự xả cạn mỗi lần van đóng. Không còn nước đọng trong cột, nên không có gì để đóng băng và làm nứt thân. Trụ nổi SS100/65 dùng đúng cơ cấu xả cạn tự động này và được cung cấp với đế mặt bích tiêu chuẩn để đấu nối ngầm.'
+	},
+	{
+		question: 'Điều gì xảy ra khi trụ chống va đập bị xe đâm?',
+		answer: 'SSFT100 được giữ với nhau bằng các bu lông cắt đã hiệu chuẩn. Khi va đập, các bu lông cắt đứt gọn ở lực thiết kế và van bên trong tự đóng lại — nhờ đó thay vì một dòng nước phun toàn dòng, trụ tự làm kín và tránh được ngập. Việc sửa chữa được thực hiện ngay khi hệ vẫn có áp bằng cách thay bu lông an toàn và khởi động lại trụ, nhờ đó chi phí bảo trì thấp và không phải xả cạn tuyến chính.'
+	},
+	{
+		question: 'Trụ chống va đập có dùng được ở vùng lạnh không?',
+		answer: 'Có. SSFT100 kết hợp ba chức năng trong một thân: chống va đập, bộ ổn định áp tích hợp cho dòng xả tăng dần và êm, và hệ tự xả cạn ngăn đóng băng mùa đông. Nhờ đó trụ phù hợp với mạng đô thị và công nghiệp ở vùng lạnh, nơi trụ cũng thường đứng gần đường giao thông.'
+	},
+	{
+		question: 'Trụ chữa cháy có thể được giám sát từ xa không?',
+		answer: 'Trụ thông minh IoT SS100ZN tích hợp vi cảm biến và báo về qua mạng di động NB-IoT, LTE-M hoặc GPRS. Trụ giám sát độ nghiêng/dao động, áp lực nước trên tuyến và trạng thái van, đồng thời phát cảnh báo khi có sử dụng nước trái phép, mở van hoặc xe đâm. Nguồn điện là pin lithium định mức tuổi thọ 5 năm có hỗ trợ năng lượng mặt trời, vỏ module đạt IP68; thân trụ chế tạo theo GB4452-2011.'
+	},
+	{
+		question: 'Nên chỉ định cấu hình đầu ra và cấp áp suất nào?',
+		answer: 'Cả SS100/65 và SSFT100/65 đều được cung cấp với 2 x đầu 65mm cộng 1 x đầu 100mm — cấu hình mà trụ nổi đô thị thường có. Áp làm việc là 1.6 MPa, và SS100 được thử tới 2.4 MPa. Ren đầu ra theo tiêu chuẩn của dự án; đầu chuyển đổi khớp nối nhôm dòng HS của Wanlian (DN50/DN65, 1.6 MPa, GB12514) nối trụ với ống vòi và lăng phun mà không rò rỉ.'
+	},
+	{
+		question: 'Trụ chữa cháy cho dự án xuất khẩu áp dụng những tiêu chuẩn nào?',
+		answer: 'Thân trụ thông minh IoT chế tạo theo GB4452-2011, còn các trụ cơ khí được sản xuất theo yêu cầu GB và tiêu chuẩn nhà máy. Ở nơi dự án viện dẫn AWWA, EN hoặc NFPA, yêu cầu kỹ thuật cần được nêu trong yêu cầu báo giá để model và hồ sơ thử khớp với tiêu chuẩn đó — bài giải thích tiêu chuẩn trụ chữa cháy và van của chúng tôi trình bày cách đọc các họ tiêu chuẩn và báo cáo thử trước khi đặt hàng.'
+	}
+];
+
+const toc = [
+	{ id: 'cold-climate-problem', label: '1. Vì sao trụ chữa cháy hỏng trong thời tiết lạnh' },
+	{ id: 'antifreeze-mechanism', label: '2. Trụ chống đông (thân khô) vận hành thế nào' },
+	{ id: 'anti-collision-mechanism', label: '3. Trụ chống va đập ngắt nước thế nào' },
+	{ id: 'hydrant-comparison', label: '4. Tiêu chuẩn so với chống va đập và IoT' },
+	{ id: 'smart-hydrant-monitoring', label: '5. Giám sát trụ thông minh' },
+	{ id: 'hydrant-spec-checklist', label: '6. Danh mục kiểm tra kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'DN100, 1.6 MPa, tự xả cạn chống đông, 2x65 + 1x100' },
+	{ slug: 'anti-collision-pressure-regulating-outdoor-hydrant-ssft100', name: 'Trụ chống va đập (SSFT100/65)', img: '/assets/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100.webp', desc: 'Ngắt bằng bu lông cắt, ổn định áp, tự xả cạn' },
+	{ slug: 'iot-smart-ground-fire-hydrant-ss100zn', name: 'Trụ thông minh IoT (SS100/65-1.6ZN)', img: '/assets/products/iot-smart-ground-fire-hydrant-ss100zn.webp', desc: 'NB-IoT/4G, cảm biến nghiêng và áp, pin 5 năm' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'Đầu chuyển đổi khớp nối trụ (dòng HS)', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'DN50/DN65, 1.6 MPa, nhôm tự làm kín' }
+];
+---
+
+<Layout
+	title="Trụ chữa cháy chống đông và chống va đập: hướng dẫn chọn"
+	description="Trụ chữa cháy chống đông kiểu thân khô, trụ chống va đập ngắt bằng bu lông cắt, giám sát IoT và danh mục kiểm tra chọn mua B2B."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn trụ chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Trụ chữa cháy chống đông và chống va đập: hướng dẫn cho người mua</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: một trụ chữa cháy nổi tiêu chuẩn có hai điểm yếu trong vận hành đô thị thực tế — nước đọng trong thân có thể đóng băng và làm nứt thân, và một trụ bị xe đâm có thể xả một dòng nước toàn dòng. Trụ chống đông (thân khô) giải quyết vấn đề thứ nhất bằng cách tự xả cạn sau mỗi lần dùng; trụ chống va đập giải quyết vấn đề thứ hai bằng bu lông cắt đã hiệu chuẩn và cơ cấu tự ngắt bên trong. Bài viết giải thích cả hai cơ cấu, so sánh các model và trình bày những gì giám sát IoT mang lại thêm.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="cold-climate-problem" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao trụ chữa cháy hỏng trong thời tiết lạnh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ kiểu thân ướt giữ nước đọng trong cột phía trên van suốt cả năm. Trong đợt băng giá mạnh, nước giãn ra khi thành đá và áp suất không có chỗ thoát: thân, nắp hoặc thân van bị nứt. Hư hỏng thường nằm im cho đến khi tan băng, lúc trụ được mở ra và nước phun ra từ một thân đã nứt thay vì từ các đầu ra — đúng vào lúc tệ nhất.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vấn đề ngược lại cũng phổ biến không kém: một trụ không được xả cạn sau khi dùng để lại một khối nước nằm trên đường băng giá. Đó là lý do các yêu cầu kỹ thuật vùng lạnh không chỉ đòi một trụ “chắc hơn” — họ đòi một trụ mà thân luôn rỗng mỗi khi van đóng.</p>
+			<p class="text-gray-700 leading-relaxed">Kiểu hỏng còn lại không liên quan thời tiết: trụ đứng ở lề đường, và thiết bị ở lề đường thì bị đâm. Không có điểm gãy được thiết kế, một cú va của xe sẽ cắt đứt thân và để áp lực toàn tuyến xả qua cột đã gãy cho đến khi có người tới được van cách ly.</p>
+
+			<h2 id="antifreeze-mechanism" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Trụ chống đông (thân khô) vận hành thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong trụ thân khô, van chính được chôn dưới đường băng giá, và phần thân phía trên rỗng trừ khi trụ đang xả nước. Khi trục vận hành đóng lại, van vào đế và lượng nước còn trong cột thoát ra qua một thiết bị xả ở chân trụ — nên thân lại khô trước đợt băng giá tiếp theo.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy nổi chống đông SS100/65</a> áp dụng nguyên lý này với cơ cấu xả cạn chống đông tự động sau khi đóng. Dữ liệu chính để chỉ định: DN100, áp làm việc 1.6 MPa với áp thử 2.4 MPa, 2 x đầu 65mm cộng 1 x đầu 100mm, cột gang cầu QT450 loại nặng, đầu ra đế đồng thau kép có nắp bịt chống thời tiết, đầu van dưới bọc EPDM và thiết bị xả cạn bằng inox/đồng thau. Trụ xử lý nước và hỗn hợp bọt chữa cháy, và đế mặt bích ngầm tiêu chuẩn giúp lắp đặt đơn giản.</p>
+			<p class="text-gray-700 leading-relaxed">Vì thân tự xả cạn sau mỗi lần vận hành, khả năng chống đông mang tính lặp lại chứ không phải một bước chống đông làm một lần — điều quan trọng với những mạng lưới được kiểm tra cách nhau nhiều tháng.</p>
+
+			<h2 id="anti-collision-mechanism" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Trụ chống va đập ngắt nước thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trụ chống va đập được thiết kế để hỏng theo cách có kiểm soát. <a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">Trụ ngoài nhà chống va đập, ổn định áp SSFT100/65</a> được lắp bằng các bu lông cắt chuyên dụng đã hiệu chuẩn. Khi xe đâm vào cột, các bu lông này đứt ở lực thiết kế và van bên trong tự đóng — trụ tự làm kín thay vì xả nước từ tuyến chính.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ quả mang tính thực tế chứ không phải lý thuyết. Tổn thất nước và ngập được tránh, mạng lưới giữ được áp cho phần còn lại của khu vực, và việc sửa chữa được thực hiện ngay khi có áp: thay bu lông an toàn, khởi động lại trụ — chi phí bảo trì rất thấp so với thay cả thân đã gãy và đào lên mối nối.</p>
+			<p class="text-gray-700 leading-relaxed">Cùng model này còn có bộ ổn định áp tích hợp, nên dòng xả có thể tăng dần và êm thay vì một khối nước đột ngột đầy áp lực lên đội cầm vòi, cùng hệ tự xả cạn ngăn đóng băng mùa đông. Dữ liệu chỉ định: DN100 hoặc DN150, áp danh nghĩa 1.6 MPa, đầu vào mặt bích, 2 x đầu 65mm (KWS65) cộng 1 x đầu 100mm, thân gang cầu QT450, đế van dưới bằng hợp kim đồng thau đặc/bọc EPDM, lò xo inox 304 và nắp hợp kim nhôm anod hóa hoặc đồng thau.</p>
+
+			<h2 id="hydrant-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Tiêu chuẩn so với chống va đập và IoT</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tính năng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">SS100/65 chống đông</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">SSFT100 chống va đập</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">SS100ZN thông minh IoT</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chống đông</td>
+							<td class="px-4 py-3 text-gray-700">Tự xả cạn chống đông sau khi đóng</td>
+							<td class="px-4 py-3 text-gray-700">Hệ tự xả cạn</td>
+							<td class="px-4 py-3 text-gray-700">Kết cấu thân khô, trạng thái được giám sát</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Va đập xe</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ nhờ thân QT450 dày</td>
+							<td class="px-4 py-3 text-gray-700">Bu lông cắt hiệu chuẩn + tự ngắt</td>
+							<td class="px-4 py-3 text-gray-700">Cảm biến nghiêng/dao động phát cảnh báo va đập</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ổn định áp</td>
+							<td class="px-4 py-3 text-gray-700">—</td>
+							<td class="px-4 py-3 text-gray-700">Tích hợp, xả tăng dần</td>
+							<td class="px-4 py-3 text-gray-700">Giám sát áp liên tục</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Giám sát</td>
+							<td class="px-4 py-3 text-gray-700">—</td>
+							<td class="px-4 py-3 text-gray-700">—</td>
+							<td class="px-4 py-3 text-gray-700">NB-IoT / LTE-M / GPRS, cảnh báo van và mất nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Kích cỡ và đầu ra</td>
+							<td class="px-4 py-3 text-gray-700">DN100, 2x65 + 1x100</td>
+							<td class="px-4 py-3 text-gray-700">DN100/DN150, 2xKWS65 + 1x100</td>
+							<td class="px-4 py-3 text-gray-700">Thân nổi DN100 (GB4452-2011)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Áp suất</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa (thử 2.4 MPa)</td>
+							<td class="px-4 py-3 text-gray-700">1.6 MPa danh nghĩa</td>
+							<td class="px-4 py-3 text-gray-700">Áp mạng được giám sát liên tục</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phù hợp nhất</td>
+							<td class="px-4 py-3 text-gray-700">Mạng đô thị vùng lạnh</td>
+							<td class="px-4 py-3 text-gray-700">Vị trí ven đường chịu giao thông</td>
+							<td class="px-4 py-3 text-gray-700">Mạng thành phố thông minh, ít người giám sát</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Ba thiết kế không phải những phương án thay thế nhau mà là câu trả lời cho ba rủi ro khác nhau — băng giá, va đập và việc sử dụng không được giám sát. Một thành phố vùng lạnh có đường sá đông đúc thường cần hai yếu tố đầu cùng lúc, và thêm yếu tố thứ ba ở nơi đội bảo trì không thể kiểm tra từng trụ theo lịch.</p>
+
+			<h2 id="smart-hydrant-monitoring" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Giám sát trụ thông minh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy nổi thông minh IoT SS100ZN</a> thêm một vỏ cảm biến vào thân nổi tiêu chuẩn. Trụ tích hợp vi cảm biến báo về qua NB-IoT, LTE-M hoặc GPRS: cảm biến nghiêng và dao động, phát hiện áp lực nước trên tuyến và trạng thái van. Nền tảng phát cảnh báo khi có sử dụng nước trái phép, mở van, mất nước hoặc xe đâm, đồng thời theo dõi liên tục áp lực và lưu lượng để lỗi tuyến ống lộ ra trước khi thành sự cố.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với chủ sở hữu tài sản, giá trị nằm ở khả năng nhìn thấy. Một trụ bị người không có quyền mở, bị đâm đổ, hoặc nằm trên tuyến đang tụt áp thường vô hình cho đến lần kiểm tra thực địa tiếp theo. Một trụ được giám sát biến những sự kiện đó thành thông báo. Nguồn điện được xử lý bằng thiết kế siêu tiết kiệm với pin lithium định mức tuổi thọ 5 năm có hỗ trợ năng lượng mặt trời, và vỏ module IoT bằng ABS chống va đập gia cường đạt kín IP68 — một chi tiết quan trọng vì vỏ này sống trên thiết bị được dự đoán là sẽ bị đâm.</p>
+			<p class="text-gray-700 leading-relaxed">Thân trụ theo GB4452-2011, với cột gang cầu QT450, đầu dò nước inox 316 và trục dưới cùng đế van bằng inox hoặc đồng thau. Ở nơi dự án yêu cầu họ tiêu chuẩn khác, hãy nêu tiêu chuẩn trong yêu cầu báo giá và xem bài giải thích tiêu chuẩn trụ chữa cháy và van của chúng tôi để biết cách các viện dẫn AWWA, EN, NFPA và ISO ánh xạ sang hồ sơ thử.</p>
+
+			<h2 id="hydrant-spec-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra kỹ thuật</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Bắt đầu từ khí hậu</strong> — nếu có băng giá, hãy chỉ định trụ chống đông thân khô (SS100/65) hoặc model chống va đập có tự xả cạn; xác nhận loại thiết bị xả và việc thân rỗng khi van đóng.</li>
+				<li><strong>Đánh giá rủi ro giao thông</strong> — trụ ở lề đường, bãi bốc xếp và cổng nhà máy nên được lắp bu lông cắt hiệu chuẩn và tự ngắt bên trong (SSFT100/65) để một cú va không xả nước từ tuyến chính.</li>
+				<li><strong>Quyết định có cần khả năng nhìn thấy hay không</strong> — mạng thành phố thông minh, khuôn viên hoặc mạng ít người giám sát có thể dùng SS100ZN để báo độ nghiêng, áp và trạng thái van qua NB-IoT/LTE-M/GPRS.</li>
+				<li><strong>Chốt cấu hình đầu ra</strong> — 2 x 65mm cộng 1 x 100mm là bố trí nổi tiêu chuẩn; thêm <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">đầu chuyển đổi khớp nối dòng HS</a> (DN50/DN65, 1.6 MPa, GB12514) để ống vòi và lăng phun nối không rò rỉ.</li>
+				<li><strong>Nêu áp suất và bằng chứng thử</strong> — áp làm việc tiêu chuẩn là 1.6 MPa, với SS100 được thử tới 2.4 MPa; yêu cầu báo cáo thử áp theo lô và chứng chỉ vật liệu trước khi giao hàng.</li>
+				<li><strong>Xác nhận tiêu chuẩn và nhà cung cấp</strong> — nêu trước mọi yêu cầu AWWA/EN/NFPA, và áp danh mục kiểm tra mua van B2B của chúng tôi trước khi cam kết với một nhà sản xuất. Về bối cảnh chọn rộng hơn, mời xem bài hướng dẫn chọn trụ chữa cháy.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần trụ chữa cháy chống đông hoặc chống va đập?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Cho chúng tôi biết điều kiện khí hậu, mức độ giao thông, DN, cấu hình đầu ra và tiêu chuẩn — kỹ sư của chúng tôi xác nhận đúng loại trụ và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Antifreeze%20Fire%20Hydrant%20SS100" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20antifreeze%20or%20anti-collision%20fire%20hydrants" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,212 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const toc = [
+	{ id: 'what-ul-listing-means', label: '1. Giấy liệt kê UL nghĩa là gì với van chữa cháy' },
+	{ id: 'fire-valve-types', label: '2. Những loại van chữa cháy bạn thực sự sẽ chỉ định' },
+	{ id: 'key-specifications', label: '3. Các thông số chính cần so sánh' },
+	{ id: 'ul-vs-fm', label: '4. UL và FM: hồ sơ mời thầu của bạn ghi loại nào?' },
+	{ id: 'common-mistakes', label: '5. Những sai sót thường gặp khi mua van chữa cháy' },
+	{ id: 'procurement-checklist', label: '6. Danh mục kiểm tra trước khi đặt hàng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const faq = [
+	{
+		question: 'Chứng nhận UL có bắt buộc với van chữa cháy không?',
+		answer: 'Ở Bắc Mỹ và nhiều dự án quốc tế thì có — van chữa cháy phải được liệt kê UL hoặc ULC (hoặc được FM phê duyệt) để tuân thủ NFPA và quy chuẩn xây dựng địa phương. Với các thị trường khác, có thể áp dụng CE, LPCB hoặc tiêu chuẩn địa phương. Luôn xác nhận loại chứng nhận mà thị trường đích yêu cầu.'
+	},
+	{
+		question: 'Giấy liệt kê UL và giấy phê duyệt FM khác nhau thế nào?',
+		answer: 'Cả hai đều là chứng nhận bên thứ ba cho sản phẩm chữa cháy. Liệt kê UL thử van theo tiêu chuẩn UL/ULC về kết cấu và tính năng; phê duyệt FM bổ sung yêu cầu kiểm tra nhà máy và phòng chống tổn thất. Nhiều dự án chấp nhận một trong hai, nhưng một số hồ sơ chỉ định đích danh một loại — hãy kiểm tra tài liệu mời thầu.'
+	},
+	{
+		question: 'Những loại van chữa cháy nào thường có giấy liệt kê UL?',
+		answer: 'Van cửa (OS&Y và NRS), van bướm, van một chiều, van xả ngập, van tiền hành động và van báo động là những loại có giấy liệt kê UL thường dùng trong hệ sprinkler và hệ ống đứng, với cỡ từ khoảng 1½ in đến 12 in.'
+	},
+	{
+		question: 'Làm sao xác minh chứng chỉ UL của nhà cung cấp là thật?',
+		answer: 'Hãy yêu cầu số chứng chỉ và số hồ sơ, rồi tra trên cơ sở dữ liệu chính thức UL Product iQ hoặc danh mục trực tuyến của tổ chức chứng nhận. Một bản sao trong catalogue không phải bằng chứng — giấy liệt kê phải còn hiệu lực và bao đúng model cùng cỡ bạn định mua.'
+	},
+	{
+		question: 'Wanlian có cung cấp van có giấy liệt kê UL cho công trình của tôi không?',
+		answer: 'Chúng tôi không đứng tên giữ giấy liệt kê UL hay FM — giấy liệt kê được cấp cho nhà máy sản xuất đúng model được liệt kê. Việc chúng tôi làm là lấy model đó từ cơ sở đang giữ chứng chỉ và xác nhận bằng văn bản ngay khi báo giá: tên pháp lý của chủ chứng chỉ, model và cỡ được liệt kê, kèm bản sao chứng chỉ. Nếu không có thiết bị thực sự được liệt kê phù hợp yêu cầu của bạn, chúng tôi nói rõ trước khi bạn quyết định.'
+	}
+];
+
+const valveProducts = [
+	{
+		slug: 'resilient-seat-flanged-gate-valve-z41x',
+		name: 'Van cửa đế đàn hồi (Z41X)',
+		img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp',
+		desc: 'Nêm bọc EPDM toàn phần, DN50-DN700'
+	},
+	{
+		slug: 'signal-grooved-wafer-butterfly-valve-dn80',
+		name: 'Van bướm wafer kiểu rãnh có tín hiệu',
+		img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp',
+		desc: 'DN80 PN16 có giám sát trạng thái'
+	},
+	{
+		slug: 'deluge-alarm-valve-zsfm',
+		name: 'Cụm van báo động xả ngập (ZSFM)',
+		img: '/assets/products/deluge-alarm-valve-zsfm.webp',
+		desc: 'Điều khiển bằng màng, DN50-DN300'
+	},
+	{
+		slug: 'pre-action-alarm-system-zsfy',
+		name: 'Hệ báo động tiền hành động (ZSFY)',
+		img: '/assets/products/pre-action-alarm-system-zsfy.jpg',
+		desc: 'Thiết kế hai kích, an toàn khi hỏng'
+	},
+	{
+		slug: 'ul-fm-resilient-seat-osy-gate-valve',
+		name: 'Van cửa OS&Y đế đàn hồi UL-FM',
+		img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp',
+		desc: 'Van cửa OS&Y trục nâng, đầu kiểu rãnh 2"-10"'
+	}
+];
+---
+
+<Layout
+	title="Cách chọn van chữa cháy có giấy liệt kê UL (2026)"
+	description="Hướng dẫn chuyên sâu chọn van chữa cháy có giấy liệt kê UL/FM: so sánh van cửa OS&Y, van bướm, van một chiều và van xả ngập, cách xác minh chứng chỉ UL."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn chọn van chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cách chọn van chữa cháy có giấy liệt kê UL cho công trình (hướng dẫn 2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Van chữa cháy là chi tiết quyết định hệ sprinkler có làm việc đúng ngày xảy ra cháy hay không — và cả việc tòa nhà có qua được kiểm tra trước đó hay không. Giấy liệt kê UL là tiêu chí chấp nhận mà phần lớn công trình Bắc Mỹ và nhiều công trình quốc tế dùng để đánh giá chi tiết đó. Bài viết giải thích giấy liệt kê UL thực sự nghĩa là gì, loại van nào được liệt kê, cách xác minh chứng chỉ là thật, và cần kiểm tra gì trước khi phát hành đơn đặt hàng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="what-ul-listing-means" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Giấy liệt kê UL nghĩa là gì với van chữa cháy</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Giấy liệt kê UL (Underwriters Laboratories) là chứng nhận bên thứ ba rằng một chiếc van đã được thử theo tiêu chuẩn UL/ULC về cấp áp suất, đặc tính dòng chảy, vật liệu và độ bền trong chế độ làm việc chữa cháy. Đây không phải huy hiệu tiếp thị — đây là căn cứ bằng tài liệu để cơ quan có thẩm quyền chấp nhận chiếc van vào hệ sprinkler hoặc hệ ống đứng.</p>
+			<p class="text-gray-700 leading-relaxed">Khi một phiếu thông số ghi có giấy liệt kê UL, hãy xác minh ba điều: chứng chỉ còn <strong>hiệu lực</strong> (chưa hết hạn), chứng chỉ bao đúng <strong>model và cỡ</strong> bạn mua, và <strong>số chứng chỉ</strong> tra được trong cơ sở dữ liệu chính thức của UL. Một logo in trên phiếu dữ liệu tự nó không chứng minh được gì.</p>
+
+			<h2 id="fire-valve-types" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Những loại van chữa cháy bạn thực sự sẽ chỉ định</h2>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Van cửa — chuẩn cách ly của hệ thống</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cửa cách ly từng đoạn của hệ sprinkler để bảo trì. <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Van cửa đế đàn hồi Z41X</a> với nêm bọc EPDM toàn phần là lựa chọn phổ biến: đóng kín bọt khí, tổn thất áp thấp khi mở hoàn toàn, và dải cỡ từ DN50 đến DN700 bao được từ nhánh đến tuyến chính. Kiểu OS&Y (trục vít ngoài và giá đỡ) cho thấy trạng thái mở/đóng ngay khi nhìn, điều mà cơ quan có thẩm quyền ưa thích ở van phân đoạn.</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Van bướm — điều khiển gọn có giám sát</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Ở nơi chật chội, van bướm chỉ chiếm một phần nhỏ chiều dài mặt bích của van cửa. <a href="/vi/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">Van bướm wafer kiểu rãnh có tín hiệu</a> có thêm công tắc vi tích hợp, để tủ báo cháy biết trạng thái mở/đóng của van — một yêu cầu với van phân đoạn được giám sát trong các hệ hiện đại.</p>
+			<h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Van xả ngập và van tiền hành động — bộ não của hệ thống</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Với hệ xả ngập (đầu phun mở hoặc vòi phun), <a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">van báo động xả ngập ZSFM</a> giữ nước của hệ bằng áp lực màng và mở tức thì khi được giải phóng bằng điện, khí nén hoặc bằng tay. Ở nơi phải tránh thiệt hại do nước — kho lưu trữ, trung tâm dữ liệu, bảo tàng — <a href="/vi/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">hệ tiền hành động ZSFY</a> yêu cầu hai tín hiệu độc lập trước khi nước vào đường ống.</p>
+
+			<h2 id="key-specifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Các thông số chính cần so sánh</h2>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thông số</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vì sao quan trọng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải kích cỡ</td>
+							<td class="px-4 py-3 text-gray-700">Khớp với cấp ống — van chữa cháy thông dụng chạy DN40-DN300 (1½ in đến 12 in)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp suất</td>
+							<td class="px-4 py-3 text-gray-700">PN16 (1.6 MPa) đủ cho phần lớn mạng; PN25 cho vùng nhà cao tầng hoặc áp cao</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu nối</td>
+							<td class="px-4 py-3 text-gray-700">Mặt bích cho tuyến chính, kiểu rãnh để lắp nhanh, ren cho nhánh nhỏ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vật liệu thân</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450 là chuẩn; WCB/CF8/CF8M khi cần chống ăn mòn cao hơn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chứng nhận</td>
+							<td class="px-4 py-3 text-gray-700">UL/ULC, FM, CE, LPCB — khớp với quy chuẩn của thị trường đích</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="ul-vs-fm" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. UL và FM: hồ sơ mời thầu của bạn ghi loại nào?</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cả hai đều là chương trình chứng nhận được chấp nhận cho thiết bị chữa cháy, nhưng hồ sơ mời thầu thường chỉ nêu một loại. Giấy liệt kê UL phổ biến trong xây dựng thương mại Hoa Kỳ; phê duyệt FM thường được yêu cầu cho các cơ sở được FM Global bảo hiểm và cho các khu công nghiệp có rủi ro cao. Một số dự án chấp nhận cả hai. Nếu yêu cầu kỹ thuật ghi liệt kê UL hoặc phê duyệt FM, nhà cung cấp có cả hai sẽ dự thầu được theo cả hai căn cứ — hãy xác nhận phạm vi bao phủ cho đúng model và cỡ trước khi báo giá.</p>
+
+			<h2 id="common-mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Những sai sót thường gặp khi mua van chữa cháy</h2>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Mua hàng tự nhận tuân thủ UL thay vì có giấy liệt kê UL</strong> — tuân thủ không phải là chứng nhận. Chỉ sản phẩm được liệt kê với số chứng chỉ còn hiệu lực mới có giá trị.</li>
+				<li><strong>Bỏ qua giám sát trạng thái van</strong> — van phân đoạn có thể bị đóng mà tủ không biết là lỗi kiểm tra kinh điển; hãy dùng van có tín hiệu hoặc kiểu OS&Y trên các phân đoạn được giám sát.</li>
+				<li><strong>Cấp áp suất không khớp</strong> — một van PN10 trong mạng PN16 sẽ không qua được thử thủy lực.</li>
+				<li><strong>Chỉ định sai loại van</strong> — van cửa không làm được việc của van xả ngập và ngược lại. Hãy khớp van với chức năng của hệ.</li>
+				<li><strong>Không kiểm tra khả năng cung cấp phụ tùng</strong> — gioăng, trục van và bộ sửa chữa phải được xác nhận cùng đơn hàng.</li>
+			</ul>
+
+			<h2 id="procurement-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra trước khi đặt hàng</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Xác nhận chứng nhận mà thị trường đích yêu cầu (UL/ULC, FM, CE, LPCB).</li>
+				<li>Yêu cầu số chứng chỉ và tra trong cơ sở dữ liệu chính thức của UL/FM.</li>
+				<li>Khớp DN, PN và đầu nối với cấp ống của bạn.</li>
+				<li>Với hệ có giám sát, chỉ định van có tín hiệu hoặc kiểu OS&Y.</li>
+				<li>Yêu cầu báo cáo thử thủy lực theo lô, không chỉ một chứng chỉ chung.</li>
+				<li>Xác nhận MOQ, thời gian giao hàng và khả năng cung cấp phụ tùng trong cùng một bản chào.</li>
+			</ol>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Xem dải van chữa cháy có giấy liệt kê UL</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Xem toàn bộ dải sản phẩm — van cửa, van bướm, van một chiều, van xả ngập và van tiền hành động với chứng nhận công bố trên trang chứng chỉ của website. Chúng tôi không đứng tên giữ giấy liệt kê UL hay FM — giấy liệt kê được cấp cho nhà máy sản xuất đúng model được liệt kê.</p>
+			</div>
+
+			<div class="mt-10">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight mb-4">Sản phẩm được đề cập trong bài</h2>
+				<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+					{valveProducts.map(p => (
+						<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+							<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+							<div class="p-3">
+								<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+								<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+
+			<div class="mt-10 bg-gray-50 rounded-2xl border border-gray-100 p-6 sm:p-8">
+				<h2 class="text-xl font-black text-gray-900 tracking-tight">Bài liên quan: xác minh nhà cung cấp</h2>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">Cần danh mục thẩm định 8 điểm để xác minh bất kỳ nhà sản xuất van nào trước khi đặt hàng? Mời đọc danh mục kiểm tra mua van B2B.</p>
+				<p class="mt-2 text-gray-600 text-sm leading-relaxed">UL chỉ là một mảnh ghép của câu chuyện tuân thủ — mời đọc bài giải thích tiêu chuẩn trụ chữa cháy, ống vòi và van, rồi xác minh nhà máy bằng bài hướng dẫn xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc.</p>
+			</div>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van chữa cháy có giấy liệt kê UL cho công trình?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Gửi loại van, DN/PN và chứng nhận mục tiêu — kỹ sư của chúng tôi phản hồi phiếu dữ liệu đầy đủ và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=UL%20Fire%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20UL%20listed%20fire%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
