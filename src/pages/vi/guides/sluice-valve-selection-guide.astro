@@ -1,0 +1,233 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Van cửa có phải là cùng một thứ với van gate không?',
+		answer: 'Đúng. Van cửa là tên mà các công ty cấp nước và đội mua sắm ở phần lớn thế giới dùng tiếng Anh kiểu Anh gọi van gate: một chiếc nêm trượt vuông góc với lòng van để mở hoặc đóng tuyến. Một trang catalogue ghi van gate và một trang ghi van cửa có thể mô tả cùng một sản phẩm, nên chỉ riêng từ ngữ không cho nhà cung cấp biết bạn cần gì. Hãy nêu kiểu nêm (đàn hồi hay đồng thau), kiểu trục, DN, cấp áp và tiêu chuẩn đầu nối, rồi đối chiếu chính những dòng đó - không phải tên thương mại - với bảng dữ liệu trước khi đặt hàng.'
+	},
+	{
+		question: 'Có thể dùng van cửa để tiết lưu hoặc điều chỉnh lưu lượng không?',
+		answer: 'Không. Van cửa là thiết bị cách ly và phải ở vị trí mở hoàn toàn hoặc đóng hoàn toàn. Nếu để hé mở, dòng chảy đập vào mặt hạ lưu của nêm, đế và thân bị bào mòn dần, và van có thể rung mà không bao giờ cho một dòng chảy ổn định, lặp lại được. Nếu nhiệm vụ cần điều chỉnh - áp suất, mức nước hay cân bằng lưu lượng - đó là việc của van điều khiển, và khác biệt về tính cỡ giữa nhiệm vụ cách ly và nhiệm vụ điều chỉnh được trình bày trong hướng dẫn tính cỡ van trên trang này.'
+	},
+	{
+		question: 'Cấp áp nào phù hợp với mạng lưới của tôi - PN10 hay PN16?',
+		answer: 'Hãy đặt theo áp thiết kế của hệ thống và theo cấp áp của tuyến ống cùng mặt bích mà van bắt vào, không theo dòng nào rẻ hơn trên báo giá. Van cửa đế đàn hồi Z41X của chúng tôi được chào ở 1.0 MPa (PN10) và 1.6 MPa (PN16) trong dải DN50 đến DN700, nên cùng logic thân và đế bao được cả hai cấp. Hãy nêu cấp áp, tiêu chuẩn mặt bích và áp thử vỏ cùng áp thử đế bạn yêu cầu dưới dạng con số trên yêu cầu báo giá, và giữ báo giá đúng theo đó.'
+	},
+	{
+		question: 'Làm sao vận hành một van cửa bị chôn ngầm?',
+		answer: 'Qua hộp van và tay vặn, hoặc qua đoạn nối dài trục tới một đai vận hành ngang mặt đất. Khi đó bản thân van phải là kiểu chịu được việc nằm dưới đất - trong dải của chúng tôi là Z41X gang cầu với nêm bọc hoàn toàn bằng EPDM và lớp phủ epoxy, và ở nơi độ sâu hố van chưa chắc chắn hoặc van phải được lấy ra nguyên vẹn từ một hầm chật, là Z41X-T kiểu ống lồng với hành trình ±25 mm. Hãy ghi độ sâu từ mặt hoàn thiện đến đai vận hành trên yêu cầu báo giá và đặt đoạn nối dài cho phù hợp, thay vì nhồi đệm hay cắt tại công trường.'
+	},
+	{
+		question: 'Van cửa đế đàn hồi có dùng được cho nước uống không?',
+		answer: 'Z41X được chế tạo cho dịch vụ nước: thân gang cầu, nêm bọc hoàn toàn bằng EPDM để việc làm kín không phụ thuộc tiếp xúc kim loại với kim loại, và lớp phủ nhựa epoxy không độc hại cả trong lẫn ngoài, định mức cho nước, chất lỏng không ăn mòn và khí từ 0°C đến 80°C. Các chương trình nước uống thường có phê duyệt vật liệu riêng tại nơi đến, mang tính đặc thù dự án: hãy yêu cầu bộ hồ sơ thử kiểu và chứng từ cho đúng model và xác nhận việc chấp thuận với cơ quan làm quy cách trước khi đặt hàng.'
+	}
+];
+
+const toc = [
+	{ id: 'what-a-sluice-valve-is', label: '1. Van cửa là gì - và vì sao tên gọi lại quan trọng' },
+	{ id: 'wedge-materials-and-body-design', label: '2. Nêm đàn hồi so với nêm đồng thau' },
+	{ id: 'stem-choices-above-and-below-ground', label: '3. Chọn trục trên và dưới mặt đất' },
+	{ id: 'pressure-ratings-and-end-connections', label: '4. Cấp áp, mặt bích và đầu nối' },
+	{ id: 'getting-buried-valves-to-the-surface', label: '5. Đưa van chôn ngầm lên tới mặt đất' },
+	{ id: 'sectionalising-the-network', label: '6. Phân đoạn mạng lưới' },
+	{ id: 'specification-and-rfq-checklist', label: '7. Danh mục kiểm tra quy cách và báo giá' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đế đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 đến DN700, PN10 / PN16, nêm bọc EPDM, thân đáy phẳng' },
+	{ slug: 'telescopic-resilient-seat-gate-valve-z41x-t', name: 'Van cửa kiểu ống lồng Z41X-T', img: '/assets/products/telescopic-resilient-seat-gate-valve-z41x-t.webp', desc: 'DN50 đến DN600 với ống bù giãn ±25 mm, cho hố van và vùng nền lún' },
+	{ slug: 'brass-gate-valve-z15w-16t', name: 'Van cửa đồng thau rèn Z15W-16T', img: '/assets/products/brass-gate-valve-z15w-16t.webp', desc: 'DN15 đến DN100, 200 WOG, ren NPT, trục không nâng - cỡ nhỏ' }
+];
+---
+
+<Layout
+	title="Hướng dẫn van cửa: van nêm đàn hồi cho tuyến nước"
+	description="Cách nêu quy cách van cửa cho mạng cấp nước: nêm đàn hồi và nêm đồng, PN10 và PN16, chọn trục, hộp van và các dòng báo giá."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Hướng dẫn van cửa' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn van cửa</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van cấp nước</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van cửa cho mạng cấp nước: chọn lựa, quy cách và mua sắm (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van cửa chính là van gate, và mọi thứ quyết định việc mua thành hay bại đều nằm ở sáu dòng trên bảng dữ liệu - kiểu nêm, kiểu trục, DN, cấp áp, đầu nối và cách người ta tiếp cận cũng như vận hành chiếc van sau khi nó bị chôn. Sáu dòng đó đúng thì cùng một chiếc van phục vụ một đầu ra nhà máy xử lý hay một nhánh khu dân cư suốt nhiều chục năm. Tên gọi đúng mà chi tiết sai thì công ty cấp nước nhận về những chiếc van không vận hành được, những mặt bích không gặp nhau và những đế bị bào mòn ngay đợt xả đầu tiên. Hướng dẫn này đi qua thuật ngữ, vật liệu, cách bố trí trục và tiếp cận, cùng các dòng quy cách, dựa trên chính dải sản phẩm đứng sau chúng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-a-sluice-valve-is" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van cửa là gì - và vì sao tên gọi lại quan trọng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cửa đóng tuyến bằng cách trượt một chiếc nêm ngang qua lòng van, vuông góc với dòng chảy. Khi mở, nêm rút hoàn toàn vào nắp và đường nước gần như không bị cản - đó là lý do van cửa là van cách ly mặc định trên tuyến cấp nước: tổn thất áp khi mở nhỏ và lòng van đầy. Khi đóng, nêm vào đế và tuyến dừng lại. Không có vị trí thứ ba; thiết kế này không được chế tạo để điều chỉnh lưu lượng và không nên dùng theo cách đó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bản thân từ ngữ mang tính vùng miền. Các tài liệu cấp nước của Anh, Trung Đông, châu Phi và Nam cùng Đông Nam Á thường ghi van cửa, trong khi mua sắm kiểu Mỹ ghi van gate, và cả hai thuật ngữ đều bao gồm các van gang cầu nêm đàn hồi lẫn những thiết kế nêm đồng thau đặc hoặc mềm cũ hơn. Cái bẫy là đấu thầu chỉ dựa vào tên: hai nhà thầu đều có thể giao những chiếc van cửa DN200 và báo giá hai con vật hoàn toàn khác nhau - một chiếc van mặt bích nêm EPDM trục không nâng, chiếc kia van nắp bắt bu lông trục nâng với kiểu khoan mặt bích khác. Chính các dòng quy cách bên dưới quyết định thứ được giao đến, không phải tiêu đề của bảng dữ liệu.</p>
+			<p class="text-gray-700 leading-relaxed">Hai tài liệu tham chiếu tại công trường mang theo các quyết định lân cận: van cần lớn cỡ nào và tuyến nên chạy ở tốc độ bao nhiêu được trình bày trong hướng dẫn tính cỡ van, lưu lượng và tổn thất áp, còn vật liệu thân và nêm chịu đựng ra sao trong nước thực tế được trình bày trong hướng dẫn chọn vật liệu thân van.</p>
+
+			<h2 id="wedge-materials-and-body-design" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Nêm đàn hồi so với nêm đồng thau</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nêm chính là đế, và vật liệu của nó là lựa chọn thật sự đầu tiên. Van cửa truyền thống đóng một nêm kim loại - đồng thau đặc hoặc mềm - lên những đế kim loại; việc làm kín phụ thuộc việc nêm tự tìm được vị trí tỳ với đủ mô men. Nêm đàn hồi là một lõi gang cầu được đúc bao hoàn toàn trong cao su EPDM: elastomer biến dạng lên các mặt đế, nên việc làm kín không phụ thuộc tiếp xúc kim loại với kim loại và chịu được lượng cát sạn nhỏ vốn có trong mọi mạng lưới. Các quy cách cấp nước hiện đại cho nhiệm vụ tuyến chính đã chuyển gần như hoàn toàn sang kiểu nêm đàn hồi, và van cửa mặt bích đế đàn hồi Z41X của chúng tôi được chế tạo đúng trên logic đó: nêm bọc hoàn toàn bằng EPDM, hốc đế đáy phẳng không đọng cặn, và lớp phủ epoxy không độc hại cả trong lẫn ngoài, trong dải DN50 đến DN700 ở PN10 / PN16.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van nêm đồng thau và van đồng thau rèn chưa biến mất - chúng vẫn phổ biến ở cỡ nhỏ, đấu nối dịch vụ và đầu vào công trình, nơi một chiếc van ren gọn như van cửa đồng thau rèn Z15W-16T (DN15 đến DN100, ren NPT, 200 WOG, trục không nâng) là nhiệm vụ tương xứng. Bảng dưới đây trình bày những gì người mua thực sự cân nhắc giữa hai kiểu.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cần kiểm tra gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nêm đàn hồi (EPDM)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nêm đồng thau / kim loại</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Cách làm kín</td>
+							<td class="px-4 py-3 text-gray-700">Elastomer đúc biến dạng lên các mặt đế; chịu được mảnh vụn nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">Kim loại trên kim loại; phụ thuộc lực ép nêm chính xác và đế sạch</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Hốc đế</td>
+							<td class="px-4 py-3 text-gray-700">Thiết kế đáy phẳng để cặn đi qua thay vì bồi tụ thành bậc</td>
+							<td class="px-4 py-3 text-gray-700">Hốc thông thường có thể giữ cát sạn và đẩy nêm ra khỏi đế</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Thân van điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu, phủ epoxy - kiểu tiêu chuẩn cho tuyến chính</td>
+							<td class="px-4 py-3 text-gray-700">Thân đồng thiếc / đồng thau, chủ yếu ở cỡ nhỏ</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Phù hợp ở đâu</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến truyền tải và phân phối, cách ly trong nhà máy, DN50 đến DN700 trong dải của chúng tôi</td>
+							<td class="px-4 py-3 text-gray-700">Đấu nối dịch vụ, đầu vào công trình, tuyến thiết bị đo và cỡ nhỏ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Dòng của người mua trên yêu cầu báo giá</td>
+							<td class="px-4 py-3 text-gray-700">Nêm bọc kín, EPDM, đúc toàn khối; nêu rõ elastomer</td>
+							<td class="px-4 py-3 text-gray-700">Nêm đồng thau mềm - và hãy chờ một chiếc van, một mức giá và tuổi thọ khác</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Một giới hạn trung thực: EPDM là vật liệu, không phải viên đạn thần. Z41X được định mức cho nước, chất lỏng không ăn mòn và khí từ 0°C đến 80°C - một nhiệm vụ nước nóng hoặc môi chất ăn mòn sẽ chuyển việc chọn lựa sang vật liệu khác, và nhánh đó được triển khai trong hướng dẫn chọn vật liệu.</p>
+
+			<h2 id="stem-choices-above-and-below-ground" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chọn trục trên và dưới mặt đất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trên một mạng cấp nước, việc chọn trục theo sau một câu hỏi: ai phải nhìn thấy vị trí van, và từ đâu? Van trục nâng (bố trí trục ngoài có giá đỡ) cho thấy mở hay đóng ngay ở bản thân trục, đó là lý do các ống đứng chữa cháy bắt buộc kiểu này - nhiệm vụ đó thuộc hướng dẫn van cửa OS&Y. Cách ly trên mạng phân phối thì khác: phần lớn van cửa nằm dưới mặt đất trong hầm van, nơi không ai nhìn vào trục. Ở đó kiểu làm việc là trục không nâng, quay tại chỗ và dẫn nêm qua một đai ốc bên trong, vận hành qua hộp van bằng tay vặn, với vị trí vận hành được ghi lại bằng nắp hầm và sổ vận hành thay vì bằng mắt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Sự đánh đổi của dịch vụ chôn ngầm là chiều cao thông thủy so với khả năng nhìn thấy. Trục không nâng giữ toàn bộ van trong chiều cao hố và phù hợp bố trí hộp van, nhưng vị trí chỉ có thể chứng minh bằng số vòng quay đếm được hoặc một thiết bị giám sát. Trục nâng cần chiều cao phía trên nắp - có được trong một hầm van được xây cho nó, không thể trong một lề đường nông. Nơi bản vẽ đặt van cửa trên mặt đất trong trạm bơm, phòng đồng hồ hay sân, hãy đối xử với nó như mọi van cách ly và quyết định yêu cầu chỉ báo trước; nơi nó đi xuống dưới mặt đất, hãy tính ngân sách cho việc tiếp cận ở phần sau thay vì giả định rằng sẽ có người nhìn vào trục.</p>
+			<p class="text-gray-700 leading-relaxed">Dù chọn trục nào, lực đóng van quan trọng hơn ảnh catalogue gợi ra: van DN300 và lớn hơn trên tuyến đang có áp là việc của hai người với một tay vặn nối dài, và quy cách nên nói rõ ai vận hành chúng và bao lâu một lần - logic vận hành thử được triển khai trong hướng dẫn bảo trì van và phụ tùng.</p>
+
+			<h2 id="pressure-ratings-and-end-connections" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Cấp áp, mặt bích và đầu nối</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cửa cho tuyến cấp nước được đặt theo cấp áp và bắt bu lông vào một mặt bích đối ứng - và cả hai con số đều phải khớp với tuyến ống, không chỉ với van. Dải Z41X được chào ở 1.0 MPa (PN10) và 1.6 MPa (PN16); cấp áp do áp thiết kế và áp thử của tuyến chính quyết định, và kiểu khoan mặt bích sau đó theo tiêu chuẩn được nêu trong dự án. Cái bẫy là cụm từ mặt bích tiêu chuẩn trên bảng dữ liệu: van DN200 PN16 tồn tại theo nhiều kiểu khoan với đường tròn bu lông khác nhau, và một chiếc van đúng áp nhưng sai kiểu khoan là phế liệu cho tới khi có người mang máy khoan tới công trường.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dòng quy cách</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nó quyết định điều gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cách chốt trên yêu cầu báo giá</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Cấp áp (PN10 / PN16)</td>
+							<td class="px-4 py-3 text-gray-700">Nhiệm vụ đế và thân, bu lông, áp thử</td>
+							<td class="px-4 py-3 text-gray-700">Nêu áp thiết kế và áp thử vỏ / thử đế yêu cầu dưới dạng con số, theo cấp áp được báo giá</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Tiêu chuẩn mặt bích và kiểu khoan</td>
+							<td class="px-4 py-3 text-gray-700">Liệu van có bắt vừa mặt bích và tuyến ống tại công trường</td>
+							<td class="px-4 py-3 text-gray-700">Nêu tiêu chuẩn và kiểu mặt bích; dải của chúng tôi được cung cấp theo GB / ANSI / DIN / JIS tùy quy cách dự án</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Chiều dài mặt đối mặt (L)</td>
+							<td class="px-4 py-3 text-gray-700">Liệu van có vừa khoảng trống giữa các đoạn ống sẵn có sau khi thay thế</td>
+							<td class="px-4 py-3 text-gray-700">Yêu cầu bảng kích thước cho cấp áp được báo giá - bảng Z41X cho L theo từng DN, ví dụ 230 mm ở DN100, 365 mm ở DN300</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Lớp phủ thân van</td>
+							<td class="px-4 py-3 text-gray-700">Tuổi thọ chống ăn mòn khi chôn ngầm, ẩm hoặc dùng cho nước uống</td>
+							<td class="px-4 py-3 text-gray-700">Z41X xuất xưởng với nhựa epoxy không độc hại cả trong lẫn ngoài; nêu mọi yêu cầu màng dày hơn dưới dạng con số</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Bu lông và gioăng</td>
+							<td class="px-4 py-3 text-gray-700">Liệu mối nối có thực sự giữ được ở áp thử</td>
+							<td class="px-4 py-3 text-gray-700">Ghi trên đơn hàng liệu bu lông cấy, đai ốc và nêm có kèm theo hay do công trường cấp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Nhánh cỡ nhỏ, điểm lấy mẫu và tuyến thiết bị đo là nơi duy nhất câu hỏi chuyển từ mặt bích sang ren - và tiêu chuẩn ren (ren ống côn so với ren song song, dạng Anh so với dạng Mỹ) hành xử y như kiểu khoan mặt bích: gần đúng là chưa đủ. Việc so sánh các tiêu chuẩn khoan nằm trong hướng dẫn tiêu chuẩn mặt bích, và kiểu ren cỡ nhỏ phía chúng tôi là Z15W-16T.</p>
+
+			<h2 id="getting-buried-valves-to-the-surface" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Đưa van chôn ngầm lên tới mặt đất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một chiếc van cửa chỉ hữu ích khi có người với tới đai vận hành của nó bằng đúng tay vặn, đúng góc, mà không phải đào. Chuỗi tiếp cận - van, trục hay đoạn nối dài trục, hộp van, nắp - là nơi ngân sách mạng lưới âm thầm thất bại: những chiếc nắp đặt theo cao độ nền rồi kết thúc dưới lớp cỏ mới hai trăm milimét, những hộp van bị bùn lấp và đọng nước quanh đai, những đoạn nối dài bị kéo quá chiều dài khả dụng. Cùng kỷ luật đang áp dụng cho hầm trụ chữa cháy ngầm cũng áp dụng ở đây, và nó đã được viết ra trong hướng dẫn lắp đặt trụ chữa cháy ngầm: đo cao độ hoàn thiện, đặt hàng theo số đo đó, và không để bất cứ thứ gì bị nhồi đệm hay cắt trong rãnh đào.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Nơi độ sâu hố van chưa chắc chắn, hoặc nơi một chiếc van trong hầm chật phải được lấy ra mà không cắt tuyến, câu trả lời có sẵn là van cửa đế đàn hồi kiểu ống lồng Z41X-T: cùng nêm bọc EPDM và thân gang cầu, với ống bù giãn ±25 mm hấp thụ độ lún và giãn nở nhiệt, cho phép van được lắp và rút ra như một khối. Hãy nêu nó theo cách bạn nêu mọi van cửa - DN, cấp áp, tiêu chuẩn đầu nối - và thêm hành trình ống bù như một con số được công bố để việc thay thế kiểm toán được.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Độ sâu tới đai vận hành</strong>, đo từ mặt hoàn thiện, trước khi đặt đoạn nối dài hoặc hộp van.</li>
+				<li><strong>Cấp tải của hộp van và nắp</strong> theo vị trí - lề đường, vỉa hè, sân hay lòng đường - đặt theo tiêu chuẩn nắp mà dự án áp dụng, vốn không phải tiêu chuẩn van.</li>
+				<li><strong>Thoát nước tự do</strong> cho hộp van, để đai không phải đứng trong nước mười một tháng một năm.</li>
+				<li><strong>Nhận dạng</strong>: số thẻ trên nắp hoặc cột mốc, đối chiếu với bản vẽ mạng lưới, nếu không chương trình vận hành thử sẽ trôi.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Không dòng nào trong số này tốn nhiều trên đơn đặt hàng và tất cả đều là việc đào bới nếu muốn làm lại. Hãy coi việc tiếp cận là một phần của quy cách van, không phải chi phí phụ tại công trường.</p>
+
+			<h2 id="sectionalising-the-network" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Phân đoạn mạng lưới</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cửa được mua hàng trăm chiếc, nhưng chúng được biện minh bằng thời gian ngừng cấp mà chúng ngăn được. Một tuyến chính không có điểm cách ly là một lần xả dài: một đấu nối dịch vụ bị vỡ cắt cấp nước cả một con phố trong khi hai trăm mét ống bị tháo rỗng. Vì vậy câu hỏi thiết kế là khoảng cách và khả năng vặn được, không phải bản thân chiếc van: bao nhiêu khách hàng mất cấp khi bất kỳ một van nào đóng lại, và liệu chiếc van đó còn vặn được sau năm năm nằm dưới đất. Bố trí dạng lưới và dạng vòng có van phân đoạn tại các nút giao giữ khối ngừng cấp nhỏ; các nhánh cụt dồn khiếu nại về phía người sở hữu chiếc van ở đầu xa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Thực hành vận hành theo cùng logic đó. Những van cách ly không bao giờ được vận hành sẽ kẹt đúng lúc cần đến; một chương trình vận hành thử bằng văn bản, hai van một lần trên mỗi khối để mạng vẫn chảy, là bảo hiểm rẻ tiền và đồng thời là bằng chứng chiếc van còn vặn được khi công ty cấp nước kiểm toán. Cơ chế mòn - đệm cổ trục, đai ốc trục, mòn nêm trên đế - và phụ tùng nên giữ theo từng cấp DN được trình bày trong hướng dẫn bảo trì van và phụ tùng.</p>
+			<p class="text-gray-700 leading-relaxed">Hai lưu ý thủy lực thuộc phần soát bản vẽ. Đóng nhanh van cửa cỡ lớn trên dòng đang chảy là một sự kiện va đập thủy lực - các phương án chống sóng áp được trình bày trong hướng dẫn chống va đập thủy lực. Và một mạng đã phân đoạn là một mạng có nhánh chết cho tới khi được xả: sự ứ đọng giữa các lần vận hành thử là câu hỏi chất lượng nước của người vận hành, không phải của van, nhưng lịch van là nơi cả hai được theo dõi. Với phần tuyến chính có trụ chữa cháy, logic gói hàng nằm trong hướng dẫn nâng cấp tuyến ống cấp nước chữa cháy đô thị.</p>
+
+			<h2 id="specification-and-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục kiểm tra quy cách và báo giá</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một yêu cầu báo giá van cửa đầy đủ trả lời mười dòng. Bất cứ điều gì nhà cung cấp phải đoán, họ sẽ đoán theo hướng có lợi về thương mại - và báo giá rẻ nhất thường là bản đã đoán trước.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Nêu sản phẩm, không nêu từ thương mại:</strong> van cửa đế đàn hồi kèm mô tả nêm và đế, để từ van cửa không thể bị báo giá thành nêm đồng thau.</li>
+				<li><strong>DN và cấp áp</strong> theo cặp (ví dụ DN300 PN16), và áp thử vỏ / thử đế yêu cầu dưới dạng con số.</li>
+				<li><strong>Vật liệu thân, nêm và trục:</strong> thân gang cầu QT450, nêm bọc hoàn toàn EPDM, trục inox theo kiểu Z41X - nêu vật liệu tương đương nếu chấp nhận phương án thay thế.</li>
+				<li><strong>Bố trí trục</strong> - nâng hay không nâng - cùng độ sâu đai vận hành từ mặt hoàn thiện cho các bộ chôn ngầm.</li>
+				<li><strong>Đầu nối:</strong> tiêu chuẩn mặt bích, kiểu mặt và kiểu khoan; hoặc dạng ren cho bộ đồng thau cỡ nhỏ.</li>
+				<li><strong>Lớp phủ:</strong> epoxy liên kết nóng chảy hay epoxy lỏng và độ dày màng tối thiểu nếu dự án nêu; Z41X được phủ epoxy không độc hại cả trong lẫn ngoài theo tiêu chuẩn.</li>
+				<li><strong>Gói tiếp cận:</strong> hộp van, nắp theo cấp tải, tay vặn và đoạn nối dài trục - trên cùng đơn hàng hoặc loại trừ rõ ràng.</li>
+				<li><strong>Chứng từ:</strong> bản vẽ bố trí chung có kích thước, chứng chỉ vật liệu, hồ sơ thử cho lô đã giao; hồ sơ thử kiểu và chứng nhận có sẵn theo yêu cầu cho dải sản phẩm này.</li>
+				<li><strong>Phụ tùng:</strong> gioăng cổ trục và đai ốc trục theo ký hiệu chi tiết cho từng dải DN, định giá ngay bây giờ thay vì vào năm thứ ba.</li>
+				<li><strong>Nhận dạng:</strong> số thẻ được đóng hoặc đúc để khớp sổ đăng ký mạng lưới.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: hướng dẫn van cửa OS&Y cho nhiệm vụ trục nâng trên mặt đất, hướng dẫn tính cỡ van cho cỡ lòng và tốc độ dòng, bài so sánh tiêu chuẩn mặt bích cho các kiểu khoan, hướng dẫn thử áp van API 598 cho những gì một lần thử tại nhà máy thực sự phải thể hiện, và danh mục kiểm tra mua van B2B để sàng lọc người đang báo giá cho bạn.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang nêu quy cách van cửa cho một mạng cấp nước?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi DN và cấp áp, tiêu chuẩn mặt bích hoặc ren, bố trí trục và độ sâu tới đai vận hành cho các bộ chôn ngầm - kỹ sư của chúng tôi xác nhận tổ hợp van, lớp phủ và phụ kiện tiếp cận và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Z41X%20Resilient%20Seat%20Gate%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20sluice%20valves%20with%20DN%2C%20PN%20and%20flange%20standard%20details" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

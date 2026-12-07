@@ -1,0 +1,211 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Các mã 100X, 200X, 500X có được định nghĩa bởi một tiêu chuẩn quốc tế không?',
+		answer: 'Không. Cách viết tắt dòng X là một quy ước catalogue hình thành quanh các dải van điều khiển thủy lực Trung Quốc, và nó không phải tiêu chuẩn mà mọi nhà sản xuất buộc phải theo. Chiếc van giảm áp 200X của hãng này có thể gần với nhiệm vụ duy trì áp 400X của hãng khác, và một số catalogue xuất khẩu bỏ hẳn mã mà viết chức năng bằng tiếng Anh. Đó là lý do một mã đơn lẻ không bao giờ nên xuất hiện như toàn bộ dòng hạng mục trên bảng khối lượng. Hãy viết chức năng, phía cảm biến và dải cài đặt, rồi kiểm tra mã mà nhà cung cấp trả lời.'
+	},
+	{
+		question: 'Khác biệt giữa van phao 100X và F745X là gì?',
+		answer: 'Cả hai đều là van điều khiển mức kiểu phao thủy lực, nhưng là những kết cấu khác nhau cho nhiệm vụ khác nhau. Chiếc 100X-16P được liệt kê của chúng tôi là van phao điều khiển từ xa bằng inox đúc (CF8) trong dải DN40 đến DN300, mặt bích, định mức 0 đến 1.0 MPa và -50°C đến 100°C. F745X là van điều khiển mức nước thủy lực bằng gang cầu trong dải DN50 đến DN400 ở 1.0 / 1.6 MPa, với phao thí điểm đồng thau, màng EPDM gia cường nylon và trục inox, cùng tác động đóng chậm tránh va đập thủy lực. Hãy chọn F745X cho nguồn cấp áp cao hơn chôn ngầm hoặc trong phòng máy vào bể, và chọn 100X inox ở nơi nhiệm vụ ăn mòn hoặc dải áp thấp hơn chi phối.'
+	},
+	{
+		question: 'Bản vẽ của chúng tôi yêu cầu 200X, nhưng catalogue của bạn ghi 500X. 500X làm được việc đó không?',
+		answer: 'Thường là không trực tiếp, vì các mã đại diện cho những bố trí cảm biến trái ngược nhau. Trong cách dùng catalogue phổ biến, tên 200X bao một nhiệm vụ xả áp hoặc duy trì áp - nó đọc phía thượng lưu và xả phần dư để nguồn cấp không bao giờ xuống dưới cài đặt. Chiếc 500X trong catalogue này rõ ràng là van giảm áp: nó đọc phía hạ lưu và giữ một đầu ra thấp hơn ổn định, điều chỉnh từ 0.1 MPa đến 1.6 MPa. Một chiếc van điều biến theo áp hạ lưu không thể bảo đảm áp thượng lưu tối thiểu. Phần so sánh đầy đủ nằm trong hướng dẫn van duy trì áp và van giảm áp của chúng tôi; hãy chốt phía cảm biến bằng văn bản trước khi đặt hàng.'
+	},
+	{
+		question: 'Van điều khiển thủy lực có cần nguồn điện hay bộ điều khiển không?',
+		answer: 'Không. Toàn bộ điểm của họ van này là áp suất tuyến làm việc: môi chất cấp vào buồng màng qua thí điểm, và thí điểm phản ứng theo áp suất hoặc mức nó cảm biến. Dữ liệu sản phẩm 500X của chúng tôi nêu rõ nó hoàn toàn tự vận hành, không cần nguồn điện ngoài, và F745X cũng được dẫn động hoàn toàn bằng áp suất đường ống. Điện chỉ xuất hiện khi bạn thêm một hành vi - một van điện từ trên tuyến thí điểm để bật tắt từ xa, hoặc thiết bị đo để giám sát - và những phần thêm đó phải được vẽ ra và định giá, không phải mặc định.'
+	},
+	{
+		question: 'Vì sao cùng một mã lại mang nghĩa khác nhau trong hai báo giá?',
+		answer: 'Vì mã đặt tên cho một chức năng mà catalogue đã chọn, không phải một kết cấu phần cứng. Van chính, màng và buồng là phần chung của họ; thí điểm, điểm lấy tín hiệu và đường xả là phần khác nhau. Hai nhà cung cấp cùng báo giá một van điều khiển thủy lực DN100 PN16, 300X hoàn toàn có thể giao một van một chiều đóng chậm từ bên này và một van điều khiển dẫn động bằng thí điểm từ bên kia. Hãy giải quyết theo cùng một cách mỗi lần: yêu cầu bản vẽ bố trí chung có vị trí điểm lấy tín hiệu, kiểu thí điểm và dải cài đặt được nêu dưới dạng con số.'
+	},
+	{
+		question: 'Một van điều khiển thủy lực phải đi kèm những gì trên đơn đặt hàng?',
+		answer: 'Tối thiểu: chức năng trong một câu nêu rõ phía cảm biến; dải áp đầu vào và áp được điều khiển; lưu lượng nhỏ nhất và lớn nhất; DN và cấp áp cùng tiêu chuẩn mặt bích; dải cài đặt dưới dạng con số nằm trong khả năng sản phẩm; bảo vệ bằng lọc với cỡ mesh được nêu; cách ly, đường vòng và đồng hồ; và áp thử vỏ cùng áp thử đế cho cả lô. Hướng dẫn tính cỡ van và hướng dẫn thử API 598 trên trang này trình bày logic chọn lòng van và thử nghiệm đứng sau những dòng đó.'
+	}
+];
+
+const toc = [
+	{ id: 'why-a-code-is-not-a-spec', label: '1. Vì sao mã model không phải quy cách' },
+	{ id: 'how-the-pilot-decides', label: '2. Một cỗ máy, nhiều chức năng: thí điểm quyết định thế nào' },
+	{ id: 'x-series-function-map', label: '3. Giải mã dòng X: bản đồ chức năng thường gặp' },
+	{ id: 'catalogue-real-coverage', label: '4. Catalogue này thực sự có gì' },
+	{ id: 'sizing-and-set-points', label: '5. Tính cỡ và điểm cài đặt cho van dẫn động bằng thí điểm' },
+	{ id: 'circuit-around-the-valve', label: '6. Mạch quanh van' },
+	{ id: 'rfq-checklist', label: '7. Danh mục báo giá: đặt chức năng, không đặt mã' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp 500X', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20 đến DN600, cài 0.1 đến 1.6 MPa, thí điểm đồng thau tự vận hành' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 đến DN400, phao thí điểm đồng thau, đóng chậm' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van phao điều khiển từ xa 100X-16P', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'DN40 đến DN300 mặt bích, inox CF8, 0 đến 1.0 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y kiểu ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 đến DN600, lưới SS304/316, bảo vệ van điều khiển' }
+];
+---
+
+<Layout
+	title="Mã model van điều khiển thủy lực: 100X đến 800X"
+	description="Mã 100X, 200X, 300X, 400X, 500X nghĩa là gì, mạch thí điểm quyết định chức năng ra sao, và các dòng báo giá tránh mua sai van."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Mã van điều khiển thủy lực' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Mã van điều khiển thủy lực</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van điều khiển thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Giải thích mã model van điều khiển thủy lực: 100X, 200X, 300X, 400X và 500X thực sự mua được gì (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Trả lời ngắn trước: 100X, 200X, 300X, 400X, 500X, 600X và 800X là cách viết tắt catalogue dùng trong các dải van điều khiển thủy lực Trung Quốc - chúng không phải một tiêu chuẩn, và cũng không phải một quy cách phần cứng. Chức năng của bất kỳ chiếc van nào trong số này do một cụm nhỏ quyết định: thí điểm cảm biến ở phía nào của van chính, và lưu lượng dư đi đâu. Một bảng khối lượng chỉ ghi 300X DN100 hoàn toàn có thể được lấp bằng một van một chiều đóng chậm từ nhà cung cấp này và một van điều khiển dẫn động bằng thí điểm từ nhà cung cấp khác. Hướng dẫn này giải mã quy ước đó, cho thấy một thân màng trở thành bảy nhiệm vụ khác nhau qua mạch thí điểm của nó, vẽ lại bản đồ các mã theo cách catalogue thường dùng nhất, và kết thúc bằng những dòng yêu cầu đưa chức năng - không chỉ mã - lên bảng dữ liệu.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-a-code-is-not-a-spec" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao mã model không phải quy cách</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nếu bạn mua thiết bị phía nước cho một dự án cấp nước đô thị, công nghiệp hoặc chữa cháy ở thị trường có các nhà sản xuất Trung Quốc phục vụ, bạn sẽ thấy các mã X trên báo giá, catalogue xuất khẩu và ngày càng nhiều trên bản vẽ của tư vấn. Quy luật khá nhất quán để có thể dùng được: một con số, một chữ X, và đôi khi một hậu tố áp - ví dụ 100X-16P, trong đó catalogue của chúng tôi ghi hậu tố 16 là bản inox mặt bích cấp PN16. Nhưng nhất quán về quy luật không đồng nghĩa với tiêu chuẩn. Không có văn bản quốc tế hay quốc gia nào ràng buộc mọi hãng vào một nghĩa cố định cho từng mã; các con số là một quy ước thương mại gắn với tên chức năng trong catalogue tiếng Trung (van phao, van xả-duy trì áp, van một chiều đóng chậm, điều khiển lưu lượng, giảm áp, điều khiển điện), và các đội xuất khẩu dịch chúng khá thoáng rồi định giá theo đó.</p>
+			<p class="text-gray-700 leading-relaxed">Hai hệ quả thực tế theo sau. Thứ nhất, một mã cho bạn biết chức năng mà nhà cung cấp dự định làm, không phải phần cứng sẽ giao - nên nó là điểm khởi đầu của một cuộc trao đổi, không bao giờ là điểm kết thúc. Thứ hai, khi một tư vấn bê các mã từ một dự án tham chiếu vào hồ sơ mời thầu, các mã mang nghĩa của nhà cung cấp trước đó, không phải nghĩa của bạn, và nhà thầu rẻ nhất sẽ vui vẻ khai thác khoảng trống đó. Cách khắc phục luôn là ba tài liệu: chức năng viết thành câu nêu rõ phía cảm biến, dải cài đặt viết dưới dạng con số, và một bản vẽ bố trí chung thể hiện mạch thí điểm. Đó cũng là kỷ luật đứng sau việc so sánh báo giá trung thực nói chung - hướng dẫn so sánh báo giá nhà cung cấp van Trung Quốc của chúng tôi đi qua đúng vấn đề đó ở cấp báo giá.</p>
+
+			<h2 id="how-the-pilot-decides" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Một cỗ máy, nhiều chức năng: thí điểm quyết định thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thực tế phần cứng đứng sau mọi mã này là một kiến trúc: một van chính kiểu màng hoặc piston lớn có buồng trên được tạo áp hoặc xả áp qua một mạch điều khiển cỡ nhỏ, và một thí điểm mở hoặc đóng mạch đó để phản ứng theo một giá trị đo được - một áp suất ở một phía của van, hoặc một mức phao tại bể. Van chính là cơ cấu chấp hành; thí điểm là sản phẩm. Mục catalogue của van giảm áp điều chỉnh được bằng thủy lực 500X cho thấy các phần được tách đúng như vậy: thân gang cầu QT450-10, màng EPDM đàn hồi cao gia cường nylon, trục trong bằng inox 304 - và sau đó là một thí điểm điều chỉnh bằng đồng thau rèn đặc cùng ống và phụ kiện bằng đồng hoặc inox 304. Đổi thí điểm đó và chuyển điểm lấy tín hiệu, với cùng thân van, bạn có một mã khác.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba đặc điểm của kiến trúc giải thích phần lớn hành vi tại hiện trường, và cả người báo giá lẫn đội công trường nên biết. Thứ nhất, van trong họ này thường ở trạng thái mở: nếu mạch thí điểm bị cách ly hoặc hỏng, van chính mở toang thay vì cắt dòng - an toàn cho cấp nước, nhưng nó thay đổi diện mạo của hỏng hóc. Thứ hai, các đường dẫn thí điểm chỉ vài milimét trong khi lòng van chính hàng trăm milimét, đó là lý do việc bảo vệ bằng nước sạch quyết định liệu chức năng điều khiển còn làm việc sau một năm hay không (phần 6). Thứ ba, cả họ tự lấy năng lượng từ áp suất tuyến - van điều khiển mức nước thủy lực F745X của chúng tôi được liệt kê là dẫn động hoàn toàn bằng áp suất đường ống, không cần nguồn điện ngoài, và tuyên bố đó áp dụng cho phần còn lại của dải dẫn động bằng thí điểm trừ khi thêm van điện từ.</p>
+			<p class="text-gray-700 leading-relaxed">Ví dụ rõ nhất về cùng thân van, nhiệm vụ trái ngược là giảm áp so với duy trì áp, và nó được trình bày chi tiết trong hướng dẫn riêng: Van duy trì áp và van giảm áp. Hãy đọc cặp bài đó cùng bài này - bài này vẽ bản đồ mã catalogue; bài kia mổ xẻ hai nhiệm vụ áp hay bị nhầm nhất.</p>
+
+			<h2 id="x-series-function-map" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Giải mã dòng X: bản đồ chức năng thường gặp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây ghi lại cách các mã được dùng phổ biến nhất trong các catalogue van điều khiển thủy lực Trung Quốc. Hãy coi nó là công cụ hỗ trợ dịch khi đọc báo giá, không phải bảo đảm về thứ một nhà cung cấp cụ thể sẽ giao - cột bên phải nói cần làm gì với điều đó. Những mã bạn không thấy ở đây (400X-8, 600X-4 và các biến thể có hậu tố tương tự) thường là biến thể điều khiển vùng hoặc biến thể bố trí thí điểm của cùng họ; quy tắc vẫn vậy: vẽ mạch ra, rồi đặt hàng.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mã model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tên chức năng bạn thường thấy</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thí điểm cảm biến gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bạn thường gặp nó ở đâu</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">100X</td>
+							<td class="px-4 py-3 text-gray-700">Van phao điều khiển từ xa (mức thủy lực)</td>
+							<td class="px-4 py-3 text-gray-700">Phao thí điểm tại bể; đóng khi mức đạt cài đặt cao</td>
+							<td class="px-4 py-3 text-gray-700">Bể và hồ chứa sinh hoạt, công nghệ và chữa cháy được bơm cấp</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">200X</td>
+							<td class="px-4 py-3 text-gray-700">Van xả áp / duy trì áp</td>
+							<td class="px-4 py-3 text-gray-700">Áp thượng lưu; xả phần dư để nguồn cấp không bao giờ xuống dưới cài đặt</td>
+							<td class="px-4 py-3 text-gray-700">Bảo vệ đầu xả bơm; giữ áp dự trữ trên một vùng hoặc tuyến chữa cháy</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">300X</td>
+							<td class="px-4 py-3 text-gray-700">Van một chiều đóng chậm (có giảm chấn)</td>
+							<td class="px-4 py-3 text-gray-700">Không cảm biến bằng thí điểm - tốc độ đóng do một mạch giảm chấn điều khiển</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến xả bơm nơi vấn đề là va đập và sóng áp, không phải điều khiển</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">400X</td>
+							<td class="px-4 py-3 text-gray-700">Van điều khiển lưu lượng (thường duy trì áp cộng lưu lượng)</td>
+							<td class="px-4 py-3 text-gray-700">Lưu lượng qua một lỗ tiết lưu, đôi khi cộng áp thượng lưu</td>
+							<td class="px-4 py-3 text-gray-700">Mạng phân phối có đồng thời một mức sàn theo hợp đồng và một giới hạn cấp nước</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">500X</td>
+							<td class="px-4 py-3 text-gray-700">Van giảm áp</td>
+							<td class="px-4 py-3 text-gray-700">Áp hạ lưu; tiết lưu để số đọc không vượt cài đặt</td>
+							<td class="px-4 py-3 text-gray-700">Cắt vùng áp; tầng thấp, nhánh và tủ chữa cháy được cấp từ tuyến chính áp cao</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">600X</td>
+							<td class="px-4 py-3 text-gray-700">Van điều khiển vận hành bằng điện</td>
+							<td class="px-4 py-3 text-gray-700">Một van điện từ tác động lên mạch thí điểm - bật tắt chức năng điều khiển từ xa</td>
+							<td class="px-4 py-3 text-gray-700">Van vùng trên mạng tưới tiêu hoặc công nghiệp; chuyển nguồn cấp có khóa liên động</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">800X</td>
+							<td class="px-4 py-3 text-gray-700">Biến thể kết hợp giảm áp và xả áp, hoặc điều khiển bơm</td>
+							<td class="px-4 py-3 text-gray-700">Thay đổi theo catalogue - mã có dải nghĩa rộng nhất trong họ</td>
+							<td class="px-4 py-3 text-gray-700">Gói quản lý khởi động và tải bơm; luôn giải quyết mã này bằng cách vẽ trước</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hãy đọc lại bảng một lần nữa với cột cảnh báo trong đầu, và quy tắc mua sắm trở nên hiển nhiên: mã là một câu hỏi để đặt ra, không phải một câu trả lời để chấp nhận. Hai trong bảy dòng (300X, 800X) thậm chí không cùng một cỗ máy bên dưới - một là van một chiều có giảm chấn, một là nhiệm vụ kết hợp - đó chính là lý do kiểu đặt tên ba chữ số cộng X đánh lừa những người giả định cả họ đã được tiêu chuẩn hóa.</p>
+
+			<h2 id="catalogue-real-coverage" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Catalogue này thực sự có gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đáng nói thẳng về phía còn lại của cùng vấn đề: những nhiệm vụ nào trang này thực sự liệt kê, kèm quy cách được công bố, so với những mã chỉ là cách viết tắt thương mại bạn có thể gặp ở nơi khác. Dải van điều khiển thủy lực của catalogue được xây quanh các chức năng có tên: van giảm áp 500X (DN20 đến DN600, điều chỉnh 0.1 đến 1.6 MPa, danh nghĩa 1.0 / 1.6 / 2.5 MPa), van điều khiển mức nước F745X (DN50 đến DN400 ở 1.0 / 1.6 MPa, gang cầu hoặc thép đúc, phao thí điểm đồng thau) và van phao điều khiển từ xa 100X-16P bằng inox đúc CF8 (DN40 đến DN300, mặt bích, 0 đến 1.0 MPa, -50°C đến 100°C). Nếu bảng khối lượng của bạn yêu cầu nhiệm vụ phao, hai mục đó là câu trả lời trung thực, chọn theo dải áp và nhiệm vụ ăn mòn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Những người hàng xóm không phải van điều khiển cũng quan trọng không kém trên một đầu xả bơm: van một chiều bi cầu HQ44X-16 (DN50 đến DN400, PN16, bi lăn bọc EPDM, được liệt kê với lưu lượng khởi động thấp và đóng không va không tiếng) là câu trả lời của catalogue ở nơi yêu cầu thật đứng sau một dòng 300X là nhiệm vụ van một chiều chống va chứ không phải một chức năng được điều khiển. Ở các điểm đấu nước uống và nước chữa cháy, bộ chống ô nhiễm ngược dòng HS41X-16 (DN50 đến DN600, hai van một chiều mắc nối tiếp với khoang trung gian có xả) bảo vệ chất lượng nước - một việc mà không van điều khiển áp nào trong họ này làm được. Và nơi yêu cầu là chuyển mạch từ xa một tuyến nước chữa cháy, van cửa điều khiển điện từ kiểu rãnh GKZF-1 là kiểu giải phóng bằng điện được liệt kê; logic của nó được mổ xẻ trong hướng dẫn van chữa cháy điều khiển điện từ.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy để ý phần này không làm gì: nó không tuyên bố có đủ dải từ 100X đến 800X dưới các con số đó. Mã là tiếp thị; bảng dữ liệu là hàng có thật. Khi so sánh nhà cung cấp, hãy đếm các dải DN được công bố, cấp áp, vật liệu và dải cài đặt - những cột mà một nhà máy có thể điền ngay hôm nay - và chiết khấu những catalogue mà bằng chứng duy nhất về dải sản phẩm là một bảng số model.</p>
+
+			<h2 id="sizing-and-set-points" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Tính cỡ và điểm cài đặt cho van dẫn động bằng thí điểm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Kỷ luật tính cỡ cho một van điều khiển thủy lực giống như với mọi van trên dòng nước đang chuyển động: lòng van được chọn theo lưu lượng và tốc độ, không sao chép theo đường kính ống, và chức năng điều khiển sau đó sống hay chết phụ thuộc chênh áp có được qua lòng van đó. Toàn bộ phần tính toán - diện tích dòng, tốc độ mục tiêu, tổn thất áp, Cv/Kv và các chế độ hỏng của một chiếc van quá lớn - được trình bày trong hướng dẫn tính cỡ van, lưu lượng và tổn thất áp; điều quan trọng ở đây là hai lớp phủ đặc thù điều khiển nằm trên việc chọn lòng van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Lớp phủ một: dải cài đặt phải nằm trong khả năng của thí điểm.</strong> Một đầu ra yêu cầu 2 bar là chuyện nhỏ hoặc bất khả thi tùy kết cấu được chào. Chiếc 500X được liệt kê của chúng tôi bao áp được điều khiển điều chỉnh từ 0.1 MPa đến 1.6 MPa trong dải DN20 đến DN600; một yêu cầu ngoài dải đó là một kết cấu thí điểm khác, không phải một vòng vặn ốc, và một báo giá lấp khoảng trống bằng một tính từ thì chưa nêu quy cách gì cả. Nơi nhiệm vụ nằm sát biên của dải, hãy nói rõ trên yêu cầu báo giá và yêu cầu dải lò xo thí điểm bằng văn bản.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Lớp phủ hai: cột áp chênh là một phần của quy cách.</strong> Một van điều khiển kiểu màng cần áp qua nó để có quyền điều khiển; một chiếc van lắp trong biên hẹp của chính điểm cài đặt sẽ dao động dù đồng thau có tốt đến đâu. Hãy nêu áp đầu vào ở nhu cầu nhỏ nhất và lớn nhất, giá trị cần điều khiển, và lưu lượng ở cả hai cực, để nhà cung cấp buộc phải định giá một chiếc van còn điều khiển được vào giờ xấu nhất chứ không phải giờ trên bảng dữ liệu. Những thói quen chạy thử khiến điểm cài đặt thực sự giữ được - đồng hồ hai phía, cách ly và đường vòng, dòng sạch tại các điểm lấy tín hiệu, chạy thử dưới tải - được trình bày chi tiết ở phần 5 của hướng dẫn duy trì áp và giảm áp và áp dụng y như vậy cho mọi mã trong bản đồ trên.</p>
+
+			<h2 id="circuit-around-the-valve" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Mạch quanh van</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một chiếc van dẫn động bằng thí điểm chỉ đáng tin bằng đường ống cỡ nhỏ quanh nó, và tại hiện trường chính mạch - không phải thân van - sinh ra các phàn nàn. Bốn hạng mục thuộc về mọi đơn hàng cho một nhiệm vụ điều khiển. <strong>Bảo vệ:</strong> một lọc tại đầu vào van, vì thí điểm đọc áp suất qua những đường dẫn mà cát sạn sẽ bít rất lâu trước khi lòng van chính nhận ra; lọc Y kiểu ống lồng SGL41H được liệt kê đúng cho nhiệm vụ này - DN50 đến DN600 ở 1.0 / 1.6 MPa với lưới thép 304 hoặc 316 ở 18-30 mesh cho nước, và một ống bù giãn liền khối để rút lưới mà không cắt ống. Việc chọn cỡ mesh và logic tính cỡ nằm trong hướng dẫn chọn lọc Y. <strong>Khả năng nhìn thấy:</strong> một đồng hồ mỗi phía cộng van đồng hồ - khác biệt giữa chẩn đoán van và chẩn đoán mạng. <strong>Khả năng bảo trì:</strong> cách ly hai bên và một đường vòng, để thay thí điểm không phải xả cả vùng. <strong>Chuyển mạch, nếu cần:</strong> van điện từ trên tuyến thí điểm, được vẽ như một phần của mạch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Một hành vi đáng được chú ý riêng trên nhiệm vụ nước chữa cháy và bơm: tốc độ đóng. Họ van màng vốn êm - 500X được mô tả trong chính mục catalogue của nó là thiết kế đóng chậm êm nhằm tránh tăng áp cao và va đập thủy lực - và đức tính đó bị vô hiệu hóa âm thầm bởi một van cách ly đóng nhanh bị đóng trước ở cuối lần thử, hoặc bởi một ứng dụng thực sự cần van một chiều có giảm chấn thay vì van điều khiển (dòng 300X trong bản đồ). Phần tính toán sóng áp và các phương án trung thực được trình bày trong hướng dẫn chống va đập thủy lực; nơi nhiệm vụ là làm đầy bể, hãy nhớ rằng đức tính đóng chậm cũng được thiết kế vào F745X, với dữ liệu sản phẩm nêu cơ cấu đóng êm và chậm nhằm ngăn va đập phá hoại.</p>
+			<p class="text-gray-700 leading-relaxed">Vật liệu thân và phụ tùng quyết định mọi thứ này sống được bao lâu trong nước thực tế; các lựa chọn lớp phủ và hợp kim được so sánh trong hướng dẫn chọn vật liệu thân van, và nhịp bảo trì màng, thí điểm cùng đế theo sau đi cùng hướng dẫn bảo trì van và phụ tùng.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục báo giá: đặt chức năng, không đặt mã</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đây là những dòng khiến các báo giá so sánh được với nhau, bất kể ai đã viết mã ban đầu. Thiếu bất kỳ dòng nào, giá thầu rẻ nhất thường là bản đã âm thầm lấp chỗ trống theo hướng có lợi về thương mại.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chức năng, trong một câu,</strong> nêu rõ phía cảm biến: giữ áp tối thiểu phía thượng lưu van, giữ áp tối đa phía hạ lưu, đóng khi mức bể cao, giới hạn lưu lượng cấp ở mức X.</li>
+				<li><strong>Con số ở cả hai phía:</strong> áp đầu vào ở nhu cầu nhỏ nhất và lớn nhất, giá trị cần điều khiển, dải lưu lượng - và chênh áp có được vào giờ xấu nhất.</li>
+				<li><strong>DN và cấp áp theo cặp</strong> cùng tiêu chuẩn đầu nối, ví dụ DN100 PN16 mặt bích theo kiểu khoan mà tuyến ống của bạn dùng; phần so sánh kiểu khoan nằm trong hướng dẫn tiêu chuẩn mặt bích.</li>
+				<li><strong>Dải cài đặt dưới dạng con số,</strong> và nằm trong khả năng của kết cấu được chào (500X được liệt kê của chúng tôi: điều chỉnh 0.1 đến 1.6 MPa).</li>
+				<li><strong>Mã đúng như ghi trên bản vẽ của bạn, cộng danh mục kiểm tra này.</strong> Nếu bảng khối lượng của bạn ghi 200X, 300X hay 800X, hãy ghi ra - và yêu cầu nhà cung cấp trả lời bằng mạch thí điểm khớp với câu ở trên, không phải chỉ bằng con số.</li>
+				<li><strong>Vật liệu và phụ tùng điều khiển:</strong> thân, màng, trục, thí điểm, ống; kết cấu 500X được công bố trên trang này là gang cầu QT450-10, EPDM gia cường nylon, trục thép 304, thí điểm đồng thau rèn, ống đồng hoặc 304.</li>
+				<li><strong>Các hạng mục mạch được định giá:</strong> lọc đầu vào có nêu cỡ mesh (18-30 mesh trên SGL41H được liệt kê), đồng hồ và van đồng hồ, cách ly và đường vòng, van điện từ nếu cần chuyển mạch từ xa.</li>
+				<li><strong>Thử nghiệm:</strong> áp thử vỏ và thử đế cho lô đã giao cùng tiêu chuẩn áp dụng - những gì một lần thử tại nhà máy phải chứng minh nằm trong hướng dẫn thử van API 598.</li>
+				<li><strong>Chứng từ:</strong> bản vẽ bố trí chung có kích thước với điểm lấy tín hiệu được vẽ và ghi nhãn, sơ đồ thí điểm, hồ sơ vật liệu và hồ sơ thử. Hồ sơ thử kiểu và chứng nhận có sẵn theo yêu cầu cho dải catalogue; nơi dự án cần một phê duyệt cụ thể, hãy nêu đúng phạm vi và xác định chủ chứng chỉ ngay ở bước báo giá.</li>
+				<li><strong>Chân trời phụ tùng:</strong> cụm màng, bộ thí điểm và lưới lọc theo ký hiệu chi tiết, định giá ngay bây giờ - phương pháp nằm trong hướng dẫn bảo trì và phụ tùng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: hướng dẫn van giảm áp 500X cho nhiệm vụ giảm áp một cách chi tiết, hướng dẫn van duy trì áp và van giảm áp cho cặp hay bị đặt sai mã nhất trên bản vẽ, hướng dẫn van điều khiển mức nước cho mạch làm đầy bể dùng F745X và 100X, hướng dẫn chống chảy ngược cho nhiệm vụ chất lượng nước mà không van điều khiển nào thực hiện, và danh mục kiểm tra mua van B2B để sàng lọc chính nhà cung cấp đang trả lời câu hỏi về mã của bạn.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Mã trên bảng khối lượng chưa rõ? Gửi qua và chúng tôi giải mã</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy dán nguyên dòng hạng mục như trên bản vẽ - 100X, 200X, 300X, 800X, ghi gì cũng được - cùng DN, cấp áp, các mức áp và lưu lượng của bạn, và kỹ sư của chúng tôi trả lời bằng chức năng được gọi tên thành lời, mạch thí điểm được vẽ ra, cùng chiếc van catalogue phù hợp hoặc một ghi chú trung thực rằng đây là kết cấu khác, trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Hydraulic%20Control%20Valve%20(100X-800X)" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20my%20BOM%20lists%20a%20hydraulic%20control%20valve%20code%20-%20I%20need%20help%20confirming%20the%20function%20and%20the%20right%20valve" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

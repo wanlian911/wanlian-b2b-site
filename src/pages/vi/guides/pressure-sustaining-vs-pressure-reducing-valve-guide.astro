@@ -1,0 +1,215 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Khác biệt thực sự giữa van duy trì áp và van giảm áp là gì?',
+		answer: 'Điểm cảm biến. Van giảm áp đọc áp suất phía hạ lưu của chính nó và tiết lưu để số đọc đó không vượt cài đặt của thí điểm, nên nó bảo vệ những gì nằm sau. Van duy trì áp đọc áp suất phía thượng lưu của chính nó và tiết lưu để số đọc đó không xuống dưới cài đặt, thường bằng cách xả phần lưu lượng dư qua một đường xả hoặc đường vòng, nên nó bảo vệ những gì cấp cho nó. Cùng thân màng, cùng logic thí điểm, nhiệm vụ ngược nhau. Hai báo giá đều có thể mô tả một van điều khiển thủy lực DN100 ở PN16 và giao những chiếc van làm hai việc trái ngược nhau trên cùng một tuyến ống.'
+	},
+	{
+		question: 'Một van có thể vừa duy trì áp vừa giảm áp không?',
+		answer: 'Các bố trí kết hợp và bố trí kép có tồn tại, và một van chính có thể mang những mạch thí điểm khác nhau, nhưng chức năng luôn do phía mà thí điểm cảm biến và nơi lưu lượng dư đi quyết định. Đừng giả định có thể dán lại nhãn cho một thân van tại công trường: hãy yêu cầu bảng dữ liệu của bố trí thí điểm đang được chào, xác nhận điểm cảm biến bằng lời và trên bản vẽ bố trí chung, và kiểm tra dải cài đặt được công bố có bao cả giá trị giữ tối thiểu lẫn giá trị đầu ra tối đa của bạn. Nơi nhiệm vụ thực sự cần cả hai chức năng với điểm cài đặt độc lập, hai chiếc van mỗi chiếc một việc thường dễ chạy thử, dễ dự phòng phụ tùng và dễ xử lý sự cố hơn.'
+	},
+	{
+		question: 'Bản vẽ của chúng tôi yêu cầu van duy trì áp nhưng báo giá lại ghi 500X. Có vấn đề gì không?',
+		answer: 'Có thể có, và nên chốt bằng văn bản trước khi đặt hàng. Chiếc 500X như được liệt kê trên trang này là van giảm áp điều chỉnh được bằng thủy lực: nó giữ áp hạ lưu ổn định, điều chỉnh từ 0.1 MPa đến 1.6 MPa, trong dải DN20 đến DN600. Một chiếc van điều biến theo áp hạ lưu không thể bảo đảm áp thượng lưu tối thiểu, vì áp thượng lưu đúng là thứ nó không đo. Nếu sơ đồ của bạn phải giữ phía cấp hoặc phía xả bơm, hãy yêu cầu rõ chức năng duy trì áp, với điểm lấy tín hiệu được vẽ ở phía thượng lưu của van, và so sánh bảng dữ liệu nhận về theo từng dòng.'
+	},
+	{
+		question: 'Vì sao van điều khiển áp lại dao động hoặc không giữ được điểm cài đặt?',
+		answer: 'Trong thực tế, phàn nàn gần như luôn nằm ở mạch thí điểm chứ không phải van chính. Các nguyên nhân thường gặp: tuyến cảm biến hoặc lọc nhỏ của nó bị cát sạn bít nên thí điểm đọc một áp suất cũ; van kim trên tuyến thí điểm bị bẩn hoặc đã bị vặn khỏi cài đặt chạy thử; điểm lấy tín hiệu nằm sai phía van so với chức năng yêu cầu; không đủ chênh áp qua van để màng có quyền điều khiển; hoặc lò xo thí điểm đơn giản là được đặt ngoài dải nó được chế tạo. Hãy đi qua các tuyến thí điểm, điểm lấy tín hiệu và cài đặt trước khi chấp nhận chẩn đoán van bị rò.'
+	},
+	{
+		question: 'Van điều khiển thủy lực có cần nguồn điện hay bộ điều khiển không?',
+		answer: 'Không. Các van trong họ này tự vận hành: áp suất tuyến dẫn động buồng màng và thí điểm phản ứng theo áp suất đo được, nên van giảm áp 500X và van điều khiển mức nước F745X đều làm việc ở bất cứ đâu có áp suất đường ống mà không cần nguồn ngoài. Các hạng mục điện chỉ xuất hiện khi dự án yêu cầu thêm hành vi - ví dụ một van điện từ trên tuyến thí điểm để tắt chức năng điều khiển từ xa - và đó là những phần bổ sung bạn phải thấy được định giá và vẽ ra, không phải mặc định.'
+	}
+];
+
+const toc = [
+	{ id: 'one-body-two-jobs', label: '1. Một thân van, hai nhiệm vụ trái ngược' },
+	{ id: 'sustaining-vs-reducing-compared', label: '2. Duy trì áp và giảm áp, đặt cạnh nhau' },
+	{ id: 'where-each-valve-belongs', label: '3. Mỗi van thuộc về đâu trong sơ đồ' },
+	{ id: 'pilot-circuit-decides-function', label: '4. Mạch thí điểm quyết định thứ bạn đã mua' },
+	{ id: 'installation-and-commissioning', label: '5. Chi tiết lắp đặt giữ được điểm cài đặt' },
+	{ id: 'fire-system-angles', label: '6. Góc nhìn hệ chữa cháy: chạy không tải, dự trữ và giữ vùng' },
+	{ id: 'specification-and-rfq-checklist', label: '7. Danh mục kiểm tra quy cách và báo giá' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp 500X', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20 đến DN600, cài 0.1 đến 1.6 MPa, thí điểm đồng thau tự vận hành' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 đến DN400, phao thí điểm đồng thau, đóng chậm' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van phao điều khiển từ xa 100X-16P', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'DN40 đến DN300 mặt bích, inox CF8, 0 đến 1.0 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y kiểu ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 đến DN600, lưới SS304/316, bảo vệ van điều khiển' }
+];
+---
+
+<Layout
+	title="Van duy trì áp và van giảm áp: chọn đúng loại"
+	description="Van duy trì áp giữ áp thượng nguồn, van giảm áp bảo vệ hạ nguồn. Cách thí điểm quyết định, cách lắp đặt và các dòng báo giá tránh mua sai van."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Duy trì áp và giảm áp' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Duy trì áp và giảm áp</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van điều khiển thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van duy trì áp và van giảm áp: cách nêu đúng chiếc bạn cần (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: hai chiếc van thường được chế tạo giống nhau và hành xử theo hai hướng ngược nhau. Van giảm áp đọc đường ống sau nó và giữ số đọc đó không vượt cài đặt thí điểm; van duy trì áp - hay van giữ áp - đọc đường ống trước nó và giữ số đọc đó không xuống dưới cài đặt. Sáu từ trên bảng dữ liệu quyết định bạn đã mua nhiệm vụ nào: thí điểm cảm biến ở phía nào, và lưu lượng dư đi đâu. Hướng dẫn này đi qua khác biệt đó, vị trí của mỗi loại trong sơ đồ cấp nước hay chữa cháy, đường ống thí điểm tạo ra chức năng, những chi tiết lắp đặt quyết định điểm cài đặt có sống qua chạy thử hay không, và các dòng yêu cầu chính xác để một nhiệm vụ duy trì áp không bị báo giá thành van giảm áp.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="one-body-two-jobs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Một thân van, hai nhiệm vụ trái ngược</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển thủy lực cho nước - giảm áp, duy trì áp, điều khiển mức, xả áp - không phải bốn cỗ máy khác nhau. Chúng là một cỗ máy: một van chính kiểu màng hoặc piston có buồng trên được tạo áp hoặc xả áp bởi một thí điểm nhỏ phản ứng theo áp suất đo được. Đổi thí điểm, chuyển điểm lấy tín hiệu từ hạ lưu sang thượng lưu, và cùng thân van từng bảo vệ một vùng hạ lưu khỏi quá áp giờ bảo vệ một nguồn cấp thượng lưu khỏi mất cột áp. Các tên thương mại sinh sôi vì mọi catalogue đặt tên theo chức năng chứ không theo phần cứng: van giảm áp, bộ điều chỉnh áp, van duy trì áp, van giữ áp, van chống áp ngược, van xả áp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van giảm áp điều chỉnh được bằng thủy lực 500X của chúng tôi là ví dụ tốt về kiến trúc đó. Mục catalogue mô tả thân gang cầu QT450-10, màng EPDM gia cường nylon, trục trong bằng inox 304, thí điểm đồng thau rèn đặc, cùng ống và phụ kiện bằng đồng hoặc inox - và sau đó nêu nhiệm vụ: nó giảm áp đầu vào cao hơn xuống một áp hạ lưu thấp ổn định, bất kể lưu lượng dao động hay áp đầu vào thay đổi, với giá trị cài đặt điều chỉnh được từ 0.1 MPa đến 1.6 MPa trong dải DN20 đến DN600. Không có gì trong kết cấu đó dành riêng cho việc giảm áp. Thứ khiến nó thành van giảm áp là nơi thí điểm lắng nghe.</p>
+			<p class="text-gray-700 leading-relaxed">Hệ quả thực tế cho người mua: đừng bao giờ chấp nhận một van điều khiển thủy lực chỉ dựa vào mã model, và đừng bao giờ giả định một mã bạn từng dùng mang cùng chức năng từ nhà cung cấp này sang nhà cung cấp khác. Hãy xác nhận chức năng bằng ngôn ngữ thường - giữ áp tối thiểu phía thượng lưu van, hoặc giữ áp tối đa phía hạ lưu van - và yêu cầu điểm cảm biến được vẽ ra. Hai trang liên quan trên site này đi sâu vào phía giảm áp, hướng dẫn van giảm áp 500X, và chức năng thứ ba mà người ta hay nhầm với cả hai, hướng dẫn van điều khiển mức nước.</p>
+
+			<h2 id="sustaining-vs-reducing-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Duy trì áp và giảm áp, đặt cạnh nhau</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng này gói toàn bộ khác biệt vào một chỗ. Hãy đọc dòng thứ hai và thứ ba trước; nếu một báo giá không trả lời được chúng, thì nó chưa nêu quy cách một chiếc van điều khiển, chỉ là một vật có hình dạng van.</p>
+			<div class="overflow-x-auto mb-4">
+				<table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-gray-100">
+					<thead>
+						<tr class="bg-gray-100">
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cần kiểm tra gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van duy trì áp / giữ áp</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van giảm áp (nhiệm vụ 500X)</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Thí điểm cảm biến ở đâu</td>
+							<td class="px-4 py-3 text-gray-700">Thượng lưu van, phía cấp hoặc phía xả bơm</td>
+							<td class="px-4 py-3 text-gray-700">Hạ lưu van, phía được bảo vệ</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Nó giữ cái gì</td>
+							<td class="px-4 py-3 text-gray-700">Một áp suất tối thiểu - giá trị không được xuống dưới cài đặt</td>
+							<td class="px-4 py-3 text-gray-700">Một áp suất tối đa - giá trị không được vượt cài đặt</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Cách nó điều biến</td>
+							<td class="px-4 py-3 text-gray-700">Tiết lưu phần dư ra ngoài - qua đường xả, đường vòng hay đường tràn - để phía cấp vẫn đầy áp</td>
+							<td class="px-4 py-3 text-gray-700">Tiết lưu nguồn cấp bằng cách thu hẹp lòng van mà dòng đi qua</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Hành vi khi nhu cầu bằng không</td>
+							<td class="px-4 py-3 text-gray-700">Xả hoặc đóng trên đường giữ áp; phần dư phải đi đâu đó, nên tuyến đó là một hạng mục thiết kế chứ không phải nghĩ thêm sau</td>
+							<td class="px-4 py-3 text-gray-700">Tiến về áp đầu ra cài đặt; nếu nó lọt qua đế, áp đầu vào đầy đủ sẽ tới phía được bảo vệ</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Nhiệm vụ điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Giữ một vùng hoặc một đầu xả bơm trên giá trị sàn; duy trì áp dự trữ cho chữa cháy</td>
+							<td class="px-4 py-3 text-gray-700">Cắt một vùng áp; bảo vệ tầng thấp, nhánh, thiết bị và tủ chữa cháy khỏi áp đầu vào quá cao</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 text-gray-700">Dải cài đặt nghĩa là gì</td>
+							<td class="px-4 py-3 text-gray-700">Một mức sàn bạn không bao giờ được xuống dưới, vào giờ cao điểm nhất của mạng lưới</td>
+							<td class="px-4 py-3 text-gray-700">Một mức trần bạn không bao giờ được vượt - trên 500X của chúng tôi, điều chỉnh từ 0.1 MPa đến 1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Hỏng gì tại công trường</td>
+							<td class="px-4 py-3 text-gray-700">Lắp mà không có đường xả, hoặc cảm biến ở hạ lưu - khi đó nó chỉ mở cho qua và vùng mất áp vào lúc lấy nước cao điểm</td>
+							<td class="px-4 py-3 text-gray-700">Cát sạn dưới đế hoặc thí điểm đã mỏi, và chiếc van giảm áp âm thầm đưa áp tuyến chính xuống tầng mà nó lẽ ra phải che</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Có một đặc tính nữa đáng hiểu trước khi bàn đến hỏng hóc: các van trong họ này thường ở trạng thái mở. Cách ly tuyến thí điểm hoặc tháo thí điểm thì van chính mở toang. Đó là chủ ý - một van điều khiển khi hỏng không nên cắt nước - nhưng nó khiến dấu hiệu hỏng khác nhau. Một van giảm áp hỏng sẽ tạo quá áp cho phía hạ lưu. Một van duy trì áp hỏng sẽ thôi giữ, và vùng nó bảo vệ tụt xuống mức mà mạng lưới có thể đẩy qua ở thời điểm đó. Không hỏng hóc nào gây tiếng ồn, đó là lý do các bố trí đồng hồ và chạy thử ở phần 5 quan trọng hơn mã model.</p>
+
+			<h2 id="where-each-valve-belongs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Mỗi van thuộc về đâu trong sơ đồ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Giảm áp</strong> là nhiệm vụ mà phần lớn bản vẽ thực sự thể hiện. Một tuyến truyền tải tới khu dân cư, một khu công nghiệp hay một ống đứng nhà cao tầng ở mức áp mà tuyến ống, phụ kiện và tủ chữa cháy phía sau không dùng được hoặc không chịu được, nên một chiếc 500X đặt tại ranh giới và giao lại một giá trị thấp hơn, ổn định. Đây cũng là câu trả lời tiêu chuẩn khi một nguồn duy nhất cấp cho cả mạng chữa cháy lẫn một nhánh công nghệ hoặc tưới tiêu nhiệm vụ thấp hơn. Cỡ lòng được chọn theo lưu lượng, không theo cỡ ống, và logic tính cỡ - tốc độ, tổn thất áp, Cv/Kv và cái giá của một chiếc van quá lớn - được trình bày trong hướng dẫn tính cỡ van, lưu lượng và tổn thất áp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Duy trì áp</strong> xuất hiện ở nơi giá trị được bảo vệ nằm phía thượng lưu: một máy bơm không được thấy áp xả của mình sụp khi một trụ chữa cháy ở xa mở ra, một khu vực phải giữ trên mức sàn theo hợp đồng, một tuyến ống đứng hay mạng lưới phải giữ áp dự trữ giữa các sự kiện, một bể không được bị vùng cao hơn rút ngược. Nơi sơ đồ phải giữ một mức sàn và đồng thời cho dòng đi qua, đường xử lý phần dư phải được vẽ trước khi đặt van, vì duy trì áp mà không có chỗ xả thì không phải một vòng điều khiển.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Mức nước</strong> là chức năng thứ ba trong cùng họ phần cứng, và là chức năng hay bị đặt sai nhất khi dự án nói van tự động. Nếu yêu cầu thật là làm đầy bể và dừng trước khi tràn, đó là van điều khiển mức nước thủy lực F745X đọc một phao thí điểm tại bể, được chào ở đây trong dải DN50 đến DN400 ở 1.0 / 1.6 MPa, hoặc van phao điều khiển từ xa 100X-16P trong dải DN40 đến DN300, inox đúc CF8, mặt bích, định mức 0 đến 1.0 MPa và -50°C đến 100°C. Không chiếc nào trong số này thay thế được van điều khiển áp, và van điều khiển áp cũng không thay thế được chúng. Bố trí phía bể mà các van này cấp vào - đầu hút, hình học hố thu, độ ngập - được trình bày trong hướng dẫn đầu hút bơm chữa cháy và bể nước.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Chống chảy ngược</strong> nằm trong cùng họ catalogue và lại là một nhiệm vụ khác: bộ chống ô nhiễm ngược dòng HS41X là hai van một chiều mắc nối tiếp với một khoang trung gian có xả, và nó bảo vệ chất lượng nước chứ không bảo vệ một giá trị áp. Nó không điều chỉnh áp, và không van điều khiển áp nào chống được chảy ngược. Sự phân biệt này, cùng cách diễn đạt mà cơ quan cấp nước yêu cầu, được nêu trong hướng dẫn chống chảy ngược.</p>
+
+			<h2 id="pilot-circuit-decides-function" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Mạch thí điểm quyết định thứ bạn đã mua</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy yêu cầu nhà cung cấp gửi bản vẽ bố trí chung của một van điều khiển thủy lực, và phần thú vị không phải thân van - mà là cụm đồng thau và inox nhỏ treo bên ngoài nó. Trong catalogue của chúng tôi, 500X được mô tả với một thí điểm điều chỉnh bằng đồng thau rèn đặc cùng ống và phụ kiện bằng đồng hoặc inox 304; F745X thêm một phao thí điểm bằng đồng thau cùng van kim và van bi inox. Những linh kiện đó chính là chức năng. Van chính là cơ cấu chấp hành.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba dòng trên cụm đó cho bạn biết van sẽ thực hiện nhiệm vụ nào:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Tuyến cảm biến.</strong> Lấy từ hạ lưu thì van điều chỉnh thứ nó cấp; lấy từ thượng lưu thì van bảo vệ thứ cấp cho nó. Trên bản vẽ, đây phải là một điểm lấy tín hiệu có nhãn kèm khoảng cách tới van, không phải một giả định.</li>
+				<li><strong>Bản thân thí điểm.</strong> Thí điểm giảm áp và thí điểm duy trì áp trông giống nhau, lắp vừa các cửa giống nhau và mang dải lò xo khác nhau. Hãy nêu dải cài đặt yêu cầu dưới dạng con số; trên 500X được liệt kê của chúng tôi, dải điều chỉnh là 0.1 đến 1.6 MPa, và một yêu cầu ngoài dải đó là một kết cấu khác, không phải một vòng vặn ốc.</li>
+				<li><strong>Đường xả hoặc đường tràn.</strong> Nhiệm vụ duy trì áp cần chỗ cho phần dư đi - về một bể, ra một đường xả, hoặc vòng quanh van. Nếu sơ đồ P&amp;ID thể hiện một van duy trì áp không có đầu ra nào ngoài tuyến hạ lưu, vòng điều khiển chưa hoàn chỉnh và van không thể làm việc ở nhu cầu thấp.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Thí điểm cũng là phần mong manh của một chiếc van vốn chắc chắn, vì các đường dẫn của nó chỉ vài milimét trong khi lòng van chính hàng trăm milimét. Đó là lý do thực hành phía nước bảo vệ mạch cảm biến: một lọc tại đầu vào van, và một lọc nhỏ trên tuyến thí điểm. Lọc Y kiểu ống lồng SGL41H của chúng tôi được bán đúng cho nhiệm vụ này - nó được mô tả là bảo vệ van điều khiển nước thủy lực khỏi bị tắc, trong dải DN50 đến DN600 ở 1.0 / 1.6 MPa, với lưới inox 304 hoặc 316 và 18-30 mesh cho dịch vụ nước, cộng một ống bù giãn liền khối để có thể rút lưới mà không cắt ống. Nơi một van điều khiển được lắp mà không có bảo vệ phía thượng lưu, lần gọi bảo trì đầu tiên gần như không bao giờ là đế chính; mà là thí điểm đọc một áp suất cũ vì tuyến cảm biến của nó đã bị bùn lấp.</p>
+			<p class="text-gray-700 leading-relaxed">Nơi dự án muốn tắt chức năng điều khiển từ xa - cho một lần thử vùng, một chế độ mùa đông, hoặc một khóa liên động với bơm chữa cháy - cách thông thường là một van điện từ tác động lên mạch thí điểm thay vì một cơ cấu chấp hành điện trên van chính. Van cửa điều khiển điện từ kiểu rãnh GKZF-1 là mục catalogue cho kiểu bố trí đó, và logic giải phóng bằng điện được trình bày trong hướng dẫn van chữa cháy điều khiển điện từ. Hãy yêu cầu mạch thí điểm được vẽ ra có thể hiện van điện từ, để chữ tự động không thể bị báo giá thành thủ công kèm thêm dây điện.</p>
+
+			<h2 id="installation-and-commissioning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chi tiết lắp đặt giữ được điểm cài đặt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển thủy lực được chạy thử, không chỉ được lắp. Thân van về đúng; điểm cài đặt chỉ sống được nếu đường ống quanh nó được làm có chủ ý. Đây là những dòng quyết định liệu chiếc van còn giữ giá trị của nó vào 03:00 sáng Chủ nhật hay không.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Đồng hồ ở cả hai phía, luôn luôn.</strong> Hai đồng hồ - phía cấp và phía được điều khiển - là khác biệt giữa van bị lỗi và áp đầu vào đã tụt xuống dưới chênh áp mà van cần. Chúng gần như không tốn gì khi mua sắm và không thể thêm vào sau khi lấp đất.</li>
+				<li><strong>Cách ly và đường vòng.</strong> Một van điều khiển không có đường vòng nghĩa là vùng đó ngừng cấp mỗi lần thí điểm cần xử lý. Van cách ly mỗi bên cộng một van cửa đường vòng cho phép bạn chạy thử, bảo dưỡng hoặc thay thí điểm trong khi mạng vẫn sống.</li>
+				<li><strong>Cột áp chênh.</strong> Một van điều khiển kiểu màng cần áp qua nó để có quyền điều khiển. Chọn cỡ một chiếc van nằm sát biên của chính điểm cài đặt sẽ tạo ra một máy dao động, và mọi hướng dẫn xử lý sự cố đều đổ lỗi cho van trước tiên.</li>
+				<li><strong>Đoạn thẳng và điều hòa dòng.</strong> Hãy cho van và các điểm lấy tín hiệu một dòng chảy sạch. Một điểm lấy tín hiệu nằm trong vùng rối sau một khuỷu sẽ đọc một áp suất không phải áp của mạng, và thí điểm sẽ trung thành điều khiển sai con số.</li>
+				<li><strong>Bảo vệ bằng lọc, cỡ để vệ sinh được.</strong> Xem phần 4 - và ghi lại cỡ mesh. 18-30 mesh là dải dịch vụ nước trên SGL41H được liệt kê của chúng tôi; mịn hơn bắt được nhiều hơn nhưng bẩn nhanh hơn, điều này quan trọng trên một mạng có mang theo sắt hoặc cát sạn.</li>
+				<li><strong>Đóng chậm.</strong> Sóng áp sinh ra từ tốc độ đóng của van cỡ lớn trên dòng nước đang chảy, và đó chính là thứ một van màng điều khiển bằng thí điểm được chế tạo để tránh - 500X của chúng tôi được mô tả là thiết kế đóng chậm êm nhằm tránh tăng áp cao và va đập thủy lực. Đừng vô hiệu hóa nó bằng cách thêm một van cách ly đóng nhanh mắc nối tiếp rồi đóng nó trước ở cuối mỗi lần thử.</li>
+				<li><strong>Chạy thử ở cả hai cực.</strong> Đặt giá trị ở lưu lượng bằng không, rồi kiểm lại dưới nhu cầu đầy đủ, rồi ghi cả hai số đọc theo số thẻ trên cùng tờ với áp thử. Một số đọc duy nhất ở lưu lượng bằng không là cách một mức sàn của vùng được nghiệm thu rồi hỏng ngay tuần đầu cao điểm.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Câu hỏi về sóng áp và các phương án bảo vệ quanh nó - kể cả chỗ nên và không nên đặt van khí - được xử lý trong hướng dẫn chống va đập thủy lực; các quyết định về lớp phủ và vật liệu thân quyết định mọi thứ này sống được bao lâu trong nước thực tế nằm trong hướng dẫn chọn vật liệu thân van.</p>
+
+			<h2 id="fire-system-angles" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Góc nhìn hệ chữa cháy: chạy không tải, dự trữ và giữ vùng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mạng chữa cháy thêm hai áp lực - theo cả hai nghĩa - vào một nhiệm vụ điều khiển nước thông thường. Thứ nhất là chạy không tải. Bơm ly tâm chữa cháy tạo cột áp cao nhất khi lưu lượng bằng không, nên một hệ thống có thể đóng mọi đầu ra phải có chỗ cho năng lượng đó đi; năng lực xả và việc tính cỡ nó đến từ đường đặc tính bơm và thiết kế hệ thống, không từ catalogue van, và một nhà bán van tự tin nêu quy cách xả của bạn mà không có đường đặc tính là đang đoán. Thứ thuộc hồ sơ mua sắm là yêu cầu dưới dạng con số - áp chạy không tải của bơm đã lắp, điều kiện chạy liên tục cho phép nếu thiết kế có nêu, và dải cài đặt bạn mong thiết bị xả hoặc duy trì áp giữ - để báo giá có thể được kiểm tra theo đó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Thứ hai là áp dự trữ, và đây là nơi một nhiệm vụ duy trì áp thực sự thường xuất hiện trong công việc chữa cháy. Một mạng nạp áp cho chữa cháy phải nằm trên một mức sàn giữa các sự kiện; nếu lượng lấy nước sinh hoạt hoặc công nghệ có thể kéo tuyến chính dùng chung xuống qua đêm, hệ thống về kỹ thuật là vẫn chạy nhưng trượt kiểm tra. Một van duy trì áp giữ phía chữa cháy trên mức sàn của nó, với nhu cầu bình thường lấy ra ở phía hạ lưu, là một trong những cách các sơ đồ giải quyết việc đó - câu trả lời phổ biến khác là một bể chữa cháy riêng và một nguồn cấp tách biệt, được trình bày trong hướng dẫn đầu hút bơm và bể nước. Dự án của bạn nên dùng cách nào là một quyết định thiết kế, nhưng đó là quyết định mà quy cách van phải phản ánh, và nên kiểm tra rằng bản vẽ và bảng khối lượng nói cùng một điều trước khi phát hành hồ sơ mời thầu. Với góc nhìn gói hàng rộng hơn - van, trụ chữa cháy và phụ kiện ống nào đi cùng nhau trong một lần nâng cấp đô thị - xem hướng dẫn nâng cấp tuyến ống cấp nước chữa cháy đô thị.</p>
+			<p class="text-gray-700 leading-relaxed">Đừng tin vào chữ nó vẫn giữ. Áp suất là biến số duy nhất trong một mạng chữa cháy mà bạn có thể đo liên tục với chi phí thấp, và cũng là biến số âm thầm trôi: trụ chữa cháy thông minh IoT của chúng tôi (SS100/65-1.6ZN) mang chức năng phát hiện áp suất nước đường ống với báo cáo và cảnh báo qua NB-IoT hoặc 4G, đó là cách một khu vực chứng minh mức sàn của mình đang được giữ giữa các lần kiểm tra thay vì chỉ nhớ từ ngày chạy thử. Các lựa chọn giám sát và telemetry phía sau được trình bày trong hướng dẫn giám sát trụ chữa cháy thông minh IoT.</p>
+
+			<h2 id="specification-and-rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục kiểm tra quy cách và báo giá</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy gửi mười dòng này và nhà cung cấp không thể âm thầm thay một chức năng khác cho chức năng mà bản vẽ của bạn cần. Nơi một dòng bị thiếu, báo giá rẻ nhất thường là bản đã lấp chỗ trống theo hướng có lợi về thương mại.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chức năng, trong một câu:</strong> giữ áp tối thiểu phía thượng lưu van, hoặc giữ áp tối đa phía hạ lưu van. Nêu rõ phía cảm biến.</li>
+				<li><strong>Con số, không phải tính từ:</strong> dải áp đầu vào, áp cần điều khiển, lưu lượng nhỏ nhất và lớn nhất, và chênh áp có được ở cả đỉnh lẫn đáy của nhu cầu.</li>
+				<li><strong>DN và cấp áp theo cặp</strong> (ví dụ DN150 PN16), cùng tiêu chuẩn mặt bích hoặc kiểu rãnh - việc so sánh các tiêu chuẩn khoan nằm trong hướng dẫn tiêu chuẩn mặt bích.</li>
+				<li><strong>Dải cài đặt nằm trong khả năng sản phẩm:</strong> 500X được liệt kê của chúng tôi bao 0.1 đến 1.6 MPa điều chỉnh được, DN20 đến DN600, ở 1.0 / 1.6 / 2.5 MPa danh nghĩa. Bất cứ gì ngoài dải đó là một kết cấu khác và phải được báo giá như một kết cấu khác.</li>
+				<li><strong>Vật liệu và phụ tùng điều khiển:</strong> thân, màng, trục trong, thí điểm và ống. Kết cấu 500X là gang cầu QT450-10, màng EPDM gia cường nylon, trục inox 304, thí điểm đồng thau rèn, ống đồng hoặc inox.</li>
+				<li><strong>Sơ đồ mạch thí điểm:</strong> vị trí điểm lấy tín hiệu, van kim và van cách ly, lọc thí điểm, và van điện từ nếu cần chuyển mạch từ xa - trên bản vẽ, không phải hàm ý.</li>
+				<li><strong>Phụ kiện trên đơn hàng:</strong> lọc thượng lưu (nêu mesh), đồng hồ và van đồng hồ, bố trí đường vòng, và việc đường xả hoặc đường tràn do nhà cung cấp cấp hay công trường tự làm.</li>
+				<li><strong>Thử nghiệm:</strong> áp thử vỏ và thử đế cho lô đã giao cùng tiêu chuẩn dự án áp dụng - những gì một lần thử tại nhà máy thực sự phải chứng minh nằm trong hướng dẫn thử van API 598.</li>
+				<li><strong>Chứng từ:</strong> bản vẽ bố trí chung có kích thước, sơ đồ mạch thí điểm, hồ sơ vật liệu và hồ sơ thử. Hồ sơ thử kiểu và chứng nhận có sẵn theo yêu cầu cho dải này, và nơi dự án cần một phê duyệt cụ thể, hãy nêu đúng phạm vi và xác định chủ chứng chỉ ngay ở bước báo giá.</li>
+				<li><strong>Chân trời phụ tùng:</strong> bộ màng và bộ thí điểm, gioăng đế và lưới theo ký hiệu chi tiết - định giá ngay bây giờ, với số lượng dải bảo trì của bạn dùng, như trình bày trong hướng dẫn bảo trì van và phụ tùng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Bài đọc liên quan trên trang này: hướng dẫn van giảm áp cho nhiệm vụ giảm áp của 500X một cách chi tiết, hướng dẫn van điều khiển mức nước cho các mạch làm đầy bể dùng F745X và 100X, hướng dẫn chọn lọc Y cho phần bảo vệ mà các van này phụ thuộc, hướng dẫn tính cỡ van cho việc chọn lòng van, và danh mục kiểm tra mua van B2B để sàng lọc người đang báo giá cho bạn.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Duy trì áp hay giảm áp? Gửi con số và chúng tôi xác nhận</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy cho chúng tôi chức năng trong một câu, áp đầu vào và áp cần điều khiển, DN, cấp áp và dải lưu lượng, và nói rõ thí điểm phải cảm biến ở phía nào - kỹ sư của chúng tôi xác nhận mạch thí điểm cùng chiếc van đúng nhiệm vụ, kèm bảng dữ liệu tương ứng, trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=500X%20Hydraulic%20Pressure%20Control%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20pressure%20sustaining%20or%20reducing%20valve%20-%20here%20are%20my%20DN%2C%20PN%20and%20pressure%20figures" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
