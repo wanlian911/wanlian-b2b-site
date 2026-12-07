@@ -1,0 +1,278 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Cảm biến lưu lượng điện từ có đo được nước trong vòng chữa cháy nếu vòng đó không chạy trong nhiều tháng?',
+		answer: 'Được, và đúng đây là trường hợp cần thiết kế cho. Đồng hồ kiểu từ không có bộ phận chuyển động để kẹt, nên khác với đồng hồ cơ nhiều tia hay kiểu piston, nó không bị cứng lại sau một thời gian dài đứng yên với cặn khoáng đóng trên cánh quạt. Thứ nó không làm được là đo một đường ống không đầy nước hoặc một chất lỏng không dẫn điện. Trên một vòng chữa cháy đã tĩnh nhiều tháng, các rủi ro thực tế là khí bị giữ ở điểm cao và sai số đọc ở lưu lượng rất thấp, vì sai số của đồng hồ từ là phần trăm của lưu lượng tức thời. Nếu mục đích là phát hiện lấy cắp nhỏ giọt hay rò rỉ chậm, hãy chọn cỡ để lưu lượng nhỏ nhất bạn quan tâm vẫn nằm trong dải chính xác được công bố, và yêu cầu con số hiệu năng ở lưu lượng thấp kèm cấp chính xác.'
+	},
+	{
+		question: 'Có cần vòng nối đất khi đồng hồ lắp trong ống nhựa hoặc ống có lớp lót không?',
+		answer: 'Gần như luôn cần. Phép đo là một điện áp lấy giữa hai điện cực xuyên qua chất lỏng, nên chất lỏng phải nằm ở một điện thế tham chiếu ổn định. Qua tuyến ống kim loại không lót, điều đó thường đạt được bằng cách đấu tắt qua các mặt bích; qua PVC, PE hay tuyến chính lót xi măng, chất lỏng bị cách điện với ống và với thân đồng hồ, và một vòng nối tắt hoặc vòng nối đất ở mỗi phía đồng hồ là cách xử lý tiêu chuẩn. Catalogue được công bố của chúng tôi liệt kê thân ống đo bằng thép carbon (WCB) hoặc inox 304, nên hãy nêu vật liệu ống trong yêu cầu báo giá và để bố trí nối đất được vẽ trên bản vẽ bố trí chung thay vì ứng biến tại công trường.'
+	},
+	{
+		question: 'Đơn hàng nào tốt hơn: cấp chính xác 0.5% hay cấp 1.0%?',
+		answer: 'Không cấp nào tốt hơn một cách phổ quát; chúng trả lời hai câu hỏi khác nhau. Catalogue của chúng tôi công bố cả hai cấp cho cùng một họ, nghĩa là lựa chọn cỡ, lớp lót và điện cực vẫn như nhau và chỉ bảo đảm hiệu năng thay đổi. Hãy mua 0.5% khi con số dùng để quyết toán tiền hoặc chứng minh một bảo đảm hiệu năng - cân bằng nước cho một hợp đồng đô thị, nghiệm thu bơm theo một nhiệm vụ được nêu, chuyển giao hàng loạt trong cấp nước. Hãy mua 1.0% khi đồng hồ là thiết bị giám sát với nhiệm vụ xu hướng, cảnh báo và chỉ báo rò rỉ theo đoạn, nơi sai số chi phối trong hệ thống thường nằm ở chỗ khác: khí, ống không đầy, hoặc tốc độ nằm sát đáy dải. Khi đó hãy dùng phần chênh lệch cho hồ sơ hiệu chuẩn ướt thay vì cho cấp chính xác.'
+	},
+	{
+		question: 'Có thể lắp đồng hồ ngay sau một khuỷu hoặc một đoạn thu không?',
+		answer: 'Không nên, và đây là lý do phổ biến nhất khiến một đồng hồ vừa chạy thử đã trôi hoặc đọc sai hướng. Đồng hồ từ cần một profile tốc độ ổn định và đối xứng tại mặt phẳng điện cực. Một khuỷu, một mối chữ T, một van cửa mở hé hay một đoạn thu phía thượng lưu sẽ làm dòng xoáy, và đồng hồ báo một con số phụ thuộc xoáy thay vì con số thật. Quy cách thông thường là một đoạn thẳng, không cản, cùng lòng van phía thượng lưu - thường được nêu là năm đến mười đường kính ống - và khoảng ba đường kính phía hạ lưu, nhưng con số của nhà sản xuất cho đúng model là bên quyết định, nên hãy chốt con số đó trên bản vẽ trước khi người thợ quyết. Nơi thực sự không có không gian, các phương án trung thực là một bộ điều hòa dòng, một vị trí khác, hoặc chấp nhận một sai số bổ sung được nêu bằng văn bản.'
+	},
+	{
+		question: 'Cần yêu cầu tín hiệu gì nếu số đọc phải về một hệ SCADA đang có?',
+		answer: 'Hãy yêu cầu hai đầu ra, không phải một. Quy cách được công bố của chúng tôi có đầu ra xung và 4-20 mA, và danh sách tính năng của catalogue có giao diện RS485 với truyền thông số Modbus. Vòng 4-20 mA là lựa chọn tương tự bền vững cho một bộ điều khiển nhà máy chỉ cần lưu lượng tức thời, đầu ra xung dẫn động việc tích lũy trên các bộ đếm đơn giản và sổ kiểu tính tiền, còn RS485 Modbus cho bạn các giá trị thanh ghi mà một hệ thống hiện đại thực sự cần - lưu lượng tức thời và lưu lượng tích lũy, cùng chẩn đoán như trạng thái ống rỗng. Hãy xác nhận trên đơn hàng cấu trúc nào trong ba cấu trúc bạn cần (liền khối, tách rời hay chìm), cấp bảo vệ của vỏ bộ chuyển đổi, và bản đồ thanh ghi Modbus, vì một đồng hồ không đọc được từ xa là một đồng hồ sẽ có người đi vòng quanh với một tấm bảng kẹp giấy.'
+	},
+	{
+		question: 'Các bạn có cấp đồng hồ kèm chứng chỉ hiệu chuẩn không?',
+		answer: 'Dòng catalogue của họ sản phẩm này nêu rằng đồng hồ được chế tạo theo tiêu chuẩn được nêu cho dự án và rằng hồ sơ hiệu chuẩn cùng chứng nhận có sẵn theo yêu cầu. Hãy coi đó là một tùy chọn chứng từ bạn phải chọn khi đặt hàng chứ không phải một giả định: nêu cấp chính xác yêu cầu, việc bạn muốn hiệu chuẩn ướt theo một tuyến chuẩn thay vì kiểm tra khô hoặc hình học, môi chất và áp suất thử, và định dạng hồ sơ bạn sẽ trình cho kỹ sư. Một chứng từ hiệu chuẩn chỉ chứng nhận phần điện tử của bộ chuyển đổi đã thử một thứ khác với một chứng từ chứng nhận toàn bộ đồng hồ trong nước.'
+	}
+];
+
+const toc = [
+	{ id: 'why-metering-lands-on-a-valve-order', label: '1. Vì sao đồng hồ lưu lượng lại nằm trên đơn hàng van' },
+	{ id: 'what-a-magnetic-meter-measures', label: '2. Đồng hồ kiểu từ thực sự đo cái gì' },
+	{ id: 'choosing-the-meter-technology', label: '3. Kiểu từ, kiểu cơ hay kiểu xuyên: chọn công nghệ' },
+	{ id: 'sizing-by-velocity', label: '4. Chọn cỡ theo tốc độ, không theo đường kính ống' },
+	{ id: 'liner-and-electrode-selection', label: '5. Chọn lớp lót và điện cực' },
+	{ id: 'installation-rules', label: '6. Những quy tắc lắp đặt quyết định đồng hồ có đọc được hay không' },
+	{ id: 'signals-power-and-integration', label: '7. Tín hiệu, nguồn và tích hợp mạng' },
+	{ id: 'failure-modes-to-design-out', label: '8. Những chế độ hỏng cần loại bỏ trước khi đặt hàng' },
+	{ id: 'documentation-and-rfq', label: '9. Chứng từ, hiệu chuẩn và những dòng yêu cầu báo giá' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+const products = [
+	{ slug: 'smart-electromagnetic-flow-meter', name: 'Cảm biến lưu lượng điện từ', img: '/assets/products/smart-electromagnetic-flow-meter.webp', desc: 'DN10 đến DN2000, cấp 0.5% hoặc 1.0%, xung / 4-20mA, RS485 Modbus' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y kiểu ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 đến DN600, lưới SS304 / SS316, lọc và khớp giãn nở trong một thân' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 đến DN700, PN10 / PN16, van cách ly hai bên đồng hồ' },
+	{ slug: 'iot-smart-ground-fire-hydrant-ss100zn', name: 'Trụ chữa cháy thông minh IoT', img: '/assets/products/iot-smart-ground-fire-hydrant-ss100zn.webp', desc: 'Giám sát áp và lưu lượng NB-IoT / LTE-M tại trụ' }
+];
+---
+
+<Layout
+	title="Cảm biến lưu lượng điện từ: chọn cỡ và lắp đặt"
+	description="Chọn cỡ và nêu quy cách cảm biến lưu lượng điện từ cho nước và chữa cháy: tính cỡ theo tốc độ, lớp lót, điện cực, đoạn thẳng, tín hiệu, báo giá."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Hướng dẫn', href: '/vi/' }, { name: 'Hướng dẫn cảm biến lưu lượng điện từ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn cảm biến lưu lượng điện từ</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn an toàn thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hướng dẫn chọn cảm biến lưu lượng điện từ: tính cỡ, lớp lót, lắp đặt và yêu cầu báo giá (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Một cán bộ mua sắm đặt hai mươi chiếc van cửa cùng một gói trụ chữa cháy hiếm khi được yêu cầu nêu quy cách cho cảm biến lưu lượng - cho tới khi khách hàng muốn cân bằng mạng, thử bơm, đo lượng nước thất thoát, hoặc tách lượng tiêu thụ của một khách thuê khỏi tuyến chính dùng chung. Khi đó chiếc đồng hồ xuất hiện như một dòng trên cùng đơn đặt hàng, được chọn cỡ bởi người đang cầm bút. Chính ở đó tiền đi sai: một chiếc đồng hồ từ chọn theo cỡ ống sẽ đọc kém ở lưu lượng thấp, một chiếc lắp sau khuỷu sẽ đọc dòng xoáy thay vì nhiệm vụ, và một chiếc đặt hàng cho ống nhựa mà không có vòng nối đất sẽ đọc nhiễu. Hướng dẫn này đi qua những gì một cảm biến lưu lượng điện từ thực sự đo, khi nào nên chọn nó thay cho đồng hồ cơ, cách tính cỡ từ tốc độ thay vì từ đường kính ống, lớp lót và điện cực bạn đang mua, những quy tắc lắp đặt quyết định nó có làm việc hay không, và các dòng đơn hàng khiến toàn bộ việc này chứng minh được.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-metering-lands-on-a-valve-order" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao đồng hồ lưu lượng lại nằm trên đơn hàng van</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Việc đo lưu lượng xuất hiện trong một yêu cầu báo giá van vì bốn lý do lặp lại, và mỗi lý do cần một thiết bị hơi khác nhau. <strong>Chứng minh hiệu năng:</strong> một bơm chữa cháy phải được chứng minh ở 100, 150 và đôi khi 200 phần trăm nhiệm vụ định mức, hoặc một tuyến chính trong sân phải chứng minh nó cấp được lưu lượng đã thỏa thuận ở áp dư mà nhà thiết kế giả định. <strong>Tách lượng tiêu thụ:</strong> một chủ cho thuê, một khu công nghiệp hay một đơn vị cấp nước đô thị chia một nguồn cấp cho nhiều người dùng trả tiền theo lượng họ lấy. <strong>Phát hiện rò rỉ và lấy cắp:</strong> mẹo lưu lượng đêm tối thiểu, nơi toàn bộ vấn đề là đồng hồ vẫn nói thật ở mức nhỏ giọt. <strong>Điều khiển công nghệ:</strong> một trạm châm hóa chất, một mạch cân bằng hay một chương trình làm đầy bể cần tín hiệu lưu lượng như một đầu vào chứ không phải một báo cáo.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Điểm chung của bốn trường hợp này là không trường hợp nào được giải quyết bằng cách mua chiếc đồng hồ khớp với đường ống. Dải lưu lượng mà một lần nghiệm thu bơm chữa cháy đi qua là rất lớn so với dải mà một đồng hồ tính tiền sống trong đó; một đồng hồ phát hiện rò rỉ phải chính xác ở lưu lượng thấp hơn nhiệm vụ danh nghĩa của nó hai bậc độ lớn. Vì vậy quyết định đắt nhất trên dòng hạng mục này là cỡ bạn ghi ra, và nó do dải lưu lượng quyết định, không do tuyến chính 150 mm mà chiếc đồng hồ tình cờ nằm trong.</p>
+			<p class="text-gray-700 leading-relaxed">Lý do <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">cảm biến lưu lượng điện từ</a> đã trở thành câu trả lời mặc định cho nhiệm vụ nước và chữa cháy là hiệu năng của nó không suy giảm theo cách một đồng hồ cánh quạt suy giảm, và nó không đặt gì vào dòng chảy. Điều đó có hệ quả với tổn thất áp, với việc tắc nghẽn, với những gì xảy ra sau sáu tháng nước đứng trong một vòng chữa cháy - và hệ quả với những gì bạn vẫn phải làm đúng, vì một đồng hồ từ không tự lắp đặt. Phần còn lại của hướng dẫn này nói về những điều đó.</p>
+
+			<h2 id="what-a-magnetic-meter-measures" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Đồng hồ kiểu từ thực sự đo cái gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đồng hồ kiểu từ là một thiết bị đo tốc độ dựa trên định luật cảm ứng điện từ của Faraday: một bộ cuộn đặt sau thành ống đo tạo một từ trường ngang qua lòng van, và chất lỏng đang chuyển động đóng vai trò vật dẫn. Một điện áp xuất hiện giữa hai điện cực gắn đối diện nhau trong lớp lót, và điện áp đó tỷ lệ với tốc độ trung bình ngang qua lòng van. Nhân với diện tích mặt cắt bên trong và bộ chuyển đổi báo lưu lượng thể tích. Dòng catalogue được công bố cho họ đồng hồ của chúng tôi nêu hệ quả thực tế của thiết kế này: số đọc hoàn toàn không bị ảnh hưởng bởi khối lượng riêng, độ nhớt hay nhiệt độ của chất lỏng, và không có chi tiết cản trong ống đo, nên đồng hồ thực chất không thêm tổn thất áp nào cho tuyến.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba hệ quả trực tiếp theo sau từ vật lý, và chúng giải thích gần như mọi tranh luận về quy cách của thiết bị này.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Chất lỏng phải dẫn điện.</strong> Nước máy, nước tuyến chữa cháy, nước thải, nước muối và phần lớn dung dịch gốc nước dẫn điện tốt. Nước khử ion hoặc nước cất, và các hydrocarbon, thì không - và một chất lỏng có độ dẫn điện thay đổi rộng theo nhiệt độ cũng vậy. Nếu một nhà cung cấp không hỏi môi chất là gì, họ chưa tính cỡ gì cả.</li>
+				<li><strong>Đường ống phải đầy.</strong> Phép đo là tốc độ nhân diện tích, và diện tích được dùng là lòng ống. Một đường ống chảy không đầy có mặt thoáng; đồng hồ không biết điều đó, và nó báo một lưu lượng mà đường ống không hề tải. Đó là lý do hướng lắp, vị trí điểm cao và cảnh báo ống rỗng quan trọng hơn cấp chính xác.</li>
+				<li><strong>Không có gì nhô vào dòng chảy.</strong> Không cánh quạt, không piston, không tấm tiết lưu, không rotor tuabin. Đó là lý do đồng hồ chịu nước bẩn và dòng mang hạt rắn tốt hơn đồng hồ cơ, lý do nó không kẹt sau một mùa đứng yên, và lý do nó không thêm một tổn thất cột áp thường trực vào đường đặc tính bơm.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Thứ vật lý không cho bạn là khả năng miễn nhiễm với lắp đặt. Điện áp cảm ứng rất nhỏ - microvolt trên một đơn vị tốc độ - đó là lý do catalogue của chúng tôi nêu bộ vi xử lý nhúng 16 bit với thiết kế chống nhiễu mạnh và màn hình có đèn nền với menu dễ đọc, và lý do việc nối đất, bọc chống nhiễu cáp và khoảng cách tới bộ biến tần xuất hiện trong các phàn nàn khi chạy thử thường xuyên hơn nhiều so với lỗi thiết bị. Profile tốc độ cũng phải trật tự tại mặt phẳng điện cực, và đó là toàn bộ nội dung của phần 6.</p>
+
+			<h2 id="choosing-the-meter-technology" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Kiểu từ, kiểu cơ hay kiểu xuyên: chọn công nghệ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đồng hồ lưu lượng không phải một sản phẩm duy nhất. Với nhiệm vụ nước, người mua B2B thường chọn giữa đồng hồ kiểu từ, đồng hồ cơ (kiểu nhiều tia hoặc kiểu piston, vẫn là lựa chọn cổ điển cho hộ gia đình và thương mại nhỏ) và một thiết bị kiểu xuyên hoặc kẹp ngoài, và các đánh đổi mang tính kết cấu chứ không phải chuyện thương hiệu.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">Điều bạn đang so sánh</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Kiểu từ (magmeter)</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Kiểu cơ, nhiều tia hoặc piston</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Kiểu xuyên hoặc kẹp ngoài</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Bộ phận chuyển động trong dòng</td>
+							<td class="px-4 py-3">Không có - catalogue được công bố nêu không có chi tiết cản và không thêm tổn thất áp</td>
+							<td class="px-4 py-3">Buồng cánh quạt hoặc piston, vòng bi và một bộ vòi lọc</td>
+							<td class="px-4 py-3">Một đầu dò xuyên thành ống, hoặc không có gì với siêu âm kẹp ngoài</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Hành vi với nước bẩn hoặc mang hạt rắn</td>
+							<td class="px-4 py-3">Chịu được, miễn là lớp lót và điện cực phù hợp với mài mòn</td>
+							<td class="px-4 py-3">Kẹt và mòn; hiệu năng suy giảm khi cơ cấu bẩn</td>
+							<td class="px-4 py-3">Đầu dò bẩn với kiểu xuyên; siêu âm cần thành ống sạch</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Độ chính xác sau nhiều năm nước đứng</td>
+							<td class="px-4 py-3">Giữ được, vì không có gì để kẹt</td>
+							<td class="px-4 py-3">Suy giảm - kiểu hỏng kinh điển trên một vòng chữa cháy nằm im</td>
+							<td class="px-4 py-3">Tùy tình trạng đầu dò và khớp nối</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Tổn thất cột áp thêm vào</td>
+							<td class="px-4 py-3">Không đáng kể - ống đầy lòng</td>
+							<td class="px-4 py-3">Có thật, và tăng lên khi cơ cấu mòn</td>
+							<td class="px-4 py-3">Vệt rối nhỏ sau đầu dò, hoặc không có với kẹp ngoài</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Yêu cầu cứng với môi chất</td>
+							<td class="px-4 py-3">Phải dẫn điện và phải chảy đầy lòng</td>
+							<td class="px-4 py-3">Đủ sạch để không làm bẩn cơ cấu</td>
+							<td class="px-4 py-3">Phải biết vật liệu ống, lớp lót và tình trạng thành ống</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Nơi nó thắng trên một dự án nước hoặc chữa cháy</td>
+							<td class="px-4 py-3">Tuyến chính, nhiệm vụ thử bơm, châm hóa chất, cân bằng, giám sát, cỡ lớn</td>
+							<td class="px-4 py-3">Đấu nối tính tiền nhỏ với nước sạch và ngân sách thấp</td>
+							<td class="px-4 py-3">Khảo sát tạm thời, hoặc nơi không thể cắt tuyến</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Điểm yếu thương mại điển hình</td>
+							<td class="px-4 py-3">Đơn giá cao hơn một đồng hồ cơ nhỏ; kỷ luật lắp đặt là một phần của cái giá</td>
+							<td class="px-4 py-3">Chi phí thay thế và bảo trì ngầm trên cả một mạng lưới</td>
+							<td class="px-4 py-3">Những tuyên bố chính xác giả định lắp đặt hoàn hảo</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy để ý thứ không có trong bảng đó: thương hiệu, và xuất xứ. Quyết định công nghệ được chốt bởi môi chất, đường ống và dải lưu lượng rất lâu trước khi một danh sách nhà cung cấp được mở ra, đó là lý do một so sánh báo giá coi đồng hồ từ và đồng hồ nhiều tia là những dòng hạng mục thay thế được cho nhau thì không phải so sánh gì cả. Cùng kỷ luật khiến một đơn hàng van kiểm toán được - viết chức năng bạn cần, rồi định giá kết cấu đáp ứng nó - được trình bày trong danh mục kiểm tra mua van B2B.</p>
+			<p class="text-gray-700 leading-relaxed">Một lưu ý trung thực cho người mua phía chữa cháy. Nếu đồng hồ nằm trên chính tuyến chữa cháy, hãy nhớ rằng một ống từ đầy lòng không có gì bên trong là loại thiết bị không cản trở đúng cho một tuyến cũng mang dung dịch bọt hoặc mảnh vụn sau khi xả, nhưng đồng hồ không phải một bộ phận chữa cháy được liệt kê và không bao giờ nên được trình bày hay chấp nhận như vậy. Nó là một thiết bị đo nằm trong một nhiệm vụ thủy lực, và các tuyến ống quanh nó - van cách ly, lọc, đường xả - là nơi các quyết định phía chữa cháy được đưa ra. Những điều đó được trình bày trong hướng dẫn van phòng bơm chữa cháy.</p>
+
+			<h2 id="sizing-by-velocity" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ theo tốc độ, không theo đường kính ống</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Dải cỡ trong catalogue của <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">cảm biến lưu lượng điện từ</a> chạy từ DN10 đến DN2000, nghĩa là cùng một nhiệm vụ có thể được lấp bằng nhiều cỡ và chỉ một cỡ là đúng. Chọn cỡ là một phép tính tốc độ, đúng như với một chiếc van: lưu lượng bạn phải đo chia cho diện tích bên trong của đồng hồ cho ra tốc độ mà đồng hồ sẽ thực sự thấy. Diện tích của một lòng van là pi nhân đường kính bình phương chia bốn, nên một chiếc DN100 trình ra khoảng 0.00785 mét vuông, một chiếc DN150 khoảng 0.0177 và một chiếc DN200 khoảng 0.0314.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảng dưới đây đổi bốn lưu lượng nhiệm vụ thường gặp thành tốc độ mà mỗi cỡ đồng hồ sẽ thấy. Bảng dùng cùng giả định cỡ danh nghĩa bằng đường kính trong như hướng dẫn tính cỡ van, lưu lượng và tổn thất áp trên trang này, nên hai tài liệu có thể đọc đối chiếu nhau mà không phải tranh nhau về đơn vị ở giữa.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">Cỡ đồng hồ</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Diện tích lòng</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Ở 20 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Ở 50 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Ở 100 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Ở 200 m3/h</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN50</td><td class="px-4 py-3">0.00196 m2</td><td class="px-4 py-3">2.8 m/s</td><td class="px-4 py-3">7.1 m/s</td><td class="px-4 py-3">ngoài dải</td><td class="px-4 py-3">ngoài dải</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN80</td><td class="px-4 py-3">0.00503 m2</td><td class="px-4 py-3">1.1 m/s</td><td class="px-4 py-3">2.8 m/s</td><td class="px-4 py-3">5.5 m/s</td><td class="px-4 py-3">ngoài dải</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN100</td><td class="px-4 py-3">0.00785 m2</td><td class="px-4 py-3">0.7 m/s</td><td class="px-4 py-3">1.8 m/s</td><td class="px-4 py-3">3.5 m/s</td><td class="px-4 py-3">7.1 m/s</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN150</td><td class="px-4 py-3">0.0177 m2</td><td class="px-4 py-3">0.3 m/s</td><td class="px-4 py-3">0.8 m/s</td><td class="px-4 py-3">1.6 m/s</td><td class="px-4 py-3">3.1 m/s</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN200</td><td class="px-4 py-3">0.0314 m2</td><td class="px-4 py-3">0.2 m/s</td><td class="px-4 py-3">0.4 m/s</td><td class="px-4 py-3">0.9 m/s</td><td class="px-4 py-3">1.8 m/s</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">DN300</td><td class="px-4 py-3">0.0707 m2</td><td class="px-4 py-3">0.08 m/s</td><td class="px-4 py-3">0.2 m/s</td><td class="px-4 py-3">0.4 m/s</td><td class="px-4 py-3">0.8 m/s</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đọc bảng với tư cách người mua, không phải nhà lý thuyết. Một nhiệm vụ 50 m3/h - lưu lượng mà hướng dẫn tính cỡ trên trang này đi qua như 13.9 L/s - đặt 1.8 m/s qua một đồng hồ DN100 và chỉ 0.4 m/s qua một đồng hồ DN200. Đưa cùng 50 m3/h qua một tuyến chính DN200 ở đúng cỡ ống và thiết bị dành cả đời ở đáy dải của nó, nơi một quy cách phần trăm của số đọc nghĩa là sai số tuyệt đối lớn nhất so với thứ bạn đang cố thấy. Giờ hạ chiếc đồng hồ DN200 đó xuống 5 m3/h vào ban đêm và tốc độ khoảng 0.04 m/s: đồng hồ không hỏng, nó chỉ đang bị yêu cầu đo một thứ nó không phân giải được, và bất kỳ chương trình phát hiện rò rỉ nào dựa trên số đọc đó đều là hư cấu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các dải thực tế cho nhiệm vụ nước, trước khi con số của nhà sản xuất lấn át: đo liên tục thường được đặt ở đâu đó giữa khoảng 1 và 3 m/s, đầu thấp được bảo vệ để đồng hồ không sống trên độ trôi điểm không của nó, và đầu cao bị giới hạn bởi mài mòn lớp lót cùng tổn thất áp và tiếng ồn của mọi thứ khác trên tuyến. Nhiệm vụ kéo dài dưới khoảng 0.3 m/s là một dấu hiệu cảnh báo trên một quy cách; những lần vượt ngắn tới 5 m/s hoặc hơn trong lúc chảy chữa cháy thường chấp nhận được, nhưng chúng là một lần vượt, không phải một điểm thiết kế. Nơi nhiệm vụ thực sự trải một dải trăm-một - một đồng hồ vừa phải tính tiền lượng lấy ban ngày bình thường vừa phải phơi ra một dòng nhỏ giọt ban đêm - câu trả lời kỹ thuật đúng không phải một chiếc đồng hồ anh hùng, mà là một đường vòng: một đồng hồ nhỏ song song với đồng hồ chính, hoặc hai cỡ trên hai tuyến có van để chọn. Giảm cỡ so với cỡ ống là câu trả lời còn lại và nó chính đáng đúng vì một ống từ không thêm tổn thất áp: một đồng hồ DN150 trong một tuyến chính DN200 với đoạn thu đồng tâm không tốn gì về cột áp và mua được tín hiệu tốc độ gấp ba.</p>
+			<p class="text-gray-700 leading-relaxed">Hai hệ quả phía đơn hàng theo sau. Thứ nhất, yêu cầu báo giá phải mang dải lưu lượng, không chỉ cỡ ống: lưu lượng nhỏ nhất, bình thường và lớn nhất, trong cùng một đơn vị, cộng môi chất và nhiệt độ của nó. Thứ hai, các đoạn thu thuộc cùng lần mua với đồng hồ, có nêu góc thu, vì một chỗ co đột ngột ngay phía thượng lưu sẽ phá profile mà đồng hồ cần. Logic giảm áp và van điều khiển chi phối thứ nằm thượng lưu của một đoạn đo được trình bày trong hướng dẫn mã model van điều khiển thủy lực và hướng dẫn van giảm áp 500X.</p>
+
+			<h2 id="liner-and-electrode-selection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chọn lớp lót và điện cực</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai quyết định ướt quyết định chiếc đồng hồ này sống được bao lâu, và cả hai đều là những dòng đơn giản trên đơn hàng vì catalogue được công bố nêu các lựa chọn. Thân ống là thép carbon (WCB) hoặc inox 304. Lớp lót bên trong là PTFE hoặc cao su polychloroprene. Điện cực là inox 316L hoặc Hastelloy C. Mọi thứ khác trong báo giá đều thương lượng được; ba thứ này phải khớp với nước.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Lớp lót cao su polychloroprene</strong> là lựa chọn thông thường cho nước sạch, nước thô và tuyến chữa cháy. Một lớp lót elastomer hấp thụ va đập và xử lý cát sạn tròn xuất hiện trong một tuyến chính đô thị tốt hơn một lớp lót cứng mỏng, và nó cần một chuôi gắn sạch, không ba via để tỳ vào trong quá trình chế tạo. Nó là lựa chọn sai khi nước mang dầu, dung môi hoặc cặn hydrocarbon, một khả năng có thật ở một khu công nghiệp nơi tuyến chữa cháy dùng chung hành lang với thoát nước công nghệ.</li>
+				<li><strong>Lớp lót PTFE</strong> được chọn khi hóa chất hoặc nhiệt độ đưa nhiệm vụ ra ngoài mức mà một elastomer đúc được định mức: nước có châm hóa chất, nước thải công nghiệp ăn mòn, dòng hồi nóng từ một mạch nhà máy. Về hóa học nó dễ tính hơn trong hai loại và chịu nhiệt độ cao hơn, nhưng nó kém chịu chân không hoặc một lớp lót bị hút do xi phông, nên việc lắp đặt phải giữ ống đầy.</li>
+				<li><strong>Điện cực 316L</strong> là mặc định cho nước và là câu trả lời đúng cho gần như mọi nhiệm vụ đô thị và chữa cháy trong catalogue này. <strong>Hastelloy C</strong> đáng giá tiền thêm ở nơi clorua hoặc hóa chất ăn mòn sẽ rỗ bề mặt austenit 316 - nguồn cấp ven biển và nước lợ, một số nước thải công nghiệp, mạch châm hóa chất.</li>
+				<li><strong>Vật liệu thân ống</strong> là câu hỏi ăn mòn và câu hỏi nối đất cùng lúc. Một thân inox trong một tuyến inox thì đơn giản; một thân thép carbon (WCB) trong một tuyến nhựa hoặc có lót là nơi vòng nối đất ở phần 6 thôi là tùy chọn.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Ở đây có một cái bẫy nhiệt độ bắt người mua phía chữa cháy thường xuyên hơn người mua phía nước. Đồng hồ và tuyến ống quanh nó là những định mức riêng, và catalogue của các van bên cạnh trên trang này nói rõ điều đó: van cửa đế đàn hồi Z41X được công bố cho nước, chất lỏng không ăn mòn và khí với nhiệt độ làm việc từ 0 đến 80 độ C, và lọc Y kiểu ống lồng SGL41H như được công bố mang nhiệt độ làm việc 80 độ C hoặc thấp hơn với lưới 18 đến 30 mesh cho dịch vụ nước. Nếu đoạn đo nằm hạ lưu của một dòng hồi nhà máy, một điểm đấu gia nhiệt bằng hơi hoặc một trạm châm nóng, mọi bộ phận trong đoạn đều được kiểm tra theo cùng mức tối đa, không chỉ thiết bị đo. Nhiệm vụ hơi và dầu nhiệt trong catalogue này do một kết cấu hoàn toàn khác đảm nhận - họ van cửa đệm xếp - và lý do được trình bày trong hướng dẫn van cửa đệm xếp.</p>
+			<p class="text-gray-700 leading-relaxed">Cuối cùng, lớp lót cũng là bề mặt làm kín. Một chiếc gioăng lấn qua lòng ống sẽ che một điện cực, thay đổi profile tại mặt phẳng đo, và có thể bị nhầm là đồng hồ lỗi trong nhiều tháng. Vì vậy các mặt bích đối ứng của đoạn đo cần cùng kỷ luật như mọi mối nối mặt bích khác trong dự án, điều mà bài so sánh tiêu chuẩn mặt bích trình bày từ phía mặt bích; về phía đồng hồ, quy tắc đơn giản là đường kính trong của gioăng phải vượt qua lòng ống, và quyết định mặt toàn phần hay mặt nổi phải được ghi ra trước khi mối nối được siết.</p>
+
+			<h2 id="installation-rules" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Những quy tắc lắp đặt quyết định đồng hồ có đọc được hay không</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một đồng hồ từ có thể được hiệu chuẩn hoàn hảo, chọn cỡ đúng và vẫn vô dụng, vì nó là thiết bị mà thể tích đo là toàn bộ lòng ống và tín hiệu đo bằng microvolt. Những quy tắc dưới đây là những quy tắc thực sự quyết định việc chạy thử, theo thứ tự người thợ sẽ gặp.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Giữ nó đầy chất lỏng, không phải nửa nước nửa khí.</strong> Các bố trí kinh điển bảo đảm điều này là một điểm thấp trên tuyến thay vì một điểm cao, một đoạn đứng dâng với dòng chảy lên qua đồng hồ, và một van xả khí ở điểm cao phía hạ lưu. Nơi một vòng chữa cháy hoặc một tuyến thử xả cạn giữa các lần vận hành, hãy lên kế hoạch nạp lại và xả khí một cách rõ ràng; nếu không, số đọc đầu tiên sau mỗi lần nạp là một túi khí.</li>
+				<li><strong>Cho nó một lòng ống thẳng, không cản.</strong> Khuỷu, mối chữ T, đoạn thu và van mở hé phía thượng lưu đều để lại xoáy. Quy cách thông lệ là năm đến mười đường kính ống đoạn thẳng phía thượng lưu và khoảng ba phía hạ lưu, và con số của nhà sản xuất cho model đã đặt là bên quyết định - nên hãy đưa con số đó lên bản vẽ như một yêu cầu kích thước, không phải một ghi chú.</li>
+				<li><strong>Bảo vệ nó khỏi thứ tuyến chính mang theo.</strong> Một lọc Y phía thượng lưu là bảo hiểm rẻ cho lớp lót và điện cực. Lọc Y kiểu ống lồng SGL41H là dạng thực tế của việc này trên nhiệm vụ nước vì nó kết hợp lọc và một khớp giãn nở trong một thân: được công bố cho DN50 đến DN600 ở 1.0 hoặc 1.6 MPa với lưới inox 304 hoặc 316, nó có thể được rút khỏi tuyến để vệ sinh mà không cắt ống, và đó là khác biệt giữa một đoạn đo được bảo trì và một đoạn đo bị bỏ mặc.</li>
+				<li><strong>Van vào và van ra.</strong> Cách ly hai bên, một điểm xả dưới đồng hồ và một điểm xả khí trên nó, và - trên mọi tuyến không thể ngừng - một đường vòng có van tiết lưu để có thể tháo đồng hồ trong khi mạng vẫn cấp. Van cửa mặt bích Z41X là lựa chọn cách ly tiêu chuẩn trong catalogue này cho DN50 đến DN700 ở PN10 hoặc PN16; nêm bọc hoàn toàn bằng cao su và thân đáy phẳng mà trang sản phẩm nêu cho cặn chính là hai lý do một đoạn đo muốn một chiếc nêm đàn hồi thay vì một cửa kim loại trơn.</li>
+				<li><strong>Giải quyết điện thế của chất lỏng.</strong> Qua ống kim loại không lót, đấu tắt qua các mặt bích thường là đủ. Qua ống nhựa, lót xi măng hoặc phủ dày, hãy lắp vòng nối đất hoặc vòng nối tắt ở cả hai phía. Đừng đi cáp tín hiệu trong cùng máng với cáp động cơ, và giữ đúng cáp có bọc chống nhiễu cùng chiều dài cáp tối đa của nhà sản xuất cho đầu ra đã chọn.</li>
+				<li><strong>Lắp nó không bị ứng suất.</strong> Đồng hồ không phải giá đỡ ống. Hãy đưa các mặt bích tới đồng hồ với lỗ bu lông thẳng hàng và gioăng được căn đúng tâm thay vì kéo chúng lại bằng bu lông cấy, và đỡ tuyến ở hai bên. Một thân chịu tải uốn sẽ đọc lệch và, trên một ống có lót, có thể bị hỏng theo cách chỉ lộ ra ở lần thử thủy tĩnh tiếp theo.</li>
+				<li><strong>Chọn cấu trúc bộ chuyển đổi theo môi trường, không theo trang catalogue.</strong> Các cấu trúc được công bố là liền khối, tách rời và chìm, với vỏ bộ chuyển đổi bằng hợp kim nhôm đúc ở cấp IP65 hoặc IP67. Một hầm bị ngập, một hố van, một hộp chôn ngầm hay một phòng máy nóng mỗi thứ đòi một câu trả lời khác nhau, và chọn sai là thay thế, không phải sửa chữa.</li>
+				<li><strong>Thử vòng với đồng hồ trong tuyến, rồi chạy thử điểm không.</strong> Đặt điểm không khi ống đầy và tuyến tĩnh, kiểm tra cảnh báo ống rỗng bằng cách xả cạn hoặc bằng một túi khí, và ghi lại cả hai. Cài đặt điểm không và phép kiểm ống rỗng là hai bằng chứng chạy thử khiến một tranh cãi về số đọc sau này có thể giải quyết được.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Nếu đoạn đo được thêm vào một mạng đang có thay vì xây vào một mạng mới, các quyết định tiếp cận và cách ly là cùng loại vấn đề như cắt vào một tuyến chính chôn ngầm, với cùng các chế độ hỏng: một hầm có thể làm việc thật sự trong đó, một van cách ly còn đóng được, và một kế hoạch cho thời gian ngừng cấp. Hướng dẫn lắp đặt trụ chữa cháy ngầm và hướng dẫn nâng cấp tuyến ống cấp nước chữa cháy đô thị trình bày công việc đó từ phía mạng lưới.</p>
+
+			<h2 id="signals-power-and-integration" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Tín hiệu, nguồn và tích hợp mạng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Quy cách được công bố cho họ này có đầu ra xung và 4-20 mA, và danh sách tính năng thêm giao diện RS485 với truyền thông số Modbus, một bộ vi xử lý nhúng 16 bit và màn hình có đèn nền độ tương phản cao. Đó là ba sản phẩm khác nhau khoác chung một thiết bị, và một đơn hàng chỉ ghi có đầu ra sẽ nhận về chiếc nào đang có trong kho.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Đầu ra xung</strong> là bạn của bộ tích lũy: nó dẫn động một bộ đếm ngoài, một bộ ghi dữ liệu hoặc một sổ kiểu công ích mà không cần thương lượng giao thức. Nếu yêu cầu là phải chứng minh được thể tích đã đi qua, hãy nêu giá trị xung - thể tích trên mỗi xung - vì độ phân giải của một xung thô trên một đồng hồ lớn âm thầm làm mất đúng những lưu lượng nhỏ bạn quan tâm nhất.</li>
+				<li><strong>Tương tự 4-20 mA</strong> là bạn của bộ điều khiển nhà máy: lưu lượng tức thời vào một PLC hoặc một mạch điều khiển bơm, dễ xử lý sự cố, và bền qua khoảng cách. Điểm không và điểm toàn thang của nó là một bước cấu hình, nên dải bạn muốn biểu diễn bằng 4 và 20 mA thuộc về đơn hàng, không phải để mặc định.</li>
+				<li><strong>RS485 Modbus</strong> là bạn của mạng: một cặp dây, nhiều thiết bị, và quyền truy cập các thanh ghi mà một vòng đấu dây cứng không bao giờ mang - cả hai chiều của lưu lượng tích lũy, chẩn đoán, trạng thái ống rỗng, mã lỗi thiết bị. Hãy yêu cầu bản đồ thanh ghi trước khi kéo cáp, và nêu quy cách đầu cuối cùng loại cáp như một phần của phạm vi.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Nguồn và vỏ cũng là những dòng đơn hàng, và chúng là những dòng bị phát hiện muộn. Catalogue liệt kê vỏ bộ chuyển đổi bằng hợp kim nhôm đúc ở IP65 hoặc IP67 và ba cấu trúc vật lý - liền khối, tách rời và chìm - đó là khác biệt giữa một đồng hồ trên tường trong phòng bơm khô, một đồng hồ có đầu nằm trên ống trong hố với bộ chuyển đổi ngang tầm mắt, và một đồng hồ được làm để sống dưới nước. Thứ catalogue không công bố như một giá trị cố định là nguồn cấp, nên hãy nêu ra: nguồn lưới hay nguồn vòng 24 V DC, và liệu mất điện có phải chịu được nhờ một bộ ghi dùng pin hay UPS. Trong một nhiệm vụ đô thị từ xa nơi phương án thay thế là có người đi một vòng với tấm bảng kẹp giấy, quyết định đó thường là thứ quyết định dữ liệu có bao giờ tồn tại hay không.</p>
+			<p class="text-gray-700 leading-relaxed">Khi đồng hồ đã nói chuyện được, câu hỏi thú vị là nó đang được tích hợp với cái gì. Một đồng hồ cố định là một nút trong một kiến trúc giám sát mà các nút khác là trụ chữa cháy thông minh IoT - được công bố với truyền thông NB-IoT, LTE-M hoặc GPRS, cảm biến nghiêng và rung, cảm biến áp và trạng thái van trên một pin lithium với tuổi thọ thiết kế năm năm và tùy chọn hỗ trợ năng lượng mặt trời - cùng các thiết bị cân bằng và điều khiển đã mang Modbus trên cùng một trục, như trình bày trong hướng dẫn van cân bằng số HVAC. Sự đánh đổi giữa một trạm đo cố định và các trụ chữa cháy có thiết bị đo cho một bức tranh toàn mạng được trình bày trong hướng dẫn giám sát trụ chữa cháy thông minh IoT, và các mạch làm đầy bể nơi tín hiệu lưu lượng trở thành đầu vào điều khiển nằm trong hướng dẫn van điều khiển mức nước.</p>
+
+			<h2 id="failure-modes-to-design-out" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Những chế độ hỏng cần loại bỏ trước khi đặt hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phần lớn phàn nàn về đồng hồ từ là khuyết tật lắp đặt hoặc quy cách khoác nhãn thiết bị đo. Năm trường hợp chiếm phần lớn, và cả năm đều có thể khép lại trên giấy với chi phí bằng không trước khi phát hành đơn đặt hàng.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>Số đọc trôi hoặc nhảy.</strong> Thường là chất lỏng không ở điện thế ổn định - ống nhựa hoặc có phủ mà không có vòng nối đất, một mối mặt bích không đấu tắt, một van có đế cao su cắt đường dẫn kim loại - hoặc cáp tín hiệu đi chung tuyến với cáp động cơ. Hãy sửa trên bản vẽ: vòng nối đất hai phía, cáp có bọc chống nhiễu theo nhà sản xuất, một điểm đấu tắt được xác định.</li>
+				<li><strong>Số đọc khác không khi tuyến tĩnh.</strong> Khí tì vào điện cực, một profile tốc độ còn đang ổn định sau một máy bơm gần đó, hoặc một điểm không được đặt trên ống rỗng. Hãy sửa khi chạy thử: xả khí, nạp đầy, chờ, rồi đặt điểm không khi ống đầy và ghi lại.</li>
+				<li><strong>Số đọc quá thấp dưới lưu lượng thật.</strong> Nguyên nhân kinh điển trên một tuyến chính lớn là một đồng hồ chọn đúng cỡ ống, dành cả ngày làm việc ở một phần nhỏ của mét trên giây, nơi sai số phần trăm của số đọc là lớn nhất trong thực tế. Hãy sửa ở bước quy cách: chọn cỡ theo dải lưu lượng và giảm lòng van bằng các đoạn thu đồng tâm.</li>
+				<li><strong>Số đọc không ổn định sau một khuỷu hoặc một van điều khiển.</strong> Xoáy. Một đồng hồ từ lấy trung bình ngang lòng ống; một profile xoáy không phải một đối tượng đo hợp lệ. Hãy sửa bằng cách dời vị trí, bằng đoạn thẳng, hoặc bằng cách chấp nhận và ghi lại sai số bổ sung - không bao giờ bằng cách hy vọng bộ chuyển đổi lọc được nó.</li>
+				<li><strong>Hỏng lớp lót hoặc bám bẩn điện cực trong thời hạn bảo hành.</strong> Sai lớp lót cho môi chất, một lớp lót elastomer trong một dòng hồi có dầu, một điện cực 316L trần trong nguồn cấp có clorua, hoặc mảnh vụn mà không có lọc nào bắt. Hãy sửa ở bước đặt hàng: nêu môi chất, nhiệt độ của nó, và thứ nằm thượng lưu của đồng hồ.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Mẫu hình đáng để ý là mỗi trường hợp trong số này đều do thông tin người mua đã có mà không chuyển đi. Đó cũng là luận điểm của hướng dẫn so sánh báo giá nhà cung cấp van Trung Quốc: một báo giá không thể sửa một quy cách nó chưa từng được cho, và điểm can thiệp rẻ nhất trong toàn chuỗi cung ứng là câu bạn thêm vào yêu cầu báo giá.</p>
+
+			<h2 id="documentation-and-rfq" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Chứng từ, hiệu chuẩn và những dòng yêu cầu báo giá quan trọng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Dòng được công bố cho họ sản phẩm này nêu rằng đồng hồ được chế tạo theo tiêu chuẩn được nêu cho dự án và rằng hồ sơ hiệu chuẩn cùng chứng nhận có sẵn theo yêu cầu. Cách diễn đạt đó quan trọng: nó biến chứng từ thành một hạng mục phạm vi bạn chọn, và nghĩa là một báo giá im lặng về hiệu chuẩn thì chưa bao gồm nó. Một đoạn đo phải thỏa mãn kỹ sư của khách hàng cần cùng kỷ luật chứng từ như một chiếc van chịu áp - đúng là điều mà hướng dẫn thử van API 598 trên trang này giải thích cho các van quanh nó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đưa những dòng này vào yêu cầu báo giá và biến câu trả lời thành một phần của hợp đồng:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Nhiệm vụ, trong ba con số:</strong> lưu lượng nhỏ nhất, bình thường và lớn nhất, cùng môi chất, nhiệt độ của nó và vật liệu ống. Hãy yêu cầu nhà cung cấp trả lời bằng tốc độ thu được trong cỡ đồng hồ đề xuất, bằng văn bản. Nếu họ không làm được, họ chưa tính cỡ.</li>
+				<li><strong>Cấp chính xác và nó áp dụng cho cái gì:</strong> cấp 0.5 hoặc cấp 1.0 như được công bố, nêu là phần trăm của số đọc, và có xử lý hành vi ở lưu lượng thấp - tốc độ hoặc lưu lượng mà dưới mức đó bảo đảm thay đổi.</li>
+				<li><strong>Hiệu chuẩn ướt:</strong> đồng hồ có được hiệu chuẩn trong nước theo một chuẩn tham chiếu hay không, ở những điểm lưu lượng nào, với môi chất và áp suất nào, và hồ sơ được phát hành dưới dạng nào. Một lần kiểm tra hình học hoặc khô trên bộ chuyển đổi là một tài liệu khác.</li>
+				<li><strong>Vật liệu ướt theo tên:</strong> lớp lót là PTFE hoặc cao su polychloroprene, điện cực là 316L hoặc Hastelloy C, thân ống là thép carbon WCB hoặc inox 304, và gioăng được cấp kèm đồng hồ để không thể bị thay thế tại công trường.</li>
+				<li><strong>Tín hiệu và cấu hình:</strong> giá trị xung, dải 4-20 mA, bản đồ thanh ghi RS485 Modbus, cấu trúc bộ chuyển đổi (liền khối, tách rời hay chìm) và cấp bảo vệ vỏ IP65 hoặc IP67, cộng điện áp nguồn cấp.</li>
+				<li><strong>Giao diện kích thước:</strong> tiêu chuẩn mặt bích và kiểu mặt, dữ liệu bu lông, chiều dài tổng, và việc vòng nối đất cùng các đoạn thu và gioăng tương ứng có nằm trong lô hay không. Kỷ luật chiều dài cho thân mặt bích là chủ đề của hướng dẫn chiều dài mặt đối mặt, và nó áp dụng cho một đồng hồ đúng như với một van cửa.</li>
+				<li><strong>Câu chuyện phụ tùng và dịch vụ:</strong> giữ những hạng mục lớp lót, lưới và gioăng nào, và giữ chúng dưới ký hiệu chi tiết nào, như hướng dẫn bảo trì van chữa cháy và phụ tùng khuyến nghị cho phần còn lại của phạm vi.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Cuối cùng, ghi chú thương mại trung thực. Một đồng hồ từ không phải dòng rẻ nhất trên một dự án nước, và người mua so nó với một đồng hồ cơ chỉ theo đơn giá thường sẽ bị dẫn sai, vì phép so sánh có ý nghĩa là trên lịch bảo trì: không cánh quạt để bẩn, không hiệu chuẩn lại do vòng bi mòn, không tổn thất cột áp cộng vào nhiệm vụ bơm. Thứ bạn thực sự trả tiền là sự vắng mặt của một lần quay lại. Việc xác minh nhà cung cấp báo giá thực sự chế tạo và thử đúng như họ tuyên bố là cùng bài xác minh như với mọi bộ phận khác trong phạm vi, được trình bày trong hướng dẫn cách xác minh nhà cung cấp van và thiết bị chữa cháy Trung Quốc và, với các điều khoản hợp đồng xuyên biên giới phía sau, trong whitepaper rủi ro mua sắm xuyên biên giới.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Gửi dải lưu lượng và đường ống - chúng tôi chọn cỡ đồng hồ</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy cho chúng tôi lưu lượng nhỏ nhất, bình thường và lớn nhất, môi chất cùng nhiệt độ của nó, vật liệu ống và tín hiệu mà hệ thống của bạn phải nói chuyện. Kỹ sư của chúng tôi trả lời bằng cỡ đồng hồ và tốc độ nó tạo ra, kết cấu lớp lót và điện cực cho loại nước đó, bố trí đoạn thẳng và nối đất được vẽ ra, cùng tùy chọn hiệu chuẩn khiến con số chứng minh được - trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Electromagnetic%20Flow%20Meter%20DN10-DN2000" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20an%20electromagnetic%20flow%20meter%20-%20here%20are%20my%20flow%20range%2C%20pipe%20size%20and%20pipe%20material" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

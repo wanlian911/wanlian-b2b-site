@@ -4,6 +4,18 @@ import type { Guide } from './guides';
 
 export const guidesVi: Guide[] = [
   {
+    title: "Cảm biến lưu lượng điện từ: chọn cỡ và lắp đặt",
+    description: "Chọn cỡ và nêu quy cách cảm biến lưu lượng điện từ cho nước và chữa cháy: tính cỡ theo tốc độ, lớp lót, điện cực, đoạn thẳng, tín hiệu, báo giá.",
+    href: "/vi/guides/electromagnetic-flow-meter-selection-guide/",
+    tocPreview: ["1. Vì sao đồng hồ lưu lượng lại nằm trên đơn hàng van", "2. Đồng hồ kiểu từ thực sự đo cái gì", "3. Kiểu từ, kiểu cơ hay kiểu xuyên: chọn công nghệ"],
+    date: "2026-12",
+    category: "An toàn thủy lực",
+    readTime: "12 phút đọc",
+    tags: ["backflow-prevention", "industrial-valves", "procurement"],
+    cardTitle: "Cảm biến lưu lượng điện từ: chọn cỡ theo tốc độ",
+    cardDescription: "Vì sao chọn cỡ theo dải lưu lượng chứ không theo cỡ ống, cùng lớp lót, điện cực và quy tắc lắp đặt.",
+  },
+  {
     title: "Mã model van điều khiển thủy lực: 100X đến 800X",
     description: "Mã 100X, 200X, 300X, 400X, 500X nghĩa là gì, mạch thí điểm quyết định chức năng ra sao, và các dòng báo giá tránh mua sai van.",
     href: "/vi/guides/hydraulic-control-valve-model-code-guide/",
