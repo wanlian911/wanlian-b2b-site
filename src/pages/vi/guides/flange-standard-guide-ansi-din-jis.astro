@@ -1,0 +1,210 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Mặt bích PN16 có giống mặt bích Class 150 không?',
+		answer: 'Không. Cả hai đều phổ biến cho cấp nước DN50 đến DN200 và đều được gọi nôm na là “16 bar”, nhưng chúng là hai hệ kích thước riêng. Đường kính vòng bu lông, chiều dày bích, chi tiết mặt tiếp xúc và ren bu lông được quy định trong các tiêu chuẩn khác nhau, nên một van Class 150 không nhất thiết bắt vừa mặt bích ống PN16. Hãy ghi tiêu chuẩn, cấp và ren vào đơn hàng.'
+	},
+	{
+		question: 'Có thể dùng cùng một gioăng cho mặt bích ANSI và DIN cùng cỡ không?',
+		answer: 'Chỉ khi gioăng được định kích thước cho cả hai. Gioăng làm cho mặt gờ ASME có đường kính ngoài và chiều dày khác gioăng làm cho mặt gờ EN, còn mặt bích gang mặt phẳng cần gioăng phủ toàn mặt chứ không phải kiểu mặt gờ. Hãy khớp kiểu mặt tiếp xúc và tiêu chuẩn gioăng, không chỉ kích thước danh nghĩa.'
+	},
+	{
+		question: 'Vì sao JIS 10K trông giống PN16 mà lại không lắp vừa?',
+		answer: 'JIS B2220 dùng bảng đường kính vòng bu lông, cỡ bu lông và chiều dày riêng, tính bằng milimét theo một kiểu không theo EN 1092 cũng không theo ASME. Ở một số cỡ, số bu lông trùng với mặt bích PN16, và đó chính là điều khiến lỗi dễ xảy ra: các lỗ thẳng hàng khi nhìn bằng mắt nhưng vòng bu lông hoặc đường kính bu lông lại sai. JIS 10K là chuẩn thường gặp ở Nhật, Hàn Quốc, Đài Loan và phần lớn công trình hàng hải, nhà máy ở Đông Nam Á.'
+	},
+	{
+		question: 'DN và NPS có thay thế được cho nhau không?',
+		answer: 'Với các cỡ thông dụng, đường kính trong danh nghĩa tương ứng — DN50 là NPS 2, DN100 là NPS 4 — nhưng DN là ký hiệu hệ mét đã làm tròn, nên đường kính trong và chiều dày thực tế theo schedule hoặc theo dãy ống chứ không theo nhãn. Rủi ro thực tế không nằm ở DN so với NPS, mà ở giả định rằng lỗ khoan mặt bích suy ra được chỉ từ kích thước danh nghĩa. Điều đó không đúng.'
+	},
+	{
+		question: 'Nếu lỗ bu lông gần thẳng hàng tại công trường thì sao?',
+		answer: 'Không doa, không khoét rãnh và không khoan rộng lỗ. Khoan rộng một lỗ làm giảm tiết diện bích, thay đổi diện tích chịu ép dưới đai ốc và là một điểm không phù hợp với mọi tiêu chuẩn mặt bích. Câu trả lời đúng là một đoạn ống chêm khoan đúng, một mặt bích đệm, hoặc một cặp bích đặt hàng theo đúng tiêu chuẩn. Một nhà cung cấp đề nghị “nới lỗ một chút” đang cho bạn biết điều gì đó về cả đơn hàng.'
+	},
+	{
+		question: 'Dự án xuất khẩu nên chỉ định tiêu chuẩn mặt bích nào?',
+		answer: 'Hãy theo tiêu chuẩn mà hệ đường ống được thiết kế: ASME B16.5 cho công trình Bắc Mỹ và phần lớn Trung Đông, Mỹ Latinh; EN 1092 cho châu Âu và các thiết kế chịu ảnh hưởng CIS; JIS B2220 cho nhà máy và công trình hàng hải chịu ảnh hưởng Nhật; GB/T cho dự án Trung Quốc. Nhà thiết kế và hồ sơ của chủ đầu tư quyết định; nhà cung cấp phải làm đúng bản vẽ, không tự quy đổi.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'why-flange-mismatch', label: '1. Vì sao lệch mặt bích làm dừng dự án' },
+	{ id: 'three-families', label: '2. Ba hệ mặt bích' },
+	{ id: 'pressure-class-myths', label: '3. Những lầm tưởng về tương đương cấp áp suất' },
+	{ id: 'what-differs', label: '4. Thực sự khác nhau ở đâu' },
+	{ id: 'gaskets-and-bolting', label: '5. Gioăng và bu lông' },
+	{ id: 'rfq-and-inspection', label: '6. Điều khoản RFQ và kiểm tra khi nhận hàng' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50-DN700, PN10 / PN16, kiểu mặt bích' },
+	{ slug: 'flange-manual-bellows-gate-valve', name: 'Van cửa hàn xếp lớp', img: '/assets/products/flange-manual-bellows-gate-valve.webp', desc: 'DN15-DN300, Class 150/300, dùng cho hơi' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50-DN600, mắt lưới SS304/316' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp điều chỉnh 500X', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'DN20-DN600, lỗ khoan ANSI / JIS / GB' }
+];
+---
+
+<Layout
+	title="So sánh tiêu chuẩn mặt bích: ANSI 150, PN16 và JIS 10K"
+	description="Vì sao DN100 PN16 chưa phải một quy định đầy đủ: lỗ khoan ASME B16.5, EN 1092-2 và JIS B2220 khác nhau thế nào và cách ghi mặt bích trên RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Tiêu chuẩn mặt bích</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn tiêu chuẩn mặt bích</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Tiêu chuẩn mặt bích cho người mua van: so sánh ANSI, DIN, JIS và GB</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: “DN100 PN16” mô tả một kích thước danh nghĩa và một cấp áp suất. Nó không mô tả một mặt bích. Đường kính vòng bu lông, số bu lông, đường kính bu lông, chiều dày bích và kiểu mặt tiếp xúc đều được quy định trong một bảng khác nhau tùy công trình được thiết kế theo ASME B16.5, EN 1092 hay JIS B2220. Bài viết này giải thích thực sự khác nhau ở đâu, vì sao các cấp áp suất không thay thế được cho nhau, và cách ghi yêu cầu mặt bích để van bắt vừa khi giao đến.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-flange-mismatch" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao lệch mặt bích làm dừng dự án</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van là cấu kiện duy nhất trên một tuyến ống phải khớp hai thứ cùng lúc: đường ống mà nó nằm trong và các mặt bích mà nó bắt vào. Mọi thứ khác có thể xoay xở tại công trường. Mặt bích thì không. Khi các lỗ không thẳng hàng, các phương án là một đoạn ống chêm mới, một cặp bích chuyển tiếp, hoặc đặt lại van — và cả ba đều đến sau tiến độ ban đầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Lỗi thường nằm giữa hai tài liệu. Tài liệu dữ liệu ghi “DN100, PN16, kiểu mặt bích”; bản vẽ đường ống theo ASME B16.5 Class 150; kho công trường thì chỉ có bu lông hệ inch. Không có gì trên tài liệu dữ liệu là sai và chiếc van đến đúng như đã đặt. Nó vẫn không lắp vừa, và vì hàng hóa phù hợp với đơn đặt hàng, chi phí rơi vào người mua.</p>
+			<p class="text-gray-700 leading-relaxed">Khoan lại tại công trường còn tệ hơn cả việc chậm tiến độ: khoan rộng một lỗ bu lông làm giảm tiết diện bích, thay đổi diện tích chịu ép dưới đai ốc và tạo ra một điểm không phù hợp mà không thanh tra nào ký duyệt. Cách khắc phục chỉ tốn một dòng trên RFQ, viết trước khi đặt hàng.</p>
+
+			<h2 id="three-families" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Ba hệ mặt bích</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mua hàng quốc tế liên quan tới ba hệ đang dùng và hai hệ cũ. Bảng được cố ý viết định tính: nhiệm vụ của nó là đặt một dự án vào đúng hệ, không phải thay thế các bảng kích thước.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Hệ tiêu chuẩn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ký hiệu áp suất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc điểm kiểu bu lông</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nơi thường áp dụng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ASME B16.5 (thép, hợp kim)</td>
+							<td class="px-4 py-3 text-gray-700">Class 150 đến 2500</td>
+							<td class="px-4 py-3 text-gray-700">Bu lông hệ inch, vòng và chiều dày theo cấp</td>
+							<td class="px-4 py-3 text-gray-700">Bắc Mỹ, dầu khí Trung Đông, Mỹ Latinh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ASME B16.1 (gang)</td>
+							<td class="px-4 py-3 text-gray-700">Class 25, 125, 250</td>
+							<td class="px-4 py-3 text-gray-700">Bảng bích gang; không phải cấp của B16.5</td>
+							<td class="px-4 py-3 text-gray-700">Hệ ống gang cấp nước và HVAC cũ ở Bắc Mỹ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">EN 1092-1 / 1092-2</td>
+							<td class="px-4 py-3 text-gray-700">PN6 đến PN40</td>
+							<td class="px-4 py-3 text-gray-700">Bu lông hệ mét, bảng theo PN, kiểu mặt tiếp xúc được định nghĩa</td>
+							<td class="px-4 py-3 text-gray-700">Châu Âu, dự án chịu ảnh hưởng CIS, gói thầu cấp nước quốc tế</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">JIS B2220</td>
+							<td class="px-4 py-3 text-gray-700">5K, 10K, 16K, 20K, 30K</td>
+							<td class="px-4 py-3 text-gray-700">Bu lông hệ mét trên kiểu Nhật</td>
+							<td class="px-4 py-3 text-gray-700">Nhật Bản, Hàn Quốc, Đài Loan, công trình hàng hải Đông Nam Á</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dãy GB/T</td>
+							<td class="px-4 py-3 text-gray-700">PN2.5 đến PN40 trong cấp nước thông dụng</td>
+							<td class="px-4 py-3 text-gray-700">Bu lông hệ mét, hệ PN với chi tiết quốc gia</td>
+							<td class="px-4 py-3 text-gray-700">Dự án trong nước Trung Quốc và nhà máy do Trung Quốc thiết kế ở nước ngoài</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">BS 4504 / BS 10 (cũ)</td>
+							<td class="px-4 py-3 text-gray-700">Ký hiệu PN; ký hiệu bảng bằng chữ</td>
+							<td class="px-4 py-3 text-gray-700">Kiểu đã bị thay thế nhưng vẫn còn trên bản vẽ cũ</td>
+							<td class="px-4 py-3 text-gray-700">Nhà máy hiện hữu và cải tạo, không dùng cho thiết kế mới</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai điểm cần làm rõ khi họp. Class 125 là ký hiệu gang của ASME B16.1, không phải cấp áp suất của B16.5: ở các cỡ nhỏ, một mặt bích gang Class 125 có thể dùng chung kiểu bu lông với mặt bích thép Class 150, nhưng chiều dày, mặt tiếp xúc và giới hạn vật liệu lại lấy từ bảng khác. Và EN 1092 được chia theo vật liệu — EN 1092-1 cho thép, EN 1092-2 cho gang — nên thân van gang cầu được định kích thước theo phần dành cho gang.</p>
+			<p class="text-gray-700 leading-relaxed">ISO 7005 là nền tảng phía sau phần lớn các hệ này, và các tiêu chuẩn quốc gia dẫn xuất từ đó thường tương thích nhưng không đồng nhất. Mọi khẳng định về tương thích luôn cần bảng kích thước, không bao giờ chỉ cần tên hệ.</p>
+
+			<h2 id="pressure-class-myths" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Những lầm tưởng về tương đương cấp áp suất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Câu chuyện truyền miệng tai hại nhất trong mua van là bảng nói Class 150 tương đương PN16 và Class 300 tương đương PN40. Nó tồn tại được vì đúng một cách đại khái ở đúng nơi người ta hay kiểm tra — nước ở nhiệt độ môi trường — và sai ở mọi nơi khác.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ không đo cùng một thứ. Cấp ASME là một ký hiệu tham chiếu mà áp suất cho phép được đọc từ bảng định mức theo vật liệu và giảm dần khi nhiệt độ tăng. Một con số PN là áp suất danh nghĩa với các nhóm vật liệu và đường giảm cấp riêng. Một mặt bích thép carbon Class 150 được định mức hơi dưới 20 bar tại 38°C; một mặt bích PN16 được định mức 16 bar tại điều kiện tham chiếu. Đủ gần để bị nhầm, đủ khác để các con số không chuyển đổi được cho nhau.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ quả đi kèm. Không thể chuyển một chiếc van từ hệ này sang hệ kia bằng cách đổi dập nhãn — thân van được gia công theo một kiểu lỗ khoan và đó là thứ được giao đi. Và các bảng quy đổi trong tài liệu bán hàng là phát biểu về khả năng chịu áp, không bao giờ là phát biểu về kích thước.</p>
+			<p class="text-gray-700 leading-relaxed">Lỗ khoan là một tùy chọn chế tạo trên sản phẩm, không phải chi tiết phụ: van giảm áp 500X của chúng tôi được cấp theo lỗ khoan ANSI, JIS hoặc GB, còn van cửa mặt bích Z41X được chế tạo ở PN10 hoặc PN16. Dù cách nào, tùy chọn đó phải nằm trên đơn hàng; không bước nào ở khâu đóng gói cứu được một kiểu lỗ khoan chưa từng được chỉ định.</p>
+
+			<h2 id="what-differs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Thực sự khác nhau ở đâu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Năm đặc điểm quyết định hai mặt bích có ghép được với nhau hay không. Đây là những câu hỏi cần đặt khi đối chiếu tài liệu dữ liệu với bản vẽ đường ống.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Đường kính vòng bu lông.</strong> Đường kính đi qua tâm các lỗ, và là kích thước hay bị cho là giống nhau. Bảng Z41X công bố của chúng tôi liệt kê nó ở cột D1: DN100 là 180 mm với tám lỗ 18 mm. Hãy so với bảng kiểu đó, không so với biểu đồ quy đổi.</li>
+				<li><strong>Số bu lông.</strong> DN100 dùng tám bu lông ở cả ASME Class 150 và EN 1092-2 PN16, và chính vì thế lỗi hay xảy ra — số bu lông trùng nên mặt bích trông đúng cho đến khi đưa một thanh ren vào lỗ.</li>
+				<li><strong>Đường kính và ren bu lông.</strong> Bu lông hệ inch trong dãy ASME, hệ mét trong EN, JIS và GB. Một thanh ren 5/8" sẽ không lọt qua lỗ 16 mm với ứng suất chịu ép dự kiến.</li>
+				<li><strong>Chiều dày và đường kính ngoài.</strong> Ngay cả khi lỗ khoan trùng nhau, chiều dày tấm bích vẫn khác, và chiều dày quyết định cách tải bu lông truyền tới gioăng.</li>
+				<li><strong>Mặt tiếp xúc.</strong> Mặt gờ, mặt phẳng hay mặt vành khuyên, với chiều cao và chiều rộng tỳ được định nghĩa riêng trong từng tiêu chuẩn.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Kiểm tra khi nhận hàng suy ra trực tiếp từ danh sách đó: đếm số lỗ, đo đường kính lỗ, đo vòng bu lông qua hai lỗ đối diện, đo đường kính ngoài, chiều dày và chiều cao mặt tiếp xúc, rồi so với bảng ứng với nhãn dập trên mặt bích. Tốt hơn nữa là lắp thử một chiếc van với đoạn ống chêm lấy từ kho công trường. Nhãn dập là nửa còn lại của việc kiểm tra — tiêu chuẩn, cấp hoặc PN, kích thước, vật liệu và số mẻ nấu. Nếu nhãn bị sơn phủ, hạng mục đó không gắn được với chứng chỉ của nó.</p>
+
+			<h2 id="gaskets-and-bolting" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Gioăng và bu lông</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mặt bích chỉ là một nửa của mối nối. Nửa còn lại được chọn cho phù hợp với nó, và hai lỗi phổ biến tại công trường — rỉ khi thử thủy tĩnh và gioăng bị đùn ra sau một chu kỳ nhiệt — thường bắt nguồn từ một quyết định về gioăng hoặc bu lông được đưa ra tách rời với quyết định về mặt bích.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với mặt bích thép mặt gờ, gioăng quấn xoắn có vòng trong và vòng ngoài là mặc định trong phần lớn quy định kỹ thuật nhà máy, được định kích thước theo tiêu chuẩn gioăng khớp với dãy mặt bích. Mặt bích gang mặt phẳng nhận gioăng phủ toàn mặt có các lỗ bu lông phải thẳng với kiểu lỗ khoan, nên gioăng phải được đặt theo cùng tiêu chuẩn với van. Van bướm wafer lót cao su kín nhờ lớp lót, nhưng vẫn cần mặt bích sạch, phẳng, không có vảy hàn. Gioăng vành khuyên cần rãnh tương ứng, và rãnh thì không thể chế tại công trường.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bu lông theo cùng logic: thanh ren thép carbon với đai ốc sáu cạnh nặng cho mặt bích thép, dùng inox ở nơi ăn mòn hoặc hồ sơ chủ đầu tư yêu cầu. Điều quan trọng khi lắp là trình tự và kiểm soát — siết theo hình chéo, chia nhiều bước, tới mô-men lấy từ bảng của nhà sản xuất gioăng cho đúng cỡ và vật liệu đó, với chất bôi trơn được quy định. Một con số mô-men chung lấy từ biểu đồ của loại gioăng khác còn tệ hơn không có con số nào, vì nó trông có vẻ có căn cứ. Không tái sử dụng bu lông sau khi đã tháo một mối nối chịu áp.</p>
+			<p class="text-gray-700 leading-relaxed">Hai chi tiết gây rắc rối không tương xứng. Lớp sơn trên mặt bích làm thay đổi điều kiện tỳ của gioăng, nên mặt bích phải được che khi sơn — đó cũng là lý do một chiếc van được sơn sau khi thử đáng để hỏi lại. Và nắp bảo vệ phải thực sự được tháo ra: một chiếc còn sót trong mặt bích sẽ thành vật cản ở hạ lưu, và trên tuyến cấp nước chữa cháy thì thành một ống đứng bị tắc.</p>
+
+			<h2 id="rfq-and-inspection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Điều khoản RFQ và kiểm tra khi nhận hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một yêu cầu mặt bích sống được qua nhà máy, đơn vị vận chuyển và kho công trường thì ngắn và cụ thể. Bất cứ điều gì mơ hồ hơn đều để nhà cung cấp tự diễn giải, và một nhà cung cấp phải tự lấp chỗ trống sẽ chọn kiểu lỗ khoan mà họ làm nhiều nhất.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Tiêu chuẩn và bản áp dụng.</strong> ASME B16.5, EN 1092-2 hoặc JIS B2220, kèm năm ban hành khi hồ sơ dự án nêu.</li>
+				<li><strong>Cấp, không phải quy đổi.</strong> Class 150 hoặc PN16 — không bao giờ ghi “tương đương 150 lb / PN16”.</li>
+				<li><strong>Kích thước theo cả hai hệ.</strong> DN100 (NPS 4), để không ai phải đoán cách ánh xạ.</li>
+				<li><strong>Mặt tiếp xúc.</strong> Mặt gờ, mặt phẳng hoặc vành khuyên, kèm dung sai chiều cao nếu dự án có yêu cầu.</li>
+				<li><strong>Bu lông.</strong> Hệ inch hay hệ mét, và mác thanh ren khi được quy định.</li>
+				<li><strong>Các điều cấm.</strong> Không khoan rộng hoặc khoét rãnh lỗ bu lông, không khoan lại tại công trường, che mặt bích khi sơn phủ.</li>
+				<li><strong>Bằng chứng.</strong> Biên bản kích thước theo từng cỡ, chứng chỉ vật liệu, và ảnh chụp nhãn dập trên một mẫu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Khi đó kiểm tra nhận hàng có một danh mục thay vì một phán đoán, và các số đo được ghi lại để đơn hàng lặp lại có thể so với chúng. Hai hướng dẫn đi sâu hơn về các quyết định xung quanh: danh mục kiểm tra mua van B2B bao quát bộ hồ sơ cho một lô hàng, và hướng dẫn về tiêu chuẩn trụ chữa cháy và van giải thích vì sao tiêu chuẩn đầu nối vòi lại khác một lần nữa so với lỗ khoan đường ống. Các phụ kiện kiểu mặt bích cũng mang cùng quyết định đó — lọc Y ống lồng SGL41H và van cân bằng SP45F phải được đặt theo cùng tiêu chuẩn với các van bên cạnh.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van khoan theo đúng tiêu chuẩn mặt bích?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi tiêu chuẩn mặt bích, cấp, kích thước và ren bu lông từ bản vẽ đường ống — chúng tôi xác nhận lỗ khoan, giao diện gioăng và biên bản kích thước trước khi sản xuất.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Flanged%20Valve%20ASME%20EN%20JIS%20Drilling" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20flanged%20valves%20to%20a%20specific%20flange%20standard" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

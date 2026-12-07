@@ -1,0 +1,194 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'when-dry', label: '1. Khi nào hệ ống khô là câu trả lời đúng' },
+	{ id: 'how-it-works', label: '2. Van báo động khô ZSFC giữ kín và mở như thế nào' },
+	{ id: 'valve-comparison', label: '3. Van báo động khô, van báo động ướt và tiền hành động' },
+	{ id: 'sizing-air', label: '4. Chọn cỡ van và quản lý phía khí' },
+	{ id: 'installation', label: '5. Chi tiết lắp đặt, đường xả và chống đóng băng' },
+	{ id: 'troubleshooting', label: '6. Xử lý kích hoạt nhầm và cấp nước chậm' },
+	{ id: 'rfq-checklist', label: '7. Danh mục RFQ cho van báo động khô' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Làm sao biết tòa nhà cần hệ ống khô thay vì hệ ướt?',
+		answer: 'Hệ ống khô phù hợp ở mọi nơi bản thân tuyến ống có thể đóng băng: kho không sưởi, kho lạnh, tầng áp mái, nhà để xe nhiều tầng và khu có mái che ngoài trời. Nếu bất kỳ điểm nào trong mạng sprinkler có thể xuống dưới 4°C và không thể sưởi liên tục hay dùng dung dịch chống đông, thì bố trí ống khô với van báo động khô ZSFC là câu trả lời tiêu chuẩn. Nơi không gian được sưởi toàn bộ, hệ ướt với van báo động ZSFZ đơn giản hơn và đáp ứng nhanh hơn. Hãy xác nhận nhiệt độ tối thiểu duy trì được của từng khu vực được bảo vệ trước khi chọn.'
+	},
+	{
+		question: 'Hệ khô phải được duy trì ở áp suất khí bao nhiêu?',
+		answer: 'Cụm ZSFC thường được giám sát ở áp suất thấp phía hệ thống - giá trị catalogue cho kết cấu tiêu chuẩn là 0.03 - 0.05 MPa - đủ cao để giữ nắp van kín và cho công tắc áp suất một tín hiệu kích hoạt đáng tin, nhưng đủ thấp để một đầu phun mở xả khí nhanh. Áp suất giám sát chính xác được đặt theo chênh áp của van và thể tích tuyến ống, không sao chép từ công trình khác. Hãy trang bị công tắc áp thấp giám sát và ghi phương thức duy trì khí (máy nén khí hay bình nitơ) vào bảng thiết bị.'
+	},
+	{
+		question: 'Nitơ có tốt hơn khí nén để nạp hệ thống không?',
+		answer: 'Khí khô và nitơ đều dùng được; khác biệt thực tế là độ ẩm. Nitơ trơ và không thêm hơi nước nên nước ngưng tích tụ chậm hơn. Khí nén rẻ hơn nhưng mang theo hơi ẩm trừ khi được sấy đúng cách, và nước ngưng là nguyên nhân chính gây ăn mòn bên trong và làm tắc các van xả phụ trong hệ khô. Dù chọn khí nào, hãy bố trí van xả ở điểm thấp và quy trình xả nước ngưng, đồng thời ghi rõ lựa chọn trong RFQ để phụ kiện cấp khí khớp theo.'
+	},
+	{
+		question: 'Nước phải tới đầu phun đang mở trong bao lâu sau khi van khô kích hoạt?',
+		answer: 'Thời gian nạp được tính từ lúc van mở tới lúc nước xả tại đầu phun xa nhất, và nó phụ thuộc thể tích khí, cách bố trí xả khí và sơ đồ tuyến ống. Các tiêu chuẩn thiết kế nêu một giá trị tối đa - EN 12845 và NFPA 13 dùng giá trị thường được dẫn là khoảng 60 giây khi công trình đã được kiểm chứng, với mức nới dài hơn khi chưa kiểm chứng - và mạng lớn hơn có thể cần bộ tăng tốc hoặc bộ hút khí để đạt mức đó. Hãy coi mục tiêu thời gian nạp là dữ liệu đầu vào của cụm van, và xác nhận con số áp dụng theo bản tiêu chuẩn hiện hành cùng cơ quan có thẩm quyền.'
+	},
+	{
+		question: 'Nguyên nhân nào làm van báo động khô kích hoạt khi không có cháy, và người mua phòng tránh thế nào?',
+		answer: 'Phần lớn các lần kích hoạt nhầm đều bắt nguồn từ phía khí: một chỗ rò chậm làm áp giám sát tụt dưới biên kích hoạt, một van xả phụ bị đóng băng hoặc tắc, một công tắc áp suất hỏng, hoặc cụm phụ kiện được phục hồi sai sau khi thử. Hãy phòng tránh bằng cách yêu cầu kiểm tra tốc độ rò khi chạy thử, giám sát áp khí bằng điện, bố trí đường xả ở nơi quan sát được, và buộc nhà thầu bàn giao biên bản thử kích hoạt. Bản thân cụm van phải được cấp kèm hướng dẫn phục hồi rõ ràng.'
+	},
+	{
+		question: 'Cụm van ZSFC có kèm bộ tăng tốc hay bộ hút khí không?',
+		answer: 'Cụm tiêu chuẩn gồm buồng trễ, chuông báo động động cơ nước và đồng hồ áp hai đầu vào và ra. Bộ tăng tốc hay bộ hút khí là phụ kiện do thiết kế quyết định: nó được lắp khi thể tích tuyến ống và thời gian nạp yêu cầu đòi hỏi xả khí nhanh hơn. Hãy nêu mục tiêu thời gian nạp và thể tích tuyến ống trong thư hỏi hàng để phạm vi cấp hàng không mập mờ - đừng mặc định là có, cũng đừng mặc định là không có.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'dry-alarm-valve-zsfc', name: 'Van báo động khô (dòng ZSFC)', img: '/assets/products/dry-alarm-valve-zsfc.webp', desc: 'Van điều khiển hệ khô DN100 - DN200 kèm buồng trễ và chuông báo động' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van một chiều báo động ướt (dòng ZSFZ)', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Bản tương ứng cho hệ ướt ở không gian có sưởi' },
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'Hệ báo động tiền hành động xả ngập (dòng ZSFY)', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'Bố trí hai tín hiệu cho không gian nhạy với nước' },
+	{ slug: 'glass-bulb-fire-sprinkler-zst', name: 'Đầu phun sprinkler bóng thủy tinh (dòng ZST)', img: '/assets/products/glass-bulb-fire-sprinkler-zst.webp', desc: 'Đầu phun kín đáp ứng nhanh phục vụ mạng ống khô' }
+];
+---
+
+<Layout
+	title="Van báo động khô ZSFC: chọn cỡ và lắp đặt"
+	description="Van báo động khô ZSFC hoạt động thế nào, so với hệ ướt và tiền hành động, chọn cỡ DN100 - DN200, duy trì khí, chống đóng băng và dữ liệu RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van báo động khô ZSFC</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van báo động khô</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn và lắp đặt van báo động khô: bảo vệ chống đóng băng cho không gian lạnh</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van báo động khô là van điều khiển nước của một hệ sprinkler có tuyến ống thường được nạp khí nén hoặc nitơ thay vì nước. Phía cấp vẫn đầy nước; nắp van được giữ kín nhờ áp suất khí trong hệ thống. Khi một đầu phun vỡ, khí thoát ra, áp suất sụp, van mở và nước chảy vào mạng khô rồi ra đầu phun đang mở. Chính khác biệt đó - tuyến ống rỗng, chứa khí - là thứ cho phép bảo vệ sprinkler tồn tại trong kho không sưởi, kho lạnh và nhà để xe. Nội dung dưới đây gồm cách cụm ZSFC hoạt động, so sánh với hệ ướt và tiền hành động, và những gì người mua phải đưa vào RFQ để phía khí không bị bỏ quên.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="when-dry" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Khi nào hệ ống khô là câu trả lời đúng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chọn hệ ống khô khi chính mạng sprinkler có thể đóng băng. Các trường hợp điển hình là kho và nhà phân phối không sưởi, hành lang kho lạnh, tầng áp mái và khoảng rỗng dưới mái, nhà để xe nhiều tầng, mái che và khu bốc xếp, và nhà xưởng ở vùng lạnh nơi giữ mọi góc trên +4°C suốt mùa đông là không khả thi hoặc đắt hơn nhiều so với bố trí van. Ở những không gian đó, giải pháp ướt sẽ làm nổ ống rất lâu trước khi có cháy, nên các cách xử lý tiêu chuẩn là hệ khô, hệ tiền hành động, hoặc phương án sưởi hay chống đông; và với phần lớn nguy cơ chứa hàng thông thường, hệ khô với <a href="/vi/products/dry-alarm-valve-zsfc/" class="text-brand-blue font-semibold hover:underline">van báo động khô ZSFC</a> là câu trả lời đơn giản nhất mà vẫn đạt yêu cầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng loại van đó cũng đóng vai trò thiết bị điều khiển nước trong các bố trí tiền hành động, nên tài liệu sản phẩm định vị ZSFC cho cả hai nhiệm vụ ống khô và tiền hành động. Tuy nhiên nếu không gian được sưởi toàn bộ thì <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">van một chiều báo động ướt ZSFZ</a> mới là họ đúng: nó phản ứng nhanh hơn vì không phải xả khí, và cần bảo trì ít hơn nhiều. Hệ khô không phải là giải pháp được thiết kế tốt hơn - đó là sự đánh đổi có chủ đích: cấp nước chậm hơn để lấy khả năng chống đóng băng, và người mua cần nói được ràng buộc nào đã dẫn tới lựa chọn đó.</p>
+			<p class="text-gray-700 leading-relaxed">Với bức tranh hệ thống rộng hơn - cấp nguy cơ, mật độ phun thiết kế và nơi từng loại hệ thuộc về - hãy xem <a href="/vi/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">bài so sánh hệ ướt, khô và tiền hành động</a> cùng tổng quan hệ sprinkler chữa cháy. Với chống đông phía trụ chữa cháy ngoài trời, logic cho vùng lạnh được trình bày riêng trong hướng dẫn trụ chữa cháy chống đông và chống va.</p>
+
+			<h2 id="how-it-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van báo động khô ZSFC giữ kín và mở như thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ZSFC là van kiểu nắp, một bên là nước có áp, bên kia là khí hoặc nitơ được giám sát. Trong vận hành bình thường, áp suất khí phía hệ thống - kết cấu catalogue tiêu chuẩn được giám sát ở 0.03 - 0.05 MPa - tác dụng trên diện tích màng cùng hình học của nắp và giữ nắp trên đế. Phía nước vẫn đầy và sẵn sàng. Đồng hồ áp đầu vào và đầu ra trên cụm cho phép người kiểm tra xác nhận cả hai áp suất trong một cái nhìn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi một đầu phun cảm ứng nhiệt mở, khí thoát từ điểm cao nhất của mạng khô, áp suất hệ thống giảm, và khi chênh áp qua nắp đảo chiều thì van mở tức thời. Nước vào tuyến ống, cuốn khí bị giữ ra theo các lỗ xả, tới đầu phun đang hoạt động, và đồng thời dẫn động đường báo động: buồng trễ làm phẳng dao động áp để gió hay rò nhẹ không gây báo động nhầm, rồi cấp cho <strong>chuông báo động động cơ nước</strong>, với công tắc áp suất tùy chọn để truyền tín hiệu giám sát về tủ báo cháy.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy coi cả cụm là sản phẩm, không chỉ thân van. Cụm ZSFC được cấp kèm buồng trễ, chuông báo động và đồng hồ; bộ tăng tốc hay bộ hút khí, công tắc áp thấp, đầu nối nước mồi và van cách ly phía trên có giám sát là phụ kiện tùy thiết kế, phải được liệt kê từng dòng trong bảng thiết bị. Khi cần bộ tăng tốc, nó chỉ tồn tại vì một lý do: kéo thời gian nạp vào giới hạn tối đa của tiêu chuẩn trên một mạng lớn - xem mục 4.</p>
+
+			<h2 id="valve-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Van báo động khô, van báo động ướt và tiền hành động</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Người mua thường rút gọn quyết định thành khô hay ướt, nhưng phía khí thay đổi mô hình bảo trì, và tiền hành động thêm một khóa liên động phát hiện làm thay đổi hồ sơ rủi ro một lần nữa. Bảng dưới đây đối chiếu bốn họ van báo động trong một cái nhìn; logic chọn theo cấp hệ thống được trình bày trong <a href="/vi/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">hướng dẫn hệ ướt, khô và tiền hành động</a> và <a href="/vi/guides/deluge-valve-selection-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn van xả ngập</a>.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bố trí</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Trạng thái tuyến ống bình thường</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cái gì mở van</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ứng dụng điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ống khô (ZSFC)</td>
+							<td class="px-4 py-3 text-gray-700">Khí / nitơ được giám sát, không có nước</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun vỡ và xả khí</td>
+							<td class="px-4 py-3 text-gray-700">Không gian dễ đóng băng: kho lạnh, nhà xe, áp mái</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ống ướt (ZSFZ)</td>
+							<td class="px-4 py-3 text-gray-700">Đầy nước ở áp suất cấp</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun vỡ và nước chảy ngay</td>
+							<td class="px-4 py-3 text-gray-700">Công trình có sưởi - lựa chọn mặc định</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tiền hành động (ZSFY)</td>
+							<td class="px-4 py-3 text-gray-700">Khí có áp, được giám sát rò</td>
+							<td class="px-4 py-3 text-gray-700">Phát hiện, đầu phun hoạt động, hoặc cả hai tùy kiểu liên động</td>
+							<td class="px-4 py-3 text-gray-700">Phòng nhạy với nước hoặc không được phép xả nhầm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Xả ngập (ZSFM)</td>
+							<td class="px-4 py-3 text-gray-700">Đầu phun mở, tuyến ống rỗng</td>
+							<td class="px-4 py-3 text-gray-700">Phát hiện giải phóng toàn bộ mạng mở cùng lúc</td>
+							<td class="px-4 py-3 text-gray-700">Nguy cơ lan nhanh, nhiệm vụ lăng phun và bọt</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="sizing-air" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ van và quản lý phía khí</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Dòng ZSFC được cấp ở <strong>DN100, DN150 và DN200</strong> (model ZSFC100 / ZSFC150 / ZSFC200) với đầu nối mặt bích và cấp áp danh nghĩa <strong>1.6 MPa (PN16)</strong>. Cỡ van được chọn từ tính toán thủy lực cho khu vực được bảo vệ - lưu lượng thiết kế, áp suất đầu vào khả dụng và tổn thất cho phép qua van - không chỉ từ đường kính ống nhánh. Thân van bằng gang cầu QT450 với nắp bọc EPDM/NBR, phù hợp với chu kỳ áp đầy đủ của hệ ống khô chứ không phải cho việc dùng không thường xuyên.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Phía khí là nơi hệ khô sống hay chết. Ba con số cần được ghi lại trước khi đặt bất cứ thứ gì: <strong>thể tích hệ thống</strong> (lượng khí mà mạng chứa), <strong>áp suất giám sát</strong> (cụm tiêu chuẩn ở 0.03 - 0.05 MPa, điều chỉnh theo chênh áp của công trình) và <strong>thời gian nạp mục tiêu</strong>. Tiêu chuẩn nêu khoảng tối đa từ lúc van kích hoạt tới lúc có nước tại đầu phun xa - thường được dẫn là khoảng 60 giây ở công trình đã kiểm chứng, với mức nới dài hơn khi không có kiểm chứng; hãy xác nhận con số điều chỉnh theo bản hiện hành của NFPA 13, EN 12845 hoặc tiêu chuẩn địa phương được nêu trong hồ sơ. Những mạng có tỷ lệ thể tích trên khả năng xả không đạt mức đó cần lắp bộ tăng tốc hoặc bộ hút khí vào cụm van.</p>
+			<p class="text-gray-700 leading-relaxed">Sau đó hãy quyết định cách duy trì áp suất. Một máy nén khí chuyên dụng với động cơ không cần bảo trì, hoặc một tủ bình nitơ có chuyển nguồn tự động: nitơ giảm tạo nước ngưng vì không đưa thêm hơi ẩm, còn khí nén cần máy sấy và kỷ luật xả nước ngưng chặt hơn. Dù chọn cách nào, hãy lắp công tắc áp thấp giám sát đấu về tủ báo cháy để một chỗ rò chậm tự báo trước khi nó đủ làm van kích hoạt - chính thiết bị này ngăn được phần lớn các lần kích hoạt nhầm mô tả ở mục 6.</p>
+
+			<h2 id="installation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chi tiết lắp đặt, đường xả và chống đóng băng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy lắp van báo động khô trong phòng van có sưởi và tiếp cận được, ở bất cứ nơi nào sơ đồ cho phép - bản thân van không bao giờ được là thứ bị đóng băng. Phía trên, bố trí van cách ly trục nổi có giám sát như <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">van cửa OS&amp;Y đế đàn hồi UL/FM</a> để người lắp có thể khóa cấp ở trạng thái mở và người kiểm tra thấy ngay vị trí; một van bướm bị che khuất trên tuyến cấp là cách hệ khô bị phát hiện trong trạng thái đóng. <a href="/vi/guides/fire-sprinkler-control-valve-types/" class="text-brand-blue font-semibold hover:underline">Hướng dẫn các kiểu van điều khiển</a> trình bày toàn bộ logic cách ly.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Nước, với lượng nhỏ nhưng dai dẳng, sẽ xuất hiện trong tuyến ống khô từ nguồn khí và từ dao động nhiệt độ. Hãy thiết kế cho điều đó: tạo độ dốc tuyến chính về điểm thấp, lắp van xả chính quan sát được khi xả, và đặt <strong>van xả phụ</strong> tại mọi điểm thấp trung gian, dùng loại mở nhanh ở nơi sơ đồ yêu cầu kích hoạt nhanh hơn. Hãy ghi vị trí các van xả lên bản vẽ hoàn công; van xả phụ bị tắc là một trong những lỗi hiện trường phổ biến nhất, và nó vô hình cho tới khi có người mở ra.</p>
+			<p class="text-gray-700 leading-relaxed">Đường ống báo động cần được chú ý như đường nước: giữ tuyến báo động ngắn và thông, xác nhận chuông động cơ nước nghe được ở các vị trí yêu cầu, đấu dây công tắc áp suất, và chạy thử thiết bị duy trì khí với một lần kiểm tra riêng. Đầu phun phục vụ mạng khô là đầu phun kín thông thường như <a href="/vi/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">đầu phun bóng thủy tinh ZST</a>; bản thân đầu phun không thay đổi giữa hệ ướt và hệ khô, nhưng hướng lắp và đường thoát nước thì có.</p>
+
+			<h2 id="troubleshooting" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Xử lý kích hoạt nhầm và cấp nước chậm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van kích hoạt khi không có cháy.</strong> Gần như trong mọi trường hợp, phía khí mất áp nhanh hơn khả năng bù: một mối nối rò hoặc nhánh bị ăn mòn, một van xả đóng băng rồi tan, một đồng hồ hay công tắc bị xê dịch trong lúc thi công phần khác, hoặc công tắc áp suất đặt quá sát dải làm việc. Hãy chẩn đoán bằng cách ghi áp giám sát trong một tuần và thử tốc độ rò trên mạng đã cách ly, thay vì phục hồi rồi hy vọng. Buồng trễ phải hấp thụ dao động bình thường; nếu chuông kêu khi có gió, hãy kiểm tra tắc trong cụm phụ kiện.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Nước tới quá chậm sau một lần kích hoạt hợp lệ.</strong> Chuỗi nguyên nhân thường gặp: thể tích khí quá lớn mà không có bộ tăng tốc, cách bố trí xả giữ khí lại, van xả phụ bị nước ngưng chặn một phần, hoặc nắp van không nâng hết vì cụm phụ kiện được phục hồi sai. Hãy đo thời gian nạp tại điểm thử xa như một phần của chạy thử và giữ biên bản - nó trở thành mốc so sánh cho mọi lần thử kích hoạt sau này.</p>
+			<p class="text-gray-700 leading-relaxed">Các tiêu chuẩn bảo trì như NFPA 25 đặt hệ ống khô vào chu kỳ dày hơn hệ ướt chính vì những lý do trên: kiểm tra đồng hồ và giám sát hằng tháng, thử kích hoạt theo mùa kèm xác nhận xả, và phục hồi kịp thời sau đó. Nơi có biến thể tiền hành động, <a href="/vi/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">trang hệ ZSFY</a> và hướng dẫn công tắc dòng chảy trình bày thêm các đường phát hiện và tín hiệu. Hãy xác nhận từng chu kỳ theo bản hiện hành và theo cơ quan có thẩm quyền thay vì sao chép danh mục kiểm tra cũ của công trình khác.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục RFQ cho van báo động khô</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nêu không gian và trường hợp lạnh.</strong> Có sưởi hay không, nhiệt độ thấp nhất đã ghi nhận, và vì sao hệ ướt không phù hợp - đây là căn cứ để biện luận hệ ống khô với người lập hồ sơ.</li>
+				<li><strong>Cung cấp dữ liệu thủy lực.</strong> Lưu lượng thiết kế, áp suất cấp khả dụng, sơ đồ khu vực được điều chỉnh và thể tích khí của tuyến ống, để cỡ van (DN100 / DN150 / DN200) và bộ tăng tốc nếu có được kiểm chứng thay vì phỏng đoán.</li>
+				<li><strong>Chốt mục tiêu thời gian nạp.</strong> Nêu tiêu chuẩn và bản điều chỉnh, cùng khoảng tối đa từ lúc kích hoạt tới lúc nước ra đầu phun xa; đề nghị nhà cung cấp xác nhận cụm đã chọn đạt mức đó với thể tích của bạn.</li>
+				<li><strong>Xác định phạm vi báo động và tín hiệu.</strong> Buồng trễ, chuông động cơ nước, đồng hồ, công tắc áp suất, tiếp điểm tủ - liệt kê cái gì được cấp và cái gì nhà thầu báo cháy cung cấp.</li>
+				<li><strong>Xác định phạm vi duy trì khí.</strong> Khí nén hay nitơ, máy nén hay tủ bình, công tắc áp thấp giám sát, và ai cấp cụm phụ kiện nối giữa chúng.</li>
+				<li><strong>Xử lý thoát nước và rủi ro đóng băng tại phòng van.</strong> Xác nhận vị trí van luôn trên mức đóng băng và nêu bố trí van xả chính và xả phụ mong đợi.</li>
+				<li><strong>Yêu cầu tài liệu theo từng model.</strong> Bản vẽ lắp và sơ đồ cụm phụ kiện, biên bản thử áp cho van giao hàng, thông số vật liệu, hướng dẫn lắp và bảo trì - và nơi hồ sơ yêu cầu chứng nhận hay liệt kê, đề nghị nhà cung cấp xác nhận tài liệu hiện hành cho đúng model đó.</li>
+				<li><strong>Đặt bài thử nghiệm thu.</strong> Thử kích hoạt có đo thời gian nạp tại điểm xa, xác nhận báo động tại chuông và tủ, xác nhận lưu lượng xả, và biên bản phục hồi có ký trước bàn giao.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Một công trình ống khô thành hay bại ở phía khí, trong khi phần lớn RFQ chỉ báo giá cái van. Gửi bảy nhóm dữ liệu trên cho phép Wanlian báo giá trọn cụm ZSFC - van, buồng trễ, bộ báo động và thiết bị đo - theo một yêu cầu thời gian nạp đã nêu, với phân chia phạm vi cấp hàng giữa nhà cung cấp van và nhà thầu báo cháy được ghi trên bảng thiết bị thay vì tranh cãi tại công trường.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang đặc tả hệ ống khô?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi không gian, nhiệt độ tối thiểu, thể tích tuyến ống và mục tiêu thời gian nạp - kỹ sư của chúng tôi xác nhận cụm ZSFC và cấu hình bộ báo động trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Dry%20Alarm%20Valve%20%28ZSFC%29" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20dry%20alarm%20valve%20group%20for%20a%20dry-pipe%20or%20pre-action%20system" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

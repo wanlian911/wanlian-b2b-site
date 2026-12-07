@@ -1,0 +1,272 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-water-hammer-is', label: '1. Va đập thủy lực là gì và vì sao hệ nước chữa cháy hay gặp' },
+	{ id: 'size-the-pressure-rise', label: '2. Tính độ tăng áp: Joukowsky theo cách đơn giản' },
+	{ id: 'triggers-fire-water', label: '3. Những tác nhân người mua thực sự gặp' },
+	{ id: 'valve-selection-surge', label: '4. Chọn van đóng êm và van đóng chậm' },
+	{ id: 'system-piping-measures', label: '5. Biện pháp trên tuyến ống và hệ thống để giảm xung áp' },
+	{ id: 'commissioning-diagnosis', label: '6. Chạy thử, thử có chứng kiến và chẩn đoán hiện trường' },
+	{ id: 'rfq-checklist', label: '7. Danh mục RFQ và đặc tả chống va đập' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Làm sao biết hệ nước chữa cháy của tôi thực sự có vấn đề va đập thủy lực?',
+		answer: 'Ba dấu hiệu hiện trường là đủ để đáng phải điều tra: một tiếng gõ hay tiếng đập nghe được từ buồng van khi khởi động bơm, khi bơm dừng hoặc khi van bồn đóng; kim trên đồng hồ đầu ra dao động thấy rõ vượt áp làm việc bình thường rồi rung trở lại; và các hỏng hóc không giải thích được tập trung ở một chỗ - một xi phông đồng hồ vỡ, một kính quan sát nứt, một mặt bích rỉ, hoặc nắp van một chiều hỏng ở đế. Tuyến chữa cháy thường có áp nhưng nằm im, nên hiện tượng quá độ chỉ xuất hiện trong lần thử bơm hằng tuần hoặc hằng tháng. Hãy ghi lại lần thử bơm bằng một đồng hồ hoặc một bộ ghi quá độ đơn giản trước khi mua bất cứ thứ gì: biết xung áp xuất hiện khi khởi động, khi dừng hay khi van đóng sẽ quyết định thiết bị nào khắc phục được.'
+	},
+	{
+		question: 'Loại van một chiều nào ít đập nhất - van bi cầu hay van một chiều cánh lật?',
+		answer: 'Tốc độ đóng của đĩa van, không phải nhãn trên van, quyết định tiếng ồn và xung áp. Van một chiều cánh lật có bản lề phụ thuộc trọng lực và dòng chảy ngược để đưa đĩa về, nên trên một tuyến chính đường kính lớn với vận tốc hồi cao nó có thể đập mạnh. Van một chiều bi cầu HQ44X-16 dùng một viên bi lăn bọc EPDM lưu hóa trong thân thông dòng toàn phần, không chặn; catalogue mô tả nó khởi động với lưu lượng nhỏ và đóng hoàn toàn êm, không đập, được cấp ở DN50 - DN400 tại 1.6 MPa (PN16) với thân gang cầu được thử theo GB/T 13927. Hãy yêu cầu ghi rõ bằng văn bản hành vi đóng cho đúng cỡ và lưu lượng bạn mua, và so sánh cả tổn thất cột áp - cả hai đều quan trọng tại điểm làm việc của bơm.'
+	},
+	{
+		question: 'Van nạp bồn tự động có ngăn được tràn mà không tạo va đập không?',
+		answer: 'Có, nếu bạn chọn van điều biến thay vì phao đóng mở dứt khoát. Van điều khiển mức nước thủy lực F745X được dẫn động bằng một thí điểm phao đồng và đóng dần khi hồ đạt mức đặt, đó là lý do ghi chú thiết kế của chính nó nhấn mạnh việc đóng êm, chậm để tránh va đập thủy lực phá hoại; nó không cần nguồn điện ngoài và bao DN50 - DN400 ở 1.0 / 1.6 MPa. Với bồn nhỏ hơn hoặc yêu cầu vệ sinh, van phao điều khiển từ xa 100X-16P làm cùng nhiệm vụ với thân inox (CF8), DN40 - DN300, định mức 1.0 MPa. Một phao bi đơn giản trên một van cách ly nhỏ chính là bản đập mạnh, vì nó cắt toàn bộ lưu lượng thiết kế trong một phần nhỏ giây.'
+	},
+	{
+		question: 'Tôi có cần phân tích quá độ chính thức cho một mạng nước chữa cháy không?',
+		answer: 'Hãy đặt làm khi hình học khiến sóng áp là không tránh được chứ không chỉ thỉnh thoảng: tuyến truyền tải dài (khoảng vài trăm mét trở lên), chiều cao tĩnh đáng kể, áp làm việc cao, tổ hợp bơm lớn, hoặc một thiết bị tác động nhanh như van điều khiển solenoid trên tuyến. Trong những trường hợp đó một phép tính quá độ cho bạn biết đỉnh thực và nơi các đỉnh tập trung, đồng thời giải quyết được việc van khí, thời gian đóng chậm hơn hay thiết bị xả áp là cách khắc phục rẻ nhất. Với một phòng bơm gọn với tuyến ngắn, danh mục kiểm tra và các bài thử có chứng kiến trong tài liệu này thường là đủ - nhưng dù thế nào cũng phải ghi yêu cầu thời gian đóng vào bản đặc tả.'
+	},
+	{
+		question: 'Van khí và thiết bị chống xoáy có đáng để đặc tả ở phía đầu hút không?',
+		answer: 'Trên đầu hút bồn hay hồ chứa, chúng là bảo hiểm rẻ. Khí lọt vào qua một xoáy nước đi thẳng vào bơm dưới dạng xâm thực, vừa làm hỏng cánh bơm vừa làm cột nước không ổn định, và một cột nước không ổn định tạo ra các hiện tượng quá độ không đều và khắc nghiệt hơn khi bơm dừng. Thiết bị chống xoáy đầu hút theo EN 12845 là một tấm chống xoáy inox (SS304 / SS316) chế tạo theo EN 12845 và GB 50974-2014, làm từ DN50 - DN1000, và nó còn cho phép xả bồn xuống khoảng 100 mm. Xả khí tại điểm cao trên tuyến phân phối cũng quan trọng không kém: khí bị giữ làm giảm độ cứng hiệu dụng của cột nước, thúc đẩy ăn mòn và tạo ra kiểu xả rè rè, nhấp nháy đặc trưng trong lần thử lưu lượng.'
+	},
+	{
+		question: 'Nhà máy phải chứng minh những gì trước khi một van nhạy với xung áp được giao?',
+		answer: 'Hãy tách hai việc. Khả năng chịu kín của thân và đế là một phép thử sản xuất có tài liệu - API 598 là tài liệu tham chiếu thường dùng cho thử áp van, và logic thử của Wanlian được trình bày trong hướng dẫn thử van API 598. Hành vi không đập hoặc đóng chậm là một đặc tính thiết kế, nên hãy yêu cầu câu khẳng định đó xuất hiện trên bảng dữ liệu cho đúng cỡ, cùng con số thời gian đóng hoặc bố trí thí điểm tạo ra nó, cộng tiêu chuẩn thử điển hình được nêu trên bảng dữ liệu (ví dụ GB/T 13927 hoặc EN 12266-1). Sau đó hãy kiểm chứng tại công trình bằng bài thử bơm có chứng kiến và chu kỳ nạp bồn mô tả ở mục 6.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Van một chiều bi cầu HQ44X-16', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'Thân thông dòng không chặn, đóng êm không đập, DN50 - DN400 PN16' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước thủy lực F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'Điều khiển mức bằng thí điểm phao, đóng dần, không cần nguồn ngoài' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp điều chỉnh 500X', img: '/assets/products/pressure-reducing-valve-500x-dn50.webp', desc: 'Van giảm áp tự hành kiểu thí điểm, đóng êm, DN20 - DN600' },
+	{ slug: 'suction-vortex-preventer-en12845', name: 'Thiết bị chống xoáy đầu hút (EN 12845)', img: '/assets/products/suction-vortex-preventer-en12845.webp', desc: 'Tấm chống xoáy SS304/316, DN50 - DN1000, chặn khí lẫn vào' }
+];
+---
+
+<Layout
+	title="Chống va đập thủy lực cho hệ nước chữa cháy (2026)"
+	description="Va đập thủy lực và xung áp trên tuyến nước chữa cháy và cấp nước: cách tính đỉnh áp, chọn van đóng êm và những gì cần ghi trong RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chống va đập thủy lực</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn xung áp và va đập thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Va đập thủy lực và chống xung áp trên tuyến nước chữa cháy và cấp nước đô thị</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: va đập thủy lực là một đỉnh áp được tạo ra khi một cột nước đang chuyển động bị dừng - hoặc bị khởi động - nhanh hơn mức tuyến ống có thể hấp thụ thay đổi đó. Động năng của cột nước phải đi đâu đó, nên nó chuyển thành một sóng áp chạy dọc tuyến ống, phản xạ ở biên tiếp theo, và tải lên mọi mặt bích, đồng hồ, khuỷu, đế van và vỏ bơm trên đường đi. Hệ nước chữa cháy và phân phối đô thị đặc biệt phơi nhiễm, vì những sự kiện quan trọng nhất - bơm khởi động ngược với đầu ra đang đóng, van một chiều đóng trên dòng chảy ngược, van bồn đóng ở toàn bộ lưu lượng thiết kế, một lăng phun được mở đột ngột - chính là những thay đổi vận tốc nhanh mà vật lý trừng phạt. Một van định mức 1.6 MPa được định mức cho áp làm việc ổn định, không phải cho một hiện tượng quá độ có thể vượt ngưỡng đó trong chốc lát. Nội dung dưới đây gồm cách tính xung áp, kiểu van nào thực sự giảm được nó, tuyến ống có thể làm gì thay cho van, cách kiểm chứng kết quả khi chạy thử, và những gì cần ghi trong RFQ để câu hỏi được trả lời trước khi bạn mua.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-water-hammer-is" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Va đập thủy lực là gì và vì sao hệ nước chữa cháy hay gặp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai sự kiện tạo ra gần như toàn bộ va đập thấy trên các công trình chữa cháy và cấp nước. Thứ nhất là <strong>đóng van</strong>: nếu dừng dòng chảy trong thời gian ngắn hơn thời gian sóng áp đi tới biên gần nhất rồi trở về, toàn bộ độ tăng áp lý thuyết xuất hiện tại van. Thứ hai là <strong>hành vi của bơm</strong> - một bơm dừng trong khi van một chiều đầu ra còn mở cho cột nước chảy ngược, van một chiều đóng mạnh, và dòng nước quay về đập vào đĩa đã đóng. Trong cả hai trường hợp, sóng phản xạ giữa van, bồn và bơm, và đỉnh mà tuyến ống nhận được là một bội số của áp làm việc ổn định chứ không phải một phép cộng thêm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ nước chữa cháy thu hút vấn đề này vì lý do kết cấu. Chúng có áp nhưng nằm im nhiều tháng, nên các mối nối siết lại, khí tích tụ và người vận hành hiếm khi thao tác van; bơm thường quá lớn so với nhiệm vụ thực; ống đứng và vòng tuyến sân có điểm cụt nơi sóng không có chỗ tiêu tán êm; và bài thử lưu lượng khi chạy thử - đúng lúc hệ thống cho nước chảy nhanh - lại chính là lúc hiện tượng quá độ xuất hiện. Một hệ thống êm ả hai năm có thể tạo ra tiếng đập đầu tiên trong một lần thử lưu lượng, và đó cũng là lúc một linh kiện yếu gãy.</p>
+			<p class="text-gray-700 leading-relaxed">Hệ quả thương mại là va đập được mua, không phải được phát hiện. Nếu không ai nêu thời gian đóng yêu cầu hay yêu cầu không đập ở giai đoạn báo giá, chiếc van rẻ nhất mà vẫn đạt yêu cầu sẽ được cấp, và người mua trả giá sau đó bằng đồng hồ, đế van, gioăng và những lần dừng máy ngoài kế hoạch. Logic tương tự áp dụng cho bố trí phòng bơm được trình bày trong hướng dẫn van phòng bơm chữa cháy: van chỉ là một nửa của thiết kế.</p>
+
+			<h2 id="size-the-pressure-rise" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Tính độ tăng áp: Joukowsky theo cách đơn giản</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bạn không cần phần mềm chuyên dụng để đánh giá một xung áp có đáng tin hay không - quan hệ Joukowsky cổ điển cho bậc độ lớn trong một dòng: <strong>dP = rho x a x dV</strong>, trong đó <em>rho</em> là khối lượng riêng của nước (khoảng 1,000 kg/m3), <em>a</em> là tốc độ sóng áp trong ống đầy nước (m/s) và <em>dV</em> là độ thay đổi vận tốc (m/s). Tốc độ sóng không phải thuộc tính riêng của nước: nó phụ thuộc vật liệu ống, đường kính, chiều dày thành và mức độ ràng buộc của tuyến. Như một chỉ dẫn lập kế hoạch, tuyến chính kim loại có ràng buộc thường được lấy trong khoảng 900 - 1,300 m/s, còn ống chịu áp polyetylen và PVC thấp hơn đáng kể vì thành ống biến dạng. Bảng dưới đây dùng giả định a = 1,000 m/s để có thể kiểm tra phép tính bằng tay; hãy thay bằng dữ liệu ống của bạn trước khi dùng cho một dự án.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Độ thay đổi vận tốc dV</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Độ tăng áp tại a = 1,000 m/s</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cột áp tương đương</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Sự kiện điển hình tạo ra nó</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">0.5 m/s</td>
+							<td class="px-4 py-3 text-gray-700">0.50 MPa (khoảng 5 bar)</td>
+							<td class="px-4 py-3 text-gray-700">khoảng 51 m</td>
+							<td class="px-4 py-3 text-gray-700">Bơm giảm tốc có kiểm soát, hoặc van điều khiển mức đang tiến về giá trị đặt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">1.0 m/s</td>
+							<td class="px-4 py-3 text-gray-700">1.00 MPa (khoảng 10 bar)</td>
+							<td class="px-4 py-3 text-gray-700">khoảng 102 m</td>
+							<td class="px-4 py-3 text-gray-700">Van một chiều đóng đế khi dòng chảy ngược bắt đầu trên tuyến phân phối</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">2.0 m/s</td>
+							<td class="px-4 py-3 text-gray-700">2.00 MPa (khoảng 20 bar)</td>
+							<td class="px-4 py-3 text-gray-700">khoảng 204 m</td>
+							<td class="px-4 py-3 text-gray-700">Bơm dừng xả vào một tuyến có van cách ly gần như đã đóng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">3.0 m/s</td>
+							<td class="px-4 py-3 text-gray-700">3.00 MPa (khoảng 30 bar)</td>
+							<td class="px-4 py-3 text-gray-700">khoảng 306 m</td>
+							<td class="px-4 py-3 text-gray-700">Lăng phun, súng phun hoặc nhánh trụ chữa cháy mở đột ngột vào tuyến chính đang có áp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ quả quan trọng với người mua. Thứ nhất, độ tăng áp phụ thuộc vào việc thay đổi xảy ra nhanh đến đâu, không phụ thuộc van lớn đến đâu: đóng trong thời gian dài hơn <strong>2L / a</strong> (chiều dài tuyến đi và về chia cho tốc độ sóng) làm giảm đỉnh gần như theo tỷ lệ, đó là lý do một van đóng chậm hoặc điều biến là một thiết bị chống xung áp hợp lệ. Với một tuyến chính kim loại có ràng buộc dài 200 m ở 1,000 m/s, chu kỳ tới hạn đó dưới nửa giây - nhanh hơn phần lớn người ta tưởng, và nhanh hơn nhiều so với một van phần tư vòng thao tác bằng tay. Thứ hai, hiện tượng quá độ là vấn đề <em>áp suất</em> trong một hệ thống được đặc tả bằng áp <em>làm việc</em>, nên tuyến ống PN16 có thể bị yêu cầu hấp thụ 2.5 MPa trong vài chu kỳ. Lặp lại nhiều chu kỳ là mỏi, và mỏi tìm thấy mối nối yếu nhất trước.</p>
+			<p class="text-gray-700 leading-relaxed">Nếu phép tính đặt xung áp dự kiến của bạn ở bất cứ đâu gần cấp định mức, hãy coi đó là tín hiệu phải đặc tả biện pháp giảm xung một cách có chủ đích thay vì hy vọng người lắp cẩn thận. Mục 5 liệt kê các phương án phía tuyến ống, thường rẻ hơn việc nâng cấp định mức cho cả một mạng.</p>
+
+			<h2 id="triggers-fire-water" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Những tác nhân người mua thực sự gặp</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Bơm khởi động ngược với đầu ra đang đóng hoặc gần đóng.</strong> Tuyến được nạp nhanh, sóng chạy tới điểm cụt rồi trở về; đồng hồ áp tại bơm kể lại câu chuyện đó nếu bạn quan sát.</li>
+				<li><strong>Bơm dừng và quay ngược.</strong> Dòng chảy ngược tăng cho tới khi van một chiều đóng; việc nó đóng mạnh đến đâu là đặc tính của đĩa van và bản lề hay ống dẫn hướng, không phải của việc dừng bơm.</li>
+				<li><strong>Van một chiều đập trên tuyến chính lớn.</strong> Cánh lật phụ thuộc trọng lực để trở về là thủ phạm kinh điển ở vận tốc hồi cao - xem so sánh trong <a href="/vi/guides/check-valve-types-guide/" class="text-brand-blue font-semibold hover:underline">các kiểu van một chiều và cách chọn</a>.</li>
+				<li><strong>Van bồn tự động đóng ở toàn bộ lưu lượng.</strong> Một phao bi trên van cách ly đơn giản cắt toàn bộ lưu lượng nạp gần như tức thời; van điều biến kiểu thí điểm thì không.</li>
+				<li><strong>Thiết bị tác động nhanh.</strong> Một van thí điểm solenoid như <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">van cửa điều khiển solenoid kiểu rãnh GKZF-1</a> cho bạn khả năng điều khiển tự động mà mạng nước chữa cháy cần - và, vì nó nhanh, một thời gian đóng phải được đặc tả chứ không được mặc định.</li>
+				<li><strong>Khí trong tuyến.</strong> Khí bị giữ ở điểm cao và điều kiện chân không khiến cột nước tách ra rồi nhập lại; sự nhập lại đó tạo ra những đỉnh sắc nét hoàn toàn tách khỏi mọi thao tác van, và việc xả bồn dài qua một đầu hút bị xoáy là một trong những cách dễ nhất để mời nó tới.</li>
+				<li><strong>Ứng suất nhiệt và lắp đặt.</strong> Không phải sóng áp, nhưng làm hỏng van theo cùng cách: một nêm bọc toàn phần bị kẹp giữa hai điểm cố định không có khe bù giãn sẽ kẹt, và một van cửa bị kẹt đóng không đều. Khe bù giãn chính là thứ <a href="/vi/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">van cửa ống lồng Z41X-T</a> tồn tại để cung cấp.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hãy gọi tên tác nhân trước khi gọi tên sản phẩm. Một người mua nói được với nhà cung cấp rằng tiếng đập xảy ra khi van nạp bồn đóng, cỡ khoảng DN150, 80 m ống gang cầu, cột áp tĩnh 0.6 MPa sẽ nhận được câu trả lời kỹ thuật; người nói chúng tôi bị va đập thủy lực sẽ nhận được một catalogue.</p>
+
+			<h2 id="valve-selection-surge" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn van đóng êm và van đóng chậm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van xử lý xung áp theo ba cách: chúng đóng có kiểm soát, chậm hoặc điều biến; chúng đóng mà không tạo ra va đập của chính mình; hoặc chúng loại bỏ điều kiện (khí, cặn, thí điểm không ổn định) khiến một van hành xử tệ. Bảng dưới đây ánh xạ các tác nhân ở mục 3 sang các họ thiết bị thực có trong catalogue Wanlian, kèm giới hạn đặc tả bạn nên xác nhận trên bảng dữ liệu - không phải trên tờ quảng cáo.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tác nhân gây xung áp</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thiết bị xử lý</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vì sao có ích</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Xác nhận trên bảng dữ liệu</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van một chiều đập khi dòng chảy ngược</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">Van một chiều bi cầu HQ44X-16</a></td>
+							<td class="px-4 py-3 text-gray-700">Bi lăn bọc EPDM lưu hóa vào đế ngay khi dòng chảy ngược bắt đầu; catalogue mô tả đóng êm, không đập với lưu lượng khởi động nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN400, 1.6 MPa (PN16), thân gang cầu, thử theo GB/T 13927</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Áp đầu vào cao truyền xuống hạ lưu</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">Van giảm áp điều chỉnh 500X</a></td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm tự hành giữ áp hạ lưu đặt trước và được mô tả là đóng êm, chậm, tránh xung áp thay vì tạo ra nó</td>
+							<td class="px-4 py-3 text-gray-700">DN20 - DN600; danh nghĩa 1.0 / 1.6 / 2.5 MPa; dải điều chỉnh 0.1 - 1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nạp bồn đóng ở toàn bộ lưu lượng</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X điều khiển mức nước thủy lực</a></td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm phao đồng điều biến van chính, nên lưu lượng thu hẹp dần thay vì bị cắt; chạy bằng áp tuyến, không cần cấp điện</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN400, 1.0 / 1.6 MPa, màng EPDM gia cường nylon, tuyến ống thí điểm inox</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bồn nhỏ hoặc yêu cầu vệ sinh</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">Van phao điều khiển từ xa 100X-16P</a></td>
+							<td class="px-4 py-3 text-gray-700">Vận hành bằng thí điểm phao trong thân thép không gỉ đúc (CF8) ở nơi ăn mòn hoặc chất lượng nước loại trừ gang cầu</td>
+							<td class="px-4 py-3 text-gray-700">DN40 - DN300, 0 - 1.0 MPa, mặt bích, -50 C đến 100 C</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khí lẫn và xâm thực tại đầu hút</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/suction-vortex-preventer-en12845/" class="text-brand-blue font-semibold hover:underline">Thiết bị chống xoáy đầu hút EN 12845</a></td>
+							<td class="px-4 py-3 text-gray-700">Tấm chống xoáy ngăn lõi khí tại mắt hút, nên bơm lấy nước thay vì hỗn hợp nước - khí làm cột nước không ổn định</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN1000, SS304 / SS316, chế tạo theo EN 12845 và GB 50974-2014, xả tới khoảng 100 mm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van thí điểm tắc và dao động</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">Lọc Y ống lồng SGL41H</a></td>
+							<td class="px-4 py-3 text-gray-700">Bảo vệ cửa thí điểm và van kim khỏi cặn thi công; ống nối giãn tích hợp cho phép rút lưới mà không phải cắt ống</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN600, 1.0 / 1.6 MPa, lưới SS304 / SS316, 18 - 30 mesh cho nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cách ly có chủ đích một đoạn tuyến</td>
+							<td class="px-4 py-3 text-gray-700"><a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa OS&amp;Y đế đàn hồi</a></td>
+							<td class="px-4 py-3 text-gray-700">Nêm nhiều vòng đóng dần và trục nổi cho thấy vị trí ngay khi nhìn - ngược với một van phần tư vòng bị đóng sập</td>
+							<td class="px-4 py-3 text-gray-700">2&quot; - 10&quot; (DN50 - DN250), đầu rãnh, gang cầu, chỉ báo trục nổi</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Mẫu hình đáng nhớ: <strong>thiết bị nhiều vòng và điều biến bằng thí điểm thân thiện với xung áp; thiết bị phần tư vòng và đóng mở dứt khoát tạo ra xung áp</strong> trừ khi cơ cấu chấp hành của chúng được làm chậm có chủ đích. Một van cửa đế đàn hồi như <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X</a> dùng làm van cách ly cần nhiều vòng để đóng nên hiếm khi tự tạo va đập; một van bướm hay van bi mở hoặc đóng trong một giây thì có thể. Nơi cần tự động hóa, hãy hỏi nhà cung cấp cách thiết bị nhanh đó được lập trình trình tự - một cụm solenoid kiểu thí điểm có van chính là van cửa đế đàn hồi đóng êm hơn nhiều so với một van bướm gắn cơ cấu chấp hành cùng DN.</p>
+			<p class="text-gray-700 leading-relaxed">Với việc cân nhắc rộng hơn giữa van cửa, van bướm và các bố trí van một chiều trong chữa cháy, bài so sánh trong <a href="/vi/guides/gate-valve-vs-butterfly-valve-fire-protection/" class="text-brand-blue font-semibold hover:underline">van cửa và van bướm cho chữa cháy</a> cùng tổng quan họ van điều khiển thủy lực trong hướng dẫn van giảm áp 500X và van cấp nước trình bày logic chọn mà trang này cố ý không nhắc lại.</p>
+
+			<h2 id="system-piping-measures" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Biện pháp trên tuyến ống và hệ thống để giảm xung áp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chọn van chỉ là một đòn bẩy, và thường không phải đòn rẻ nhất. Từ phía người mua, đây là những biện pháp thực sự làm giảm đỉnh áp, gần theo thứ tự chúng được quyết định trong một dự án:</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Kéo dài thời gian đóng cho mọi thứ tự động đóng.</strong> Hãy ghi thời gian đóng yêu cầu bằng giây vào RFQ cho van solenoid, van điều khiển mức và van có cơ cấu chấp hành, và buộc nhà cung cấp xác nhận. Đây là thay đổi hiệu quả nhất trên phần lớn hệ thống.</li>
+				<li><strong>Xả khí.</strong> Xả khí tại điểm cao và bố trí chống chân không tại điểm thấp giữ cột nước liên tục. Kết hợp với thiết bị chống xoáy trên đầu hút bồn, việc này loại bỏ hai điều kiện biến một đỉnh áp có thể xử lý thành một hiện tượng thất thường.</li>
+				<li><strong>Ràng buộc và đỡ ống.</strong> Gối đẩy tại các khuỷu và các đoạn neo đủ chắc ngăn việc sóng áp được trả giá bằng chuyển vị, nơi gioăng và đệm cổ trục hỏng. Khe bù giãn nhiệt - một ống nối giãn hoặc một van ống lồng - giữ thân van không bị ứng suất.</li>
+				<li><strong>Khớp bơm với nhiệm vụ và khởi động theo bậc.</strong> Bơm quá lớn và khởi động đồng thời nhân sóng ban đầu lên; một tuyến lưu lượng tối thiểu hoặc xả áp trên đầu ra bảo vệ bơm khi tuyến đóng. Bố trí này được trình bày trong hướng dẫn van phòng bơm và <a href="/vi/guides/fire-pump-suction-water-tank-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn bố trí đầu hút và bồn nước</a>.</li>
+				<li><strong>Nạp và xả chậm.</strong> Hãy nạp tuyến chính dài qua một đầu nối nạp nhỏ thay vì đổ thẳng nguồn cấp vào một tuyến rỗng, và đừng bao giờ để bồn cạn tới mức đầu hút bị xoáy.</li>
+				<li><strong>Giảm đường đi của sóng ở nơi sơ đồ cho phép.</strong> Tuyến ngắn hơn, ít điểm cụt hơn và các điểm cách ly đặt đúng chỗ làm giảm cả đỉnh áp và số linh kiện phơi nhiễm.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Trên mạng nước sinh hoạt và mạng đô thị kết hợp, cùng những thiết bị đó còn mang nhiệm vụ vệ sinh và chống ô nhiễm ngược, nên hãy phối hợp quyết định về xung áp với bố trí chống ô nhiễm ngược - <a href="/vi/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống ô nhiễm ngược</a> và trang giải pháp điều khiển thủy lực trình bày phần đó của bản đặc tả.</p>
+
+			<h2 id="commissioning-diagnosis" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Chạy thử, thử có chứng kiến và chẩn đoán hiện trường</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Xung áp được kiểm chứng bằng hành vi, không bằng giấy tờ. Những bài thử dưới đây không tốn gì ngoài một giờ thực hiện, và chúng thuộc về hồ sơ chạy thử bên cạnh bài thử lưu lượng:</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Quan sát, không chỉ nghe.</strong> Trong lúc bơm khởi động và khi van nạp bồn đóng, hãy nhìn đồng hồ đầu ra xem có vọt quá áp làm việc bình thường hay không. Một kim đập thấy rõ rồi rung trở lại là bằng chứng của bạn; một lần dâng đều thì không phải vấn đề.</li>
+				<li><strong>Cho các thiết bị tự động chạy theo chu kỳ.</strong> Hãy dừng bơm với tuyến đầu ra được tải nặng như thực tế có thể, và nghe tại van một chiều. Làm có chủ đích, với người đứng xa tuyến, và lặp lại sau mọi thay đổi cài đặt đóng.</li>
+				<li><strong>Xác nhận thời gian đóng bằng đồng hồ bấm giây.</strong> Với một van được đặc tả đóng trong số giây nhất định, hãy đo và ghi lại. Đây là con số mà toàn bộ lập luận về xung áp của bạn dựa vào.</li>
+				<li><strong>Xả khí.</strong> Chạy thử lưu lượng với các lỗ xả điểm cao được mở, và coi việc xả nhấp nháy hay rè rè tại điểm thử là vấn đề khí chứ không phải vấn đề bơm.</li>
+				<li><strong>Kiểm tra đế van sau đó.</strong> Hư hỏng tập trung trên một nắp hoặc một đế cho bạn biết va đập xảy ra ở đâu.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Về phía nhà cung cấp, hãy rõ ràng về việc một bài thử tại nhà máy chứng minh được gì. Thử áp thân và đế theo API 598 chứng minh khả năng chịu kín - logic này được trình bày trong hướng dẫn thử áp van và FAT theo API 598. Hành vi không đập hoặc đóng chậm là một đặc tính thiết kế được kiểm chứng bằng bảng dữ liệu, tiêu chuẩn thử điển hình được nêu và chu kỳ hiện trường có chứng kiến, nên hãy yêu cầu con số thời gian đóng một cách rõ ràng thay vì mặc định rằng một chứng chỉ thử áp bao gồm nó. Các kiểm tra vật liệu và truy xuất nguồn gốc nằm trong hướng dẫn chọn vật liệu thân van.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục RFQ và đặc tả chống va đập</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Gọi tên sự kiện, không phải triệu chứng.</strong> Khởi động, dừng, van bồn đóng hay đóng van bằng tay - hãy nêu cái nào tạo ra tiếng ồn hoặc đỉnh trên đồng hồ, và cho biết mức vọt quan sát được nếu có.</li>
+				<li><strong>Cho hình học tuyến.</strong> Chiều dài, đường kính, vật liệu, chiều dày thành, chiều cao tĩnh và các điểm cao nhất, thấp nhất, để tốc độ sóng và tiêu chí đóng 2L/a thực sự đánh giá được.</li>
+				<li><strong>Nêu lưu lượng và áp suất tại sự kiện.</strong> Vận tốc trong tuyến chính tại thời điểm đóng, áp làm việc, và đường cong bơm hoặc điểm làm việc.</li>
+				<li><strong>Đặc tả thời gian đóng bằng giây</strong> cho mọi van tự động hoặc van dùng năng lượng trong phạm vi, và yêu cầu xác nhận van được chào đạt mức đó ở cỡ đã báo giá.</li>
+				<li><strong>Yêu cầu câu chữ không đập cho van một chiều</strong> và đồng thời so sánh tổn thất cột áp tại lưu lượng làm việc, để một van êm không phải trả giá bằng cột áp mất đi.</li>
+				<li><strong>Đưa phụ kiện bảo vệ vào cùng dòng hàng.</strong> Lọc phía trước van kiểu thí điểm, van cách ly hai bên, lỗ xả khí và bố trí chống chân không, thiết bị chống xoáy tại đầu hút - phụ kiện là nơi hệ thống hỏng trên thực tế.</li>
+				<li><strong>Chốt chế độ thử.</strong> Tiêu chuẩn thử áp tại nhà máy (ví dụ API 598, GB/T 13927 hoặc EN 12266-1), những gì được chứng kiến tại FAT, và những gì được kiểm chứng lại tại công trình sau chạy thử.</li>
+				<li><strong>Yêu cầu tài liệu theo từng model.</strong> Bảng dữ liệu có số liệu đóng, sơ đồ thí điểm và bố trí tuyến ống, thông số vật liệu, bản vẽ có kích thước, và hướng dẫn lắp đặt cùng bảo trì - và nơi hồ sơ yêu cầu chứng nhận hay liệt kê, đề nghị nhà cung cấp xác nhận tài liệu hiện hành cho đúng model đó.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hãy gửi tám điểm đó cùng thư hỏi hàng và báo giá quay về như một câu trả lời kỹ thuật: van nào, cỡ bao nhiêu, đóng trong bao lâu, được bảo vệ bằng gì. Đó là khác biệt giữa mua một chiếc van và mua một hệ thống hết đập.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Tuyến ống đang đập hay bản đặc tả nhạy với xung áp?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi chiều dài tuyến, đường kính, vật liệu, áp làm việc và sự kiện gây ra đỉnh áp. Kỹ sư của chúng tôi sẽ rà soát yêu cầu thời gian đóng và đề xuất bộ van cùng phụ kiện - thường trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Spherical%20Ball%20Check%20Valve%20%28HQ44X-16%29" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20we%20have%20water%20hammer%20on%20a%20fire%20water%20line%20and%20need%20non-slam%20valve%20advice" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

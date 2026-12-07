@@ -1,0 +1,185 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'water-source', label: '1. Lượng nước chữa cháy đến từ đâu' },
+	{ id: 'tank-sizing', label: '2. Xác định lượng nước chữa cháy dự trữ' },
+	{ id: 'two-suction', label: '3. Quy tắc hai tuyến hút và các chỗ xuyên thành bồn' },
+	{ id: 'vortex', label: '4. Chống xoáy và bố trí tuyến ống hút' },
+	{ id: 'level-control', label: '5. Giữ bồn đầy: điều khiển mức' },
+	{ id: 'priming-testing', label: '6. Nạp mồi, đồng hồ và bố trí thử nghiệm' },
+	{ id: 'checklist', label: '7. Danh mục kiểm tra bố trí đầu hút' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Nên đặc tả vật liệu bồn và biện pháp chống ăn mòn như thế nào?',
+		answer: 'Hãy đặc tả vật liệu bồn, lớp lót, lớp phủ và các yêu cầu về chất lượng nước cùng nhà sản xuất bồn và kỹ sư dự án. Bồn thép, bồn thép lắp ghép và bồn bê tông có chi tiết chống ăn mòn khác nhau, và lựa chọn đúng phụ thuộc nước chứa, khí hậu và yêu cầu địa phương. Hãy yêu cầu dữ liệu lớp phủ, khả năng tiếp cận để kiểm tra và hướng dẫn bảo trì thay vì mặc định rằng một lớp lót đa dụng là phù hợp cho nước chữa cháy.'
+	},
+	{
+		question: 'Thiết bị chống xoáy đầu hút có cần chứng nhận của ngành chữa cháy không?',
+		answer: 'Việc cần liệt kê, phê duyệt hay chấp thuận riêng cho dự án phụ thuộc bản tiêu chuẩn áp dụng, cơ quan có thẩm quyền và toàn bộ cụm bồn. Tấm chống xoáy là một linh kiện bảo vệ thủy lực, không mặc nhiên là một van chữa cháy được liệt kê. Hãy xác nhận bằng chứng mà dự án yêu cầu và trình vật liệu, kích thước cùng chi tiết lắp đặt của nó trong hồ sơ bồn.'
+	},
+	{
+		question: 'Điều gì xảy ra khi độ ngập của đầu hút quá nhỏ?',
+		answer: 'Đầu hút có thể hút khí, tạo xoáy nhìn thấy được hoặc trở nên ồn và không ổn định. Bơm có thể có áp hút dao động, mất lưu lượng cấp, rung hoặc các triệu chứng giống xâm thực. Hãy kiểm tra mức nước, hình học đầu vào, dòng chảy tới và chi tiết chống xoáy theo bản tiêu chuẩn áp dụng cùng dữ liệu của nhà sản xuất bơm trước khi thay bơm.'
+	},
+	{
+		question: 'Một bồn có thể phục vụ cả nhu cầu sinh hoạt và nước chữa cháy không?',
+		answer: 'Có thể, nhưng chỉ khi bố trí đó bảo toàn lượng nước chữa cháy yêu cầu, duy trì mức tách hoặc mức lấy nước yêu cầu, và được cơ quan có thẩm quyền chấp nhận. Một đầu ra sinh hoạt hay một giá trị đặt điều khiển mức không được phép để tiêu thụ bình thường dùng vào khối nước chữa cháy được bảo vệ. Hãy xác nhận bố trí thủy lực, giám sát và điều khiển nạp theo bộ luật áp dụng.'
+	},
+	{
+		question: 'Vì sao đầu hút bơm thường ưu tiên van cửa?',
+		answer: 'Một van cửa mở hoàn toàn cho lối đi toàn dòng với ít xáo trộn gần cửa vào bơm và có thể được khóa hoặc giám sát ở trạng thái mở. Van cách ly đầu hút không phải thiết bị tiết lưu. Một phương án thay thế được liệt kê có thể được chấp nhận ở một số dự án, nhưng nhà cung cấp bơm, kỹ sư thiết kế và cơ quan có thẩm quyền nên xác nhận lựa chọn trước khi phát hành.'
+	},
+	{
+		question: 'Bồn đầu hút cần được bảo vệ thế nào ở khí hậu lạnh?',
+		answer: 'Hãy giữ bồn, tuyến ống hút, van và thiết bị điều khiển mức trên mức rủi ro đóng băng của dự án hoặc bố trí cách nhiệt, gia nhiệt bằng cáp và thoát nước có thiết kế. Cách làm chính xác phụ thuộc khí hậu, kết cấu bồn và bản tiêu chuẩn áp dụng. Chỉ bảo vệ vỏ bồn là không đủ nếu một van, tuyến thí điểm hoặc điểm thấp lộ thiên có thể đóng băng và làm gián đoạn nguồn nước chữa cháy.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'suction-vortex-preventer-en12845', name: 'Thiết bị chống xoáy đầu hút (EN 12845)', img: '/assets/products/suction-vortex-preventer-en12845.webp', desc: 'Thép không gỉ austenit, cụm tấm chống xoáy' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước thủy lực F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'Duy trì mức kiểu thí điểm, đóng êm' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van phao điều khiển từ xa 100X-16P', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'Van thí điểm phao inox cho việc nạp bồn' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'Bảo vệ tuyến hút khỏi cặn, vệ sinh tại chỗ' }
+];
+---
+
+<Layout
+	title="Hút bơm chữa cháy và bố trí bồn nước (2026)"
+	description="Dung tích bồn nước chữa cháy, quy tắc hai tuyến hút, thiết bị chống xoáy, nạp mồi và van điều khiển mức cho đầu hút bơm đạt yêu cầu."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hút bơm và bồn nước chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn bồn nước chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hút bơm chữa cháy và bố trí bồn nước chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: bơm chữa cháy chỉ có thể cấp đúng hiệu năng đã chứng nhận khi bồn cung cấp đúng lượng dự trữ, các đầu hút luôn ngập nước, hiện tượng khí và xoáy được kiểm soát, và thiết bị nạp không thể tiêu thụ khối nước được bảo vệ. Nội dung dưới đây giải thích nguồn nước, cách tính dung tích bồn, bố trí hai tuyến hút, chi tiết chống xoáy, điều khiển mức, nạp mồi và những thông tin cần đưa vào bảng thiết bị phía đầu hút.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="water-source" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Lượng nước chữa cháy đến từ đâu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bố trí đầu hút bắt đầu từ nguồn nước, không phải từ một catalogue van. Bơm chữa cháy có thể hút từ bồn hở thông khí, bồn lắp ghép chuyên dụng, hồ bê tông, bình chịu áp hoặc tuyến cấp đô thị. Mỗi nguồn thay đổi cột áp hút khả dụng, cách nạp mồi cho bơm, biện pháp bảo vệ cần có tại đầu vào và bằng chứng cần có khi nghiệm thu. Bơm và bộ điều khiển do nhà sản xuất bơm cấp theo NFPA 20 hoặc bộ luật địa phương; Wanlian cấp các van và phụ kiện phía đầu hút quanh gói đó, không cấp bản thân bơm chữa cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bồn nước chữa cháy hở thường là nguồn dễ dự đoán nhất vì mức vận hành nhìn thấy được và áp suất là áp khí quyển. Kỹ sư bơm vẫn phải tính mức sử dụng thấp nhất, cao độ đầu vào, tổn thất ống và yêu cầu hút của nhà sản xuất bơm. Bình chịu áp kín có quan hệ áp suất - thể tích khác, còn đấu nối đô thị phụ thuộc nguồn cấp công cộng đáng tin và các hạn chế do đơn vị cấp nước áp đặt. Đừng chuyển một bố trí bồn sang đấu nối trực tiếp mà không tính lại điều kiện hút.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nguồn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ý nghĩa phía đầu hút</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Câu hỏi thiết kế</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bồn nước chữa cháy hở</td>
+							<td class="px-4 py-3 text-gray-700">Mức nước tĩnh, đầu vào ngập, chi tiết chống xoáy và tuyến ống xả được</td>
+							<td class="px-4 py-3 text-gray-700">Mức vận hành thấp nhất có đủ cho cửa vào bơm không?</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bình chịu áp kín</td>
+							<td class="px-4 py-3 text-gray-700">Áp bình, thể tích sử dụng được, cách ly và biện pháp bảo trì an toàn</td>
+							<td class="px-4 py-3 text-gray-700">Áp suất có còn trong suốt nhiệm vụ yêu cầu không?</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đấu nối trực tiếp tuyến đô thị</td>
+							<td class="px-4 py-3 text-gray-700">Áp tuyến công cộng, độ tin cậy lưu lượng, chống ô nhiễm ngược và phê duyệt của cơ quan</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính có cấp được điều kiện hút yêu cầu mọi lúc không?</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Để có cái nhìn rộng hơn về trình tự van phía phòng máy, hãy xem hướng dẫn van phòng bơm chữa cháy. Nên chốt đường cong bơm và triết lý cách ly trước khi cố định các chỗ xuyên thành bồn.</p>
+
+			<h2 id="tank-sizing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Xác định lượng nước chữa cháy dự trữ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lượng nước chữa cháy dự trữ được xác định bởi cấp nguy cơ của dự án, lưu lượng xả thiết kế và thời gian yêu cầu theo tiêu chuẩn thiết kế áp dụng. Không có dung tích bồn chung nào có thể sao chép có trách nhiệm từ công trình này sang công trình khác. Phép tính thủy lực xác định nhu cầu, và bản tiêu chuẩn áp dụng định nghĩa lượng dự trữ phải duy trì các hệ thống được bảo vệ trong bao lâu. Hãy ghi lại cơ sở tính, thể tích sử dụng được yêu cầu và mốc cao độ thấp trên bảng thiết bị bồn và bảng thiết bị bơm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy tách tổng thể tích khỏi thể tích chữa cháy sử dụng được. Hình học bồn, các mức đặt cao và thấp, dung sai cặn lắng, đường tràn và vị trí của từng đầu ra đều ảnh hưởng lượng nước bơm thực sự hút được. Nếu một đầu ra sinh hoạt dùng chung bồn, việc lấy nước của nó phải được bố trí sao cho tiêu thụ bình thường không thể dùng vào lượng dự trữ chữa cháy được bảo vệ. Van nạp phải duy trì mức bình thường mà không đóng dữ dội, trong khi một tín hiệu mức thấp có giám sát phải tới được tủ báo cháy hoặc hệ quản lý tòa nhà theo yêu cầu.</p>
+			<p class="text-gray-700 leading-relaxed">Về bối cảnh tiêu chuẩn, hãy so sánh phép tính của đội thiết kế với hướng dẫn tiêu chuẩn phòng cháy NFPA. Hãy dùng tổng quan đó để nhận diện câu hỏi, rồi xác nhận mọi yêu cầu về thể tích, thời gian và mức theo bản tiêu chuẩn áp dụng cùng cơ quan có thẩm quyền.</p>
+
+			<h2 id="two-suction" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Quy tắc hai tuyến hút và các chỗ xuyên thành bồn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bồn nước chữa cháy lớn cần nhiều hơn một điểm phụ thuộc. Các quy định của NFPA 20 cho bồn chứa lớn yêu cầu nhiều hơn một đầu hút hoặc một tuyến hút chính và hạn chế việc phụ thuộc vào một tuyến hút, nhưng ngưỡng và cấu hình chính xác phụ thuộc bản tiêu chuẩn áp dụng. Hãy xác nhận bản tiêu chuẩn trước khi vẽ thành bồn, và thể hiện việc mỗi bơm có tuyến độc lập hay không, các tuyến được cách ly thế nào, và việc bảo trì có thể hoàn thành mà không làm mất khả năng chữa cháy yêu cầu ra sao.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Một chỗ xuyên thành bồn là một chi tiết hệ thống, không chỉ là một lỗ có mặt bích. Hãy phối hợp vị trí ống xuyên, gia cường, vật liệu gioăng, cách ly bên ngoài, tấm chống xoáy bên trong và khả năng tiếp cận để kiểm tra. Giữ van ở ngoài bồn nơi có thể thao tác và bảo trì, và bảo đảm đoạn ống chêm có thể xả hoặc tháo ra mà không làm hỏng tuyến hút còn lại. <a href="/vi/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">Van cửa OS&amp;Y đế đàn hồi UL/FM</a> thường được xem xét khi cần một van cách ly được liệt kê, toàn dòng và thấy rõ trạng thái mở; lựa chọn vẫn tuân theo đặc tả dự án.</p>
+			<p class="text-gray-700 leading-relaxed">Hai tuyến hút không có nghĩa là hai nhánh trang trí được nối ngay vào một chỗ thắt. Hãy lần theo từng tuyến tới bố trí bơm, kiểm tra diện tích dòng chảy khả dụng và xác định van nào phải khóa hoặc được giám sát ở trạng thái mở. Nơi có bơm thứ hai hoặc khoang thứ hai, người thiết kế phải chứng minh rằng một linh kiện hỏng không làm mất khả năng hút yêu cầu.</p>
+
+			<h2 id="vortex" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chống xoáy và bố trí tuyến ống hút</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu vào bồn phải luôn ngập ở độ sâu tối thiểu mà tiêu chuẩn áp dụng và bố trí bơm yêu cầu. Nếu mức nước xuống quá gần miệng hút, một xoáy nước có thể hút khí vào đầu hút ngay cả khi bồn trông vẫn còn nước. Khí lẫn vào làm giảm lưu lượng cấp, gây áp hút không ổn định và có thể làm hỏng cánh bơm. Một tấm chống xoáy hoặc <a href="/vi/products/suction-vortex-preventer-en12845/" class="text-brand-blue font-semibold hover:underline">thiết bị chống xoáy đầu hút theo EN 12845</a> giúp phá vỡ mẫu dòng xoay; nó không thay thế độ sâu ngập yêu cầu hay việc chọn cỡ ống đúng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy giữ đường tới bơm đơn giản như phòng máy cho phép. Dùng cỡ ống hút và chiều dài đoạn thẳng mà nhà sản xuất bơm quy định, tránh khuỷu không cần thiết gần mặt bích hút, và lắp bộ thu đường kính lệch tâm với mặt phẳng hướng lên để khí không tích tụ tại cửa vào bơm. Hãy đỡ ống độc lập để trọng lượng và chuyển vị nhiệt của nó không tải lên vỏ bơm. Van hút dùng để cách ly, không bao giờ để tiết lưu.</p>
+			<p class="text-gray-700 leading-relaxed">Nếu cặn là rủi ro thực tế, một <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">lọc Y ống lồng SGL41H</a> vệ sinh được có thể bảo vệ tuyến hút ở nơi thiết kế được phê duyệt cho phép, nhưng mọi lưới lọc đều thêm tổn thất và công bảo trì. Hãy xác nhận mesh, khả năng tiếp cận, tổn thất áp và việc được ngành chữa cháy chấp nhận trước khi lắp. Một lọc bị tắc có thể trông như một bồn thiếu dung tích trong khi triệu chứng thực là đồng hồ áp hút tụt.</p>
+
+			<h2 id="level-control" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Giữ bồn đầy: điều khiển mức</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một bồn đầy lúc bàn giao chưa chắc là nguồn chữa cháy đáng tin. Thiết bị nạp phải duy trì mức bình thường, đóng êm, chịu được áp đầu vào sẵn có và phát tín hiệu rõ nếu mức giảm. Mục tiêu thiết kế là giữ cho nhu cầu sinh hoạt, bay hơi, thử nghiệm và rò rỉ nhỏ không tiêu thụ lượng dự trữ được bảo vệ, đồng thời ngăn một lần nạp không kiểm soát làm tràn bồn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">Van điều khiển mức nước thủy lực F745X</a> dùng bố trí kiểu thí điểm để duy trì mức và đóng êm. Nơi dự án yêu cầu bố trí điều khiển từ xa bằng phao, <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">van phao điều khiển từ xa 100X-16P</a> cung cấp một thí điểm phao inox cho việc nạp bồn. Cả hai sản phẩm đều không tự quyết định lượng dự trữ chữa cháy: giá trị đặt, bypass, áp phía trên và báo động phải theo thiết kế thủy lực đã được phê duyệt.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy thể hiện các mức cao, bình thường, thấp và khẩn cấp trên sơ đồ điều khiển. Bao gồm một van cách ly phía trên tiếp cận được, một chỗ xả hoặc điểm thử khi cần, và một cách chứng minh tác động của thí điểm hay phao mà không làm cạn bồn. Nếu bồn dùng chung, hãy liên động tín hiệu mức với các điều khiển sinh hoạt để một van nạp hỏng không thể âm thầm làm giảm lượng dự trữ chữa cháy.</p>
+
+			<h2 id="priming-testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Nạp mồi, đồng hồ và bố trí thử nghiệm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trước khi một bơm chữa cháy ly tâm làm việc được, vỏ bơm và đầu hút phải được nạp đúng và phía hút phải ngập nước theo thiết kế. Bố trí cuối cùng phụ thuộc kiểu bơm và cao độ nguồn, nên hãy theo hướng dẫn nạp mồi của nhà cung cấp bơm thay vì tự chế một van đáy hay thêm một van một chiều. Một đồng hồ áp hút tại mặt bích bơm cho thấy nguồn nước có thực sự sẵn có không; hãy so nó với đồng hồ đầu ra và đường cong bơm đã chứng nhận trong lúc nghiệm thu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy bố trí các điểm cách ly và xả cho phép kiểm tra đoạn ống chêm, van và thiết bị đo phía hút mà không phải xả toàn bộ bồn. Bảo vệ đồng hồ khỏi va đập và chọn dải đo phù hợp với điều kiện tĩnh và điều kiện vận hành dự kiến. Trong lúc chạy thử, hãy xác nhận vị trí van, báo động mức thấp, tác động nạp, việc lắp thiết bị chống xoáy, giá đỡ ống và không có rò khí trước khi ghi lại hiệu năng bơm.</p>
+			<p class="text-gray-700 leading-relaxed">Việc thử phải chứng minh cả khả năng thủy lực và ý đồ an toàn khi hỏng. Hãy mô phỏng điều kiện mức thấp ở nơi được phép, thao tác van nạp, kiểm tra chỗ xuyên thành bồn và xác nhận tuyến hút yêu cầu vẫn sẵn có với trạng thái cách ly theo kế hoạch. Với đấu nối bên ngoài và giao diện phía đầu ra, hướng dẫn đầu nối hai nhánh của đội chữa cháy giải thích cách phối hợp khớp nối của đội ứng cứu với phần còn lại của phòng bơm.</p>
+
+			<h2 id="checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục kiểm tra bố trí đầu hút</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Xác định nguồn.</strong> Nêu bồn hở, bình chịu áp hay đấu nối đô thị, mức vận hành thấp nhất, áp khả dụng và điều kiện hút mà nhà cung cấp bơm yêu cầu.</li>
+				<li><strong>Ghi rõ lượng dự trữ.</strong> Thể hiện thể tích và thời gian chữa cháy yêu cầu từ phép tính của dự án, cùng mọi mốc cao độ và thể tích được bảo vệ dùng chung với nhu cầu sinh hoạt.</li>
+				<li><strong>Phối hợp các đầu ra.</strong> Xác nhận bản NFPA 20 áp dụng, yêu cầu hai tuyến hút cho cỡ bồn và tính độc lập của từng tuyến.</li>
+				<li><strong>Ngăn khí lọt vào.</strong> Kiểm tra độ ngập, hình học chống xoáy, hướng bộ thu lệch tâm, chiều dài đoạn thẳng và giá đỡ ống độc lập.</li>
+				<li><strong>Bảo vệ nguồn nước.</strong> Đặc tả van cách ly bên ngoài, lọc vệ sinh được chỉ khi được phê duyệt, đồng hồ, đường xả và khả năng tiếp cận bảo trì.</li>
+				<li><strong>Điều khiển mức.</strong> Chọn thiết bị thí điểm F745X hoặc 100X phù hợp áp đầu vào, đặt mức bình thường và mức thấp, và đấu dây các báo động yêu cầu.</li>
+				<li><strong>Lập kế hoạch nghiệm thu.</strong> Bao gồm hướng dẫn nạp mồi, đồng hồ hút và xả, thử nạp, mô phỏng mức thấp và hồ sơ vật liệu, thử áp cùng tài liệu vận hành - bảo trì.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Để có bảng van đầy đủ, hãy nối công việc này với hướng dẫn nâng cấp tuyến cấp nước chữa cháy đô thị và xác nhận các điều kiện của đơn vị cấp nước địa phương. Wanlian có thể rà soát bản vẽ đầu ra bồn, đường cong bơm, cỡ ống và bản tiêu chuẩn yêu cầu trước khi báo giá van và phụ kiện phía đầu hút.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van cho đầu hút bơm chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi bản vẽ đầu ra bồn, lưu lượng và cột áp định mức của bơm, cỡ ống hút, các mức nước và bản tiêu chuẩn áp dụng. Wanlian sẽ xác nhận bố trí chống xoáy, điều khiển mức, cách ly và thử nghiệm cho dự án của bạn.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Pump%20Suction%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20fire%20pump%20suction%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,207 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'หัวสปริงเกลอร์ ESFR ต่างจากหัวสปริงเกลอร์มาตรฐานอย่างไร',
+		answer: 'หัวสปริงเกลอร์มาตรฐานออกแบบให้ควบคุมไฟไว้จนกว่าหน่วยดับเพลิงจะมาถึง ส่วนหัว ESFR (Early Suppression Fast Response) ออกแบบให้ดับไฟด้วยตัวเอง ใช้ค่า K สูงและหลอดตอบสนองเร็วเพื่อส่งน้ำปริมาณมากกว่ามากโดยตรงลงบนสินค้าที่ลุกไหม้ภายในหนึ่งถึงสองนาทีแรก นี่คือเหตุผลที่ระบบ ESFR มักปกป้องการจัดเก็บสูงได้โดยไม่ต้องมีหัวในชั้นวาง ซึ่งหัวมาตรฐานทำไม่ได้'
+	},
+	{
+		question: 'หัว ESFR แทนหัวในชั้นวางในโกดังได้หรือไม่',
+		answer: 'ในการจัดเก็บสูงหลายรูปแบบได้ และนี่คือเหตุผลเชิงพาณิชย์หลักของ ESFR NFPA 13 ยอมให้ใช้ ESFR ปกป้องรูปแบบการจัดเก็บที่กำหนดโดยไม่มีหัวในชั้นวาง แต่ยอมเฉพาะภายในขีดจำกัดความสูงการจัดเก็บและความสูงเพดานสำหรับค่า K และแรงดันออกแบบที่ระบุ หากชั้นวาง ความกว้างทางเดิน หรือการจัดชั้นสินค้าอยู่นอกขีดจำกัดนั้น ยังต้องมีหัวในชั้นวาง การตัดสินสุดท้ายเป็นของผู้ออกแบบและหน่วยงานผู้มีอำนาจ'
+	},
+	{
+		question: 'ควรกำหนดค่า K เท่าใด',
+		answer: 'ค่า K ขึ้นกับความสูงการจัดเก็บ ความสูงเพดาน และแรงดันออกแบบ ตระกูล ESFR ของเราครอบคลุมรุ่นเทียบเท่า K14.0 (ESFR-202), K16.8 (ESFR-242) และ K25.2 (ESFR-363) ทั้งหมดที่ 74°C (165°F) ค่า K ที่ใหญ่ขึ้นทำให้จัดเก็บได้สูงขึ้นและแรงดันที่หัวต่ำลง แต่ต้องใช้น้ำจากแหล่งจ่ายมากขึ้น ปั๊มและถังจึงต้องกำหนดขนาดตามค่า K ที่เลือก ไม่ใช่กลับกัน'
+	},
+	{
+		question: 'ทำไมพิกัดอุณหภูมิของ ESFR จึงคงที่ที่ 74°C',
+		answer: 'ESFR อาศัยการตอบสนองทางความร้อนที่รวดเร็ว และ 74°C (165°F) เป็นพิกัดมาตรฐานสำหรับสภาพการจัดเก็บและอุตสาหกรรมที่อุณหภูมิแวดล้อมปานกลาง โดยทั่วไปไม่มีหัว ESFR ในพิกัดอุณหภูมิสูงกว่าที่ใช้กับหัวทั่วไป เพราะลิงก์ที่ช้าลงจะทำลายเจตนาการระงับไฟตั้งแต่ต้น หากพื้นที่ใช้งานร้อน เช่น ใกล้เตาอบ เครื่องอบแห้ง หรือกระจกหลังคา ควรแจ้งอุณหภูมิแวดล้อมก่อนสั่งซื้อ'
+	},
+	{
+		question: 'ติดตั้ง ESFR บนระบบท่อแห้งหรือพรีแอ็กชันได้หรือไม่',
+		answer: 'ESFR เป็นเทคโนโลยีของระบบท่อเปียกโดยพื้นฐาน เพราะการออกแบบถือว่ามีน้ำอยู่ที่หัวและมาถึงทันที NFPA 13 จำกัดการใช้ ESFR บนระบบท่อแห้ง และการจัดวางใดที่ทำให้การส่งน้ำล่าช้าย่อมบั่นทอนแนวคิดทั้งหมด สำหรับโกดังที่ไม่มีระบบทำความร้อน ทางออกปกติคือระบบท่อเปียกที่มีความร้อน ระบบพรีแอ็กชันที่หน่วยงานผู้มีอำนาจทบทวน หรือรูปแบบที่ไม่ใช้ ESFR ควรตัดสินตั้งแต่ขั้นแนวคิด ไม่ใช่หลังติดตั้งท่อแล้ว'
+	},
+	{
+		question: 'โดยปกติคำสั่งซื้อหัว ESFR ได้รับอะไรบ้าง',
+		answer: 'หัวสปริงเกลอร์ส่งแบบห้อยลงหรือแบบตั้งขึ้น พร้อมเกลียว NPT R1/2 นิ้ว หรือ R3/4 นิ้ว บรรจุ 50 ชิ้นต่อกล่อง และเราจัดส่งประแจและตู้หัวสำรองให้ตามคำขอ ปริมาณของโครงการเสนอราคาตามตารางหัว ส่งผังมาแล้วเราจะยืนยันทิศทางการติดตั้ง ชนิดเกลียว และจำนวนต่อกล่องก่อนผลิต'
+	}
+];
+
+const toc = [
+	{ id: 'what-esfr-does', label: '1. ระบบ ESFR ทำอะไรจริง ๆ' },
+	{ id: 'esfr-vs-standard', label: '2. ESFR กับหัวสปริงเกลอร์มาตรฐาน' },
+	{ id: 'k-factor-and-pressure', label: '3. ค่า K แรงดัน และความสูงการจัดเก็บ' },
+	{ id: 'system-components', label: '4. ระบบต้องมีอะไรอีก' },
+	{ id: 'design-limits', label: '5. ขีดจำกัดการออกแบบและข้อผิดพลาดที่พบบ่อย' },
+	{ id: 'specification-checklist', label: '6. เช็กลิสต์การกำหนดข้อกำหนด' },
+	{ id: 'faq', label: 'คำถามที่พบบ่อย' }
+];
+
+const products = [
+	{ slug: 'esfr-sprinkler-head', name: 'หัวสปริงเกลอร์ระงับไฟเร็ว ESFR', img: '/assets/products/esfr-sprinkler-head.webp', desc: 'K202 / K242 / K363, 74°C, แบบห้อยและแบบตั้ง' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'วาล์วแจ้งเหตุท่อเปียก ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'DN100-DN200 จุดต่อสัญญาณเตือนและห้องหน่วงเวลา' },
+	{ slug: 'water-flow-indicator-zsjz', name: 'อุปกรณ์ตรวจจับการไหลแบบใบพัด ZSJZ', img: '/assets/products/water-flow-indicator-zsjz.png', desc: 'DN50-DN200 ความหน่วงปรับได้ 2-60 วินาที' },
+	{ slug: 'glass-bulb-fire-sprinkler-zst', name: 'หัวสปริงเกลอร์หลอดแก้ว ZST', img: '/assets/products/glass-bulb-fire-sprinkler-zst.webp', desc: 'หัวแบบควบคุมมาตรฐาน' }
+];
+---
+
+<Layout
+	title="คู่มือระบบสปริงเกลอร์ ESFR: ค่า K และขีดจำกัด"
+	description="หัว ESFR ระงับไฟในโกดังจัดเก็บสูงได้อย่างไรโดยไม่ต้องมีหัวในชั้นวาง: การเลือกค่า K แรงดันออกแบบ ขีดจำกัดความสูง และวาล์วที่ระบบต้องมี"
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'หน้าแรก', href: '/th/' }, { name: 'คู่มือ' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/th/" class="hover:text-blue-600">หน้าแรก</a>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือ</span>
+			<span>/</span>
+			<span class="text-gray-600">คู่มือระบบ ESFR</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">คู่มือระบบสปริงเกลอร์</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">ระบบสปริงเกลอร์ ESFR: ค่า K ความสูงการจัดเก็บ และคู่มือการออกแบบ</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">สรุปสั้น ๆ: ระบบ ESFR ถูกกำหนดเมื่ออาคารจัดเก็บสินค้าสูงและเจ้าของไม่ต้องการหัวสปริงเกลอร์ในชั้นวาง หัวต้องดับไฟได้ด้วยตัวเอง จึงใช้ค่า K ขนาดใหญ่ หลอดตอบสนองเร็วที่ 74°C และแรงดันออกแบบสูง คู่มือนี้ครอบคลุมว่า ESFR ทำอะไร วิธีเลือกค่า K และสิ่งที่ส่วนที่เหลือของระบบต้องจัดเตรียม</p>
+
+			<TableOfContents title="สารบัญ" headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/th/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-esfr-does" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. ระบบ ESFR ทำอะไรจริง ๆ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวสปริงเกลอร์ทุกตัวออกแบบตามสถานการณ์เพลิงไหม้ และสถานการณ์นั้นเป็นตัวกำหนดอุปกรณ์ หัวแบบควบคุมทั่วไปถือว่าไฟจะลุกลามจนหน่วยดับเพลิงมาถึงและจัดการต่อ หน้าที่ของหัวคือกันไม่ให้ไฟลุกลามและกันไม่ให้โครงสร้างถล่ม ตรงกันข้าม หัว ESFR ถูกขอให้ดับไฟ หรืออย่างน้อยตรึงไฟไว้ในขนาดที่อาคารรับได้ โดยใช้เพียงน้ำที่ส่งได้จากเพดาน</p>
+			<p class="text-gray-700 leading-relaxed mb-4">ความต้องการนั้นมาจากตัวการจัดเก็บเอง ในโกดังที่ชั้นวางสูงสามหรือสี่ชั้น ไฟที่เริ่มจากด้านล่างของชั้นวางถูกสินค้าด้านบนบังจากเพดาน น้ำจากเพดานต้องทะลุสิ่งกีดขวางนั้น หล่อเย็นช่องว่างระหว่างกอง และทำให้สินค้าเปียก ก่อนที่ไฟจะมีพลังงานมากพอจะข้ามทางเดิน หัวสปริงเกลอร์มาตรฐานที่ทำงานด้วยความหนาแน่นปกติมักส่งน้ำได้ไม่เร็วพอ นี่คือเหตุผลที่การปกป้องการจัดเก็บสูงแบบเดิมพึ่งหัวในชั้นวาง</p>
+			<p class="text-gray-700 leading-relaxed">ESFR เปลี่ยนเศรษฐศาสตร์ของอาคาร โดยรวมอัตราการจ่ายที่สูงมากเข้ากับองค์ประกอบตอบสนองเร็ว หัวชุดแรกที่ทำงานจึงทุ่มน้ำปริมาณมากลงบนไฟขณะยังเล็ก เมื่อรูปแบบการจัดเก็บอยู่ในขอบเขตของมาตรฐาน หัวในชั้นวางก็หายไปจากแบบ ข้อต่อน้อยลง ท่อในชั้นวางน้อยลง ไม่มีการชำรุดของการป้องกันเมื่อรถโฟล์คลิฟต์ชนเสาชั้นวาง และการปรับปรุงระบบมีต้นทุนต่ำลงมาก ดูตระกูลหัว ESFR สำหรับรุ่นที่เราผลิต</p>
+
+			<h2 id="esfr-vs-standard" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ESFR กับหัวสปริงเกลอร์มาตรฐาน</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">สองตระกูลตอบคำถามที่ต่างกัน และการสับสนระหว่างสองตระกูลคือข้อผิดพลาดในการกำหนดข้อกำหนดที่เราพบบ่อยที่สุด ตารางด้านล่างเป็นฉบับย่อที่ผู้ซื้อใช้ในการประชุมได้</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">การเปรียบเทียบ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ESFR</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">แบบควบคุมมาตรฐาน</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">เจตนาการออกแบบ</td>
+							<td class="px-4 py-3 text-gray-700">ระงับไฟด้วยหัวที่เพดานเพียงอย่างเดียว</td>
+							<td class="px-4 py-3 text-gray-700">ควบคุมไฟไว้จนหน่วยดับเพลิงมาถึง</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">การตอบสนอง</td>
+							<td class="px-4 py-3 text-gray-700">ตอบสนองเร็ว หลอด 74°C (165°F)</td>
+							<td class="px-4 py-3 text-gray-700">มาตรฐานหรือตอบสนองเร็ว ช่วง 57-141°C</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ค่า K</td>
+							<td class="px-4 py-3 text-gray-700">สูง ตระกูลของเราครอบคลุม K202, K242 และ K363 หน่วยเมตริก</td>
+							<td class="px-4 py-3 text-gray-700">โดยทั่วไป K80-K115 หน่วยเมตริก</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">แรงดันใช้งาน</td>
+							<td class="px-4 py-3 text-gray-700">สูง กำหนดโดยการออกแบบ มักหลาย bar ที่หัว</td>
+							<td class="px-4 py-3 text-gray-700">ต่ำ ขับด้วยความหนาแน่น ปกติต่ำกว่า 1 bar ที่หัว</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ความสูงการจัดเก็บ</td>
+							<td class="px-4 py-3 text-gray-700">จัดเก็บสูง โดยมีขีดจำกัดตามค่า K และแรงดัน</td>
+							<td class="px-4 py-3 text-gray-700">จำกัด มักต้องมีหัวในชั้นวางเมื่อสูงกว่า 3.7 m</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ความต้องการน้ำ</td>
+							<td class="px-4 py-3 text-gray-700">หัวน้อย อัตราการไหลต่อหัวสูงมาก</td>
+							<td class="px-4 py-3 text-gray-700">หัวมากกว่า อัตราการไหลต่อหัวปานกลาง</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ความเหมาะที่สุด</td>
+							<td class="px-4 py-3 text-gray-700">การจัดเก็บบนชั้นวางและบนพาเลท ห้องเย็น ศูนย์กระจายสินค้า</td>
+							<td class="px-4 py-3 text-gray-700">สำนักงาน ความเสี่ยงต่ำ งานผลิตที่จัดเก็บต่ำ</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">ผลในทางปฏิบัติข้อหนึ่ง: ระบบ ESFR ไม่ใช่การอัปเกรดแบบเปลี่ยนแทนได้ทันทีสำหรับระบบโกดังเดิม ขนาดท่อ เส้นโค้งปั๊ม และแหล่งจ่ายน้ำทั้งหมดต้องได้รับการทบทวน เพราะอาคารเดิมที่เพียงพอต่อการออกแบบแบบควบคุมมักไม่เพียงพอต่อ ESFR หากไม่เปลี่ยนแหล่งจ่าย</p>
+
+			<h2 id="k-factor-and-pressure" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. ค่า K แรงดัน และความสูงการจัดเก็บ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ค่า K คือสัมประสิทธิ์การจ่ายน้ำของหัวสปริงเกลอร์: อัตราการไหลแปรผันตามรากที่สองของแรงดัน ดังนั้นค่า K ที่ใหญ่กว่าจะจ่ายน้ำได้มากกว่าที่แรงดันเดียวกัน หรือจ่ายน้ำเท่าเดิมที่แรงดันต่ำกว่า ความสัมพันธ์นี้คือเหตุผลที่ค่า K ที่ใหญ่ขึ้น 25 mm เปลี่ยนการเลือกปั๊มทั้งชุด</p>
+			<p class="text-gray-700 leading-relaxed mb-4">ในกลุ่มผลิตภัณฑ์ ESFR ของเรา แต่ละรุ่นสอดคล้องกับค่า K แบบอิมพีเรียลที่ใช้ในเอกสารประกวดราคาระหว่างประเทศส่วนใหญ่:</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>ESFR-202 (K202 เมตริก ประมาณ K14.0)</strong> — รุ่นหลักสำหรับความสูงการจัดเก็บปานกลาง ความต้องการน้ำต่ำที่สุดในสามรุ่น</li>
+				<li><strong>ESFR-242 (K242 เมตริก ประมาณ K16.8)</strong> — ตัวเลือกกลาง ใช้เมื่อความสูงการจัดเก็บหรือความสูงเพดานเกินขีดจำกัดของ K14</li>
+				<li><strong>ESFR-363 (K363 เมตริก ประมาณ K25.2)</strong> — ใหญ่ที่สุด สำหรับการจัดเก็บที่สูงที่สุดและรูปแบบที่ต้องการมากที่สุด และเป็นรุ่นที่ต้องการมากที่สุดจากแหล่งจ่ายน้ำ</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">ความสูงการจัดเก็บ ความสูงเพดาน และแรงดันที่ต้องการที่หัวจ่าย ถูกแลกเปลี่ยนกันในตารางการออกแบบของ NFPA 13 (และ GB 50084 สำหรับโครงการในจีน) ความสูงการจัดเก็บที่สูงขึ้นที่ค่า K คงที่หมายถึงแรงดันออกแบบที่สูงขึ้น หากแรงดันสูงเกินกว่าที่ปั๊มจะจ่ายได้ คำตอบคือค่า K ที่ใหญ่ขึ้น ไม่ใช่ระยะเผื่อความปลอดภัยที่เล็กลง</p>
+			<p class="text-gray-700 leading-relaxed">ออกแบบจากแหล่งจ่ายน้ำย้อนกลับเสมอ ยืนยันอัตราการไหลและแรงดันที่ใช้ได้ที่ท่อตั้ง แล้วเลือกค่า K ที่พอดีกับรูปแบบการจัดเก็บภายในกรอบนั้น การเลือกหัวสปริงเกลอร์ก่อนแล้วหวังว่าปั๊มจะตามได้ คือสาเหตุที่โกดังจบลงด้วยระบบที่ไม่ผ่านการทดสอบรับมอบ</p>
+
+			<h2 id="system-components" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. ระบบต้องมีอะไรอีก</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">หัวสปริงเกลอร์คือส่วนที่มองเห็น วาล์วคือสิ่งที่ตัดสินว่าระบบจะทำงานหรือไม่ ระบบโกดัง ESFR ปกติต้องการอีกสี่องค์ประกอบนอกเหนือจากตัวหัว</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>วาล์วแจ้งเหตุ</strong> ระบบ ESFR แบบท่อเปียกใช้<a href="/th/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">วาล์วแจ้งเหตุแบบเปียก ZSFZ-150</a> ซึ่งรักษาแรงดันในระบบ เปิดเมื่อมีกระแสน้ำไหล และส่งสัญญาณแจ้งเหตุผ่านห้องหน่วงเวลา เพื่อให้แรงดันแกว่งเล็กน้อยไม่ทำให้เกิดการเรียกที่ผิดพลาด</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>การตรวจจับการไหล</strong> <a href="/th/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">สวิตช์แรงดันใบพัด ZSJZ</a> ที่ท่อแยกแต่ละเส้นยืนยันว่ามีน้ำเคลื่อนที่จริง โดยมีความหน่วงปรับได้ 2-60 วินาทีที่กรองสไปก์จากค้อนน้ำ เอาต์พุตคอนแทกต์แห้งต่อเข้าตู้ไฟแจ้งเหตุ และในพื้นที่ขนาดใหญ่ต่อเข้าสู่ระบบบริหารอาคาร</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>วาล์วควบคุมและจุดต่อทดสอบ</strong> วาล์วประตู OS&amp;Y ที่ท่อตั้งให้การแสดงสถานะเปิด/ปิดที่มองเห็นได้สำหรับผู้ตรวจ ท่อระบายหลักและจุดต่อทดสอบการไหลช่วยให้ผู้รับเหมายืนยันแรงดันที่หัวจ่ายระหว่างการทดสอบระบบ <a href="/th/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">วาล์วประตู OS&amp;Y มาตรฐาน UL/FM</a> ของเราครอบคลุมขนาด 2"-10" พร้อมปลายแบบร่องสำหรับประกอบเชิงกลได้รวดเร็ว</p>
+			<p class="text-gray-700 leading-relaxed">หากคุณกำลังวางแพ็กเกจป้องกันโกดังทั้งชุด ไม่ใช่สินค้าชิ้นเดียว คู่มือรายการวัสดุระบบสปริงเกลอร์จะช่วยจัดลำดับองค์ประกอบตามชนิดระบบ ซึ่งเป็นวิธีสร้างรายการสั่งซื้อที่เร็วกว่าการไล่ทีละวาล์ว</p>
+
+			<h2 id="design-limits" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. ขีดจำกัดการออกแบบและข้อผิดพลาดที่พบบ่อย</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ESFR ทรงพลังแต่แคบ ประเด็นต่อไปนี้ก่อให้เกิดปัญหาหน้างานส่วนใหญ่ที่เราถูกขอให้ช่วยแก้</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>ระยะปลอดสิ่งกีดขวาง</strong> จานกระจายน้ำต้องการระยะปลอดใต้หัวตามที่ระบุในการขึ้นทะเบียน ชั้นวางที่ถูกเพิ่มความสูงหลังการส่งมอบ หรือโคมไฟที่ติดตั้งใต้หัว สามารถทำให้การออกแบบใช้ไม่ได้โดยไม่มีใครสังเกต</li>
+				<li><strong>ช่องทางเดินและช่องระบายควัน</strong> ESFR อาศัยให้น้ำไปถึงช่องระหว่างพาเลท พื้นชั้นวางแบบแผ่นทึบ หรือพาเลทที่วางซ้อนจนปิดช่องดังกล่าว ทำให้ระบบล้มเหลว และไม่มีหัวสปริงเกลอร์ใดชดเชยได้</li>
+				<li><strong>การจำแนกประเภทสินค้า</strong> โดยเฉพาะพลาสติกที่เปลี่ยนการคำนวณ สินค้าพลาสติกกลุ่ม A ไม่ใช่ปัญหาการออกแบบเดียวกับสินค้ากระดาษบรรจุกล่อง และการออกแบบต้องระบุว่าครอบคลุมประเภทใด</li>
+				<li><strong>ระบบท่อแห้งและสารกันเยือกแข็ง</strong> ESFR ถือว่าน้ำอยู่ที่หัวแล้ว การจัดแบบท่อแห้งหรือสารกันเยือกแข็งที่ทำให้การจ่ายน้ำล่าช้าถูกจำกัดด้วยเหตุผลที่ถูกต้อง ให้วางแผนระบบทำความร้อนหรือรูปแบบอื่นแทน</li>
+				<li><strong>ไม่ติดหัวในชั้นวาง "เพราะมี ESFR"</strong> ข้อยกเว้นการไม่ติดหัวในชั้นวางใช้ได้เฉพาะภายในขีดจำกัดของรูปแบบการจัดเก็บ เมื่อชั้นวางหรือความสูงการจัดเก็บอยู่นอกขีดจำกัด หัวในชั้นวางจะกลับเข้าสู่การออกแบบ</li>
+				<li><strong>ผสมหัวต่างแบรนด์</strong> ไม่ควรผสมหัวจากต่างรายการขึ้นทะเบียนในระบบเดียวกัน ให้ใช้รุ่นเดียวต่อระบบและเก็บหัวสำรองรุ่นเดียวกันไว้ในตู้</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">ไม่มีข้อใดเป็นเหตุผลให้หลีกเลี่ยง ESFR แต่เป็นเหตุผลให้ล็อกรูปแบบการจัดเก็บไว้ในเอกสารการออกแบบ และทำให้ทีมปฏิบัติการรู้ว่าความสูงชั้นวางเป็นพารามิเตอร์ที่ถูกป้องกัน ไม่ใช่ตัวแปรอิสระ</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. เช็กลิสต์การกำหนดข้อกำหนด</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>ระบุเกณฑ์การออกแบบ</strong> NFPA 13, GB 50084 หรือกฎหมายท้องถิ่นของโครงการ และฉบับที่ใช้ ตารางแต่ละฉบับแตกต่างกัน</li>
+				<li><strong>ให้ความสูงการจัดเก็บและความสูงเพดาน</strong> ทั้งสองค่าเป็นเมตร พร้อมประเภทสินค้า หากไม่มีข้อมูลเหล่านี้ จะเลือกค่า K อย่างมีความรับผิดชอบไม่ได้</li>
+				<li><strong>ยืนยันแหล่งจ่ายน้ำ</strong> อัตราการไหลและแรงดันที่ใช้ได้ที่ท่อตั้ง เส้นโค้งปั๊ม ปริมาตรถัง ความล้มเหลวของ ESFR มักเป็นความล้มเหลวของแหล่งจ่าย</li>
+				<li><strong>เลือกทิศทางการติดตั้งและเกลียว</strong> แบบห้อย (PY) หรือแบบตั้ง (UY); เกลียว R1/2" หรือ R3/4" NPT หัวแบบตั้งนิยมใช้เมื่อจานกระจายน้ำต้องอยู่เหนือท่อ</li>
+				<li><strong>วางแผนวาล์วพร้อมหัว</strong> วาล์วแจ้งเหตุ วาล์วควบคุม OS&amp;Y สวิตช์การไหล และจุดต่อทดสอบ ควรสั่งเป็นแพ็กเกจเดียวเพื่อให้ขนาดตรงกัน</li>
+				<li><strong>ขอเอกสารที่จะถูกเรียกดู</strong> ใบรับรองวัสดุ บันทึกการทดสอบแต่ละล็อต และเอกสารอ้างอิงการขึ้นทะเบียนของรุ่นที่ส่งมอบ ความรอบคอบแบบเดียวกับที่อธิบายในเช็กลิสต์การจัดซื้อวาล์ว B2B</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">คำถามที่พบบ่อย</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">ต้องการหัวสปริงเกลอร์ ESFR และวาล์วระบบหรือไม่</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">ส่งความสูงการจัดเก็บ ความสูงเพดาน ประเภทสินค้า และข้อมูลแหล่งจ่ายน้ำมาให้เรา วิศวกรของเราจะยืนยันค่า K และเสนอราคาแพ็กเกจวาล์วทั้งชุดภายใน 12 ชั่วโมง</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/th/contact/?product=ESFR%20Sprinkler%20System" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">ขอใบเสนอราคา</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20ESFR%20sprinklers%20for%20a%20warehouse%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">แชทบน WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

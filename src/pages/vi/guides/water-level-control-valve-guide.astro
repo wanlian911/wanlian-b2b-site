@@ -1,0 +1,273 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-the-valve-actually-controls', label: '1. Van thực sự điều khiển cái gì' },
+	{ id: 'how-the-f745x-pilot-circuit-works', label: '2. Mạch thí điểm F745X nạp bồn như thế nào' },
+	{ id: 'f745x-vs-100x-vs-500x-comparison', label: '3. F745X, 100X và 500X: việc nào dùng van nào' },
+	{ id: 'sizing-refill-flow-and-valve-size', label: '4. Chọn cỡ: lưu lượng nạp, cỡ van và áp đầu vào' },
+	{ id: 'strainer-isolation-backflow-protection', label: '5. Lọc, cách ly và chống ô nhiễm ngược' },
+	{ id: 'installation-and-commissioning', label: '6. Lắp đặt, đặt mức và chạy thử' },
+	{ id: 'troubleshooting-tank-fill-faults', label: '7. Xử lý sự cố cấp nước vào bồn' },
+	{ id: 'rfq-checklist-for-level-control-valves', label: '8. Danh mục RFQ cho van điều khiển mức' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Van điều khiển mức F745X khác van phao điều khiển từ xa 100X ở điểm nào?',
+		answer: 'Cả hai đều giữ một mức nước đặt trước, nhưng được chế tạo cho môi trường khác nhau. Van điều khiển mức nước thủy lực F745X có thân van chính bằng gang cầu (QT450-10) hoặc thép đúc với thí điểm phao bằng đồng đặc, bao DN50 - DN400 và được cấp ở áp làm việc 1.0 MPa hoặc 1.6 MPa - lựa chọn tiêu chuẩn cho hồ chứa lớn, tháp nước và bồn thép chôn. Van phao điều khiển từ xa 100X-16P bằng thép không gỉ đúc (CF8) với thí điểm và tuyến ống inox, bao DN40 - DN300 ở 0 - 1.0 MPa và định mức -50°C đến 100°C, đó là lý do người mua chỉ định nó cho bồn yêu cầu vệ sinh, nhà máy ven biển và môi chất ăn mòn. Hãy chọn theo vật liệu và áp suất trước, theo cỡ sau.'
+	},
+	{
+		question: 'Van điều khiển mức thủy lực cần áp đầu vào bao nhiêu để làm việc?',
+		answer: 'Van được dẫn động bằng chính áp suất tuyến, nên yêu cầu là một chênh áp chứ không phải nguồn điện. Thân F745X được định mức danh nghĩa 1.0 hoặc 1.6 MPa và 100X-16P định mức 0 - 1.0 MPa, nhưng chênh áp tối thiểu hữu ích phụ thuộc bộ phụ kiện thí điểm và chiều cao tĩnh mà van phải nâng nước lên. Hãy nêu áp đầu vào khả dụng tại bồn - áp đóng của bơm trừ tổn thất tuyến - trong thư hỏi hàng và đề nghị nhà máy xác nhận bố trí thí điểm cho dải đó thay vì mặc định rằng DN nào cũng đóng được ở cột áp thấp.'
+	},
+	{
+		question: 'Các van này có cần điện hay tủ điều khiển không?',
+		answer: 'Không. F745X và 100X-16P là van tự hành: thí điểm phao điều biến buồng màng bằng áp suất tuyến, nên việc nạp nước vẫn làm việc khi mất điện. Đó là lý do chính chúng được dùng trên tháp nước cao, trạm tăng áp xa và bồn dự trữ nước chữa cháy, nơi một van điều khiển bằng điện sẽ thêm một kiểu hỏng và một phạm vi đi cáp.'
+	},
+	{
+		question: 'Vì sao phải lắp lọc phía trước van điều khiển mức thủy lực?',
+		answer: 'Vì thí điểm chính là van. Những hạt mà một van cửa trên tuyến chính cho qua sẽ giữ thí điểm phao hoặc van kim của nó rời khỏi đế, và triệu chứng hiện ra là một bồn tràn chậm vài tuần sau bàn giao. Một lọc Y ống lồng như SGL41H (lưới inox 304/316, 18-30 mesh cho nước, DN50 - DN600 ở 1.0/1.6 MPa) được lắp tại đầu vào, và ống nối giãn tích hợp cho phép rút lọc ra vệ sinh mà không phải cắt ống.'
+	},
+	{
+		question: 'Tuyến nạp bồn có cần lắp thiết bị chống ô nhiễm ngược không?',
+		answer: 'Nếu bồn được cấp từ tuyến nước sinh hoạt thì có - bồn là một điểm đấu chéo kinh điển, và tổn thất áp trong tuyến cấp có thể hút nước bồn trở lại mạng. Một thiết bị hai van một chiều có đường xả trung gian tự động như HS41X-16 (hai van một chiều độc lập, van xả bằng đồng đặc hoặc inox, DN50 - DN600, 1.0/1.6/2.5 MPa, thân gang cầu, 0-80°C) là câu trả lời thường dùng cho bồn chứa. Hãy xác nhận khoảng không khí hoặc cấp thiết bị yêu cầu với đơn vị cấp nước, vì quy định địa phương quyết định việc này chứ không phải catalogue van.'
+	},
+	{
+		question: 'Van điều khiển mức có đủ tin cậy để bảo vệ lượng nước dự trữ chữa cháy không?',
+		answer: 'Nó duy trì được mức, nhưng tự nó không bảo vệ lượng dự trữ. Van nạp chia sẻ bồn với nhu cầu sinh hoạt, bay hơi, thử nghiệm và rò rỉ, nên bố trí hiệu quả là một van nạp được đặt để giữ mức bình thường, một báo động mức thấp không thể bị mạch nạp vô hiệu, và một bố trí hút giữ được lượng nước chữa cháy ngay cả khi việc nạp thất bại. Xem hướng dẫn hút bơm chữa cháy và bồn nước để biết cách xử lý lượng dự trữ, các chỗ xuyên thành bồn và chống xoáy.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước thủy lực F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 - DN400, 1.0/1.6 MPa, thí điểm phao đồng, đóng êm' },
+	{ slug: 'remote-control-float-valve-100x', name: 'Van phao điều khiển từ xa 100X-16P', img: '/assets/products/remote-control-float-valve-100x.webp', desc: 'Inox CF8, DN40 - DN300, 0 - 1.0 MPa' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'Lưới SS304/316 18-30 mesh, bảo vệ mạch thí điểm' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đế đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 - DN700 PN10/PN16, cách ly và bypass' }
+];
+---
+
+<Layout
+	title="Van điều khiển mức nước: F745X và 100X"
+	description="Van điều khiển mức nước thủy lực giữ mức bồn thế nào, chọn cỡ F745X hay 100X, và chính xác những gì cần ghi trong RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van điều khiển mức nước</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van điều khiển thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van điều khiển mức nước: F745X, 100X và mạch nạp bồn</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van điều khiển mức nước thủy lực đóng mở theo một thí điểm phao dùng chính áp suất tuyến, nên bồn chứa được nạp tới mức đặt, không tràn, và không tự đập vào tuyến cấp của nó khi đóng. Với phần lớn dự án, lựa chọn nằm giữa <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X</a> (gang cầu, DN50 - DN400, tới 1.6 MPa) và <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">100X-16P</a> (inox CF8, DN40 - DN300, tới 1.0 MPa). Điều quyết định công trình chạy tốt nhiều năm không phải tên model mà là việc bảo vệ thí điểm, bố trí cách ly và hồ sơ chạy thử - tất cả ở dưới đây.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-the-valve-actually-controls" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Van thực sự điều khiển cái gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển mức có một nhiệm vụ đo được: giữ mặt nước trong bồn giữa các điểm đã xác định. Mọi thứ còn lại mà người mua tranh luận - vật liệu, kiểu thí điểm, cỡ, phụ kiện - đều suy ra từ ba kiểu hỏng xảy ra khi không có van, van nhỏ quá hoặc van không được bảo vệ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Tràn.</strong> Một tuyến nạp vẫn chảy sau khi bồn đầy làm lãng phí nước đã xử lý, làm ngập buồng van và mái, và trong một tòa nhà có sưởi có thể nhỏ xuống thiết bị điện. Trên tuyến nước sinh hoạt, nó còn tạo ra vấn đề hóa đơn và tuân thủ bị phát hiện rất lâu trước khi bản thân van bị phát hiện.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Cạn.</strong> Một bồn cạn vì việc nạp không đáp ứng nhu cầu là kiểu hỏng đắt hơn. Đầu hút bơm mất độ ngập, khí bị hút vào, và nơi bồn kiêm nhiệm lượng nước chữa cháy dự trữ thì khối nước được bảo vệ đơn giản là mất. Xem <a href="/vi/guides/fire-pump-suction-water-tank-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn hút bơm chữa cháy và bồn nước</a> để biết cách bố trí lượng dự trữ và báo động mức thấp.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Va đập.</strong> Một phao bi tác động trực tiếp cắt toàn bộ lưu lượng thiết kế trong một phần nhỏ giây. Trên một tuyến nạp dài, đó là một xung áp, và xung áp được hấp thụ bởi linh kiện yếu nhất - thường là một thí điểm, một xi phông đồng hồ hoặc một đế van. Đó là lý do <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">van điều khiển mức nước thủy lực F745X</a> được chỉ định với cơ cấu đóng êm, chậm: thí điểm điều biến buồng màng thay vì cắt dòng, ngăn được va đập thủy lực phá hoại. Bức tranh rộng hơn nằm trong <a href="/vi/guides/water-hammer-protection-fire-water-systems/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống va đập thủy lực</a> của chúng tôi.</p>
+
+			<h2 id="how-the-f745x-pilot-circuit-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Mạch thí điểm F745X nạp bồn như thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">F745X là một van chính kiểu màng cộng một vòng điều khiển nhỏ. Thân van chính bằng gang cầu QT450-10 (có sẵn bản thép đúc), cụm màng bằng cao su EPDM gia cường nylon, trục và lò xo bằng thép không gỉ 304. Phía trên là một thí điểm phao bằng đồng đặc, nối bằng tuyến ống thí điểm đồng hoặc thép không gỉ, với van kim và van bi bằng inox hoặc đồng để tiết lưu và cách ly mạch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trình tự hoàn toàn thủy lực, đó là ý nghĩa của câu được dẫn bằng áp suất đường ống, không cần nguồn điện ngoài trong bản đặc tả. Khi mức bồn giảm, phao hạ và thí điểm mở: áp trong buồng màng được xả, áp tuyến nâng van chính lên. Nước nạp lại bồn. Khi mức dâng, phao nâng, thí điểm tiết lưu, áp tích lại phía trên màng và van chính chuyển dần về trạng thái đóng - chuyển dần chứ không đột ngột, nên xung áp mà một phao bi sẽ tạo ra không bao giờ xuất hiện.</p>
+			<p class="text-gray-700 leading-relaxed"><a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">Van phao điều khiển từ xa 100X-16P</a> theo cùng nguyên lý với bộ vật liệu khác: thân và nắp bằng thép không gỉ đúc CF8, thí điểm và tuyến ống inox, một van bi có tay nắm nhựa ở trên, DN40 - DN300 ở 0 - 1.0 MPa và dải nhiệt độ làm việc -50°C đến 100°C. Nơi bồn yêu cầu vệ sinh, đặt ven biển, hoặc chứa nước nóng hay lạnh hơn mức một thiết bị gang cầu chịu được, van inox thường là quyết định rẻ hơn trong suốt vòng đời công trình - xem hướng dẫn chọn vật liệu thân van để có so sánh vật liệu đầy đủ.</p>
+
+			<h2 id="f745x-vs-100x-vs-500x-comparison" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. F745X, 100X và 500X: việc nào dùng van nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cả ba đều là van điều khiển thủy lực tự hành cùng một họ, và người mua thường báo giá sai loại vì các số model trông có thể thay thế cho nhau. Bảng dưới đây là sự phân biệt thực tế: mỗi van cảm nhận cái gì, và do đó thuộc về đâu.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc tả</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">F745X điều khiển mức</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Van phao 100X-16P</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">500X giảm áp</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cảm nhận gì</td>
+							<td class="px-4 py-3 text-gray-700">Mức nước (thí điểm phao)</td>
+							<td class="px-4 py-3 text-gray-700">Mức nước (thí điểm phao từ xa)</td>
+							<td class="px-4 py-3 text-gray-700">Áp suất hạ lưu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải cỡ</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN400</td>
+							<td class="px-4 py-3 text-gray-700">DN40 - DN300</td>
+							<td class="px-4 py-3 text-gray-700">DN20 - DN600</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cấp áp</td>
+							<td class="px-4 py-3 text-gray-700">1.0 MPa / 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">0 - 1.0 MPa (0 - 10 bar)</td>
+							<td class="px-4 py-3 text-gray-700">1.0 / 1.6 / 2.5 MPa; đặt 0.1 - 1.6 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vật liệu thân</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450-10 / thép đúc</td>
+							<td class="px-4 py-3 text-gray-700">Thép không gỉ đúc CF8</td>
+							<td class="px-4 py-3 text-gray-700">Gang cầu QT450-10</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thí điểm và tuyến ống</td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm phao đồng; ống đồng hoặc inox</td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm và ống inox; van bi phía trên</td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm điều chỉnh bằng đồng rèn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệt độ</td>
+							<td class="px-4 py-3 text-gray-700">Nhiệm vụ nước (màng EPDM)</td>
+							<td class="px-4 py-3 text-gray-700">-50°C đến 100°C</td>
+							<td class="px-4 py-3 text-gray-700">Nhiệm vụ nước (màng EPDM)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhiệm vụ điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Hồ chứa, tháp nước, bồn thép chôn</td>
+							<td class="px-4 py-3 text-gray-700">Bồn yêu cầu vệ sinh, ven biển, ăn mòn</td>
+							<td class="px-4 py-3 text-gray-700">Vùng áp suất, đầu ra trạm tăng áp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ quả kéo theo. Thứ nhất, 500X không giữ mức: nó giữ áp suất, và nếu lắp một chiếc ở đầu vào bồn thì bồn sẽ tràn khi nhu cầu dừng và áp đặt được đạt tới. Thứ hai, trên một nguồn áp cao cấp cho tháp nước cao, kiến trúc đúng là một <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp 500X</a> trên tuyến nạp, cấp cho van điều khiển mức tại bồn - hai van, mỗi van làm đúng một nhiệm vụ nó được thiết kế. Hướng dẫn van giảm áp trình bày nửa phía trên của bố trí đó.</p>
+			<p class="text-gray-700 leading-relaxed">Nơi dự án còn cần một chức năng đóng cắt bằng điện - ví dụ đóng tuyến nạp khi có báo động rò hoặc chuyển giữa các bồn theo lịch - thiết bị đồng hành thường là van cửa điều khiển solenoid như <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">GKZF-1</a>, đấu dây sao cho van điều khiển mức vẫn giữ chức năng cơ khí của nó. Đừng bao giờ thay một van điều khiển mức tự hành bằng riêng một solenoid: solenoid hỏng ở trạng thái đóng sẽ làm cạn bồn, còn hỏng ở trạng thái mở sẽ làm tràn bồn.</p>
+
+			<h2 id="sizing-refill-flow-and-valve-size" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ: lưu lượng nạp, cỡ van và áp đầu vào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển mức được chọn cỡ theo lưu lượng, không theo đường kính ống - dù hai thứ phải tương thích. Hãy làm theo ba bước từ nhiệm vụ nạp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bước 1 - xác định lưu lượng nạp yêu cầu.</strong> Lấy thể tích cần bù chia cho thời gian cho phép. Một bồn 200 m3 phải nạp lại trong 8 giờ cần ít nhất 25 m3/h; cộng thêm mọi nhu cầu vẫn tiếp tục trong lúc nạp, vì van đang nạp ngược với một đầu ra đang mở chứ không phải vào bồn chết. Hãy nêu cả hai con số trong thư hỏi hàng: nhu cầu trung bình và nhu cầu nạp đỉnh.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bước 2 - kiểm tra áp khả dụng.</strong> Van chỉ dùng được áp suất được đưa tới bồn: áp đóng của bơm trừ tổn thất tuyến chính, trừ chiều cao tĩnh phải nâng để tới bồn. <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">100X-16P</a> bao 0 - 1.0 MPa và <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X</a> danh nghĩa 1.0 hoặc 1.6 MPa, nhưng câu hỏi thực tế là chênh áp thực còn lại qua một van mở một phần. Hãy cho nhà máy dải áp đầu vào và chiều cao tĩnh, và đề nghị họ xác nhận cấu hình thí điểm cùng van kim cho trường hợp đó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bước 3 - chọn cỡ từ đường cong lưu lượng, không theo thói quen.</strong> Một tuyến nạp thường lớn hơn van thực sự đảm nhận nhiệm vụ, vì van quá lớn sẽ điều biến sát đế và mòn không đều, còn van quá nhỏ không bao giờ đạt mức trong thời gian cho phép. Hãy yêu cầu đường cong lưu lượng theo độ nâng cho đúng DN, và nơi nhiệm vụ nạp thực sự biến động, cân nhắc bố trí tuyến nạp sao cho lưu lượng kiểm chứng được: một <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">đồng hồ lưu lượng điện từ</a> (DN10 - DN2000, cấp chính xác 0.5% hoặc 1.0%, ngõ ra xung hoặc 4-20 mA, RS485 Modbus) cho đội chạy thử một con số thay vì một cảm nhận, và cùng tín hiệu đó có thể cấp cho hệ quản lý tòa nhà.</p>
+			<p class="text-gray-700 leading-relaxed">Vận tốc vẫn quan trọng ở phía bồn: một đầu vào xả với vận tốc cao vào bồn nhỏ sẽ khuấy cột nước, làm chậm phản ứng của phao và có thể gây tràn dù mặt nước đang dâng. Nơi tuyến nạp đi vào dưới mặt nước, hoặc nơi cùng một cửa còn phải làm nhiệm vụ xả, hãy chốt bố trí trước khi chốt cỡ - và giữ tiêu chuẩn khoan mặt bích (ANSI, EN, JIS hoặc GB) nhất quán với tuyến ống, như trình bày trong hướng dẫn tiêu chuẩn mặt bích.</p>
+
+			<h2 id="strainer-isolation-backflow-protection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lọc, cách ly và chống ô nhiễm ngược</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phụ kiện là nơi các bản đặc tả nạp bồn thường thắng hay thua, vì chúng quyết định van có bảo trì được hay không. Bốn hạng mục thuộc về gần như mọi phạm vi điều khiển mức.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Lọc tại đầu vào.</strong> Cửa thí điểm và van kim là những đường nhỏ nhất trong hệ thống. <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">Lọc Y ống lồng SGL41H</a> được thiết kế riêng để bảo vệ van điều khiển nước thủy lực: thân gang cầu, lưới thép không gỉ 304/316 ở 18-30 mesh cho nước, DN50 - DN600 ở 1.0/1.6 MPa, nhiệt độ làm việc tới 80°C, và ống nối giãn tích hợp để rút lọc ra vệ sinh mà không phải cắt tuyến.</li>
+				<li><strong>Cách ly hai bên, cộng một tuyến bypass.</strong> Một <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa đế đàn hồi Z41X</a> phía trên và phía dưới (gang cầu QT450-10, nêm bọc EPDM toàn phần, DN50 - DN700, PN10/PN16) cho phép đưa van điều khiển ra khỏi vận hành trong khi bồn vẫn làm việc qua tuyến bypass.</li>
+				<li><strong>Chống ô nhiễm ngược trên các đấu nối nước sinh hoạt.</strong> <a href="/vi/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">Thiết bị chống ô nhiễm ngược HS41X-16</a> dùng hai van một chiều mắc nối tiếp với đường xả trung gian tự động mở khi áp phía trên giảm; DN50 - DN600, 1.0/1.6/2.5 MPa, đĩa đế EPDM, 0-80°C cho nước uống. Cấp thiết bị và khoảng không khí yêu cầu thuộc thẩm quyền của đơn vị cấp nước địa phương, nên hãy đọc <a href="/vi/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống ô nhiễm ngược</a> trước khi chốt kiểu.</li>
+				<li><strong>Chống xoáy tại đầu hút.</strong> Nếu cùng bồn đó còn bị bơm hút, một <a href="/vi/products/suction-vortex-preventer-en12845/" class="text-brand-blue font-semibold hover:underline">thiết bị chống xoáy đầu hút theo EN 12845</a> (thép không gỉ austenit 304 hoặc 316, DN50 - DN1000, chế tạo theo EN 12845 và GB 50974-2014, yêu cầu vệ sinh GB/T 17219) ngăn khí bị kéo xuống bơm và cho phép xả bồn tới độ sâu khoảng 100 mm.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Vật liệu tuyến ống thí điểm là một dòng đặc tả thực sự, không phải thủ tục: ống inox là lựa chọn cho nhà máy lộ thiên, ven biển hoặc nhiệt độ cao, trong khi ống đồng phổ biến trong nhà. Hãy yêu cầu vật liệu tuyến ống và vật liệu van kim được liệt kê trên bảng dữ liệu để không xảy ra việc thay thế âm thầm tại công trường trong lúc lắp đặt.</p>
+
+			<h2 id="installation-and-commissioning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Lắp đặt, đặt mức và chạy thử</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đặt bốn mức trên bản vẽ trước khi cắt bất cứ thứ gì: cao (van đóng), vận hành bình thường, thấp (báo động) và khẩn cấp hoặc thể tích chữa cháy tối thiểu. Đánh dấu chúng trên bồn và ghi lại. Một phao chỉ được đặt ở cao độ tràn sẽ bảo đảm rằng chính đường tràn làm việc, và đường tràn là phần hệ thống không ai kiểm tra.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Về mặt vật lý, một van điều khiển thủy lực kiểu mặt bích cần lối đi thẳng cho tuyến ống thí điểm, khoảng trống phía trên nắp và chỗ để rút lọc. Hãy xác nhận hướng lắp theo chỗ xuyên thành bồn thay vì mặc định một bố trí tiêu chuẩn: một van lắp ở nơi ống thí điểm phải bẻ hai góc gắt sẽ giữ khí và phản ứng chậm chạp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chạy thử như một hệ thống, không như một chiếc van:</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li>Xả tuyến nạp và làm sạch lọc trước khi đấu mạch thí điểm - cặn thi công là nguyên nhân phổ biến nhất làm thí điểm hỏng sớm.</li>
+				<li>Mở van cách ly phía trên và phía dưới, quan sát chu kỳ nạp đầu tiên từ mức thấp lên mức cao: van phải điều biến, không được rung giật.</li>
+				<li>Đo thời gian nạp trên một độ giảm mức đã đo và so với lưu lượng thiết kế ở mục 4. Nếu chậm hơn rõ rệt, hãy nghi lưới lọc bị bịt hoặc đặt van kim sai trước khi đổ lỗi cho van.</li>
+				<li>Sau khi van đóng, theo dõi đường tràn một tuần. Mọi vệt nước đều đặn nghĩa là thí điểm hoặc đế van chính chưa đóng kín hoàn toàn.</li>
+				<li>Kiểm chứng lại tác động của phao với bồn ở mức thấp, không cần làm cạn bồn, và xác nhận báo động mức thấp thực sự phát tín hiệu trên tủ.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Hãy bàn giao ba tài liệu: bản phác bố trí mạch thí điểm như lắp đặt, thể hiện vị trí ống và van kim; các mức đã đặt được ghi lại; và chu kỳ vệ sinh lọc. Một hệ nạp bồn chỉ có một người tại công trường hiểu sẽ bị phát hiện đúng vào kỳ nghỉ lễ đầu tiên.</p>
+
+			<h2 id="troubleshooting-tank-fill-faults" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Xử lý sự cố cấp nước vào bồn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phần lớn khiếu nại đến dưới dạng một câu - van không làm việc - và rút gọn thành một danh sách nguyên nhân ngắn. Hãy dùng bảng này để quyết định mở gì trước khi đặt hàng thay thế.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Triệu chứng</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nguyên nhân khả năng nhất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểm tra trước</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bồn tràn; van không bao giờ đóng hẳn</td>
+							<td class="px-4 py-3 text-gray-700">Cặn giữ thí điểm phao hoặc đế van chính rời đế; màng đã mòn</td>
+							<td class="px-4 py-3 text-gray-700">Vệ sinh lưới SGL41H, rồi tới thí điểm; kiểm tra màng EPDM và lớp gia cường nylon</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van hoàn toàn không mở</td>
+							<td class="px-4 py-3 text-gray-700">Van cách ly hoặc van bi thí điểm đang đóng; ống thí điểm tắc; không có chênh áp</td>
+							<td class="px-4 py-3 text-gray-700">Xác nhận cả ba van đang mở, kiểm tra áp đầu vào tại bồn, thổi thông tuyến thí điểm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nạp chậm hơn nhiều so với thiết kế</td>
+							<td class="px-4 py-3 text-gray-700">Lưới bị bịt; van nhỏ so với nhiệm vụ; van phía trên mở một phần</td>
+							<td class="px-4 py-3 text-gray-700">Đo thời gian nạp theo lưu lượng ở mục 4; vệ sinh lưới; kiểm tra vị trí van kim</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Có tiếng đập trong ống khi đóng</td>
+							<td class="px-4 py-3 text-gray-700">Thí điểm điều biến quá nhanh, hoặc lắp phao tác động trực tiếp thay vì van điều khiển</td>
+							<td class="px-4 py-3 text-gray-700">Xác nhận đã lắp van thủy lực đóng êm; rà soát cấu hình thí điểm và van kim</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van đóng mở lặp lại liên tục</td>
+							<td class="px-4 py-3 text-gray-700">Phao đặt với hành trình quá nhỏ; có khí trong mạch thí điểm; có nhu cầu lấy nước trong lúc nạp</td>
+							<td class="px-4 py-3 text-gray-700">Đặt lại hành trình phao, xả khí tuyến thí điểm, tách nhu cầu liên tục khỏi nhiệm vụ nạp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hãy giữ một bộ vật tư dự phòng cùng hồ sơ chạy thử: một cụm màng, một thí điểm phao, và van kim cùng van bi cho mạch thí điểm. Trên một F745X 1.6 MPa cấp cho một tháp nước cao duy nhất, giá bộ vật tư là không đáng kể so với hai tuần tràn trong khi chờ hàng thay thế trên đường.</p>
+
+			<h2 id="rfq-checklist-for-level-control-valves" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Danh mục RFQ cho van điều khiển mức</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van điều khiển thủy lực được báo giá theo cấu hình, đó là lý do hai nhà máy có thể định giá cùng một tên model rất khác nhau. Hãy đưa toàn bộ các dòng sau vào thư hỏi hàng và việc so sánh trở nên máy móc.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Nhiệm vụ, không chỉ model.</strong> Thể tích bồn, lưu lượng nạp yêu cầu (m3/h), thời gian cho phép, áp đầu vào khả dụng tại bồn và chiều cao tĩnh.</li>
+				<li><strong>Cỡ và cấp.</strong> DN cùng áp suất danh nghĩa: F745X bao DN50 - DN400 ở 1.0 hoặc 1.6 MPa; 100X-16P bao DN40 - DN300 ở 0 - 1.0 MPa.</li>
+				<li><strong>Vật liệu.</strong> Thân van chính (gang cầu QT450-10, thép đúc hoặc inox CF8), màng, trục và lò xo, thí điểm phao, và vật liệu tuyến ống thí điểm (đồng hoặc inox).</li>
+				<li><strong>Đầu nối.</strong> Mặt bích kèm tiêu chuẩn khoan - ANSI, EN 1092, JIS hoặc GB - cùng môi chất và dải nhiệt độ.</li>
+				<li><strong>Phụ kiện trên cùng dòng hàng.</strong> Lọc Y ống lồng SGL41H, van cửa cách ly, bypass, thiết bị chống ô nhiễm ngược HS41X, và một điểm đồng hồ hoặc điểm kiểm chứng lưu lượng.</li>
+				<li><strong>Tài liệu.</strong> Biên bản thử thân và đế cho cỡ giao hàng (xem hướng dẫn thử API 598), chứng chỉ vật liệu cho thân và bộ phụ kiện, và sơ đồ mạch thí điểm kèm các mức đặt.</li>
+				<li><strong>Vật tư dự phòng và dịch vụ.</strong> Cụm màng và thí điểm phao như một dòng số lượng, để kho bảo trì về cùng lúc với van thay vì không bao giờ.</li>
+				<li><strong>Kiểm chứng nhà cung cấp.</strong> Chất lượng thí điểm là thứ vô hình trong ảnh chụp. Hãy chạy danh mục 8 điểm kiểm chứng nhà cung cấp và, với nhà sản xuất Trung Quốc, hướng dẫn kiểm chứng năm bước trước khi trao đơn.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van điều khiển mức hoặc van điều khiển thủy lực?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi thể tích bồn, lưu lượng nạp, áp đầu vào, DN và tiêu chuẩn mặt bích - kỹ sư của chúng tôi xác nhận cấu hình thí điểm và báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Hydraulic%20Water%20Level%20Control%20Valve%20F745X" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20water%20level%20control%20valves%20for%20a%20storage%20tank" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

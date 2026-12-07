@@ -1,0 +1,203 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'OS&Y là viết tắt của gì?',
+		answer: 'Outside screw and yoke — trục vít ngoài và giá đỡ. Phần ren của trục và giá đỡ (khung mang trục cùng tay quay vận hành) nằm ngoài thân van và ngoài đường nước, nên trục nhô lên khi cửa van mở. Hành trình trục nhìn thấy được chính là chỉ thị vị trí, và đó là lý do thiết kế này được dùng cho các van điều khiển trong hệ chữa cháy.'
+	},
+	{
+		question: 'Vì sao thanh tra phòng cháy ưu tiên OS&Y hơn van trục không nâng?',
+		answer: 'Vì vị trí nhìn thấy được mà không cần dụng cụ nào. Với van OS&Y, trục hoặc nhô lên hoặc hạ xuống, và bất kỳ ai trong phòng cũng đọc được từ xa. Với van trục không nâng, trục chỉ quay, nên cách duy nhất để biết vị trí cửa van là đếm số vòng hoặc tin vào công tắc giám sát. OS&Y cũng giữ ren trục ra khỏi nước, nhờ đó giảm ăn mòn phần ren vận hành.'
+	},
+	{
+		question: 'Van cửa OS&Y kiểu rãnh có được chấp nhận trên tuyến cấp nước chữa cháy không?',
+		answer: 'Có. Đầu nối kiểu rãnh là một phương pháp đấu nối cơ khí, không phải một cấp áp suất khác, và van cửa kiểu rãnh có giấy liệt kê được cơ quan có thẩm quyền đối xử như van mặt bích. Giấy liệt kê bao cho van; khớp nối và vỏ khớp cũng phải được liệt kê hoặc chấp thuận cho chữa cháy. Lắp kiểu rãnh nhanh hơn và cho phép thay van mà không phải cắt ống.'
+	},
+	{
+		question: 'Có thể lắp van với trục hướng xuống dưới không?',
+		answer: 'Không. Van cửa nên được lắp với trục thẳng đứng hoặc nằm ngang, không bao giờ để nắp van ở dưới thân, vì rác sẽ tích trong khoang nắp và không thể bảo dưỡng hộp nhồi. Van OS&Y trục nâng cũng cần khoảng trống phía trên tay quay cho toàn bộ hành trình trục — hãy kiểm tra kích thước đó so với tuyến ống trước khi treo ống.'
+	},
+	{
+		question: 'Có nên dùng van cửa để tiết lưu dòng chảy?',
+		answer: 'Không dùng như một chức năng điều chỉnh. Cửa van mở một phần nằm trong dòng chảy và tia tốc độ cao sẽ bào mòn mặt đệm cùng mép cửa van, còn trên hệ chữa cháy, một van điều khiển đóng một phần là sự suy giảm lưu lượng khả dụng một cách âm thầm. Van cửa thuộc về trạng thái mở hoàn toàn hoặc đóng hoàn toàn. Nếu cần điều chỉnh lưu lượng, hãy dùng loại van được thiết kế cho việc đó và giữ van cách ly ở trạng thái khóa mở.'
+	},
+	{
+		question: 'Đơn hàng van cửa UL/FM cần kèm những hồ sơ gì?',
+		answer: 'Mã liệt kê của đúng model được cấp, chứng chỉ vật liệu cho thân và chi tiết bên trong, biên bản thử áp thân và thử đệm, cùng dữ liệu lắp đặt và bảo trì. Hãy xác minh số chứng chỉ với tổ chức cấp trước khi nghiệm thu thay vì chỉ dựa vào nhãn dập — bước kiểm tra đó nằm trong quy trình mua hàng tiêu chuẩn được mô tả trong danh mục kiểm tra mua van B2B.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'what-osy-means', label: '1. OS&Y nghĩa là gì và trục làm việc thế nào' },
+	{ id: 'osy-vs-nrs', label: '2. Van OS&Y so với van trục không nâng (NRS)' },
+	{ id: 'where-required', label: '3. Nơi nào bắt buộc dùng từng loại' },
+	{ id: 'end-connections', label: '4. Đầu nối kiểu rãnh, mặt bích và ren' },
+	{ id: 'installation-maintenance', label: '5. Lắp đặt, hướng lắp và bảo trì' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra quy định kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y đệm đàn hồi UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10" kiểu rãnh, trục nâng, có UL/FM' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đệm đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50-DN700, PN10/PN16, nêm EPDM' },
+	{ slug: 'z85x-stainless-steel-grooved-gate-valve', name: 'Van cửa kiểu rãnh inox Z85X', img: '/assets/products/z85x-stainless-steel-grooved-gate-valve.webp', desc: 'Thân CF8M, DN40-DN300, trục không nâng' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Van bướm wafer có tín hiệu DN80', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80-overlay.png', desc: 'PN16, giám sát mở/đóng, điều khiển bánh vít' }
+];
+---
+
+<Layout
+	title="Van cửa OS&Y: trục nâng và NRS cho tuyến chữa cháy"
+	description="Hướng dẫn van cửa OS&Y cho người mua thiết bị chữa cháy: cấu tạo trục vít ngoài, vì sao thanh tra yêu cầu thay cho NRS, giấy liệt kê UL/FM và đầu nối."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van cửa OS&Y</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn chọn van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van cửa OS&Y: trục nâng so với NRS trên hệ phòng cháy chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: OS&Y nghĩa là trục vít ngoài và giá đỡ — ren trục và giá đỡ nằm ngoài thân van, nên trục nhô lên khi cửa van mở và có thể đọc vị trí bằng mắt. Chính chi tiết cơ khí đó là lý do các quy chuẩn phòng cháy, thanh tra và hãng bảo hiểm yêu cầu van OS&Y trên cụm ống đứng và tuyến cấp nước chữa cháy. Bài viết này giải thích cơ cấu làm việc, so sánh với van trục không nâng, nơi dùng từng loại, và cách chỉ định cùng lắp đặt cho đúng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-osy-means" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. OS&Y nghĩa là gì và trục làm việc thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong van cửa, cửa van di chuyển trên một trục có ren. Câu hỏi mà thiết kế phải trả lời là ren đó nằm ở đâu. Ở van trục vít ngoài và giá đỡ, đai ốc vận hành được giữ ở đỉnh một giá đỡ — khung hai nhánh bắt vào nắp van — và trục được ren suốt phần phía trên, nằm ngoài thân van. Quay tay quay sẽ kéo trục có ren lên xuyên qua đai ốc, và cửa van nâng theo. Trục thực sự nhô ra khỏi van, và phần trục nhô lên trên giá đỡ chính là vị trí cửa van.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai hệ quả đi kèm, và cả hai đều quan trọng trên hệ chữa cháy. Thứ nhất, chỉ thị mang tính cơ khí và không cần nguồn điện: trục nhô lên là mở, trục hạ xuống ngang bằng giá đỡ là đóng, và một thanh tra đứng tại cụm ống đứng có thể xác nhận trạng thái hệ thống chỉ bằng một cái nhìn. Thứ hai, ren trục luôn khô. Vì hộp nhồi nằm giữa đường nước và phần ren, ren vận hành không bao giờ bị ướt nên không ăn mòn trong vận hành và có thể bôi trơn, điều chỉnh ngay tại chỗ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trục nhìn thấy được cũng làm cho chiếc van trung thực theo cách một van vặn một phần tư vòng không có. Không có tỷ số hộp giảm tốc để đọc nhầm và không có tấm chỉ thị nào bị lắp ngược. Nếu ai đó để van mở dở — một thói quen phá hỏng mặt đệm và âm thầm cắt lưu lượng khả dụng — trục sẽ cho thấy điều đó.</p>
+			<p class="text-gray-700 leading-relaxed">Đánh đổi là chiều cao. Trục nâng cần khoảng trống thẳng đứng bằng đúng hành trình trục, và trong một tủ ống đứng chật hoặc dưới trần thấp, đó có thể là ràng buộc quyết định toàn bộ cách bố trí. Hãy đo khoảng trống đó trong bước phối hợp, không phải sau khi đã treo ống. Van cửa OS&Y đệm đàn hồi UL/FM của chúng tôi là một model có giấy liệt kê, dải 2 in đến 10 in (DN50-DN250) với đầu nối kiểu rãnh.</p>
+
+			<h2 id="osy-vs-nrs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Van OS&Y so với van trục không nâng (NRS)</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van trục không nâng (NRS) giải bài toán chiều cao bằng cách đưa ren vào bên trong. Trục quay tại chỗ và một đai ốc có ren bên trong cửa van biến chuyển động quay thành chuyển động tịnh tiến, nên không có gì nhô ra và van không cần khoảng trống phía trên. Cái giá là vị trí không nhìn thấy được từ bên ngoài, và ren nằm trong nước, nơi cáu cặn và ăn mòn có thể làm kẹt. Bảng dưới đây nêu những khác biệt mà người mua thực sự phải cân nhắc.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc điểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">OS&Y (trục nâng)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">NRS (trục không nâng)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chuyển động trục</td>
+							<td class="px-4 py-3 text-gray-700">Nâng và hạ cùng cửa van; hành trình nhìn thấy được</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ quay; cửa van di chuyển nhờ đai ốc bên trong</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chỉ thị vị trí</td>
+							<td class="px-4 py-3 text-gray-700">Trực tiếp, cơ khí, đọc được ngay</td>
+							<td class="px-4 py-3 text-gray-700">Không có, trừ khi lắp công tắc giám sát hoặc cột chỉ thị</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vị trí ren</td>
+							<td class="px-4 py-3 text-gray-700">Ngoài thân, khô, tiếp cận được để bôi trơn</td>
+							<td class="px-4 py-3 text-gray-700">Trong đường nước, tiếp xúc với nước và rác</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Bảo dưỡng hộp nhồi</td>
+							<td class="px-4 py-3 text-gray-700">Nắp hộp nhồi tiếp cận được; có thể siết hoặc thay bộ nhồi khi đang vận hành</td>
+							<td class="px-4 py-3 text-gray-700">Tiếp cận được, nhưng ren trục đã nằm trong nước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chiều cao trống</td>
+							<td class="px-4 py-3 text-gray-700">Cần khoảng trống cho toàn bộ hành trình trục</td>
+							<td class="px-4 py-3 text-gray-700">Không cần thêm chiều cao; hợp với hố van và tuyến ngầm</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vị trí điển hình</td>
+							<td class="px-4 py-3 text-gray-700">Cụm ống đứng, phòng bơm, tuyến cấp nước chữa cháy nổi</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến ngầm có cột chỉ thị hoặc hộp van đường</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cơ cấu vận hành</td>
+							<td class="px-4 py-3 text-gray-700">Tay quay hoặc tay quay xích</td>
+							<td class="px-4 py-3 text-gray-700">Khóa vỉa hè, đai ốc vặn hoặc cột chỉ thị</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Không thiết kế nào tốt hơn một cách trừu tượng. Câu hỏi đúng là có ai cần xác nhận vị trí van hay không, và bao lâu một lần. Ở nơi câu trả lời là “mỗi lần kiểm tra”, trục nâng tự hoàn vốn. Ở nơi van nằm sâu bốn feet dưới đất và không ai buồn nhìn, NRS kèm cột chỉ thị là lựa chọn thực tế.</p>
+
+			<h2 id="where-required" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Nơi nào bắt buộc dùng từng loại</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các quy chuẩn phòng cháy tiếp cận vấn đề theo chức năng chứ không theo tên sản phẩm. Van điều khiển trên cụm ống đứng sprinkler hoặc ống đứng chữa cháy phải là van kiểu chỉ thị — trên thực tế nghĩa là OS&Y hoặc van bướm có tín hiệu được giám sát — và phải được giám sát ở vị trí mở, đồng thời tiếp cận được để kiểm tra. NFPA 13 cho hệ sprinkler và NFPA 14 cho hệ ống đứng là các tham chiếu thường dùng, với quy định địa phương và cơ quan có thẩm quyền bổ sung chi tiết. Nguyên tắc nhất quán: van có thể cắt nước cấp cho hệ thống phải công bố vị trí của nó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Điều đó đặt van OS&Y tại cụm ống đứng, tại đầu hút và đầu xả phòng bơm, tại điểm cách ly của từng vùng hoặc từng tầng, và ở mọi nơi mà nhóm bảo trì hay thanh tra cần xác nhận nước có thể tới các đầu phun. Khi cụm ống đứng nằm trong phòng khóa, OS&Y thường được ghép với công tắc chống mở trái phép để tủ cũng biết trạng thái.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van ngầm đi theo hướng ngược lại. Van cửa ngầm trên tuyến cấp nước khuôn viên thông thường là trục không nâng, vận hành qua hộp van hoặc nối với van cột chỉ thị trên mặt đất. Cột chỉ thị là giải pháp dung hòa giữ vừa yêu cầu chỉ thị vừa để van nằm dưới đất: cột cho cửa sổ MỞ/ĐÓNG nhìn thấy được và đai ốc vận hành ở trên đỉnh. Nếu dự án có bảng cột chỉ thị, van ngầm phía sau đương nhiên là NRS.</p>
+			<p class="text-gray-700 leading-relaxed">Ở nơi chỉ thị trục không phải yếu tố quyết định mà nhiệm vụ cách ly mới là chính, van bướm có tín hiệu thường là lựa chọn trên mặt đất thực tế hơn trong các cụm ống đứng chật. Van bướm wafer có tín hiệu DN80 ở PN16 báo vị trí của chính nó về tủ qua một công tắc vi mô chống nước — chỉ thị bằng điện thay vì bằng cơ khí. So sánh giữa hai dòng sản phẩm được trình bày trong bài so sánh van cửa và van bướm trong phòng cháy chữa cháy.</p>
+
+			<h2 id="end-connections" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Đầu nối kiểu rãnh, mặt bích và ren</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Thân van chỉ là một nửa của quy định kỹ thuật; phần đầu nối quyết định cách nó vào tuyến ống. Đầu nối kiểu rãnh là mặc định của phòng cháy chữa cháy cho tuyến nổi trên mặt đất vì khớp nối là một mối nối cơ khí: không hàn nhiệt, không cần trình tự siết bu lông mặt bích, và có thể thay van bằng cách nới hai khớp nối. Điểm cuối cùng đó quan trọng trên hệ đang vận hành, nơi thay một van mặt bích nghĩa là phải cắt ống và khoan lại.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu nối mặt bích vẫn là chuẩn ở các cỡ lớn hơn, ở đấu nối bơm và ở nơi bản thân đường ống là kiểu mặt bích hoặc hồ sơ theo tiêu chuẩn cấp nước thay vì giấy liệt kê chữa cháy. Tiêu chuẩn lỗ khoan phải được nêu rõ: một van DN150 khoan theo tiêu chuẩn này sẽ không bắt vừa mặt bích khoan theo tiêu chuẩn khác, và đây là một trong những nguyên nhân phổ biến nhất khiến việc lắp đặt bị đình trệ. Van cửa mặt bích đệm đàn hồi Z41X của chúng tôi chạy DN50 đến DN700 (2 in đến 28 in) ở PN10/PN16 với nêm bọc EPDM và thân đáy phẳng giúp hạn chế cặn lắng tại mặt đệm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu nối ren chỉ giới hạn ở cỡ nhỏ và ở cụm phụ trợ, van xả, đồng hồ. Loại này nhanh và rẻ nhưng ren là điểm yếu cả về cấp áp suất lẫn khả năng chống ăn mòn, đó là lý do tuyến cấp nước chữa cháy trên DN50 hiếm khi dùng ren.</p>
+			<p class="text-gray-700 leading-relaxed">Việc chọn vật liệu theo chất nước, không theo bảng giá. Với nguồn nước đã xử lý hoặc ăn mòn nhẹ, thân gang cầu phủ epoxy là đủ. Ở nơi có clorua hoặc nước công nghệ, thân inox lại là phương án rẻ hơn tính theo tuổi thọ hệ thống: van cửa kiểu rãnh Z85X bằng thép không gỉ đúc 316 (CF8M) bao dải DN40-DN300 (2 in đến 12 in) cho nước, khí và dầu. Lưu ý model này là thiết kế trục không nâng — nếu công trình cần chỉ thị nhìn thấy được, hãy chỉ định van OS&Y thay thế.</p>
+
+			<h2 id="installation-maintenance" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lắp đặt, hướng lắp và bảo trì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hướng lắp trước tiên. Các vị trí lắp đúng là trục thẳng đứng (tay quay hướng lên) hoặc trục nằm ngang. Không bao giờ để nắp van hướng xuống: khoang nắp sẽ thành chỗ giữ cặn và cáu cặn, còn hộp nhồi thì nằm dưới thân, nơi không ai bảo dưỡng. Với van trục nâng, hãy kiểm tra toàn bộ hành trình trục so với khoảng trống hiện có, kể cả biên quay của tay quay, và xác nhận không ai định treo máng cáp vào khoảng đó.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đỡ van; đừng để đường ống gánh nó. Một van cửa mặt bích cỡ lớn là hạng mục nặng, và trọng lượng của nó cộng với chuyển động nhiệt sẽ tác động lên các mối nối. Với công trình lắp kiểu rãnh, khớp nối cần đầu ống cắt vuông, không có ba via, khe hở đúng và bu lông vỏ khớp siết theo mô-men của nhà sản xuất khớp nối — siết quá chặt sẽ bóp gioăng, siết thiếu sẽ rò khi có áp.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vận hành hết hành trình. Van cửa là thiết bị cách ly, không phải thiết bị tiết lưu: cửa van mở một phần sẽ tự bào mòn mặt đệm và mép cửa van dưới tia tốc độ cao, và trên tuyến cấp nước chữa cháy đó là mất lưu lượng thiết kế một cách âm thầm. Sau mọi lần bảo dưỡng, van trở về mở hoàn toàn và được giám sát lại. Hãy đóng mở toàn hành trình mỗi van điều khiển ít nhất mỗi năm một lần — chế độ hỏng phổ biến nhất của một chiếc van nằm mở suốt năm năm là nó không đóng được khi cuối cùng có người cần.</p>
+			<p class="text-gray-700 leading-relaxed">Bản thân công tác bảo trì giới hạn ở hộp nhồi và cơ cấu vận hành. Rỉ nhẹ ở bộ nhồi được khắc phục bằng cách siết đều đai ốc hộp nhồi từng chút một; siết quá chặt sẽ xước trục và làm van khó vận hành. Trục bị cứng trên van OS&Y thường là do ren ngoài bị khô hoặc bẩn, dễ làm sạch và bôi trơn, và khả năng tiếp cận đó là một lợi thế thực tế của thiết kế. Thực hành lắp kiểu rãnh được trình bày chi tiết hơn trong hướng dẫn về van chữa cháy kiểu rãnh.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra quy định kỹ thuật</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Kiểu và chức năng.</strong> OS&Y trục nâng cho van điều khiển trên mặt đất cần chỉ thị nhìn thấy được; NRS cho tuyến ngầm phía sau cột chỉ thị hoặc hộp van.</li>
+				<li><strong>Giấy liệt kê.</strong> Nêu giấy liệt kê UL 262 hoặc FM 1120/1130, hoặc tương đương địa phương, và yêu cầu số chứng chỉ cho đúng model được cấp. Giấy liệt kê áp dụng cho van, nên khớp nối cũng phải được liệt kê hoặc chấp thuận.</li>
+				<li><strong>Kích thước và cấp áp suất.</strong> Cỡ danh nghĩa và định mức — PN16 cho phần lớn tuyến cấp nước chữa cháy trong công trình, cao hơn ở nơi áp suất chạy không tải của bơm yêu cầu. Không chấp nhận một định mức chỉ bao áp suất tĩnh.</li>
+				<li><strong>Đầu nối và tiêu chuẩn lỗ khoan.</strong> Kiểu rãnh theo tiêu chuẩn khớp nối dùng tại công trường, hoặc mặt bích kèm đúng tên tiêu chuẩn lỗ khoan.</li>
+				<li><strong>Cụm phụ trợ và vật liệu.</strong> Vật liệu thân, vật liệu kín của nêm hoặc đĩa, vật liệu trục và lớp phủ. Nêu thành phần hóa học của nước nếu nước có tính ăn mòn.</li>
+				<li><strong>Giám sát.</strong> Công tắc chống mở trái phép trên mọi van điều khiển, kèm điện áp, kiểu tiếp điểm và tủ nhận tín hiệu.</li>
+				<li><strong>Chi tiết cơ cấu vận hành.</strong> Cỡ tay quay, dùng tay quay xích khi van cao quá tầm với, và khoảng trống cần thiết cho hành trình trục.</li>
+				<li><strong>Hồ sơ.</strong> Chứng chỉ vật liệu, biên bản thử thân và thử đệm, cùng dữ liệu bảo trì — cùng bộ hồ sơ như mọi đơn hàng van chữa cháy, được tóm tắt trong danh mục kiểm tra mua van B2B.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Để có bối cảnh hệ thống rộng hơn — van báo động, công tắc dòng chảy và các đầu nối thử nằm bên cạnh van cụm ống đứng — hãy xem hướng dẫn về các loại van trong hệ sprinkler.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Đang chỉ định van cửa OS&Y?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi bảng kích thước, cấp áp suất, kiểu đầu nối và giấy liệt kê mà dự án yêu cầu — kỹ sư của chúng tôi xác nhận model, cụm phụ trợ và tùy chọn công tắc, đồng thời báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=OS%26Y%20Gate%20Valve" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20OS%26Y%20gate%20valves%20for%20a%20fire%20main" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

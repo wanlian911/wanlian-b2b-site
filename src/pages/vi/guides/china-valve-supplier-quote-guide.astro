@@ -1,0 +1,219 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Báo giá cho cùng một loại van chênh nhau khoảng 30%. Thường khác ở đâu?',
+		answer: 'Mức chênh khoảng 30% thường phản ánh nền tảng thương mại và kỹ thuật khác nhau chứ không chỉ là biên lợi nhuận của nhà máy. Hãy kiểm tra vật liệu thân và chi tiết bên trong, hợp chất đệm, tiêu chuẩn mặt bích, lớp phủ, phạm vi thử áp, chứng chỉ, đóng gói, điều kiện giao hàng và việc có loại trừ chi phí khuôn hay kiểm định hay không. Trước khi so tổng giá, hãy yêu cầu làm rõ từng dòng.'
+	},
+	{
+		question: 'Vì sao chỉ nhìn con số FOB là sai lầm?',
+		answer: 'FOB chỉ bao gồm điểm giao hàng xuất khẩu đã thỏa thuận, không phải toàn bộ chi phí đến tay bạn. Vận tải nội địa, khai báo xuất khẩu, cước biển, thuế nhập khẩu, phí cảng và phí làm thủ tục hải quan đều có thể thay đổi kết quả giao hàng. Hãy so EXW, FOB, CIF và DDP trên cùng một bảng chi phí tính đến đích, đồng thời xác nhận khoản nào vẫn thuộc trách nhiệm của bạn.'
+	},
+	{
+		question: 'Có nên yêu cầu kiểm định bên thứ ba kiểu LFO?',
+		answer: 'Nên yêu cầu kiểm định độc lập trước khi giao hàng hoặc chứng kiến FAT khi đơn hàng liên quan đến an toàn cháy, nhà cung cấp mới, thông số kỹ thuật phức tạp hoặc hồ sơ cần được xác nhận độc lập. Hãy làm rõ điểm dừng kiểm định, phương pháp lấy mẫu, biên bản thử và bên chịu chi phí. Các tổ chức kiểu SGS hay BV có thể chứng kiến phạm vi đã thống nhất, nhưng không thay thế tiêu chí nghiệm thu kỹ thuật của bạn.'
+	},
+	{
+		question: 'Nên đàm phán chính sách mẫu như thế nào?',
+		answer: 'Cần xác định mẫu là van sản xuất thực tế, van cắt lớp hay nguyên mẫu, đồng thời nêu rõ ai trả tiền mẫu, khuôn, cước vận chuyển và báo cáo thử. Thống nhất cách xử lý mẫu đã duyệt khi đơn hàng thí điểm được phát hành, và ghi lại mọi sai lệch về kích thước, lớp phủ hay dập nhãn trước khi phê duyệt.'
+	},
+	{
+		question: 'Nên đặt các mốc thanh toán ra sao?',
+		answer: 'T/T 30/70 và L/C trả ngay là những cơ cấu phổ biến, nhưng điều kiện giải ngân phải cụ thể. Hãy gắn khoản thanh toán còn lại với việc hoàn tất kiểm định, hồ sơ đã duyệt và đóng gói đúng thỏa thuận thay vì một lời hứa miệng. Xác nhận tên người thụ hưởng, thông tin ngân hàng, pháp nhân đặt hàng và quy trình đổi tài khoản qua một kênh đã biết trước.'
+	},
+	{
+		question: 'Sau khi nhận báo giá bao lâu thì nên yêu cầu kế hoạch FAT?',
+		answer: 'Hãy yêu cầu kế hoạch FAT ngay trong giai đoạn làm rõ kỹ thuật và trước khi trao thầu, không phải sau khi sản xuất xong. Kế hoạch cần nêu cơ sở thử thân và thử đệm, phương pháp lấy mẫu, đồng hồ đo, biên bản nghiệm thu, chứng chỉ vật liệu, dập nhãn, đóng gói và thông báo chứng kiến. Như vậy hai bên có thời gian giữ khung thử và xử lý ngoại lệ trước khi giao hàng.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'why-quotes-differ', label: '1. Vì sao hai báo giá cho cùng một chiếc van lại khác nhau' },
+	{ id: 'write-rfq', label: '2. Viết RFQ để nhận báo giá chính xác' },
+	{ id: 'read-quote', label: '3. Đọc báo giá theo từng dòng' },
+	{ id: 'hidden-costs', label: '4. Những chi phí xuất hiện sau khi trao thầu' },
+	{ id: 'appraisal', label: '5. Lập bảng chấm điểm so sánh' },
+	{ id: 'verification', label: '6. Kiểm tra trước khi thanh toán' },
+	{ id: 'pilot-order', label: '7. Đơn hàng thí điểm và mở rộng quy mô' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa mặt bích đệm đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50-DN700 PN10/16, nêm bọc EPDM' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y đệm đàn hồi UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10", đầu nối rãnh, trục nâng, có UL/FM' },
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Van một chiều bi cầu HQ44X', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'DN50-DN400 PN16, bi EPDM đóng êm' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông (SS100/65)', img: '/assets/products/overground-fire-hydrant-ssf100-65-1-6.webp', desc: 'Gang cầu theo GB 4452, 1.6 MPa, xả chống đông' }
+];
+---
+
+<Layout
+	title="So sánh báo giá van từ nhà máy Trung Quốc (2026)"
+	description="Cẩm nang mua hàng: cách viết RFQ, đọc báo giá từng dòng, phát hiện chi phí ẩn, chấm điểm và kiểm tra nhà máy trước khi trao thầu."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">So sánh báo giá van</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn mua van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Cách so sánh báo giá của nhà cung cấp van Trung Quốc mà không mất đơn hàng về sau</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: một báo giá van chỉ có thể so sánh được khi phạm vi kỹ thuật, điều kiện giao hàng, hồ sơ, thử nghiệm và điều kiện thanh toán cùng tương đương. Bài viết này hướng dẫn người mua cách viết RFQ, đọc từng dòng báo giá, phơi ra khoảng cách chi phí đến đích, chấm điểm nhà cung cấp và xác minh nhà máy van Trung Quốc trước khi phát hành đơn đặt hàng. Wanlian báo giá theo đúng RFQ chứ không niêm yết bảng giá, nên điểm khởi đầu hữu ích là một bảng kê vật tư và thông số kỹ thuật đầy đủ.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-quotes-differ" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao hai báo giá cho cùng một chiếc van lại khác nhau</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">“Cùng một chiếc van” thường chỉ là cùng một cái tên. Một nhà máy có thể báo thân gang cầu với chi tiết bên trong bằng inox, nhà máy khác dùng mác vật liệu hoặc hợp chất đệm khác. Một bên bao gồm thử thân và thử đệm, truy xuất vật liệu và bộ hồ sơ có ký xác nhận; bên kia chỉ có kiểm tra thường lệ tại xưởng. Lỗ khoan mặt bích có thể theo ANSI, DIN, EN hoặc JIS, và kích thước mặt đối mặt có thể thay đổi theo thiết kế. Hệ sơn, dập nhãn, đóng gói và xếp pallet cũng ảnh hưởng đến thứ được giao tới công trường.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Phạm vi thương mại tạo ra khoảng cách thứ hai. Số lượng đặt tối thiểu, khuôn riêng, sửa mẫu, thử mẫu, chứng chỉ vật liệu 3.1, chứng kiến FAT bên thứ ba và bao bì đặc biệt có thể xuất hiện thành dòng riêng hoặc bị bỏ qua cho đến khi làm rõ. EXW, FOB, CIF và DDP không phải những nhãn giá thay thế được cho nhau: chúng chuyển chi phí và rủi ro ở các điểm khác nhau. Trước khi hỏi vì sao báo giá cao, hãy hỏi xem hai nhà cung cấp có đang định giá cùng một phạm vi giao hàng hay không.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy dựng một bảng so sánh duy nhất trước khi đàm phán. Đặt model, kích thước danh nghĩa, cấp áp suất, kiểu đầu nối, vật liệu, tiêu chuẩn, kiểm định, hồ sơ, số lượng, điểm đến và ngày cần hàng vào những cột cố định. Danh mục kiểm tra mua van B2B là tài liệu đồng hành hữu ích để làm rõ phạm vi đó.</p>
+
+			<h2 id="write-rfq" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Viết RFQ để nhận báo giá chính xác</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một RFQ phải cho nhà máy trả lời mà không phải đoán. Hãy đính kèm bảng van hoặc bảng kê vật tư, bản vẽ, môi chất làm việc, nhiệt độ và áp suất vận hành, số lượng theo từng cỡ, cảng đến, khung thời gian giao hàng yêu cầu và tiêu chuẩn áp dụng. Nêu rõ van dùng cho phòng cháy chữa cháy, cấp nước, công nghệ hay thay thế. Thêm chi tiết tiêu chuẩn đầu nối như cấp ANSI hoặc lỗ khoan DIN/EN/JIS thay vì chỉ ghi “mặt bích”.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đưa yêu cầu hồ sơ vào chính từng dòng hàng. Yêu cầu chỉ định mác vật liệu thân và chi tiết bên trong, vật liệu đệm, biên bản thử áp, chứng chỉ 3.1 khi cần, dữ liệu lớp phủ, mẫu dập nhãn, ảnh đóng gói và kế hoạch kiểm tra thử nghiệm. Nếu bên thứ ba sẽ chứng kiến FAT, hãy nêu điểm dừng và biên bản nghiệm thu. Với thiết bị chữa cháy, yêu cầu bằng chứng có thể đối chiếu với đúng model; đừng bao giờ chấp nhận “tương đương thương hiệu nổi tiếng” thay cho chứng nhận hay liệt kê kiểm định có thể xác minh.</p>
+			<p class="text-gray-700 leading-relaxed">Yêu cầu mọi nhà thầu ghi rõ các nội dung loại trừ và sai lệch trong một cột riêng. Cột sai lệch để trống không phải là xác nhận. Buộc nhà cung cấp nêu loại tiền, thời hạn hiệu lực, thời gian sản xuất, số lượng tối thiểu, cơ sở bảo hành, cơ cấu thanh toán, điều kiện Incoterm và giả định về điểm đến. Wanlian vận hành bằng dây chuyền sản xuất riêng cùng năng lực cộng tác đã đánh giá, và báo giá theo phạm vi RFQ để tuyến sản xuất được khớp với loại van và hồ sơ yêu cầu.</p>
+
+			<h2 id="read-quote" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Đọc báo giá theo từng dòng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy đọc báo giá như một chào kỹ thuật, không phải một con số duy nhất. Bắt đầu bằng mã sản phẩm và phiên bản chính xác, rồi kiểm tra cấp áp suất, dải kích thước danh nghĩa, kiểu đầu nối, tiêu chuẩn mặt đối mặt và bảng vật liệu. Xác nhận van cửa mặt bích đệm đàn hồi Z41X được báo giá có đúng cấu hình yêu cầu, chứ không phải một van cửa trông giống nhưng dùng nêm hoặc lỗ khoan khác.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Trường trong báo giá</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cần xác nhận gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vì sao ảnh hưởng quyết định</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van và vật liệu</td>
+							<td class="px-4 py-3 text-gray-700">Thân, nắp, trục, chi tiết bên trong, nêm hoặc bi, đệm và gioăng</td>
+							<td class="px-4 py-3 text-gray-700">Tuổi thọ, khả năng chống ăn mòn và phạm vi phê duyệt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu nối</td>
+							<td class="px-4 py-3 text-gray-700">Lỗ khoan ANSI, DIN, EN hoặc JIS; đầu rãnh hoặc ren</td>
+							<td class="px-4 py-3 text-gray-700">Khả năng lắp tại công trường và rủi ro phải gửi thêm chuyến hàng tốn kém</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thử nghiệm và hồ sơ</td>
+							<td class="px-4 py-3 text-gray-700">Thử thân/đệm theo API 598, chứng chỉ, FAT và bộ hồ sơ</td>
+							<td class="px-4 py-3 text-gray-700">Bằng chứng nghiệm thu và truy xuất sau khi giao hàng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cơ sở giao hàng</td>
+							<td class="px-4 py-3 text-gray-700">EXW, FOB, CIF hoặc DDP, địa điểm nêu tên và các khoản đã bao gồm</td>
+							<td class="px-4 py-3 text-gray-700">Chi phí đến đích, chuyển rủi ro và khối lượng việc nhập khẩu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thanh toán và giải ngân</td>
+							<td class="px-4 py-3 text-gray-700">T/T 30/70 hoặc L/C trả ngay, điều kiện kiểm định và hồ sơ</td>
+							<td class="px-4 py-3 text-gray-700">Mức độ rủi ro tiền mặt và khả năng kiểm soát trước khi giao hàng</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Sau đó hãy soi phần chữ nhỏ. “Đóng gói tiêu chuẩn” có thể không phải đóng gói xuất khẩu, và “giấy chứng nhận thử” có thể không phải báo cáo gắn với số serial của bạn. Xác nhận pallet ISPM-15, nhãn, đệm dự phòng, tài liệu hướng dẫn và ảnh có được tính trong giá hay không. Với ứng dụng chữa cháy, hãy so sánh đúng giấy liệt kê, dập nhãn và bằng chứng kiểm định, không chỉ mô tả sản phẩm quen thuộc. Khi ngôn ngữ thử nghiệm chưa rõ, hãy tham chiếu hướng dẫn thử áp theo API 598.</p>
+
+			<h2 id="hidden-costs" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Những chi phí xuất hiện sau khi trao thầu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chi phí giao đến đích bắt đầu từ chiếc van được báo giá nhưng không dừng ở đó. Với EXW, bạn có thể phải tự thu xếp lấy hàng tại xưởng và chặng nội địa. Với FOB, nhà cung cấp thường làm thủ tục xuất khẩu đến điểm xếp hàng nêu tên, còn người mua chịu cước biển và các chi phí tiếp theo. CIF bao gồm cước và bảo hiểm đến cảng nêu tên, nhưng chưa chắc gồm chi phí bến bãi tại đích, thuế hay thủ tục hải quan. DDP có thể đơn giản hơn cho người mua, nhưng vẫn phải ghi rõ loại thuế, bên đứng tên nhà nhập khẩu và phạm vi giao hàng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy lập bản đồ toàn chuỗi: vận tải nội địa, khai báo xuất khẩu, cước biển, bảo hiểm, thuế, phí cảng và bến bãi, đại lý thông quan, giao hàng chặng cuối cùng và mọi chi phí kiểm định hay lưu kho. Cộng thêm những khoản thương mại dễ bỏ sót: số lượng tối thiểu, phí khuôn mẫu, phí mẫu và thử nghiệm, chứng chỉ 3.1, FAT bên thứ ba, sơn đặc biệt, dịch nhãn, thùng carton xuất khẩu và xử lý ISPM-15. Hãy yêu cầu thời hạn hiệu lực vì cước và phụ phí có thể thay đổi giữa lúc trao thầu và lúc giao hàng.</p>
+			<p class="text-gray-700 leading-relaxed">Đừng để một báo giá trông có vẻ thấp che đi thiếu sót kỹ thuật. Thiếu mác vật liệu đệm, sai lỗ khoan mặt bích hay không có biên bản thử đều có thể tạo ra làm lại, chậm trễ và rủi ro phê duyệt, lớn hơn khoản chênh lệch ban đầu. Hướng dẫn mặt bích ANSI, DIN và JIS giúp giải quyết một trong những khoảng trống phạm vi phổ biến nhất trước khi phát hành đơn hàng.</p>
+
+			<h2 id="appraisal" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Lập bảng chấm điểm so sánh</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy dùng bảng chấm điểm có trọng số thay vì chọn dòng giá thấp nhất. Một bảng điểm thực dụng dành phần quan tâm lớn nhất cho độ phù hợp kỹ thuật và bằng chứng tuân thủ, sau đó đến độ rõ ràng của chi phí đến đích, kiểm soát chất lượng, thời gian giao hàng, trao đổi thông tin và rủi ro thanh toán. Trọng số cụ thể phải phản ánh hậu quả khi hỏng hóc: một van thay thế cho hệ tiện ích không trọng yếu được đánh giá khác với van trong gói phòng cháy chữa cháy.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tiêu chí chấm điểm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Bằng chứng cần yêu cầu</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dấu hiệu cảnh báo</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Độ phù hợp kỹ thuật</td>
+							<td class="px-4 py-3 text-gray-700">Bản vẽ, tài liệu dữ liệu, vật liệu, tiêu chuẩn đầu nối và các sai lệch</td>
+							<td class="px-4 py-3 text-gray-700">Ghi “tương đương” mà không có bằng chứng ở cấp model</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chất lượng và truy xuất</td>
+							<td class="px-4 py-3 text-gray-700">ITP, hồ sơ theo serial, nhật ký thử, chứng chỉ 3.1 và quyền tiếp cận đánh giá</td>
+							<td class="px-4 py-3 text-gray-700">Không kiểm tra được đơn vị cấp chứng chỉ hoặc phạm vi chứng chỉ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Độ rõ ràng thương mại</td>
+							<td class="px-4 py-3 text-gray-700">Incoterm, điểm đến, nội dung loại trừ, hiệu lực và bảng chi phí đến đích</td>
+							<td class="px-4 py-3 text-gray-700">Cước, thuế hoặc phí khuôn chỉ xuất hiện sau khi trao thầu</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Rủi ro thực hiện</td>
+							<td class="px-4 py-3 text-gray-700">Video nhà máy, kế hoạch năng lực, dự án tham chiếu và hồ sơ trao đổi</td>
+							<td class="px-4 py-3 text-gray-700">Từ chối đánh giá hoặc thay đổi tài khoản nhận tiền</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Hãy ghi các câu hỏi chưa được trả lời như khoản trừ điểm, không phải giả định. Một nhà cung cấp phản hồi nhanh và chỉ ra sai lệch đáng tin hơn một bên đồng ý mọi thứ rồi đổi phạm vi về sau. Giữ phiên bản báo giá, các nội dung làm rõ và bản vẽ đã duyệt kèm theo bảng chấm điểm để quyết định trao thầu vẫn có thể kiểm toán được.</p>
+
+			<h2 id="verification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Kiểm tra trước khi thanh toán</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trước khi giải ngân khoản tạm ứng, hãy xác minh pháp nhân, địa chỉ nhà máy, năng lực sản xuất, người thụ hưởng ngân hàng và đơn vị cấp hồ sơ. Yêu cầu một buổi video trực tiếp đi qua khu gia công, lắp ráp, thử áp, sơn, nhận diện kho và đóng gói. Video không thay thế được đánh giá tại chỗ, nhưng việc từ chối cho xem vận hành là cảnh báo rõ ràng. Nếu nhà cung cấp dùng năng lực cộng tác đã đánh giá, hãy xác định công đoạn nào được thuê ngoài và ai chịu trách nhiệm kiểm tra cuối.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Kiểm tra rằng chứng chỉ ghi đúng nhà sản xuất và model, và tài khoản nhận tiền khớp với pháp nhân ký hợp đồng. Chủ chứng chỉ và tài khoản thanh toán có tên khác nhau mà không giải thích được thì phải làm rõ trước khi chuyển tiền. Hãy coi “giống thương hiệu lớn” là ngôn ngữ tiếp thị cho đến khi model, giấy liệt kê, vật liệu và bằng chứng thử có thể xác minh độc lập. Để có quy trình bài bản, hãy theo hướng dẫn xác minh nhà cung cấp van Trung Quốc và xem các bước kiểm tra thiết bị chữa cháy giả mạo.</p>
+			<p class="text-gray-700 leading-relaxed">Thống nhất kế hoạch FAT trước khi sản xuất bước vào giai đoạn cuối. Xác định thử thân và thử đệm theo API 598 khi áp dụng, hiệu chuẩn đồng hồ, chọn mẫu, kiểm tra lớp phủ và dập nhãn, soát hồ sơ, thông báo chứng kiến và cách xử lý không phù hợp. Người chứng kiến của bên thứ ba thuộc tổ chức kiểu SGS hay BV có thể tăng tính độc lập, nhưng đơn đặt hàng vẫn phải định nghĩa tiêu chí nghiệm thu.</p>
+
+			<h2 id="pilot-order" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Đơn hàng thí điểm và mở rộng quy mô</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đơn hàng thí điểm biến giả định thành bằng chứng. Hãy dùng nó để đối chiếu van thực tế với bản vẽ đã duyệt, kích thước, lỗ khoan mặt bích, mô-men vận hành, lớp phủ, nhãn, đóng gói và bộ hồ sơ. Với ứng dụng cấp nước chữa cháy, hãy xác nhận cấu hình van cửa OS&Y đệm đàn hồi UL/FM và van một chiều bi cầu HQ44X theo đúng phạm vi đã duyệt, thay vì dựa vào ảnh catalogue.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy bắt đầu ở quy mô nhỏ vì chi phí phát hiện sai lệch thấp hơn trước khi sản phẩm được trải ra toàn dự án. Đơn thí điểm cũng kiểm tra khả năng trao đổi, kiểm soát thay đổi, chất lượng đóng gói, hồ sơ xuất khẩu và tốc độ khắc phục một điểm không phù hợp. Chỉ phát hành lô tiếp theo sau khi báo cáo thí điểm đã đóng và nhà cung cấp xác nhận phiên bản đã duyệt được khóa cho sản xuất.</p>
+			<p class="text-gray-700 leading-relaxed">Việc mở rộng phải giữ nguyên các cửa kiểm định, truy xuất và điều kiện thanh toán. Wanlian có thể báo giá các gói theo RFQ bằng dây chuyền riêng cùng năng lực cộng tác đã đánh giá; hãy gửi bảng van, điểm đến và hồ sơ yêu cầu để chúng tôi tách phần cung cấp tiêu chuẩn khỏi các bước kiểm tra riêng của dự án. Để hoạch định rủi ro rộng hơn, hãy đọc tài liệu về rủi ro mua hàng xuyên biên giới trước khi chốt tuyến cung ứng.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Sẵn sàng so sánh một RFQ van?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi bảng kê vật tư hoặc phiếu yêu cầu, điểm đến, tiêu chuẩn và yêu cầu hồ sơ. Wanlian báo giá theo RFQ, xác nhận phạm vi kỹ thuật và tách rõ giả định về sản xuất, kiểm định và giao hàng trước khi bạn trao thầu.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Valve%20RFQ%20Package" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá van</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20valve%20quotes%20for%20my%20BOM" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,201 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Các bạn có cung cấp cả bơm chữa cháy không?',
+		answer: 'Không. Chúng tôi sản xuất van và thiết bị đấu nối xung quanh bơm — van cách ly đầu hút và đầu xả, van một chiều, van xả áp, thiết bị đo lưu lượng và đầu nối siamese. Bơm do nhà cung cấp bơm chỉ định theo NFPA 20 hoặc quy chuẩn địa phương; lưu lượng và cột áp định mức của bơm là dữ liệu đầu vào chúng tôi cần từ bạn, không phải thứ chúng tôi tính chọn.'
+	},
+	{
+		question: 'Van cách ly đầu hút nên là van cửa hay van bướm?',
+		answer: 'Van cửa là lựa chọn thường dùng ở phía hút vì cửa van mở ra để lại lòng ống thẳng, đủ tiết diện với rất ít nhiễu tại đầu vào bơm. Van bướm được một số nơi chấp nhận, nhưng đĩa van vẫn nằm trong dòng chảy dù mở hoàn toàn. Dù dùng loại nào, van hút là van khóa mở: không bao giờ dùng để tiết lưu điều chỉnh lưu lượng bơm.'
+	},
+	{
+		question: 'Van một chiều đặt chính xác ở đâu?',
+		answer: 'Ở phía xả, giữa bơm và van cách ly đầu xả, để bảo vệ bơm khỏi dòng chảy ngược từ hệ thống và ngăn một bơm trong cụm nhiều bơm tuần hoàn nước qua bơm dự phòng đang nghỉ. Van nên có ít nhất cùng kích thước danh nghĩa với ống xả, và thiết kế đóng êm giúp tránh xung áp mà một nắp van nặng tạo ra khi dừng máy.'
+	},
+	{
+		question: 'Đồng hồ lưu lượng có thay thế được ống góp thử không?',
+		answer: 'Không. Ống góp thử tồn tại để kỹ sư chạy thử và người kiểm tra hằng năm có thể xả bơm ở các điểm xác định và đọc kết quả so với đường đặc tính đã chứng nhận, và phần lớn quy chuẩn vẫn yêu cầu thiết bị này. Đồng hồ lưu lượng là thiết bị đo thường trực giúp công trình theo dõi xu hướng hiệu năng giữa các lần thử và phát hiện suy giảm sớm. Hai thiết bị phục vụ hai mục đích khác nhau và thường được lắp cùng nhau.'
+	},
+	{
+		question: 'Đầu nối siamese cho bơm cần cỡ bao nhiêu?',
+		answer: 'Cấu hình phổ biến cho bơm cỡ trung là hai đầu vào DN65 (2.5 in) gộp vào một đầu ra mặt bích DN100 (4 in), đúng như SQD100-1.6 của chúng tôi với định mức 1.6 MPa. Kiểu ren đầu vào phải khớp với loại mà đội chữa cháy địa phương thực sự mang theo — SQS65 và KWS65 là hai tiêu chuẩn khác nhau, và một đầu vào lệch kiểu sẽ khiến đầu nối vô dụng đúng vào lúc cần nhất.'
+	},
+	{
+		question: 'Van bướm có giấy liệt kê có thay được van xả OS&Y không?',
+		answer: 'Một số quy chuẩn chấp nhận van bướm có giấy liệt kê và được giám sát ở phía xả, và điều này phổ biến trong phòng bơm chật không đủ chỗ cho trục nâng. Van cửa OS&Y vẫn là mặc định ở nơi cơ quan có thẩm quyền muốn thấy hành trình trục, vì trục nhô lên là bằng chứng vị trí không cần dụng cụ đo. Hãy xác nhận yêu cầu này trước khi phát hành bảng van.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'pump-room-duty', label: '1. Phòng bơm phải đảm nhận những gì' },
+	{ id: 'suction-side', label: '2. Phía đầu hút' },
+	{ id: 'discharge-side', label: '3. Phía đầu xả' },
+	{ id: 'check-and-relief', label: '4. Van một chiều và van xả áp' },
+	{ id: 'flow-measurement', label: '5. Đo lưu lượng và ống góp thử' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra quy định kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y đệm đàn hồi UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10", đầu nối rãnh, trục nâng, có UL/FM' },
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Van một chiều bi cầu HQ44X', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'DN50-DN400, PN16, bi EPDM đóng êm' },
+	{ slug: 'sqd100-1-6-fire-pump-adapter', name: 'Đầu nối siamese SQD100-1.6', img: '/assets/products/sqd100-1-6-fire-pump-adapter.webp', desc: 'Hai đầu vào DN65, đầu ra mặt bích DN100, 1.6 MPa' },
+	{ slug: 'smart-electromagnetic-flow-meter', name: 'Đồng hồ lưu lượng điện từ thông minh', img: '/assets/products/smart-electromagnetic-flow-meter.webp', desc: 'DN10-DN2000, cấp 0.5%, 4-20 mA / Modbus' }
+];
+---
+
+<Layout
+	title="Van phòng bơm chữa cháy: đầu hút, đầu xả và ống góp thử"
+	description="Hướng dẫn chọn van phòng bơm chữa cháy: cách ly đầu hút và đầu xả, van cửa OS&Y, van một chiều và van xả áp, đo lưu lượng và đầu nối siamese."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van phòng bơm</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn phòng bơm</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Van phòng bơm chữa cháy: đầu hút, đầu xả, xả áp và đầu nối siamese</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: bơm là cỗ máy, nhưng chính các van xung quanh quyết định cỗ máy đó có được cách ly để bảo dưỡng, được bảo vệ khỏi dòng chảy ngược, được giữ trong giới hạn áp suất, được thử theo đường đặc tính đã chứng nhận và được đội chữa cháy tiếp nước hay không. Bài viết này bao quát phía đầu hút, phía đầu xả, van một chiều và van xả áp, đo lưu lượng cùng ống góp thử, và giao diện siamese — năm quyết định tạo nên bảng van của một phòng bơm.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="pump-room-duty" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Phòng bơm phải đảm nhận những gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phòng bơm chữa cháy là giao diện thủy lực giữa một nguồn nước và một mạng phân phối vốn thường ở trạng thái đóng. Khi làm việc, hệ thống có thể nằm im nhiều năm mà không chuyển nước, rồi được yêu cầu cấp đúng lưu lượng định mức trong vài giây sau khi có tín hiệu. Mọi chiếc van trong phòng tồn tại để điều đó khả thi: cách ly một bơm để bảo dưỡng mà không phải xả toàn bộ công trình, ngăn nước chảy ngược qua một bơm dự phòng, giữ áp suất chạy không tải dưới định mức của cấu kiện yếu nhất ở hạ lưu, chứng minh hiệu năng khi được yêu cầu, và tiếp nhận nước từ xe chữa cháy khi nguồn tại chỗ không đủ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Chúng tôi không chế tạo bơm chữa cháy, và một nhà cung cấp van cũng không nên giả vờ làm được điều đó. Bơm — lưu lượng định mức, cột áp định mức, áp suất chạy không tải, động cơ và bộ điều khiển — do nhà cung cấp bơm chỉ định theo NFPA 20 hoặc quy chuẩn địa phương, và được cơ quan có thẩm quyền phê duyệt như một gói. Chúng tôi cung cấp van và thiết bị đấu nối bao quanh bơm. Sự phân biệt này có ý nghĩa thương mại: đường đặc tính bơm là tài liệu đầu vào cho bảng van, và đường đặc tính đã chứng nhận của nhà cung cấp bơm là thứ mà các phụ kiện phải chịu được.</p>
+			<p class="text-gray-700 leading-relaxed">Bảng dưới đây là bản tóm tắt phòng bơm.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấu kiện</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhiệm vụ trong phòng bơm</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tham chiếu tiêu chuẩn điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cách ly đầu hút</td>
+							<td class="px-4 py-3 text-gray-700">Cách ly bơm khỏi nguồn; đủ tiết diện, khóa mở, không bao giờ tiết lưu</td>
+							<td class="px-4 py-3 text-gray-700">Thực hành thiết bị theo NFPA 20; tiêu chuẩn liệt kê van cửa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van cách ly đầu xả</td>
+							<td class="px-4 py-3 text-gray-700">Cách ly bơm khỏi mạng để bảo dưỡng; được giám sát ở trạng thái mở</td>
+							<td class="px-4 py-3 text-gray-700">NFPA 20; UL 262 / FM 1120-1130 (van cửa)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van một chiều</td>
+							<td class="px-4 py-3 text-gray-700">Ngăn dòng chảy ngược qua bơm và ngăn tuần hoàn qua bơm dự phòng</td>
+							<td class="px-4 py-3 text-gray-700">Có liệt kê cho chữa cháy; thử áp theo GB/T 13927</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van xả áp</td>
+							<td class="px-4 py-3 text-gray-700">Giới hạn áp suất chạy không tải theo định mức của cấu kiện hạ lưu</td>
+							<td class="px-4 py-3 text-gray-700">Yêu cầu xả áp của NFPA 20; định mức cấu kiện hệ thống</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Van xả tuần hoàn</td>
+							<td class="px-4 py-3 text-gray-700">Duy trì dòng làm mát qua bơm khi nhu cầu hệ thống thấp hoặc bằng không</td>
+							<td class="px-4 py-3 text-gray-700">Hướng dẫn của nhà cung cấp bơm; yêu cầu của động cơ</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ống góp thử</td>
+							<td class="px-4 py-3 text-gray-700">Xả bơm ở các điểm xác định để nghiệm thu và thử hằng năm</td>
+							<td class="px-4 py-3 text-gray-700">Thực hành thử nghiệm thu hiện trường theo NFPA 20</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu nối siamese</td>
+							<td class="px-4 py-3 text-gray-700">Cho xe chữa cháy tiếp nước vào ống góp đầu xả của bơm</td>
+							<td class="px-4 py-3 text-gray-700">Tiêu chuẩn khớp nối của đội chữa cháy địa phương</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="suction-side" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Phía đầu hút</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phía đầu hút là nơi phòng bơm hay bị làm sai nhất, vì đây là phía ít dung sai nhất. Bơm ly tâm chữa cháy có yêu cầu cột áp hút dương thực, và mọi thứ ở thượng lưu làm tăng tổn thất hoặc tạo xoáy đều ăn vào phần dự trữ đó: một van thiếu cỡ, một ống thu nhỏ bắt thẳng vào mặt bích, hai khuỷu trong cùng một mặt phẳng, một lọc chưa ai vệ sinh từ lúc chạy thử. Van cách ly nên có cùng kích thước danh nghĩa với ống hút, không thu nhỏ tại thân van, và được lắp sao cho cửa van mở ra tạo lòng dẫn sạch cho dòng chảy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đó là lý do nên dùng van cửa thay vì van bướm ở đầu hút. Cửa van mở hoàn toàn rút hẳn ra khỏi dòng chảy; đĩa van bướm thì không, và ở gần đầu vào bơm, nhiễu sinh ra đúng là thứ nhà cung cấp bơm yêu cầu bạn tránh. Van cửa OS&Y đệm đàn hồi UL/FM của chúng tôi bao dải 2 in đến 10 in (DN50-DN250) với đầu nối kiểu rãnh để lắp nhanh; với các đấu nối cấp nước đô thị lớn hơn, nơi hồ sơ theo tiêu chuẩn cấp nước thay vì giấy liệt kê chữa cháy, van cửa mặt bích đệm đàn hồi Z41X chạy từ DN50 đến DN700 (2 in đến 28 in) ở PN10/PN16 với nêm bọc EPDM.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba điểm thực tế cần có trong hồ sơ trình duyệt. Thứ nhất, van hút là van khóa mở: mở hoàn toàn khi chạy thử, khóa hoặc giám sát ở vị trí đó, và không bao giờ dùng để điều chỉnh lưu lượng — lưu lượng bơm được điều chỉnh ở phía xả hoặc bằng van xả áp. Thứ hai, đồng hồ áp kép tại mặt bích hút không phải thiết bị tùy chọn; đó là cách duy nhất để người kiểm tra thấy bơm đang bị thiếu nước. Thứ ba, nếu nguồn nước có thể mang theo rác, lọc phải đặt ở thượng lưu bơm kèm chỉ thị chênh áp, vì một lọc tắc không thể phân biệt với một tuyến cấp nước bị sụp cho đến khi có người đọc đồng hồ.</p>
+
+			<h2 id="discharge-side" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Phía đầu xả</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van cách ly đầu xả có nhiệm vụ khác van hút: nó cách ly bơm khỏi một mạng có thể đang ở áp suất tĩnh đầy đủ, nghĩa là nó phải đóng được khi có áp và mở được khi có áp. Đó là lý do thiết kế trục vít ngoài (OS&Y) là lựa chọn thông thường. Trục nâng cho bất kỳ ai đứng trong phòng biết van đang mở hay đóng, không cần đồng hồ, không cần công tắc, không cần đi tới tủ điều khiển — thông tin hữu ích nhất trong một phòng bơm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van đầu xả được giám sát ở trạng thái mở. Trong hệ thống được giám sát, van mang công tắc chống mở trái phép đấu về tủ báo cháy, nên việc đóng van để bảo dưỡng sẽ tạo tín hiệu giám sát thay vì âm thầm vô hiệu hóa bơm. Nếu bảng van của bạn không nêu công tắc, nhà thầu sẽ lắp thứ đang có trên xe, và kỹ sư chạy thử sẽ là người phát hiện. Hãy chỉ định công tắc, chỉ định điện áp và chỉ định tủ nhận tín hiệu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đồng hồ áp phải có ở cả hai phía van một chiều, và với hệ nhiều bơm, mỗi bơm cần van đầu xả riêng để có thể bảo dưỡng một máy trong khi máy kia gánh tải. Khi phòng chật và quy chuẩn chấp nhận van bướm có giấy liệt kê, được giám sát ở phía xả, van bướm wafer có tín hiệu DN80 ở PN16 là phương án thay thế gọn hơn — nhưng OS&Y vẫn là mặc định ở mọi nơi người kiểm tra muốn thấy hành trình trục.</p>
+
+			<h2 id="check-and-relief" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Van một chiều và van xả áp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van một chiều nằm giữa bơm và van cách ly đầu xả và đảm nhận ba nhiệm vụ cùng lúc. Nó ngăn nước từ mạng chảy ngược qua một bơm đang nghỉ. Nó ngăn một bơm đang chạy tuần hoàn nước qua bơm dự phòng thay vì đưa vào hệ thống. Và khi dừng máy, nó chịu xung dòng chảy ngược mà nếu không sẽ tới cánh bơm. Hãy chọn cỡ theo ống xả, không theo một cỡ “tương đương” danh nghĩa — một van một chiều thiếu cỡ vừa gây tổn thất cột áp vừa là nguồn ồn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Việc chọn kiểu van theo chất nước. Van một chiều lá lật rẻ và quen thuộc nhưng nắp van đập mạnh; trên đầu xả bơm, điều đó tạo va đập thủy lực và về lâu dài làm nứt mặt đệm. Van một chiều bi cầu như HQ44X, DN50-DN400 (2 in đến 16 in) ở PN16, dùng một viên bi lăn bọc EPDM đi theo dòng chảy và hạ dần lên mặt đệm, cho tổn thất cột áp thấp, lưu lượng khởi động thấp và đóng êm không va đập. Van cũng khó bị chặn, điều này quan trọng với nguồn nước thô và nguồn nối với hệ thoát nước. Van một chiều hai lá kiểu wafer là phương án tiết kiệm không gian khi tuyến ống ngắn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Xả áp là chức năng riêng và thường bị bỏ sót khỏi bảng van do nhầm lẫn. Bơm chữa cháy được phép chạy ở chế độ không tải, khi hệ thống không có nhu cầu, và tại điểm đó bơm tạo ra áp suất lớn nhất — cao hơn định mức của mọi cấu kiện ở hạ lưu. Khi áp suất chạy không tải vượt định mức của các cấu kiện hệ thống, van xả áp sẽ xả phần dư, thông thường về phía hút hoặc ra chỗ thoát. Van được đặt để bảo vệ cấu kiện yếu nhất, không phải để cắt bớt hiệu năng bơm, và phải được chọn cỡ theo lưu lượng xả tại mức đặt đó. Van xả tuần hoàn là thiết bị riêng, duy trì dòng làm mát qua bơm khi hệ thống đóng.</p>
+
+			<h2 id="flow-measurement" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Đo lưu lượng và ống góp thử</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bơm chữa cháy được nghiệm thu trên hiệu năng đo được, không phải trên nhãn máy. Ống góp thử — một cụm van mềm, thường 2.5 in (65 mm), đấu nhánh từ phía xả — cho kỹ sư chạy thử xả bơm ở nhiều điểm tới mức tối đa và vẽ kết quả so với đường đặc tính đã chứng nhận. Cụm ống góp phải được chọn cỡ và bố trí sao cho từng cửa xả đọc được và đo được lưu lượng, đồng thời có tuyến thoát nước thử không làm ngập phòng. Hãy quyết định tuyến thoát đó ngay bây giờ; cải tạo sau khi bơm đã đặt là rất tốn kém.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đồng hồ lưu lượng thường trực mang tính bổ trợ. Đồng hồ lưu lượng điện từ thông minh đặt trên ống góp đầu xả không có vật cản trong ống đo nên không thêm tổn thất áp, và cấp chính xác 0.5% hoặc 1.0% đủ để theo dõi xu hướng bơm so với đường đặc tính qua từng năm. Đầu ra xung và 4-20 mA, cùng RS485/Modbus, cho phép số đọc về hệ thống quản lý tòa nhà để mức suy giảm hiệu năng chậm hiện ra như một xu hướng thay vì một lần trượt thử hằng năm. Thiết bị có dải DN10 đến DN2000 và thông thường được chỉ định cùng cỡ với ống xả.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Phần tử cuối cùng ở phía xả là đầu nối cho đội chữa cháy. Đầu nối siamese SQD100-1.6 nhận hai đầu vào DN65 (2.5 in) có nắp và gộp thành một đầu ra mặt bích DN100 (4 in) với định mức 1.6 MPa, trong một thân chỉ dài 120 mm có van điều khiển bằng tay quay liền khối và cáp an toàn bọc thép cho các nắp. Hai đầu vào chính là điểm mấu chốt: hai xe có thể tiếp nước vào ống góp cùng lúc, điều làm nên công dụng của đầu nối trên một bơm lớn. Hãy đấu nó vào ống góp đầu xả ở hạ lưu van một chiều để áp suất từ xe bổ sung cho bơm thay vì chống lại bơm.</p>
+			<p class="text-gray-700 leading-relaxed">Đừng để kiểu đầu vào tùy may rủi. Cùng một đầu nối siamese được cấp với nắp SQS65 hoặc KWS65 vì đó là hai tiêu chuẩn khớp nối quốc gia khác nhau, và một xe không ghép được với đầu vào của bạn thì không mang lại gì. Hãy xác nhận kiểu khớp với đội chữa cháy sẽ tới công trình — cùng nguyên tắc áp dụng cho cửa trụ chữa cháy, được trình bày trong hướng dẫn về tiêu chuẩn trụ chữa cháy và van.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra quy định kỹ thuật</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Bắt đầu từ đường đặc tính bơm.</strong> Lưu lượng định mức, cột áp định mức, áp suất chạy không tải và loại động cơ. Mọi định mức ở hạ lưu được kiểm tra theo con số chạy không tải, không phải con số định mức.</li>
+				<li><strong>Nêu quy chuẩn và bản áp dụng.</strong> NFPA 20 hoặc tương đương địa phương, và việc van có giấy liệt kê có bắt buộc hay không. Chỉ một dòng này quyết định bạn mua van cửa OS&Y có liệt kê hay van cửa cấp nước tiêu chuẩn.</li>
+				<li><strong>Cho kích thước và kiểu đầu nối.</strong> Cỡ danh nghĩa đầu hút và đầu xả, tiêu chuẩn lỗ khoan mặt bích, hoặc kiểu rãnh. Lệch kiểu đầu nối là nguyên nhân phổ biến nhất của một chuyến hàng thứ hai.</li>
+				<li><strong>Chỉ định giám sát.</strong> Công tắc chống mở trái phép trên cả hai van cách ly, đấu về tủ báo cháy, kèm điện áp và kiểu tiếp điểm.</li>
+				<li><strong>Bao gồm van xả áp và mức đặt.</strong> Lưu lượng xả, áp suất đặt và nơi xả — về phía hút hay ra chỗ thoát. Đừng để nhà thầu tự chọn cỡ.</li>
+				<li><strong>Lên kế hoạch các điểm thử.</strong> Các cửa của ống góp thử, tuyến thoát nước thử, và một điểm đo có đoạn ống thẳng đủ dài theo yêu cầu của đồng hồ.</li>
+				<li><strong>Chốt kiểu siamese.</strong> Hai đầu vào DN65 vào DN100, nắp SQS65 hoặc KWS65 khớp với đội chữa cháy sẽ tới, cùng chiều cao và hướng của đầu vào tính từ mặt sàn hoàn thiện.</li>
+				<li><strong>Yêu cầu hồ sơ.</strong> Chứng chỉ vật liệu, biên bản thử áp, mã liệt kê và dữ liệu vận hành bảo trì — cùng bộ hồ sơ được mô tả trong danh mục kiểm tra mua van B2B.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hai hướng dẫn liên quan nên đọc kèm bài này: so sánh van cửa và van bướm trong phòng cháy chữa cháy cho quyết định chọn van cách ly, và các kiểu van một chiều cho việc chọn van ngăn dòng ngược chi tiết hơn.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van cho phòng bơm chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi lưu lượng và cột áp định mức của bơm, cỡ đầu hút và đầu xả, và quy chuẩn bạn đang áp dụng — kỹ sư của chúng tôi xác nhận bảng van, mức đặt xả áp và kiểu siamese trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Pump%20Room%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20valves%20for%20a%20fire%20pump%20room" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

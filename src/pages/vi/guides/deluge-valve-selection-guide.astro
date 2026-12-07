@@ -1,0 +1,191 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'when-deluge', label: '1. Khi nào hệ thống cần bảo vệ xả ngập' },
+	{ id: 'how-it-works', label: '2. Cụm van xả ngập ZSFM hoạt động như thế nào' },
+	{ id: 'actuation', label: '3. Chọn phương thức kích hoạt' },
+	{ id: 'sizing', label: '4. Chọn cỡ van theo lưu lượng và thời gian kích hoạt' },
+	{ id: 'discharge', label: '5. Đầu phun mở, lăng phun và bố trí xả' },
+	{ id: 'testing', label: '6. Chạy thử và kiểm tra định kỳ' },
+	{ id: 'rfq-checklist', label: '7. Danh mục RFQ cho van xả ngập' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Khác biệt chính giữa van xả ngập và van tiền hành động là gì?',
+		answer: 'Hệ xả ngập có đầu phun hoặc vòi phun mở, nên khi van xả ngập mở thì nước đi tới mọi điểm xả cùng lúc. Hệ tiền hành động thường có đầu phun kín và dùng phát hiện để mở van điều khiển trước khi một đầu phun xả nước. Xả ngập được chọn cho việc phủ nhanh và đồng thời; tiền hành động được chọn khi phải hạn chế xả nước nhầm. Hãy xác nhận khóa liên động và trình tự theo tiêu chuẩn ở bản hiện hành.'
+	},
+	{
+		question: 'Van xả ngập nên dùng giải phóng bằng điện hay bằng thủy lực?',
+		answer: 'Hãy chọn phương thức giải phóng từ thiết kế phát hiện, yêu cầu của khu vực nguy hiểm, nguồn điện sẵn có và trình tự an toàn khi mất điện mà dự án yêu cầu. Giải phóng bằng điện thuận tiện khi tủ báo cháy và mạch solenoid có giám sát đã được đặc tả. Giải phóng thủy lực hoặc khí nén phù hợp với công trình ưu tiên một tuyến áp riêng hoặc đầu dò khí nén. Wanlian cấp cụm van và phụ kiện tương thích; trình tự của tủ điều khiển phát hiện phải do người thiết kế hệ thống xác nhận.'
+	},
+	{
+		question: 'Hệ xả ngập cần được bảo vệ thế nào ở vùng khí hậu lạnh?',
+		answer: 'Hãy giữ cụm van xả ngập và bộ phụ kiện trong không gian có sưởi, tiếp cận được, bất cứ khi nào có thể, và tránh để tuyến ống lộ thiên chứa nước ở nơi có thể đóng băng. Bố trí thu và xả nước ngưng cho tuyến phát hiện, bọc cách nhiệt các đoạn dễ tổn thương, và dùng bố trí khô hoặc khí nén đã được chấp thuận khi thiết kế yêu cầu. Không được thay bằng dung dịch chống đông hay sửa đổi bộ phụ kiện khi chưa có ý kiến của cơ quan có thẩm quyền. Hãy xác nhận phương pháp chống đông theo bản tiêu chuẩn hiện hành.'
+	},
+	{
+		question: 'Làm sao bảo vệ tuyến phát hiện khỏi việc kích hoạt nhầm?',
+		answer: 'Hãy tách tuyến phát hiện khỏi các điều khiển phục vụ vận hành thông thường, giám sát áp suất hoặc trạng thái mạch của tuyến, bảo vệ các thiết bị lộ thiên khỏi va đập, và dùng trình tự của tủ giải phóng mà cấp nguy cơ yêu cầu. Thiết bị giải phóng bằng tay phải có nắp bảo vệ nhưng vẫn tiếp cận được, còn các đầu nối thử phải được đánh dấu rõ và phục hồi sau khi thử. Phát hiện thủy lực, khí nén và điện đều cần giám sát báo động và sự cố riêng. Ma trận nguyên nhân - kết quả cuối cùng phải được phê duyệt trước khi chạy thử.'
+	},
+	{
+		question: 'Thư hỏi hàng van xả ngập cần gồm những thông tin gì?',
+		answer: 'Hãy gửi mô tả nguy cơ, diện tích được bảo vệ, lưu lượng và áp suất thiết kế, cỡ danh nghĩa và kiểu đầu nối của van, bố trí đầu phun mở hoặc lăng phun, phương thức phát hiện, trình tự kích hoạt yêu cầu, nhiệt độ môi trường, bố trí thoát nước và bản tiêu chuẩn áp dụng. Đồng thời đề nghị cung cấp bản vẽ bộ phụ kiện, dữ liệu vật liệu, biên bản thử áp, thông tin phụ tùng và hướng dẫn vận hành. Nếu cần chứng nhận hay phê duyệt, hãy nêu rõ và đề nghị nhà cung cấp xác nhận tài liệu hiện hành.'
+	},
+	{
+		question: 'Wanlian có cấp tủ điều khiển phát hiện của hệ xả ngập không?',
+		answer: 'Wanlian cấp cụm van xả ngập cùng các van và phụ kiện giám sát đi kèm, gồm cụm ZSFM và các linh kiện cách ly hoặc điều khiển phù hợp. Chúng tôi không giới thiệu tủ điều khiển phát hiện như một phần của gói van tiêu chuẩn khi tủ đó không được cấp. Tủ giải phóng, đầu dò và việc lập trình nguyên nhân - kết quả nên được đặc tả cùng nhà thầu báo cháy hoặc nhà thầu phát hiện chuyên ngành, rồi đối chiếu với bộ phụ kiện van và trình tự của công trình.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Cụm van báo động xả ngập (dòng ZSFM)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Cụm van xả ngập kiểu ướt phía dưới cho hệ đầu phun mở và lăng phun' },
+	{ slug: 'pre-action-alarm-system-zsfy', name: 'Hệ báo động tiền hành động xả ngập (dòng ZSFY)', img: '/assets/products/pre-action-alarm-system-zsfy.jpg', desc: 'Cụm tiền hành động liên động đơn và liên động kép' },
+	{ slug: 'manual-fire-water-cannon-ps', name: 'Lăng phun nước chữa cháy bằng tay (dòng PS)', img: '/assets/products/manual-fire-water-cannon-ps.webp', desc: 'Lăng phun cố định cho nhiệm vụ xả ngập và lăng phun' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y đế đàn hồi UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10", đầu rãnh, trục nổi, chứng nhận UL/FM' }
+];
+---
+
+<Layout
+	title="Van xả ngập: chọn cỡ và phương thức kích hoạt (2026)"
+	description="Van xả ngập ZSFM hoạt động thế nào, chọn cỡ theo lưu lượng và thời gian kích hoạt, phương thức giải phóng, bố trí đầu phun mở và dữ liệu RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Van xả ngập</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van xả ngập</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn cỡ và chọn loại van xả ngập: hệ đầu phun mở và lăng phun</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: van xả ngập là cổng điều khiển giữa nguồn nước có áp và một mạng đầu phun mở, vòi phun hoặc lăng phun. Tuyến phát hiện hoạt động trước; sau đó van cho nước vào toàn bộ các điểm xả mở cùng lúc. Chọn đúng bắt đầu từ nguy cơ và lưu lượng thiết kế, rồi kiểm tra khả năng theo Kv hoặc Cv, tổn thất áp, thời gian kích hoạt, phương thức kích hoạt, thoát nước và khả năng tiếp cận thử nghiệm. Nội dung dưới đây giải thích cụm ZSFM, so sánh với hệ ướt, khô và tiền hành động, cùng những thông tin người mua nên đưa vào RFQ.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="when-deluge" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Khi nào hệ thống cần bảo vệ xả ngập</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảo vệ xả ngập phù hợp khi đám cháy có thể phát triển nhanh, khi toàn bộ khu vực nguy hiểm phải được làm ướt cùng lúc, hoặc khi một lăng phun định hướng phải nhận nước ngay sau khi phát hiện. Ví dụ điển hình gồm phông sân khấu và khoảng treo trên sân khấu nhà hát, nhà chứa máy bay, máy biến áp, băng tải, khu vực xe và các ứng dụng tiền hành động bọt - nước. Đặc điểm quyết định là đầu phun hoặc vòi phun để mở. Nước không chờ một bầu thủy tinh riêng lẻ hoạt động; một trình tự giải phóng đưa nước đi khắp mạng mở.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cái giá phải trả là nhu cầu nước có chủ đích. Người thiết kế hệ xả ngập phải tính tới mọi điểm xả mở có thể cùng hoạt động, nguồn cấp khả dụng tại đầu vào van, ma sát ống và áp suất cần thiết tại đầu ra bất lợi nhất về thủy lực. EN 12845 và NFPA 13 yêu cầu van xả ngập cấp đủ nước cho mọi đầu ra mở một cách nhanh chóng sau khi phát hiện, thường được nêu là khoảng 60 giây, nhưng bản tiêu chuẩn điều chỉnh và cấp nguy cơ của dự án quyết định cơ sở thiết kế chính xác. Luôn xác nhận yêu cầu theo bản hiện hành.</p>
+			<p class="text-gray-700 leading-relaxed">Quyết định không đơn giản là chọn van lớn nhất có sẵn. Một van một chiều báo động ướt như <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">van một chiều báo động ướt ZSFZ</a> thuộc một bố trí sprinkler kín, thường đóng, khác hẳn. Với hệ đầu phun mở, <a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">cụm van báo động xả ngập ZSFM</a> là điểm khởi đầu phù hợp, tùy thuộc tính toán thủy lực và yêu cầu phê duyệt.</p>
+
+			<h2 id="how-it-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cụm van xả ngập ZSFM hoạt động như thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Van xả ngập được giữ đóng nhờ bố trí nước mồi trong khi phía cấp vẫn có áp. Một mạch phát hiện độc lập cảm nhận nguy cơ và giải phóng bộ phụ kiện theo trình tự thủy lực, khí nén hoặc điện. Khi áp giữ bị mất hoặc thiết bị giải phóng hoạt động, màng hoặc nắp chính dịch chuyển và nước cấp vào tuyến ống xả ngập. Nước sau đó tới mọi đầu phun, vòi phun hoặc lăng phun đang mở thay vì chờ từng đầu ra hoạt động theo nhiệt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Cụm ZSFM nên được xem xét như một tổ hợp, không chỉ như một thân van. RFQ cần xác định cỡ van, kiểu đầu nối vào và ra, bộ phụ kiện nước mồi, bố trí xả và thử, đầu ra báo động, công tắc áp suất và thiết bị giải phóng khẩn cấp bằng tay. Đường báo động có thể dẫn động chuông động cơ nước hoặc truyền áp về tủ có giám sát, tùy bộ phụ kiện được chỉ định. Một van cách ly có giám sát phía trên và một bố trí thử có kiểm soát phía dưới giúp cụm bảo trì được mà không phải giấu một van đang đóng.</p>
+			<p class="text-gray-700 leading-relaxed">Wanlian cấp cụm van xả ngập cùng các van và phụ kiện giám sát đi kèm. Tủ phát hiện, đầu dò và logic nguyên nhân - kết quả đã lập trình không được mặc nhiên coi là bao gồm khi chúng do một nhà chuyên ngành khác cung cấp. Ranh giới đó phải xuất hiện trên bảng thiết bị để người lắp biết ai chịu trách nhiệm về mạch giải phóng, thông báo báo động và trình tự phục hồi.</p>
+
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểu hệ thống</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điều kiện xả</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Logic lựa chọn điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Xả ngập</td>
+							<td class="px-4 py-3 text-gray-700">Mọi đầu ra mở cùng chảy sau khi van kích hoạt</td>
+							<td class="px-4 py-3 text-gray-700">Làm ướt nhanh, đồng thời một khu vực nguy cơ cao</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ống ướt</td>
+							<td class="px-4 py-3 text-gray-700">Chỉ các đầu phun hoạt động theo nhiệt mới xả</td>
+							<td class="px-4 py-3 text-gray-700">Không gian có sưởi với đầu phun kín</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Ống khô</td>
+							<td class="px-4 py-3 text-gray-700">Khí thoát ra trước khi nước vào mạng khô</td>
+							<td class="px-4 py-3 text-gray-700">Khu vực đóng băng không cho phép hệ ướt</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tiền hành động</td>
+							<td class="px-4 py-3 text-gray-700">Phát hiện mở van; đầu phun kín vẫn kiểm soát việc xả</td>
+							<td class="px-4 py-3 text-gray-700">Không gian nhạy với nước cần thêm điều kiện giải phóng</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="actuation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Chọn phương thức kích hoạt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tuyến phát hiện tách khỏi tuyến ống phân phối nước và tác động trước van xả ngập. Một tuyến phát hiện thủy lực chứa đầy chất lỏng có thể giải phóng qua một thiết bị thí điểm; tuyến khí nén có thể dùng áp suất khí và bố trí thí điểm khô; giải phóng bằng điện dùng solenoid có giám sát và tủ giải phóng. Việc chọn phụ thuộc môi trường công trình, hạ tầng tiện ích sẵn có, tuyến đi cáp, triết lý giám sát và trình tự yêu cầu cho giải phóng bằng tay, báo động và phục hồi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Giải phóng bằng điện thường thuận tiện khi đã có đầu dò, tủ báo cháy và các điểm trạng thái từ xa. Giải phóng thủy lực hoặc khí nén có thể được ưu tiên khi triết lý điều khiển là cục bộ hoặc khi tuyến phát hiện phải độc lập với một mạch điện dài. <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">Van cửa điều khiển solenoid kiểu rãnh GKZF1</a> có thể phù hợp với bố trí van điều khiển bằng điện, nhưng ngõ ra của tủ giải phóng, điện áp, giám sát và cách phục hồi vẫn cần được người thiết kế hệ thống xác nhận.</p>
+			<p class="text-gray-700 leading-relaxed">Với phương án tiền hành động, <a href="/vi/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">hệ báo động tiền hành động ZSFY</a> là một so sánh hữu ích vì trình tự liên động đơn và liên động kép áp đặt các điều kiện giải phóng khác nhau. Đừng chọn chỉ theo chữ điện: hãy ghi rõ điều gì xảy ra khi mất điện, mất áp thí điểm, đầu dò báo động, giải phóng bằng tay, báo động dòng chảy và khi phục hồi. Ma trận cuối cùng phải được thử như một trình tự vận hành, không chỉ được kiểm tra như một sơ đồ đấu dây.</p>
+
+			<h2 id="sizing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ van theo lưu lượng và thời gian kích hoạt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy chọn cỡ van từ nhu cầu đã tính, không chỉ từ đường kính ống nhánh. Xác lập lưu lượng thiết kế từ toàn bộ đầu phun mở, lăng phun hoặc vòi phun mà cấp nguy cơ yêu cầu cùng hoạt động, rồi kiểm tra áp suất đầu vào khả dụng và áp suất tại đầu ra xa. Van được chọn phải qua được lưu lượng yêu cầu với tổn thất chấp nhận được, trong khi bộ phụ kiện và đường báo động vẫn nằm trong dải làm việc của chúng. Kv hoặc Cv là giá trị so sánh hữu ích, nhưng phải đọc ở chênh áp tương ứng chứ không sao chép từ một điều kiện thử không liên quan.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Thời gian kích hoạt là kết quả của cả hệ thống. Nó gồm phản ứng của phát hiện, sự suy giảm áp trên tuyến thí điểm hoặc giải phóng bằng điện, việc van mở, phản ứng của bộ phụ kiện, nạp đầy tuyến ống và nước tới các đầu ra xa. EN 12845 và NFPA 13 dùng kỳ vọng cấp nước nhanh cho nhiệm vụ xả ngập, thường khoảng 60 giây để cấp tới các đầu ra mở sau khi phát hiện. Hãy xác nhận yêu cầu chính xác của dự án theo bản hiện hành, rồi kiểm chứng trên nhánh dài nhất và bất lợi nhất về thủy lực thay vì trên đầu nối thử ngắn nhất.</p>
+			<p class="text-gray-700 leading-relaxed">Tuyến phát hiện cần một phép tính riêng. Đường thí điểm dài nhất hoặc xa nhất của nó có thể quyết định sự suy giảm áp, thể tích khí, lượng nước dịch chuyển hoặc yêu cầu giám sát điện. Hãy tính cả cao độ, phụ kiện, các điểm nước ngưng và thiết bị giải phóng thực tế. Nếu điều kiện lạnh hoặc ẩm có thể tạo nước ngưng, hãy bố trí bình thu và van xả nước ngưng tại điểm thấp phù hợp. Những chi tiết này rất dễ bị bỏ khỏi một báo giá chỉ có van, và thường là lý do bài thử kích hoạt tại công trình không khớp với bản vẽ.</p>
+
+			<h2 id="discharge" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Đầu phun mở, lăng phun và bố trí xả</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu phun và vòi phun mở được bố trí để phủ kín khu vực nguy hiểm như một tổng thể. Đường kính lỗ, góc phun, khoảng cách và cao độ ảnh hưởng tới nhu cầu thủy lực, trong khi vật cản và gió có thể ảnh hưởng độ phủ thực tế. Bố trí lăng phun thêm các yếu tố tầm phun, hướng ngắm và phản lực; một <a href="/vi/products/manual-fire-water-cannon-ps/" class="text-brand-blue font-semibold hover:underline">lăng phun nước chữa cháy bằng tay PS</a> cố định có thể là một phần của nhiệm vụ xả ngập hoặc lăng phun, nhưng nguồn nước phải được kiểm tra cho lưu lượng lăng phun cùng với các đầu phun mở hoạt động đồng thời.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Chỉ bố trí cụm cách ly phía dưới khi thiết kế đã được phê duyệt cho phép, và giám sát mọi van có thể vô hiệu một phần khu vực nguy hiểm. Van xả và đầu nối thử của hệ xả ngập phải xả an toàn, không làm ngập phòng van và không đưa nước nhiễm bẩn vào đường thoát không phù hợp. Giữ đầu ra báo động nhìn thấy và tiếp cận được, đồng thời đánh dấu thiết bị giải phóng bằng tay để người vận hành nhận ra trong tình huống khẩn cấp mà không nhầm với van thử hay van xả.</p>
+			<p class="text-gray-700 leading-relaxed">Để có bối cảnh hệ thống, hãy so sánh các giả thiết thủy lực với hướng dẫn hệ sprinkler ESFR và <a href="/vi/guides/fire-sprinkler-system-wet-dry-preaction/" class="text-brand-blue font-semibold hover:underline">hướng dẫn hệ ướt, khô và tiền hành động</a>. Nơi có thêm bọt, hãy xem hướng dẫn hệ trộn bọt để van xả ngập, thiết bị trộn dung dịch và các thiết bị xả được xử lý như một trình tự thủy lực và điều khiển thống nhất.</p>
+
+			<h2 id="testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Chạy thử và kiểm tra định kỳ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chạy thử phải chứng minh cả đường nước và đường giải phóng. Hãy xác nhận van cấp phía trên và các van cách ly bộ phụ kiện ở đúng vị trí dự kiến, áp nước mồi ổn định, đường xả thông và đầu ra báo động đã đấu nối. Vận hành giải phóng bằng tay và trình tự phát hiện bình thường một cách riêng rẽ ở nơi quy trình được phê duyệt cho phép, rồi ghi lại thời gian từ lúc giải phóng tới khi van hoạt động, tới tín hiệu báo động và tới khi nước tới đầu ra xa đại diện.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy thử đường bypass và đường xả mà không để lại một lối mở bị che giấu. Kiểm tra chuông động cơ nước hoặc công tắc áp suất, việc truyền báo động, các tiếp điểm giám sát và phục hồi. Một công tắc hoặc thiết bị chỉ báo dòng chảy phía dưới có thể hỗ trợ giám sát trạng thái; hướng dẫn công tắc dòng chảy cho bối cảnh rộng hơn về cách chọn và giám sát tín hiệu đó. Trước mùa mưa hoặc một giai đoạn vận hành rủi ro cao khác, hãy thực hiện bài thử kích hoạt theo kế hoạch với chủ sở hữu, nhà thầu báo cháy và yêu cầu của cơ quan có thẩm quyền được thống nhất.</p>
+			<p class="text-gray-700 leading-relaxed">Bảo trì định kỳ nên theo NFPA 25 hoặc bộ luật bảo trì địa phương áp dụng cùng hướng dẫn của nhà sản xuất van. Hãy kiểm tra bộ phụ kiện xem có ăn mòn, xác nhận đường xả và bình thu nước ngưng không bị tắc, và ghi lại các giá trị áp suất thay vì dựa vào trí nhớ. Bài thử phải được kiểm soát để khu vực xả an toàn và hệ thống được phục hồi kịp thời. Nếu bản hiện hành thay đổi chu kỳ, tiêu chí nghiệm thu hoặc yêu cầu tài liệu, hãy xác nhận theo bản hiện hành thay vì dùng lại danh mục kiểm tra cũ.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục RFQ cho van xả ngập</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Mô tả nguy cơ.</strong> Nêu phòng hoặc quy trình, tải lượng chất cháy, diện tích được bảo vệ, và việc các đầu ra là đầu phun mở, vòi phun, lăng phun hay thiết bị bọt - nước.</li>
+				<li><strong>Cung cấp dữ liệu thủy lực.</strong> Cho biết lưu lượng thiết kế, áp suất yêu cầu tại điểm xa, áp suất cấp khả dụng, cỡ ống, cao độ và các giả thiết của phép tính thủy lực điều chỉnh.</li>
+				<li><strong>Xác định cụm van.</strong> Nêu cỡ danh nghĩa, kiểu đầu nối, vật liệu thân và bộ phụ kiện, cỡ đường xả, đầu ra báo động, bố trí thử và van cách ly có giám sát nếu có.</li>
+				<li><strong>Chỉ định việc giải phóng.</strong> Xác định phát hiện thủy lực, khí nén hay điện, chiều dài tuyến thí điểm, giải phóng bằng tay, thông số solenoid, giao diện tủ và trình tự kích hoạt yêu cầu.</li>
+				<li><strong>Xử lý môi trường.</strong> Nêu nhiệt độ môi trường tối thiểu và tối đa, vị trí trong nhà hay ngoài trời, rủi ro nước ngưng, tuyến thoát nước và mức phơi nhiễm ăn mòn.</li>
+				<li><strong>Yêu cầu tài liệu.</strong> Đề nghị bản vẽ lắp, sơ đồ bộ phụ kiện, hướng dẫn lắp và bảo trì, biên bản thử áp, thông tin vật liệu và tài liệu phê duyệt hoặc chứng nhận hiện hành khi dự án yêu cầu.</li>
+				<li><strong>Đặt bài thử nghiệm thu.</strong> Xác định thời gian kích hoạt mục tiêu, các tín hiệu báo động, việc quan sát đầu ra xa, quy trình phục hồi và hồ sơ cần có sau bài thử kích hoạt.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Với khung mua hàng rộng hơn, hãy dùng tổng quan hệ sprinkler chữa cháy cùng các hướng dẫn liên quan ở trên. Một RFQ đầy đủ cho phép Wanlian xác nhận cụm van mà không phải giả vờ thiết kế bố trí đầu dò hay toàn bộ tủ báo cháy. Kết quả là phân chia phạm vi cấp hàng rõ hơn, kiểm tra thủy lực đáng tin hơn và ít thay đổi hơn trong giai đoạn chạy thử.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần cụm van xả ngập cho hệ thống của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi lưu lượng và áp suất hệ thống, cỡ van, kiểu nguy cơ và phương thức phát hiện - kỹ sư của chúng tôi xác nhận cấu hình cụm van xả ngập trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Deluge%20Alarm%20Valve%20%28ZSFM%29" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20deluge%20valve%20group%20for%20an%20open-head%20or%20monitor%20system" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

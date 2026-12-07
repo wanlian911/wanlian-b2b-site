@@ -1,0 +1,206 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Khớp nối 2.5 inch có giống nhau ở mọi nơi không?',
+		answer: 'Không, và đây là hiểu nhầm tốn kém nhất trong việc mua vòi chữa cháy. Kích thước mô tả đường kính trong danh nghĩa của vòi hoặc của khớp nối, không mô tả cách khóa. Khớp Storz 2.5 in (65 mm), khớp John Morris 2.5 in và khớp NST 2.5 in đều lắp vừa vòi 65 mm và không chiếc nào nối được với chiếc khác nếu không có đầu chuyển.'
+	},
+	{
+		question: 'Có thể dùng đầu chuyển thay cho việc khớp đúng tiêu chuẩn không?',
+		answer: 'Đầu chuyển là giải pháp hợp lý cho một hoặc hai điểm giao diện — ví dụ một cửa trụ chữa cháy không khớp với vòi của công trình. Dùng nó như chiến lược cho toàn hệ thống là giải pháp kém, vì mỗi đầu chuyển là thêm một mối nối, thêm một gioăng, thêm một thứ dễ mất và thêm một tổn thất áp. Nếu dự án dùng nhiều vòi, hãy chỉ định khớp nối theo tiêu chuẩn địa phương và chỉ dùng đầu chuyển ở ranh giới.'
+	},
+	{
+		question: 'Vì sao khớp nối vẫn rò ở mối nối dù đã siết chặt?',
+		answer: 'Hầu như luôn là do gioăng. Gioăng có thể bị thiếu, bị cứng, bị trương do sai môi chất, hoặc sai prôfin cho kiểu khớp đó — khớp Storz kín nhờ gioăng nằm trong lòng nửa khớp, còn các kiểu ren kín nhờ long đền trong phần xoay ren cái. Một mối ren siết chặt nhưng khô vẫn rò, và gioăng hỏng hoặc thiếu là thứ đầu tiên cần kiểm tra ở mọi mối nối ướt.'
+	},
+	{
+		question: 'Khớp nối và vòi phải chịu cấp áp suất bao nhiêu?',
+		answer: 'Hãy định mức cho cả tuyến, không chỉ cho bơm. Khớp nối, vòi, đầu phun và van trụ chữa cháy đều phải chịu được áp suất lớn nhất mà hệ thống có thể tạo ra; với hệ có bơm tăng áp, đó là áp suất chạy không tải của bơm chứ không phải áp suất định mức. Khớp nhôm và van trụ chữa cháy tiêu chuẩn của chúng tôi được định mức 1.6 MPa (232 PSI); nếu hệ thống của bạn được thử cao hơn mức đó, hãy nêu rõ ngay từ bước hỏi hàng.'
+	},
+	{
+		question: 'Nên dùng khớp nhôm hay khớp đồng thau cho dự án xuất khẩu?',
+		answer: 'Nhôm nhẹ và rẻ hơn, điều này quan trọng với tuyến vòi dài và tủ có số lượng lớn, và nhôm anod hóa là lựa chọn thường dùng cho kiểu Storz và kiểu nối nhanh. Đồng thau chống ăn mòn galvanic tốt hơn trong môi trường biển và ven biển, đồng thời chịu được va đập ở phần ren tốt hơn. Mối nối nhôm với đồng thau trong không khí mặn là tổ hợp cần tránh, vì phía nhôm sẽ ăn mòn trước.'
+	},
+	{
+		question: 'Hồ sơ trình duyệt khớp nối cần có những gì?',
+		answer: 'Tên kiểu khớp và tiêu chuẩn, kích thước danh nghĩa, vật liệu và lớp hoàn thiện, áp suất làm việc, vật liệu gioăng, và cấu hình đuôi cắm vòi hoặc ren ở từng đầu. Hãy thêm một mẫu vật lý để phê duyệt với mọi dự án mà đội chữa cháy sẽ trực tiếp sử dụng thiết bị, vì một mẫu cầm tay giải quyết trong một phút những gì bản vẽ mô tả không thể.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'why-standards-matter', label: '1. Vì sao tiêu chuẩn khớp nối quyết định khả năng tương thích' },
+	{ id: 'storz', label: '2. Storz: đối xứng và vặn một phần tư vòng' },
+	{ id: 'threaded-patterns', label: '3. So sánh các kiểu ren' },
+	{ id: 'matching', label: '4. Khớp nối với trụ chữa cháy và đầu phun' },
+	{ id: 'common-mistakes', label: '5. Các lỗi thường gặp trong dự án' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra quy định kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'storz-coupling-2-5inch-aluminum', name: 'Khớp chữa cháy Storz nhôm 2.5"', img: '/assets/products/storz-coupling-2-5inch-aluminum-overlay.png', desc: 'Tiêu chuẩn Đức, vặn một phần tư vòng, 1.6 MPa, đuôi cắm' },
+	{ slug: 'fire-hydrant-hose-coupling-adapter-hs', name: 'Đầu chuyển khớp vòi trụ chữa cháy HS', img: '/assets/products/fire-hydrant-hose-coupling-adapter-hs.jpg', desc: 'DN50/DN65, nhôm anod, 1.6 MPa' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi dẹt lót cao su PVC 8-65', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Cỡ khớp chuẩn 65 mm, đường kính trong 19-400 mm' },
+	{ slug: 'adjustable-pistol-grip-fire-nozzle', name: 'Đầu phun tay cầm súng điều chỉnh', img: '/assets/products/adjustable-pistol-grip-fire-nozzle.jpg', desc: 'Đầu vào 1.5"/2"/2.5", 150-500 LPM, sương đến tia' }
+];
+---
+
+<Layout
+	title="Tiêu chuẩn khớp nối vòi chữa cháy: Storz và kiểu ren"
+	description="Tiêu chuẩn khớp nối vòi chữa cháy cho người mua xuất khẩu: Storz, John Morris, Nakajima, Machino khác nhau thế nào và cách tránh lắp lệch."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Khớp nối vòi chữa cháy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn cho người mua xuất khẩu</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Tiêu chuẩn khớp nối vòi chữa cháy: Storz, John Morris, Nakajima và Machino</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: khớp nối vòi là một quyết định về tương thích trước khi là một quyết định về sản phẩm. Hai khớp nối cùng kích thước danh nghĩa nhưng làm theo kiểu quốc gia khác nhau sẽ không nối được với nhau — và tại công trường, thất bại đó lộ ra đúng vào thời điểm tệ nhất. Bài viết này giải thích các dòng khớp nối bạn sẽ gặp trong hồ sơ mời thầu quốc tế, cách mỗi loại khóa, thị trường nào dùng loại nào, và cách chỉ định một tuyến vòi thực sự khớp với trụ chữa cháy, bơm và đầu phun ở đầu bên kia.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-standards-matter" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao tiêu chuẩn khớp nối quyết định khả năng tương thích</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Vòi chữa cháy là hàng phổ thông. Khớp nối thì không. Một đoạn vòi dẹt 65 mm nhìn chung là cùng một sản phẩm dù dệt ở châu Á hay châu Âu, nhưng khớp nối ép vào đầu vòi lại thuộc về một truyền thống chữa cháy quốc gia, và các truyền thống đó không dùng lẫn được với nhau. Mỗi kiểu được một cơ quan chữa cháy của một nước tiêu chuẩn hóa cho các phương tiện họ có vào thời điểm đó, và các tiêu chuẩn này chưa bao giờ được hài hòa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Kết quả là một ma trận tương thích mà kỹ sư mua hàng phải tự xử lý. Kích thước danh nghĩa chính là cái bẫy: 2.5 in, 65 mm, DN65 và “cỡ C” đều mô tả cùng một đường kính trong tương đương, và mỗi cách gọi đó đều có thể được chế tạo thành khớp Storz, khớp John Morris, khớp móng Nakajima, ren Machino hoặc ren NST. Không loại nào ghép được với loại nào. Kích thước cho biết khả năng lưu lượng; kiểu khớp cho biết tuyến vòi có nối được hay không.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với một dự án xuất khẩu, điều đó nghĩa là ba bên phải thống nhất trước khi phát hành đơn đặt hàng: tư vấn người lập hồ sơ kỹ thuật, đội chữa cháy sẽ tới công trình, và nhóm bảo trì sẽ kiểm tra hệ thống. Nếu hồ sơ ghi “2.5 inch kiểu nối nhanh” mà đơn vị chữa cháy địa phương dùng Storz, bạn sẽ giao thiết bị đúng kỹ thuật nhưng vô dụng khi vận hành. Hãy yêu cầu một ảnh chụp hoặc một mẫu cửa trụ chữa cháy mà đơn vị đó dùng — không phải một bản mô tả.</p>
+			<p class="text-gray-700 leading-relaxed">Hai cấu kiện giao diện quyết định phần lớn các câu hỏi này: cửa trụ chữa cháy và van tủ chữa cháy. Đầu trụ chữa cháy trong nhà SN65 là van gắn tường DN65 (2.5 in), định mức 1.6 MPa (232 PSI) và được thử tới 2.4 MPa, có sẵn đầu nối kiểu rãnh hoặc mặt bích cùng giao diện khớp bằng nhôm anod hoặc đồng thau — nhờ đó kiểu khớp có thể được chốt ngay khi đặt hàng. Thực hành trụ chữa cháy rộng hơn, gồm cả kiểu ngầm và kiểu trụ đứng, được trình bày trong hướng dẫn về tiêu chuẩn trụ chữa cháy và van.</p>
+
+			<h2 id="storz" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Storz: đối xứng và vặn một phần tư vòng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Storz là dòng khớp nối được xuất khẩu rộng nhất, và đặc điểm quyết định là nó không có đực và không có cái. Hai nửa giống hệt nhau: mỗi nửa có các vấu hoặc móc bên trong quanh vành, ấn hai nửa vào nhau và vặn một phần tư vòng là ăn khớp. Một gioăng đặt trong mặt khớp làm nhiệm vụ kín, nên mối nối không phụ thuộc mô-men ren. Kết quả là một mối nối mà một người có thể thực hiện trong một giây, trong bóng tối, khi đang đeo găng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Vì không có chiều, vòi có thể nối theo bất kỳ thứ tự nào và một đầu hỏng có thể thay bằng đúng chi tiết của đầu kia — một lợi thế tồn kho ở công trình lớn. Việc không có ren cũng có nghĩa không có gì để lệch ren, đó là lý do Storz chịu được sử dụng khắc nghiệt trong môi trường biển và công nghiệp tốt hơn các kiểu ren. Đánh đổi là các vấu lộ ra ngoài và có thể biến dạng khi va đập, và một vấu biến dạng sẽ không ăn khớp; khớp cũng hoàn toàn dựa vào gioăng, nên một gioăng thiếu hoặc bị cứng sẽ rò ngay.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các bước kích thước là danh nghĩa và theo vòi: DN50, DN65, DN80, DN100 và DN150 (2 in đến 6 in), cỡ lớn hơn có nhiều vấu hơn. Mỗi cỡ chỉ ghép với đúng cỡ đó, nên vòi DN65 không nối được vào cửa DN80 nếu không có khớp thu. Khớp Storz nhôm 2.5 in của chúng tôi theo tiêu chuẩn Đức, bằng nhôm với tùy chọn mạ đồng thau hoặc mạ crôm, định mức 1.6 MPa cho nước sạch và dung dịch bọt, có đuôi cắm cho vòi dẹt và được cấp lắp sẵn tại xưởng hoặc để rời.</p>
+			<p class="text-gray-700 leading-relaxed">Một điểm cần làm rõ trong hồ sơ trình duyệt: Storz là giao diện vòi-với-vòi và vòi-với-thiết bị, không phải ren cửa trụ chữa cháy. Một trụ chữa cháy có cửa kiểu John Morris hoặc NST cần một đầu chuyển Storz trên cửa đó — đúng vai trò của đầu chuyển dòng HS mô tả dưới đây.</p>
+
+			<h2 id="threaded-patterns" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh các kiểu ren</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Các kiểu ren và kiểu móng là nơi xảy ra phần lớn lệch khớp trong dự án, vì tên gọi xuất hiện trong hồ sơ mời thầu mà không kèm kích thước. Bốn kiểu bạn sẽ gặp nhiều nhất ngoài Bắc Mỹ là John Morris, Nakajima, Machino và kiểu nối nhanh của Anh; NST là tương đương Bắc Mỹ và xuất hiện trong phần lớn hồ sơ chịu ảnh hưởng Hoa Kỳ.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>John Morris</strong> là kiểu ren gốc Anh với một nửa đực và một nửa cái, kín nhờ long đền trong phần xoay ren cái. Ren thô và bo tròn để có thể vặn nhanh bằng tay, và khớp này là tiêu chuẩn ở Anh cùng phần lớn Trung Đông và Đông Nam Á. Khớp chắc chắn và sửa được, nhưng chậm hơn khớp vặn một phần tư vòng và ren phải được giữ sạch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Nakajima</strong> là kiểu nối nhanh của Nhật: hai cần bên ngoài trên một nửa móc vào rãnh trên nửa kia, bóp hai cần là khóa mối nối. Nhanh, không cần xoay, và là khớp vòi thông dụng ở Nhật. <strong>Machino</strong> là kiểu ren của Nhật, dùng khi cần mối nối vặn — thường ở cửa trụ chữa cháy và thiết bị chứ không ở chính cuộn vòi. Hai kiểu cùng tồn tại trong thực hành của Nhật, đó là lý do hồ sơ kỹ thuật cho thị trường Nhật thường nêu cả hai.</p>
+			<p class="text-gray-700 leading-relaxed">Kiểu <strong>nối nhanh</strong> (thường viết “Inst”) là khớp móng kiểu Anh: hai cần bám vào một rãnh, nguyên lý tương tự Nakajima nhưng chế tạo theo tiêu chuẩn khác và không dùng lẫn được. Cùng với Storz, đây là những kiểu hay bị nhầm nhất ở mức “2.5 inch”, và để phân biệt phải dùng tên tiêu chuẩn chứ không phải kích thước. Bảng dưới đây là tài liệu tham chiếu ban đầu cho bước rà soát hồ sơ trình duyệt.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểu khớp</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cách khóa</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thị trường điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Storz (đối xứng)</td>
+							<td class="px-4 py-3 text-gray-700">Vặn một phần tư vòng, vấu trong, gioăng mặt khớp; hai nửa không đực không cái</td>
+							<td class="px-4 py-3 text-gray-700">Đức và Trung Âu, Trung Đông, xuất khẩu cho hàng hải và công nghiệp</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">John Morris</td>
+							<td class="px-4 py-3 text-gray-700">Ren đực/cái thô, kín bằng long đền</td>
+							<td class="px-4 py-3 text-gray-700">Anh, Trung Đông, Singapore, Malaysia, Hồng Kông</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nakajima</td>
+							<td class="px-4 py-3 text-gray-700">Hai cần móng bám rãnh, kiểu nối nhanh</td>
+							<td class="px-4 py-3 text-gray-700">Nhật Bản và các dự án do Nhật chỉ định ở châu Á</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Machino</td>
+							<td class="px-4 py-3 text-gray-700">Ren đực/cái, mối nối vặn</td>
+							<td class="px-4 py-3 text-gray-700">Nhật Bản, Hàn Quốc, Đài Loan</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nối nhanh (Inst)</td>
+							<td class="px-4 py-3 text-gray-700">Hai cần móng, kiểu móng của Anh</td>
+							<td class="px-4 py-3 text-gray-700">Anh, các thị trường Khối Thịnh vượng chung, công trình tổ chức</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">NST / NH (ANSI)</td>
+							<td class="px-4 py-3 text-gray-700">Ren V thô, đực/cái, kín bằng long đền</td>
+							<td class="px-4 py-3 text-gray-700">Hoa Kỳ, Canada, các dự án do Hoa Kỳ chỉ định</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="matching" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Khớp nối với trụ chữa cháy và đầu phun</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một tuyến vòi có ít nhất ba mối nối: trụ chữa cháy hoặc van tủ tới vòi, vòi tới vòi, và vòi tới đầu phun. Mỗi mối có thể là một kiểu khác nhau, và mỗi mối là một chỗ mà tuyến vòi có thể thất bại. Cách làm thực tế là chốt kiểu khớp tại trụ chữa cháy, vì đó là giao diện bạn không thể thay đổi — nó do đội chữa cháy địa phương quy định — rồi mang kiểu khớp đó suốt theo vòi tới đầu phun.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Khi cửa trụ chữa cháy và vòi khác kiểu, một đầu chuyển sẽ nối chúng. Đầu chuyển khớp vòi trụ chữa cháy dòng HS được gia công từ nhôm T6 anod hóa cứng ở cỡ DN50 và DN65 (2 in đến 2.5 in), có seal ren trong bằng EPDM tự kín và định mức 1.6 MPa (232 PSI), nên có thể đưa một vòi Storz hoặc vòi nối nhanh khác lên cửa trụ chữa cháy có ren mà không cần mối nối thứ hai. Hãy giữ số đầu chuyển ở mức thấp: mỗi mối nối thêm là thêm một gioăng dễ mất.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu vòi là quyết định thứ hai. Vòi dẹt lót cao su PVC ở cấu hình Model 8-65 (65 mm) nhận khớp chuẩn 65 mm, và cùng loại vòi có sẵn từ đường kính trong 19 mm đến 400 mm cho các nhiệm vụ khác, với khớp nhôm hoặc đồng thau tiêu chuẩn và hệ ren khớp theo thị trường khi có yêu cầu. Hãy xác nhận khớp được cấp lắp sẵn tại xưởng hay để rời: lắp tại xưởng cho một cụm đã được thử, còn khớp rời cho phép nhà thầu khớp với tồn kho hiện có — cả hai đều hợp lý, nhưng là hai loại đơn hàng khác nhau.</p>
+			<p class="text-gray-700 leading-relaxed">Ở đầu xa, kiểu đầu vào của đầu phun phải khớp với khớp nối vòi. Đầu phun tay cầm súng điều chỉnh có sẵn đầu vào 1.5 in, 2 in và 2.5 in, cấp lưu lượng 150 đến 500 LPM với các chế độ từ tia thẳng đến sương rộng, nên bản 2.5 in là bản ghép với tuyến 65 mm — trực tiếp nếu khớp là kiểu ren, hoặc qua đầu chuyển tương ứng nếu tuyến dùng Storz. Hãy chốt kiểu khớp trước khi đặt đầu phun.</p>
+
+			<h2 id="common-mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Các lỗi thường gặp trong dự án</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cùng những lỗi lặp lại qua nhiều dự án, và tất cả đều tránh được ở bước lập hồ sơ kỹ thuật.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Trộn tiêu chuẩn trong một công trình.</strong> Một hồ sơ chỉ định vòi Storz, trụ chữa cháy John Morris và đầu phun NST là đang mua ba đầu chuyển cho mỗi tuyến. Hãy rà soát toàn tuyến — trụ chữa cháy, vòi, đầu phun và mọi đầu nối bơm — theo một kiểu khớp.</li>
+				<li><strong>Ghi “2.5 inch” mà không nêu kiểu khớp.</strong> Kích thước là đường kính trong, không phải cách nối. Mỗi dòng khớp nối trong bảng thiết bị phải nêu tiêu chuẩn, không chỉ đường kính.</li>
+				<li><strong>Mất gioăng và dùng sai gioăng.</strong> Gioăng rơi ra trong quá trình xử lý và hiếm khi có trong hộp phụ tùng. Hãy chỉ định gioăng dự phòng ngay trong đơn hàng và nêu vật liệu: EPDM cho nước và bọt, và vật liệu phù hợp với mọi môi chất khác.</li>
+				<li><strong>Lấy cấp áp suất chỉ theo vòi.</strong> Khớp nối, vòi và đầu phun phải chịu được áp suất lớn nhất mà hệ thống có thể tạo ra; với hệ có bơm tăng áp, đó là áp suất chạy không tải của bơm. Một cụm vòi chỉ bền bằng mối nối yếu nhất của nó.</li>
+				<li><strong>Ren hỏng khi giao hàng.</strong> Ren và móng lộ ra ngoài dễ biến dạng khi vận chuyển. Hãy chỉ định nắp bảo vệ và kiểm tra khi nhận; một khớp lệch ren trên tuyến chữa cháy là chỗ rò không thể sửa tại công trường.</li>
+				<li><strong>Lệch galvanic.</strong> Nhôm ghép với đồng thau trong không khí ven biển hoặc hàng hải sẽ ăn mòn tại mối nối. Hãy quyết định tổ hợp vật liệu một cách có chủ ý, không theo thứ đang có sẵn.</li>
+				<li><strong>Không có mẫu phê duyệt.</strong> Khi đội chữa cháy sẽ trực tiếp vận hành thiết bị, hãy phê duyệt một mẫu vật lý trước khi sản xuất.</li>
+			</ul>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra quy định kỹ thuật</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nêu kiểu khớp và tiêu chuẩn.</strong> Storz (nêu tiêu chuẩn quốc gia, ví dụ tiêu chuẩn Đức), John Morris, Nakajima, Machino, kiểu nối nhanh hoặc NST — kèm kích thước danh nghĩa, ví dụ DN65 / 2.5 in.</li>
+				<li><strong>Nêu cấu hình mối nối ở từng đầu.</strong> Đuôi cắm cho vòi dẹt, ren đực, ren cái xoay hoặc nối nhanh, để cả hai đầu của mọi hạng mục đều được xác định.</li>
+				<li><strong>Đặt cấp áp suất và áp suất thử.</strong> Áp suất làm việc cộng áp suất thử mà cụm sẽ gặp khi chạy thử; 1.6 MPa (232 PSI) là định mức khớp nhôm và van trụ chữa cháy tiêu chuẩn của chúng tôi.</li>
+				<li><strong>Chỉ định vật liệu và lớp hoàn thiện.</strong> Nhôm anod cho trọng lượng nhẹ, đồng thau cho khả năng chống ăn mòn trong môi trường biển, mạ crôm ở nơi cần chống mài mòn.</li>
+				<li><strong>Nêu vật liệu gioăng và đặt phụ tùng dự phòng.</strong> EPDM tự kín cho nước và bọt; thêm gioăng và nắp dự phòng vào chính dòng đơn hàng, không để sang một phiếu yêu cầu riêng sau này.</li>
+				<li><strong>Xác định rõ vòi.</strong> Đường kính trong, chiều dài, lớp lót, cỡ khớp và việc khớp được lắp sẵn và thử áp tại xưởng hay cấp rời. Hướng dẫn mua vòi chữa cháy bao quát phần quyết định về vòi.</li>
+				<li><strong>Bao gồm phụ kiện.</strong> Cờ lê hoặc khóa, nắp bịt kèm xích giữ, và mọi đầu chuyển cần thiết ở ranh giới trụ chữa cháy.</li>
+				<li><strong>Yêu cầu hồ sơ và một mẫu.</strong> Chứng chỉ vật liệu, biên bản thử áp cho cụm vòi và một mẫu phê duyệt khi đội chữa cháy sẽ vận hành thiết bị — cùng mức kỷ luật hồ sơ như với mọi đơn hàng xiết chặt hay van.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Nếu thiết bị được mua trong một gói rộng hơn, danh mục kiểm tra mua van B2B nêu các điểm kiểm định và hồ sơ áp dụng như nhau cho khớp nối, van và tủ.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần khớp nối đúng tiêu chuẩn của bạn?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi kiểu khớp, kích thước, vật liệu và số lượng, hoặc ảnh cửa trụ chữa cháy mà bạn phải nối vào — kỹ sư của chúng tôi xác nhận chi tiết tương thích và báo giá trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Fire%20Hose%20Couplings" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20fire%20hose%20couplings%20matched%20to%20a%20specific%20standard" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

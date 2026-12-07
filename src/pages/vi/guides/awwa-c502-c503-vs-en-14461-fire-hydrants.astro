@@ -1,0 +1,196 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'which-standard', label: '1. Hồ sơ của bạn thực sự viện dẫn tiêu chuẩn nào' },
+	{ id: 'pressure-classes', label: '2. Cấp áp danh nghĩa và độ sâu lắp đặt' },
+	{ id: 'outlets', label: '3. Bố trí đầu ra và kiểu khớp nối' },
+	{ id: 'materials', label: '4. Vật liệu, lớp phủ và an toàn va chạm' },
+	{ id: 'testing', label: '5. Thử điển hình và thử sản xuất' },
+	{ id: 'mixing', label: '6. Khi nào việc pha trộn tiêu chuẩn là chấp nhận được' },
+	{ id: 'rfq-checklist', label: '7. Danh mục RFQ cho trụ chữa cháy' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Một dự án ở Mỹ có thể mua trụ chữa cháy theo EN 14461 không?',
+		answer: 'Có thể mua, nhưng mua được không đồng nghĩa với được chấp thuận. Một dự án ở Mỹ thường bắt đầu từ cơ quan có thẩm quyền, kiểu khớp nối của đội chữa cháy và tiêu chuẩn ghi trong hợp đồng. Trụ theo EN 14461 chỉ có thể được xem xét khi kỹ sư và cơ quan có thẩm quyền chấp nhận cấp áp, đầu ra, giao diện khớp nối, tài liệu thử và chi tiết lắp đặt của nó. Nếu hồ sơ mời thầu viện dẫn AWWA C502 hoặc C503, hãy chào trụ cấu hình theo AWWA thay vì mặc định sản phẩm EN là tương đương.'
+	},
+	{
+		question: 'Trụ theo AWWA C502 hoặc C503 có dùng được cho dự án theo EN không?',
+		answer: 'Chỉ khi có phê duyệt bằng văn bản của dự án. Trụ AWWA C502 hoặc C503 và trụ EN 14461 có thể khác nhau về bố trí thân, ký hiệu cấp áp, kiểu đầu ra, ren và bằng chứng thử điển hình. Người thiết kế phải xác nhận cấu hình AWWA đáp ứng yêu cầu giao diện và hiệu năng châu Âu tương ứng. Đừng thay thế chỉ dựa trên cỡ danh nghĩa; hãy trình tiêu chuẩn đề xuất, bản vẽ, vật liệu và biên bản thử để xem xét trước khi sản xuất.'
+	},
+	{
+		question: 'Chọn giữa trụ thân khô và thân ướt như thế nào?',
+		answer: 'Hãy bắt đầu từ khí hậu, cách bố trí lắp đặt và tiêu chuẩn địa phương. Bố trí thân khô giữ phần thân trên được xả rỗng sau khi đóng và phù hợp nơi đóng băng là mối quan tâm thiết kế, còn bố trí thân ướt giữ thân luôn đầy nước và thường dùng ở nơi không dự kiến đóng băng. Lựa chọn cuối cùng thuộc hồ sơ dự án và phải khớp với tiêu chuẩn đã chọn, bố trí thoát nước và thực tiễn bảo trì.'
+	},
+	{
+		question: 'Thêm module giám sát IoT có làm thay đổi việc tuân thủ tiêu chuẩn của trụ không?',
+		answer: 'Bản thân nó thì không. Module giám sát là phụ kiện hoặc lớp thiết bị đo; nó không thay thế các yêu cầu về thân trụ, áp suất, đầu ra, vật liệu hay thử nghiệm. Trụ nền vẫn phải tuân thủ tiêu chuẩn mà hồ sơ mời thầu viện dẫn, và việc lắp thiết bị giám sát không được cản trở vận hành, thoát nước, kiểm tra hay an toàn giao thông. Hãy yêu cầu tài liệu của sản phẩm nền và bảng dữ liệu giám sát một cách riêng rẽ.'
+	},
+	{
+		question: 'Điều gì xảy ra nếu ren khớp nối của trụ không khớp?',
+		answer: 'Vòi, nắp hoặc phương tiện chữa cháy có thể không đấu được, ngay cả khi cỡ đầu ra danh nghĩa trông đúng. Sai ren hoặc sai khớp nối có thể làm chậm việc cấp nước, khiến không tháo được nắp hoặc buộc phải dùng một adapter chưa được phê duyệt. Hãy xác nhận kiểu đầu ra, ký hiệu ren, tiêu chuẩn khớp nối và thực tiễn của đội chữa cháy địa phương trên bản vẽ được duyệt. Khi cần chuyển đổi, phải xác định và phê duyệt adapter trước khi giao hàng.'
+	},
+	{
+		question: 'Nên yêu cầu những biên bản thử nào trước khi giao hàng?',
+		answer: 'Hãy yêu cầu biên bản thử áp, bằng chứng thử lưu lượng hoặc hiệu năng áp dụng cho bản tiêu chuẩn đã chỉ định, tài liệu vật liệu và lớp phủ, biên bản kiểm tra kích thước và đầu ra, cùng báo cáo kiểm tra cuối. Với model an toàn giao thông, hãy yêu cầu mô tả bu lông cắt và chức năng tự đóng. Đề nghị nhà cung cấp xác định chính xác bản tiêu chuẩn đã dùng, vì bản được nêu trong hồ sơ mời thầu quyết định bằng chứng nào là phù hợp.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi chống đông SS100/65', img: '/assets/products/overground-fire-hydrant-ssf100-65-1-6.webp', desc: 'Gang cầu theo GB 4452, DN100/65, 1.6 MPa, xả chống đóng băng' },
+	{ slug: 'underground-fire-hydrant-sa', name: 'Trụ chữa cháy ngầm (dòng SA)', img: '/assets/products/underground-fire-hydrant-sa.webp', desc: 'Trụ ngầm không đóng băng cho phố đô thị vùng lạnh' },
+	{ slug: 'anti-collision-pressure-regulating-outdoor-hydrant-ssft100', name: 'Trụ chữa cháy chống va ổn định áp (SSFT100)', img: '/assets/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100.webp', desc: 'Bảo vệ giao thông bằng bu lông cắt kèm thiết bị ổn định áp' },
+	{ slug: 'indoor-fire-hydrant-head-sn65', name: 'Đầu trụ chữa cháy trong nhà SN65', img: '/assets/products/indoor-fire-hydrant-head-sn65.jpg', desc: 'Van gang cầu SN65, 1.6 MPa, kiểu rãnh hoặc mặt bích' }
+];
+---
+
+<Layout
+	title="AWWA C502/C503 và EN 14461: so sánh trụ chữa cháy (2026)"
+	description="So sánh trụ chữa cháy AWWA C502/C503 và EN 14461: cấp áp, kiểu đầu ra, vật liệu, thử điển hình và cách đặc tả để cơ quan có thẩm quyền chấp thuận."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Tiêu chuẩn trụ chữa cháy AWWA và EN</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn tiêu chuẩn trụ chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">AWWA C502/C503 và EN 14461: so sánh thực tiễn về đặc tả và tìm nguồn trụ chữa cháy</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: AWWA C502/C503 và EN 14461 không phải hai nhãn có thể thay thế cho nhau trên cùng một sản phẩm. AWWA C502 (thân khô) và C503 (thân ướt) là tiêu chuẩn sản phẩm Bắc Mỹ với quy ước riêng về thân, đầu ra và ren; EN 14461 là tiêu chuẩn trụ chữa cháy nổi của châu Âu xây quanh cấp PN, tùy chọn cỡ đầu vào DN, bố trí đầu ra, giao diện và yêu cầu hiệu năng. Một RFQ thành công nêu bản tiêu chuẩn điều chỉnh, khớp nối của đội chữa cháy địa phương, nhiệm vụ áp suất, vật liệu, bảo vệ va chạm và biên bản thử - thay vì hỏi một trụ chữa cháy quốc tế chung chung.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="which-standard" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Hồ sơ của bạn thực sự viện dẫn tiêu chuẩn nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Câu hỏi đầu tiên không phải trụ nào tốt hơn, mà là tài liệu nào điều chỉnh việc nghiệm thu. AWWA C502 bao trụ chữa cháy thân khô và AWWA C503 bao trụ thân ướt trong thực tiễn cấp nước Bắc Mỹ. AWWA C509, thường được dẫn trong cùng mục đặc tả, là tiêu chuẩn van cửa đế đàn hồi - không phải tiêu chuẩn trụ chữa cháy. Hồ sơ được đọc cùng bản vẽ dự án, tiêu chuẩn của đơn vị cấp nước và cơ quan có thẩm quyền. EN 14461 đề cập trụ chữa cháy nổi trong khung châu Âu, nơi kỹ sư thường nêu ký hiệu cấp áp, cỡ đầu vào danh nghĩa, bố trí đầu ra, giao diện đấu nối và bằng chứng hiệu năng yêu cầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">GB 4452 là tài liệu tham chiếu phù hợp cho họ sản phẩm trụ nổi SS100/65 phổ biến của Trung Quốc. Nó không phải đường tắt để được chấp thuận theo AWWA hay EN. Trụ nổi SS100/65 của Wanlian được cấp theo cấu hình GB 4452, với áp suất danh nghĩa 1.6 MPa và thử áp tĩnh 2.4 MPa. Thông tin đó hữu ích cho hồ sơ mời thầu tại thị trường Trung Quốc, nhưng một dự án xuất khẩu vẫn cần tiêu chuẩn điều chỉnh riêng, kiểu đầu ra và danh mục tài liệu riêng.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy dùng bảng so sánh dưới đây như công cụ sàng lọc, rồi xác minh đúng bản tiêu chuẩn trong hồ sơ mời thầu và các sửa đổi của dự án trước khi phê duyệt sản phẩm thay thế.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điểm đặc tả</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">AWWA C502 / C503</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">EN 14461</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">GB 4452</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phạm vi sản phẩm</td>
+							<td class="px-4 py-3 text-gray-700">Tiêu chuẩn sản phẩm trụ chữa cháy Bắc Mỹ; cấu hình thân ướt hoặc thân khô</td>
+							<td class="px-4 py-3 text-gray-700">Trụ chữa cháy nổi châu Âu với cấp PN và yêu cầu hiệu năng được nêu</td>
+							<td class="px-4 py-3 text-gray-700">Trụ nổi Trung Quốc, gồm họ SS100/65</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cách diễn đạt áp suất</td>
+							<td class="px-4 py-3 text-gray-700">Dùng cấp danh nghĩa và bảng yêu cầu của dự án; không suy ra giá trị không có trong tài liệu</td>
+							<td class="px-4 py-3 text-gray-700">Cấp PN được nêu trong hồ sơ và đối chiếu với điều kiện lắp đặt</td>
+							<td class="px-4 py-3 text-gray-700">SS100/65 thường được chỉ định ở 1.6 MPa; thử tĩnh 2.4 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đầu ra và giao diện</td>
+							<td class="px-4 py-3 text-gray-700">Đầu ra chính 2.5 in và đầu ra bên 65 mm; ren theo giao diện AWWA được nêu</td>
+							<td class="px-4 py-3 text-gray-700">Bố trí phổ biến 2 x DN65 cộng DN100; giao diện có thể theo EN 14384 và các yêu cầu khớp nối liên quan</td>
+							<td class="px-4 py-3 text-gray-700">Cách đặt tên đầu ra SS100/65 theo quy ước sản phẩm và đấu nối Trung Quốc</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Vật liệu và an toàn</td>
+							<td class="px-4 py-3 text-gray-700">Thực tiễn gang cầu có tham chiếu vật liệu ASTM A536 và thoát nước thân khô khi áp dụng</td>
+							<td class="px-4 py-3 text-gray-700">Vật liệu, lớp phủ, hiệu năng dòng chảy và an toàn va chạm xe được quy định và thử theo bản tiêu chuẩn</td>
+							<td class="px-4 py-3 text-gray-700">Cấu hình sản phẩm gang cầu với yêu cầu vật liệu và thử nghiệm của GB 4452</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="pressure-classes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cấp áp danh nghĩa và độ sâu lắp đặt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cách diễn đạt áp suất là nguồn gốc phổ biến của những tương đương giả. Tài liệu EN thường để ký hiệu PN hiển thị rõ, trong khi bảng yêu cầu AWWA có thể nêu một cấp áp danh nghĩa hoặc yêu cầu của đơn vị cấp nước. Sản phẩm GB 4452 SS100/65 thường được nhận diện ở 1.6 MPa, với thử áp tĩnh 2.4 MPa cho cấu hình đã nêu. Những nhãn này mô tả các hệ tiêu chuẩn khác nhau; không được để nhân viên bán hàng quy đổi chúng chỉ dựa trên cỡ danh nghĩa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy hỏi cấp áp cho toàn bộ cụm trụ, không chỉ cho thân. Nắp, trục, đế, vòi, nắp bịt, đường xả và mặt bích hoặc mối ren đều phải còn phù hợp với nhiệm vụ. Hãy nêu độ sâu làm việc yêu cầu, cách bố trí chôn và kích thước tới cao độ hoàn thiện từ bản vẽ hạ tầng. Mọi giá trị lưu lượng tối thiểu, độ sâu chôn hay con số phụ thuộc bản tiêu chuẩn khác phải được chỉ định theo đúng bản tiêu chuẩn trong hồ sơ mời thầu.</p>
+			<p class="text-gray-700 leading-relaxed">Một tuyến phố đô thị lạnh có thể cần bố trí thân khô hoặc trụ ngầm, trong khi khí hậu ấm có thể cho phép thiết kế thân ướt. Với lắp đặt dưới mặt đất, hãy đối chiếu <a href="/vi/products/underground-fire-hydrant-sa/" class="text-brand-blue font-semibold hover:underline">trụ chữa cháy ngầm dòng SA</a> với chi tiết thoát nước và tiếp cận của dự án. Quyết định về áp suất và quyết định về đóng băng có liên quan, nhưng không phải cùng một quyết định.</p>
+
+			<h2 id="outlets" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Bố trí đầu ra và kiểu khớp nối</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một đầu ra không ghép được với vòi của địa phương là một trụ chữa cháy hỏng. Thực tiễn trụ AWWA xác định đầu ra chính 2.5 in và đầu ra bên 65 mm, với dạng ren vòi được nêu rõ trên bản vẽ dự án. Dự án theo EN 14461 thường thể hiện đầu vào DN80, DN100 hoặc DN150 và bố trí đầu ra như 2 x DN65 cộng DN100, nhưng giao diện khớp nối chính xác thuộc bảng yêu cầu của dự án. Một bản vẽ chỉ ghi đầu ra DN65 là chưa đủ trừ khi nó còn xác định kiểu ren hoặc kiểu khớp nối.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy xác nhận đội chữa cháy dùng đầu nối vòi ren, kiểu Storz, khớp nối quốc gia hay adapter riêng của dự án. Wanlian có thể rà soát bảng vòi của trụ cùng với <a href="/vi/products/fire-hydrant-hose-coupling-adapter-hs/" class="text-brand-blue font-semibold hover:underline">adapter khớp nối vòi trụ chữa cháy</a> hoặc <a href="/vi/products/storz-coupling-2-5inch-aluminum/" class="text-brand-blue font-semibold hover:underline">khớp nối Storz nhôm 2.5 inch</a> khi phần đấu nối nằm trong RFQ. Adapter phải được nêu tên và phê duyệt; không để nó chỉ được phát hiện sau khi container đã tới.</p>
+			<p class="text-gray-700 leading-relaxed">Nếu đội chữa cháy của Mỹ sẽ vận hành van, hãy đề nghị họ xác nhận ren trước khi đặt một cấu hình EN hoặc GB. Nếu dự án ở châu Âu, hãy xác định tài liệu tham chiếu đấu nối mà đơn vị cấp nước dùng và thể hiện nó trên bản vẽ tổng bố trí được duyệt. <a href="/vi/guides/fire-hydrant-valve-standards-guide/" class="text-brand-blue font-semibold hover:underline">Hướng dẫn tiêu chuẩn van trụ chữa cháy</a> giải thích vì sao hình học đầu ra, khoảng hở của nắp và chiều vận hành phải được xem xét trong cùng một lần rà soát.</p>
+
+			<h2 id="materials" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vật liệu, lớp phủ và an toàn va chạm</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cấu hình AWWA thường chỉ định gang cầu theo ASTM A536 và dùng bố trí thoát nước thân khô khi cần bảo vệ chống đóng băng. Dự án EN vẫn cần mác vật liệu, hệ lớp phủ trong và ngoài, vật liệu bu lông và lựa chọn elastomer được ghi vào hồ sơ trình duyệt. Sản phẩm GB 4452 dùng cấu hình sản phẩm Trung Quốc đã quy định. Đừng so sánh màu sơn hay ảnh catalogue như bằng chứng tuân thủ lớp phủ; hãy yêu cầu hồ sơ vật liệu và lớp phủ mà bản tiêu chuẩn trong hồ sơ yêu cầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bảo vệ va chạm là một yêu cầu chức năng riêng. Trên trụ chống va ổn định áp SSFT100, một cú va chạm làm bu lông cắt đứt và van bên trong tự đóng, dừng dòng nước. Thay bu lông cắt sẽ phục hồi trụ. Dữ liệu kỹ thuật chi tiết có thể được cung cấp theo yêu cầu. Mô tả này không có nghĩa mọi trụ AWWA, EN hay GB đều có cùng cơ cấu an toàn đó, nên yêu cầu an toàn giao thông phải được nêu rõ ràng.</p>
+			<p class="text-gray-700 leading-relaxed">Với công trình có nhiều phương tiện qua lại, hãy đối chiếu <a href="/vi/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">trụ chống va SSFT100</a> với các biện pháp bảo vệ dân dụng quanh trụ. Hướng dẫn trụ chữa cháy chống đông và chống va hữu ích khi hồ sơ kết hợp rủi ro đóng băng, phơi nhiễm va chạm và khả năng tiếp cận vận hành.</p>
+
+			<h2 id="testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Thử điển hình và thử sản xuất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một chứng chỉ có đúng tên sản phẩm không tự động là bằng chứng cho đúng tiêu chuẩn. Hãy hỏi đã dùng bản tiêu chuẩn nào, cấu hình nào đã được thử và báo cáo có bao kiểu đầu ra được cấp hay không. Thử điển hình chứng minh thiết kế, còn thử sản xuất chứng minh lô hàng đã được kiểm tra và thử áp. Hai loại tài liệu trả lời hai câu hỏi khác nhau của người mua và phải được liệt kê riêng trong đơn đặt hàng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với hồ sơ trình duyệt theo AWWA C502 hoặc C503, hãy yêu cầu bằng chứng về áp suất, vận hành, thoát nước và vật liệu áp dụng cho bố trí thân ướt hoặc thân khô. Với EN 14461, hãy yêu cầu bằng chứng về cấp PN, hiệu năng dòng chảy, đầu ra, va chạm xe và giao diện áp dụng cho cấu hình đã chọn. Với GB 4452, hãy yêu cầu hồ sơ sản phẩm 1.6 MPa và biên bản thử áp tĩnh 2.4 MPa khi đó là cơ sở SS100/65 được chỉ định. Chi tiết thử lưu lượng phải theo phương pháp và bản tiêu chuẩn áp dụng; không chấp nhận một con số lưu lượng chung được tự đặt ra.</p>
+			<p class="text-gray-700 leading-relaxed"><a href="/vi/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">Trụ chữa cháy nổi thông minh IoT SS100ZN</a> có thể thêm lớp giám sát cho tài sản, nhưng trụ nền vẫn cần bộ hồ sơ tuân thủ riêng. Hãy kiểm tra rằng cảm biến, pin và thiết bị truyền thông không cản trở hành trình van, thoát nước, kiểm tra hay chức năng an toàn giao thông.</p>
+
+			<h2 id="mixing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Khi nào việc pha trộn tiêu chuẩn là chấp nhận được</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Pha trộn tiêu chuẩn có thể chấp nhận được khi nó có chủ đích, được ghi thành văn bản và được phê duyệt. Ví dụ, một dự án có thể dùng thân trụ chế tạo theo một tiêu chuẩn sản phẩm và một adapter được đặc tả riêng để khớp với vòi địa phương. Điều đó không làm thân trụ trở nên tuân thủ tiêu chuẩn của adapter. Hồ sơ trình duyệt phải xác định từng linh kiện, tài liệu điều chỉnh, mức tương thích áp suất, giao diện ren hoặc khớp nối và trách nhiệm nghiệm thu cuối cùng.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đừng pha trộn tiêu chuẩn một cách âm thầm bằng cách chỉ đổi mặt bích hoặc vòi sau khi báo giá. Việc khoan đầu ra, khoảng hở nắp, chìa vận hành, hành vi thoát nước và bằng chứng thử đều có thể thay đổi. Nếu nhà thầu yêu cầu thân trụ AWWA cho một dự án EN, hãy đề nghị kỹ sư ghi rõ sai lệch đó trên hồ sơ trình duyệt đã được duyệt. Nếu một trụ EN được đề xuất cho dự án ở Mỹ, phải có chấp thuận bằng văn bản của cơ quan có thẩm quyền trước khi sản xuất.</p>
+			<p class="text-gray-700 leading-relaxed">Wanlian hỗ trợ rà soát dự án bằng dây chuyền sản xuất của mình cùng năng lực hợp tác đã được đánh giá, cho phép RFQ được ghép với đúng thân trụ, đầu ra và gói tài liệu yêu cầu. Người mua vẫn chịu trách nhiệm nêu tiêu chuẩn của dự án và cơ quan có thẩm quyền; nhà cung cấp không nên đưa ra một tuyên bố chứng nhận thiếu căn cứ.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục RFQ cho trụ chữa cháy</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nêu tiêu chuẩn điều chỉnh và bản áp dụng.</strong> Ghi rõ AWWA C502/C503, EN 14461, GB 4452 hoặc tài liệu khác được yêu cầu, cùng các sửa đổi của dự án và yêu cầu của cơ quan có thẩm quyền.</li>
+				<li><strong>Xác định thân trụ và cách lắp đặt.</strong> Thân ướt hay thân khô, nổi hay ngầm, kích thước tới cao độ hoàn thiện, bố trí thoát nước và mức phơi nhiễm đóng băng.</li>
+				<li><strong>Nêu nhiệm vụ áp suất và lưu lượng.</strong> Cho biết cấp áp danh nghĩa hoặc cấp PN, và yêu cầu mọi giá trị lưu lượng phụ thuộc bản tiêu chuẩn phải được chỉ định theo đúng bản trong hồ sơ mời thầu.</li>
+				<li><strong>Vẽ mọi điểm đấu nối.</strong> Cỡ đầu vào DN hoặc cỡ danh nghĩa, kiểu khoan mặt bích, số lượng đầu ra, cỡ đầu ra, kiểu ren hoặc khớp nối, nắp bịt và chi tiết chìa vận hành.</li>
+				<li><strong>Liệt kê vật liệu và bảo vệ.</strong> Mác gang cầu, elastomer, bu lông, hệ lớp phủ, thiết bị an toàn giao thông và yêu cầu bu lông cắt thay thế khi áp dụng.</li>
+				<li><strong>Yêu cầu gói bằng chứng.</strong> Báo cáo thử điển hình, thử áp sản xuất, hồ sơ lưu lượng hoặc hiệu năng, chứng chỉ vật liệu, kiểm tra kích thước và tài liệu nghiệm thu cuối.</li>
+				<li><strong>Xác nhận phụ kiện.</strong> Adapter vòi, khớp nối Storz, nắp bịt, linh kiện thoát nước, thiết bị giám sát và bu lông cắt dự phòng phải được liệt kê chứ không mặc định.</li>
+				<li><strong>Ghi việc nghiệm thu thành văn bản.</strong> Đề nghị kỹ sư hoặc cơ quan có thẩm quyền phê duyệt mọi thay thế khác tiêu chuẩn trước khi sản xuất, và đính bản vẽ đã duyệt vào đơn đặt hàng.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Để có bối cảnh lựa chọn, hãy đọc <a href="/vi/guides/how-to-choose-a-fire-hydrant/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chọn trụ chữa cháy</a> cùng hướng dẫn tiêu chuẩn khớp nối vòi chữa cháy. Với quy hoạch cấp hệ thống, hãy xem tổng quan hệ thống trụ chữa cháy trước khi chốt bảng van.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần trụ chữa cháy cấu hình theo tiêu chuẩn dự án?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi vị trí dự án, bản tiêu chuẩn, kiểu đầu vào và đầu ra, nhiệm vụ áp suất và điều kiện lắp đặt. Chúng tôi sẽ xác nhận cấu hình xuất khẩu hoặc giao diện theo tiêu chuẩn áp dụng và cung cấp báo cáo thử liên quan để xem xét.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Outdoor%20Fire%20Hydrants%20%28AWWA%20C502%2FC503%20vs%20EN%2014461%29" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20outdoor%20fire%20hydrants%20for%20an%20AWWA%20C502%2FC503%20or%20EN%2014461%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

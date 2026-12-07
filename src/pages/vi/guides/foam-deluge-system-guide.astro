@@ -1,0 +1,197 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Khác biệt chi phí giữa hệ xả ngập bọt và hệ xả ngập nước thông thường nằm ở đâu?',
+		answer: 'Hệ xả ngập bọt cộng thêm nguồn chất tạo bọt, thiết bị pha bọt, thiết bị phun tương thích và các lần thử nghiệm khi chạy thử vào van xả ngập và mạng nước. Chất tạo bọt, cách bố trí tồn trữ, điều kiện xả rửa và việc xử lý dung dịch thử cũng ảnh hưởng đến chi phí vòng đời. Hệ xả ngập nước thông thường có thể đủ cho nguy cơ nhóm A, nhưng nước đơn thuần không thay thế được bọt trên bề mặt chất lỏng dễ cháy đang cháy.'
+	},
+	{
+		question: 'Nên chọn bồn bọt có túi đàn hồi hay ejector trên tuyến?',
+		answer: 'Bồn có túi đàn hồi là lựa chọn thực dụng khi cần một lượng dự trữ chất tạo bọt riêng và dải pha bọt dự đoán được mà không dùng bơm định lượng điện. Ejector trên tuyến nhỏ gọn và dùng chính dòng nước để hút chất tạo bọt, nhưng dải lưu lượng và áp suất làm việc phải khớp với nhu cầu của nguy cơ cháy. Hãy xác nhận phạm vi thủy lực, không gian trống, cách nạp lại và tỷ lệ pha 3% hoặc 6% với nhà thiết kế phòng cháy chữa cháy.'
+	},
+	{
+		question: 'Phải thay những gì khi chuyển một hệ AFFF cũ sang F3?',
+		answer: 'Đừng cho rằng chỉ đổi can chứa là an toàn. Chất tạo bọt, thiết bị pha, vật liệu bồn hoặc túi, gioăng, thiết bị phun bọt, cách bố trí nước xả rửa và quy trình thử phải được kiểm tra như một gói tương thích. Đường ống hiện hữu có thể dùng lại sau khi làm sạch, nhưng AFFF còn sót và hỗn hợp chất tạo bọt lẫn nhau có thể làm thay đổi hiệu quả. Hãy lấy văn bản xác nhận tương thích của nhà sản xuất F3 và để cơ quan có thẩm quyền chấp thuận việc chuyển đổi.'
+	},
+	{
+		question: 'Làm sao kiểm tra tỷ lệ pha bọt ngay tại hiện trường?',
+		answer: 'Trong một lần thử xả có kiểm soát, hãy đo lưu lượng nước và lưu lượng chất tạo bọt, hoặc dùng phương pháp lấy mẫu và phân tích đã được quy định cho đúng thiết bị pha và chất tạo bọt được cấp. So kết quả đo với tỷ lệ thiết kế, thường là 3% hoặc 6%, trên toàn dải lưu lượng làm việc liên quan. Ghi lại chất lượng nước, áp suất, nhiệt độ, điểm lấy mẫu và lô chất tạo bọt; chỉ nhìn lớp bọt phủ bề mặt thì không chứng minh được độ chính xác của việc pha.'
+	},
+	{
+		question: 'Có thể đổi loại chất tạo bọt không, và rủi ro tương thích là gì?',
+		answer: 'Hãy coi việc đổi chất tạo bọt là một thay đổi kỹ thuật, không phải một lần mua hàng thay thế đơn giản. AFFF, AR-AFFF, FFFP và các chất tạo bọt không chứa flo có thể khác nhau về độ nhớt, độ nở, thời gian thoát nước và yêu cầu tương thích vật liệu. Không trộn các sản phẩm trong cùng một bồn hoặc thiết bị pha trừ khi cả hai nhà sản xuất chấp thuận. Hãy xả rửa, kiểm tra và xác minh lại toàn bộ hệ thống trước khi đưa chất tạo bọt mới vào vận hành.'
+	},
+	{
+		question: 'Hệ xả ngập bọt cần được bảo vệ thế nào ở môi trường lạnh?',
+		answer: 'Hãy bảo vệ đường ống chứa nước, van và thiết bị chất tạo bọt khỏi đóng băng theo khí hậu công trường và thiết kế đã được duyệt. Các phương án có thể gồm đoạn khô hoặc tiền hành động, gia nhiệt bằng cáp, vỏ bọc cách nhiệt, giải pháp chống đông được liệt kê khi được phép, và chất tạo bọt có cấp nhiệt độ thấp phù hợp. Xác nhận nhiệt độ tồn trữ của chất tạo bọt và cách bố trí kích hoạt xả ngập với nhà thiết kế hệ thống; không pha loãng chất tạo bọt bằng chất chống đông chưa được chấp thuận.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'why-foam', label: '1. Khi nào bọt hiệu quả hơn nước' },
+	{ id: 'anatomy', label: '2. Cấu trúc của một hệ xả ngập bọt' },
+	{ id: 'proportioning', label: '3. So sánh các phương án pha bọt' },
+	{ id: 'concentrate', label: '4. Chọn chất tạo bọt' },
+	{ id: 'discharge', label: '5. Thiết bị phun: đầu phun, lăng và tủ' },
+	{ id: 'testing', label: '6. Chạy thử và nghiệm thu tại hiện trường' },
+	{ id: 'rfq-checklist', label: '7. Danh mục kiểm tra RFQ cho hệ bọt' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Cụm van báo động xả ngập (dòng ZSFM)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Van xả ngập mở nhanh, đặt trước thiết bị phun bọt' },
+	{ slug: 'foam-fire-hydrant-cabinet-psg30', name: 'Tủ trụ chữa cháy bọt (dòng PSG30)', img: '/assets/products/foam-fire-hydrant-cabinet-psg30.webp', desc: 'Trạm bọt pha sẵn 3%, có cuộn vòi và đầu nối lăng' },
+	{ slug: 'manual-fire-water-cannon-ps', name: 'Lăng phun nước chữa cháy thủ công (dòng PS)', img: '/assets/products/manual-fire-water-cannon-ps.webp', desc: 'Lăng cố định, đầu phun tia hoặc sương tương thích bọt' },
+	{ slug: 'adjustable-pistol-grip-fire-nozzle', name: 'Đầu phun chữa cháy tay cầm súng điều chỉnh', img: '/assets/products/adjustable-pistol-grip-fire-nozzle.jpg', desc: 'Đầu phun cho cuộn vòi khi phun bọt bằng tay' }
+];
+---
+
+<Layout
+	title="Hệ xả ngập bọt và phun bọt-nước: hướng dẫn chọn (2026)"
+	description="Hệ xả ngập bọt và phun bọt-nước cho nguy cơ nhóm B: van xả ngập, phương án pha bọt, chất tạo bọt, thiết bị phun và thử nghiệm."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hệ xả ngập bọt</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ bọt chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hệ xả ngập bọt và phun bọt-nước: hướng dẫn chọn và tính toán</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: hệ xả ngập bọt bảo vệ nguy cơ chất lỏng nhóm B bằng cách mở van xả ngập, pha chất tạo bọt vào dòng nước chữa cháy và đưa dung dịch thành phẩm tới đầu phun hở, lăng phun hoặc trạm cuộn vòi. Một thiết kế đúng bắt đầu từ nhiên liệu, diện tích cần phun và chất tạo bọt đã được phê duyệt, rồi kiểm tra thiết bị pha, cụm van, dạng phun, thoát nước và kế hoạch thử tại hiện trường như một tổng thể.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-foam" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Khi nào bọt hiệu quả hơn nước</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Bọt được chọn khi nhiên liệu là chất lỏng dễ cháy và mục tiêu thiết kế vừa là kiểm soát hơi vừa là dập lửa. Các khu vực nhóm B điển hình gồm bãi bồn chứa, kho nhiên liệu, nhà chứa máy bay, xưởng sơn, khu vực dung môi và không gian công nghệ hóa chất. Nước phun đơn thuần có thể chìm dưới hoặc làm loang chất lỏng đang cháy, còn tia phun tốc độ cao có thể bắn nhiên liệu ra ngoài vùng tràn ban đầu. Một lớp bọt nở thấp được chọn đúng sẽ tách bề mặt chất lỏng khỏi không khí và giúp hạn chế hơi thoát ra.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ phun bọt-nước không chỉ là một hệ xả ngập nước có thêm can chất tạo bọt đặt bên cạnh. Nhu cầu nước, thiết bị phun, tỷ lệ chất tạo bọt, thoát nước và thời gian phun phải được phối hợp. Hệ thống phát hiện thường khởi động chuỗi: phát hiện giải phóng cụm van, van xả ngập mở, nước tới các thiết bị phun hở và thiết bị pha đưa chất tạo bọt vào. Dung dịch thành phẩm sau đó phủ kín nguy cơ theo dạng phun và mật độ đã quy định.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhóm cháy</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhiên liệu điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Chất chữa cháy hiệu quả nhất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mức phù hợp của xả ngập bọt</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm A</td><td class="px-4 py-3 text-gray-700">Gỗ, giấy, vải sợi, nhựa</td><td class="px-4 py-3 text-gray-700">Nước, bọt, bột ABC</td><td class="px-4 py-3 text-gray-700">Thường ưu tiên nước</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm B</td><td class="px-4 py-3 text-gray-700">Xăng, dầu, dung môi, sơn</td><td class="px-4 py-3 text-gray-700">Bột ABC, bọt, CO2</td><td class="px-4 py-3 text-gray-700">Ứng dụng chính của hệ cố định</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm C</td><td class="px-4 py-3 text-gray-700">Propan, butan, metan, LPG</td><td class="px-4 py-3 text-gray-700">Bột ABC (cắt nguồn khí trước)</td><td class="px-4 py-3 text-gray-700">Không thay thế việc cách ly khí</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm E</td><td class="px-4 py-3 text-gray-700">Thiết bị điện đang có điện</td><td class="px-4 py-3 text-gray-700">CO2, bột ABC (không dẫn điện)</td><td class="px-4 py-3 text-gray-700">Phải xác nhận chiến lược điện</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm F</td><td class="px-4 py-3 text-gray-700">Dầu mỡ dùng trong nấu ăn</td><td class="px-4 py-3 text-gray-700">Hóa chất ướt</td><td class="px-4 py-3 text-gray-700">Không khuyến nghị</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nhóm D</td><td class="px-4 py-3 text-gray-700">Kim loại cháy được (Mg, Na)</td><td class="px-4 py-3 text-gray-700">Bột kim loại chuyên dụng</td><td class="px-4 py-3 text-gray-700">Không phù hợp</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="anatomy" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Cấu trúc của một hệ xả ngập bọt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Cụm chính gồm năm phần phối hợp. Thứ nhất là cụm cấp nước và điều khiển, gồm cụm van báo động xả ngập ZSFM, cụm van phụ trợ, xả nước và các điểm giám sát. Thứ hai là phát hiện và giải phóng: một tổ hợp cảm biến nhiệt, lửa, khói hoặc cảm biến tuyến gửi tín hiệu giải phóng, mở van trước khi các đầu phun hở xả nước. Thứ ba là tồn trữ chất tạo bọt, có thể là bồn có túi đàn hồi hoặc một bình chứa được chấp thuận khác. Thứ tư là thiết bị pha bọt cùng các van cách ly, van một chiều và van thử. Thứ năm là mạng phun hở, gồm đầu phun, lăng phun và tủ cuộn vòi.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van xả ngập thường đóng ở phía nước và đường ống hạ lưu thường khô hoặc được giữ theo cách bố trí mà dự án quy định. Khi cụm van giải phóng làm việc, van mở nhanh và đưa nước tới toàn bộ thiết bị hở trong vùng được bảo vệ. Có thể xem xét hệ báo động tiền hành động ZSFY khi dự án yêu cầu chuỗi giải phóng được giám sát và giảm rủi ro xả nhầm, nhưng nhà thiết kế phải xác nhận chuỗi làm việc của nó có phù hợp với mục tiêu phun bọt hay không.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy giữ ranh giới phạm vi rõ ràng trong RFQ. Wanlian cung cấp cụm van xả ngập, van cho các gói pha bọt, tủ bọt, lăng phun và đầu phun. Chất tạo bọt có thể được hỗ trợ qua kênh cung ứng, nhưng không do Wanlian tự sản xuất; hãy nêu riêng thương hiệu chất tạo bọt, chứng chỉ và trách nhiệm về tính tương thích.</p>
+
+			<h2 id="proportioning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh các phương án pha bọt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Pha bọt là điểm điều khiển quyết định nước có trở thành dung dịch bọt đúng quy định hay không. Tỷ lệ thiết kế phổ biến là 3% và 6%, nhưng tỷ lệ đúng do phê duyệt của chất tạo bọt và thiết kế theo nguy cơ quyết định, không phải theo sở thích người mua. Bảng dưới đây so sánh ba phương án thường được bàn nhiều nhất trong quá trình mua sắm.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phương án</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nguyên lý làm việc</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phù hợp nhất và điểm cần lưu ý</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Bồn có túi đàn hồi</td><td class="px-4 py-3 text-gray-700">Áp lực nước ép túi chất tạo bọt mềm và đẩy chất tạo bọt tới thiết bị pha.</td><td class="px-4 py-3 text-gray-700">Có lượng dự trữ riêng và quen thuộc với nhiều dự án; cần không gian, kế hoạch nạp lại và xác minh tương thích giữa bồn và chất tạo bọt.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Ejector trên tuyến</td><td class="px-4 py-3 text-gray-700">Ống venturi chạy bằng nước hút chất tạo bọt từ bình chứa khi nước đi qua ejector.</td><td class="px-4 py-3 text-gray-700">Nhỏ gọn, đơn giản với dải lưu lượng xác định; tổn thất áp và lưu lượng làm việc tối thiểu có thể giới hạn lựa chọn.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Thiết bị pha kiểu vòng quanh bơm</td><td class="px-4 py-3 text-gray-700">Một mạch bơm riêng cùng bố trí xả áp hoặc hồi lưu định lượng chất tạo bọt quanh bơm nước.</td><td class="px-4 py-3 text-gray-700">Hữu ích cho hệ lớn hoặc lưu lượng thay đổi; cần điều khiển bơm, logic xả áp và phối hợp chạy thử nhiều hơn.</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Để có thêm nền tảng thủy lực, hãy đối chiếu dự án với hướng dẫn hệ pha bọt trước khi chọn bồn hay ejector. Yêu cầu nêu lưu lượng tối thiểu và tối đa, áp suất đầu vào, độ nhớt dự kiến của chất tạo bọt, nhiệt độ vận hành và đầu nối thử. Những dữ liệu này hữu ích hơn nhiều so với chỉ một cỡ ống danh nghĩa.</p>
+
+			<h2 id="concentrate" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn chất tạo bọt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy bắt đầu từ hóa học của nhiên liệu. AFFF tạo màng nhanh trên nhiều loại nhiên liệu hydrocarbon, nhưng có chứa PFAS. Nhiều nơi hiện hạn chế hoặc rà soát lại các chất tạo bọt chứa PFAS kiểu AFFF; cần xác nhận quy định địa phương và cân nhắc phương án không chứa flo (F3). AR-AFFF được thiết kế cho dung môi phân cực, nơi cần lớp bọt chịu cồn. FFFP và các công thức khác có bằng chứng riêng về ứng dụng, độ nở và thời gian thoát nước. Đừng chọn theo chữ viết tắt: hãy yêu cầu tài liệu dữ liệu sản phẩm hiện hành, phạm vi phê duyệt và hướng dẫn pha trộn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Tuổi thọ tồn trữ của chất tạo bọt đúng bằng những gì chứng nhận của nhà sản xuất nêu cho điều kiện tồn trữ quy định. Đừng đưa một thời hạn sử dụng tự đặt vào đơn hàng. Hãy ghi số lô, ngày sản xuất, nhiệt độ tồn trữ và phương pháp kiểm tra, đồng thời bảo đảm bồn, túi, gioăng, thiết bị pha và thiết bị phun được phê duyệt cho sản phẩm đã chọn. Một chất tạo bọt đúng về hóa học nhưng không tương thích với thiết bị thì không phải thiết kế tuân thủ.</p>
+			<p class="text-gray-700 leading-relaxed">Việc chuyển sang F3 cần một lần rà soát kỹ thuật có hồ sơ. Đường ống hiện hữu có thể giữ lại sau khi làm sạch và kiểm tra, nhưng AFFF còn sót, tính tương thích của elastomer, hiệu chuẩn thiết bị pha và hiệu quả thiết bị phun bọt đều phải được xác nhận. Nhà cung cấp chất tạo bọt, nhà thiết kế hệ thống và cơ quan có thẩm quyền nên thống nhất thay đổi trước khi xả bỏ chất tạo bọt cũ.</p>
+
+			<h2 id="discharge" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Thiết bị phun: đầu phun, lăng và tủ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu phun bọt hở được chọn theo độ phủ, phân bố hạt, vật cản và mật độ phun. Chúng phù hợp với vùng xả ngập cố định đã biết rõ hình học nguy cơ. Lăng phun tăng tầm với và khả năng điều hướng cho bờ bao bồn chứa, khu vực xuất nhập hàng và nguy cơ hở diện rộng; lăng phun nước chữa cháy thủ công dòng PS có thể được chỉ định kèm đầu phun tia hoặc sương tương thích bọt sau khi dự án xác nhận yêu cầu về lưu lượng và tầm phun.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trạm cuộn vòi hỗ trợ can thiệp thủ công và phun bổ sung, nhưng không được coi là thay thế độ phủ tự động khi đánh giá rủi ro yêu cầu bảo vệ cố định. Tủ trụ chữa cháy bọt PSG30 đóng gói một trạm bọt pha sẵn 3% cùng cuộn vòi và đầu nối lăng phun. Với cuộn vòi cầm tay, đầu phun chữa cháy tay cầm súng điều chỉnh cho phép chọn chế độ phun ở đầu cuối cuộn vòi; hãy xác nhận gioăng và dải lưu lượng của đầu phun phù hợp với dung dịch bọt thành phẩm.</p>
+			<p class="text-gray-700 leading-relaxed">Hãy dùng hướng dẫn chọn lăng phun nước chữa cháy cho các câu hỏi về tầm với, dạng tia và cách lắp đặt. Đồng thời phối hợp hướng dẫn chọn van xả ngập với gói bọt: cụm van phụ trợ, áp suất giải phóng, đầu ra báo động và cách bố trí xả nước phải làm việc cùng nhau. Thoát nước đặc biệt quan trọng vì một lần thử hoặc xả thực tế có thể tạo ra lượng lớn dung dịch bọt mà không thể đổ thẳng vào cống thoát nước mưa.</p>
+
+			<h2 id="testing" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Chạy thử và nghiệm thu tại hiện trường</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chạy thử phải chứng minh toàn bộ chuỗi từ phát hiện đến phun. Hãy xả rửa đường ống nước và đường ống chất tạo bọt theo quy trình đã duyệt, dọn sạch rác xây dựng, kiểm tra hướng cụm van phụ trợ và xác nhận mọi thiết bị hở đúng model và đúng lỗ phun. Một lần thử kích hoạt van xả ngập cần kiểm chứng phát hiện hoặc giải phóng bằng tay, độ mở của van, chuông động cơ nước hoặc tín hiệu điện, áp suất hạ lưu và việc đặt lại. Hãy dùng khung NFPA 11 và EN 12845 khi áp dụng, cùng với yêu cầu của cơ quan địa phương và hướng dẫn của nhà sản xuất chất tạo bọt.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Đo tỷ lệ hỗn hợp.</strong> Thử dung dịch thành phẩm trên dải lưu lượng đã duyệt và đối chiếu kết quả với giá trị thiết kế 3% hoặc 6%.</li>
+				<li><strong>Kiểm tra chất lượng bọt.</strong> Đo độ nở và thời gian thoát nước 25% theo phương pháp thử mà chất tạo bọt được cấp và phê duyệt yêu cầu; không tự đặt giới hạn nghiệm thu theo sản phẩm khác.</li>
+				<li><strong>Chứng minh chuỗi kích hoạt.</strong> Ghi lại tín hiệu phát hiện, thời gian mở van xả ngập, các báo động, số đọc áp suất và quy trình đặt lại.</li>
+				<li><strong>Kiểm tra dạng phun.</strong> Xác nhận độ phủ của đầu phun, hành trình của lăng phun, tình trạng cuộn vòi trong tủ và dạng tia của đầu phun mà không để người vận hành tiếp xúc với nguy cơ mất kiểm soát.</li>
+				<li><strong>Lập hồ sơ kết quả.</strong> Lưu chất lượng nước, lô chất tạo bọt, nhiệt độ, lưu lượng, áp suất, mẫu, ảnh và biện pháp khắc phục cùng hồ sơ vận hành và bảo trì.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Một lần thử kích hoạt chức năng mà không kiểm tra tỷ lệ hỗn hợp có thể bỏ qua van chất tạo bọt đang đóng, bồn rỗng, ejector tắc hoặc chất tạo bọt không tương thích. Hãy lên kế hoạch thu gom và xử lý nước thử trước khi nhà thầu đến. Lặp lại kiểm tra theo chu kỳ mà hồ sơ dự án và chứng nhận chất tạo bọt yêu cầu.</p>
+
+			<h2 id="rfq-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Danh mục kiểm tra RFQ cho hệ bọt</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một RFQ hữu ích cho nhà cung cấp đủ thông tin để kiểm tra thủy lực thay vì đoán theo tên sản phẩm. Hãy đưa các nội dung sau vào một bản vẽ đánh dấu hoặc bảng thiết bị:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Nguy cơ và nhiên liệu:</strong> hydrocarbon hay dung môi phân cực, chiều cao tồn trữ, hình học bờ bao, kịch bản tràn và việc khu vực lân cận có cần làm mát hay không.</li>
+				<li><strong>Nhu cầu thiết kế:</strong> diện tích bảo vệ, mật độ phun, thời gian phun thiết kế, các vùng phun đồng thời, lưu lượng nước và áp suất khả dụng tại đầu vào thiết bị pha.</li>
+				<li><strong>Chất tạo bọt:</strong> nhà sản xuất, công thức, tỷ lệ 3% hoặc 6%, hồ sơ phê duyệt, nhiệt độ tồn trữ, thông tin lô và việc có liên quan đến chuyển đổi F3 hay không.</li>
+				<li><strong>Phạm vi thiết bị:</strong> cụm van xả ngập ZSFM, loại thiết bị pha, dung tích bồn, van cách ly và van thử, đầu phun hở, lăng phun, tủ, đầu phun cầm tay và giao diện phát hiện.</li>
+				<li><strong>Vật liệu và giao diện:</strong> cỡ ống, tiêu chuẩn mặt bích, vật liệu tiếp xúc nước, elastomer, cấp điện áp, tiếp điểm báo động và yêu cầu khu vực nguy hiểm.</li>
+				<li><strong>Thử nghiệm và hồ sơ:</strong> kế hoạch xả rửa, thử kích hoạt, phương pháp đo tỷ lệ hỗn hợp, thử độ nở và thoát nước, chứng chỉ, bản vẽ, gioăng dự phòng và hướng dẫn vận hành bảo trì.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Với dự án châu Âu, hãy xem hướng dẫn tuân thủ CE và EN 12845 cho phòng cháy chữa cháy, đồng thời vẫn phải xác nhận tiêu chuẩn bọt cụ thể và yêu cầu của cơ quan có thẩm quyền cho nguy cơ đó. Nếu phạm vi có thêm lăng phun nước riêng, dải lăng phun nước chữa cháy có thể được xem xét song song với thiết kế phun cố định. Wanlian có thể báo giá phần van và thiết bị phun theo bảng thiết bị, đồng thời chỉ rõ hạng mục chất tạo bọt nào cần đối tác được phê duyệt.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần báo giá hệ xả ngập bọt?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi loại nhiên liệu, diện tích bảo vệ, lưu lượng và áp suất thiết kế, tỷ lệ chất tạo bọt, phương án pha bọt mong muốn và thiết bị phun. Wanlian có thể rà soát phạm vi van xả ngập, gói bọt, lăng phun, tủ và đầu phun cho dự án của bạn.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Foam%20Deluge%20System" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20foam%20deluge%20system%20quote" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

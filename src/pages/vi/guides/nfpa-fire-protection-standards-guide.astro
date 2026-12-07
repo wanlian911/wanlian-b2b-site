@@ -1,0 +1,170 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'NFPA 13, NFPA 14, NFPA 20 và NFPA 25 khác nhau ở điểm nào?',
+		answer: 'NFPA 13 quy định thiết kế và lắp đặt hệ sprinkler, NFPA 14 quy định ống đứng và hệ cuộn vòi, NFPA 20 quy định bơm chữa cháy cố định, còn NFPA 25 quy định kiểm tra, thử nghiệm và bảo trì các hệ chữa cháy gốc nước. Bản được áp dụng và quy định địa phương quyết định cách mỗi tài liệu được dùng cho một dự án cụ thể.'
+	},
+	{
+		question: 'NFPA 24 có áp dụng cho mọi trụ chữa cháy không?',
+		answer: 'NFPA 24 điều chỉnh tuyến ống cấp nước chữa cháy nội bộ và các phụ kiện kèm theo, gồm đường ống cấp nước và cách bố trí trụ chữa cháy nội bộ trong phạm vi của nó. Một trụ chữa cháy công cộng của đô thị hoặc một cấu kiện phía công trình cũng có thể chịu yêu cầu địa phương. Hãy xác nhận ranh giới với nhà thiết kế và cơ quan có thẩm quyền.'
+	},
+	{
+		question: 'NFPA 25 có hướng dẫn thiết kế hệ sprinkler mới không?',
+		answer: 'Không. NFPA 25 là tài liệu về kiểm tra, thử nghiệm và bảo trì cho các hệ chữa cháy gốc nước. Tài liệu này hỗ trợ duy trì trạng thái sẵn sàng sau khi lắp đặt; nó không thay thế các yêu cầu thiết kế và lắp đặt áp dụng cho hệ thống mới.'
+	},
+	{
+		question: 'EN 12845 liên hệ với các tài liệu NFPA như thế nào?',
+		answer: 'EN 12845 là một khung thiết kế và lắp đặt hệ sprinkler riêng của châu Âu. Tiêu chuẩn này có thể dùng thuật ngữ, giả định và hồ sơ nghiệm thu khác. Một dự án nên xác định một cơ sở thiết kế chủ đạo, sau đó xác nhận các sửa đổi của quy định địa phương, hãng bảo hiểm hoặc cơ quan có thẩm quyền thay vì trộn lẫn điều khoản từ các hệ thống khác nhau.'
+	},
+	{
+		question: 'Sản phẩm ghi “NFPA” có được chấp nhận tự động không?',
+		answer: 'Không. Mô tả sản phẩm không phải là phê duyệt cho mọi dự án. Người mua phải khớp đúng model, kích thước, kiểu đấu nối, cấp áp suất, yêu cầu liệt kê hoặc chứng nhận và nhiệm vụ lắp đặt với quy định kỹ thuật được áp dụng. Cơ quan có thẩm quyền quyết định việc chấp nhận.'
+	},
+	{
+		question: 'Nhà cung cấp phải lập những hồ sơ gì cho một dự án NFPA?',
+		answer: 'Hãy yêu cầu tài liệu dữ liệu đúng model, kích thước, vật liệu, thông tin áp suất, chi tiết đấu nối, hướng dẫn lắp đặt và bảo trì, biên bản thử và mọi giấy liệt kê hoặc chứng chỉ bên thứ ba theo yêu cầu. Yêu cầu hồ sơ nhận diện đúng model được cấp, không phải một dòng sản phẩm chung.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'standard-set-purchases', label: '1. Vì sao bộ tiêu chuẩn quyết định thứ bạn mua' },
+	{ id: 'six-documents-scope', label: '2. Sáu tài liệu và phạm vi điều chỉnh của từng tài liệu' },
+	{ id: 'project-interaction', label: '3. Các tài liệu phối hợp thế nào trong một dự án' },
+	{ id: 'nfpa-en-gb-local', label: '4. NFPA, EN 12845, GB và việc áp dụng tại địa phương' },
+	{ id: 'supplier-documentation', label: '5. Nhà cung cấp phải lập những hồ sơ gì' },
+	{ id: 'read-spec-package', label: '6. Cách đọc một bộ hồ sơ kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Van báo động hệ ướt có buồng trễ và công tắc áp suất' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y đệm đàn hồi UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Van OS&Y kiểu rãnh, trục nâng chỉ thị vị trí' },
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Trụ chữa cháy nổi SS100/65', img: '/assets/products/overground-fire-hydrant-ssf100-65-1-6.webp', desc: 'Trụ chữa cháy nổi gang cầu cho mạng cấp nước chữa cháy' },
+	{ slug: 'sqd100-1-6-fire-pump-adapter', name: 'Đầu nối bơm chữa cháy SQD100-1.6', img: '/assets/products/sqd100-1-6-fire-pump-adapter.webp', desc: 'Hai đầu vào DN65 và đầu ra mặt bích DN100' }
+];
+---
+
+<Layout
+	title="Tiêu chuẩn NFPA 13, 14, 20, 24 và 25 cho người mua"
+	description="Bản đồ phạm vi NFPA 13, 14, 20, 24 và 25 cho hệ cấp nước chữa cháy, kèm cách áp dụng EN 12845, GB và yêu cầu của cơ quan có thẩm quyền."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Tiêu chuẩn NFPA</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn tiêu chuẩn phòng cháy chữa cháy</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">NFPA 13, 14, 20 và 25: hướng dẫn cho người mua</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: các tài liệu NFPA đảm nhận những nhiệm vụ khác nhau. NFPA 13 là tài liệu thiết kế và lắp đặt hệ sprinkler; NFPA 14 bao quát ống đứng và hệ cuộn vòi; NFPA 20 bao quát bơm chữa cháy cố định; NFPA 24 bao quát tuyến ống cấp nước chữa cháy nội bộ; và NFPA 25 bao quát kiểm tra, thử nghiệm và bảo trì. Hãy dùng bản mà cơ quan có thẩm quyền áp dụng, rồi đối chiếu với quy định địa phương, EN 12845 hoặc yêu cầu GB.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="standard-set-purchases" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao bộ tiêu chuẩn quyết định thứ bạn mua</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một gói thiết bị cấp nước chữa cháy không được mua theo một danh mục kiểm tra chung cho mọi dự án. Tài liệu điều chỉnh quyết định ranh giới hệ thống nào đang được thiết kế, những cấu kiện nào phải phối hợp và nhà cung cấp phải cung cấp hồ sơ gì. Cụm ống đứng sprinkler, ống đứng chữa cháy, phòng bơm và tuyến ống cấp nước nội bộ có thể cùng nằm trong một dự án nhưng chịu sự điều chỉnh của các phần khác nhau trong bộ tiêu chuẩn.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với kỹ sư mua hàng, câu hỏi đầu tiên không phải “Van nào rẻ nhất?” mà là “Cơ sở thiết kế và quyết định áp dụng nào được nêu trong hồ sơ kỹ thuật?”. Van báo động ướt ZSFZ có thể liên quan tới cụm ống đứng sprinkler ướt, trong khi van cửa OS&Y có thể dùng cho cách ly được giám sát. Việc chấp nhận chúng phụ thuộc bản vẽ hệ thống và yêu cầu dự án, không chỉ tên sản phẩm.</p>
+			<p class="text-gray-700 leading-relaxed">Đó là lý do một báo giá chỉ ghi “tuân thủ NFPA” là chưa đủ. Người mua cần phạm vi tài liệu, bản được áp dụng, các sửa đổi địa phương, tình trạng rà soát của cơ quan có thẩm quyền, đúng model và bằng chứng yêu cầu. Hướng dẫn về các loại van điều khiển trong hệ sprinkler hữu ích cho việc phân biệt thiết bị, nhưng bộ hồ sơ kỹ thuật của dự án vẫn là nguồn có tính quyết định.</p>
+
+			<h2 id="six-documents-scope" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Sáu tài liệu và phạm vi điều chỉnh của từng tài liệu</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Trọng tâm cho các quyết định mua hàng là một bản đồ phạm vi viết bằng ngôn ngữ bình thường. NFPA 13, 14, 20, 24 và 25 là năm tài liệu NFPA; mục thứ sáu dưới đây là EN 12845, được đưa vào vì các dự án ở nước ngoài thường so sánh hoặc tham chiếu tiêu chuẩn này. Chúng có liên quan với nhau nhưng không thay thế được cho nhau.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tài liệu</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phạm vi diễn giải</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Ảnh hưởng tới việc mua hàng</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">NFPA 13</td><td class="px-4 py-3 text-gray-700">Thiết kế và lắp đặt hệ sprinkler</td><td class="px-4 py-3 text-gray-700">Đầu phun, cụm ống đứng, van, đường ống và giao diện hệ thống phải khớp thiết kế sprinkler đã duyệt</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">NFPA 14</td><td class="px-4 py-3 text-gray-700">Ống đứng và hệ cuộn vòi</td><td class="px-4 py-3 text-gray-700">Van ống đứng, đầu nối vòi, tủ, cách bố trí áp suất và giao diện cấp nước liên quan</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">NFPA 20</td><td class="px-4 py-3 text-gray-700">Bơm chữa cháy cố định</td><td class="px-4 py-3 text-gray-700">Thiết bị phòng bơm, giao diện cấp nước cho bơm, động cơ, bộ điều khiển và hồ sơ nghiệm thu kèm theo</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">NFPA 24</td><td class="px-4 py-3 text-gray-700">Tuyến ống cấp nước chữa cháy nội bộ và phụ kiện</td><td class="px-4 py-3 text-gray-700">Tuyến ống chữa cháy ngầm hoặc trong khuôn viên, van, trụ chữa cháy và đầu nối thuộc phạm vi dự án</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">NFPA 25</td><td class="px-4 py-3 text-gray-700">Kiểm tra, thử nghiệm và bảo trì hệ gốc nước</td><td class="px-4 py-3 text-gray-700">Lối tiếp cận, đầu nối thử, hồ sơ, kiểm tra định kỳ và khả năng bảo trì sau bàn giao</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">EN 12845</td><td class="px-4 py-3 text-gray-700">Một khung riêng của châu Âu cho thiết kế và lắp đặt hệ sprinkler tự động</td><td class="px-4 py-3 text-gray-700">Thuật ngữ, bài tính, cấu kiện và nghiệm thu của dự án châu Âu phải được kiểm tra theo cơ sở được áp dụng</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Bảng này là một bản đồ, không thay thế việc đọc hồ sơ kỹ thuật của dự án. Bảng cố ý không nêu số điều khoản hay yêu cầu định lượng theo từng bản. Khi một con số hoặc điều khoản có ý nghĩa quyết định, hãy dùng bản mà cơ quan có thẩm quyền áp dụng.</p>
+
+			<h2 id="project-interaction" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Các tài liệu phối hợp thế nào trong một dự án</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy hình dung một nhà kho có hệ sprinkler, ống đứng trong nhà, phòng bơm và tuyến ống cấp nước trong khuôn viên. NFPA 13 cung cấp cơ sở thiết kế và lắp đặt sprinkler. NFPA 14 bao quát hệ ống đứng và cuộn vòi. NFPA 20 bao quát bơm chữa cháy cố định cấp nước cho các hệ gốc nước. NFPA 24 áp dụng cho tuyến ống cấp nước chữa cháy nội bộ và các trụ chữa cháy nối nguồn cấp của khuôn viên. NFPA 25 sau đó điều chỉnh chương trình kiểm tra, thử nghiệm và bảo trì sau khi hệ thống được lắp đặt.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các ranh giới phải được phối hợp. Một bơm được chọn mà không tính nhu cầu của sprinkler và ống đứng có thể là bơm sai cho dự án. Một tuyến ống nội bộ có van hoặc đầu nối trụ chữa cháy không phù hợp có thể khiến đội chữa cháy không dùng được nguồn nước. Một cụm ống đứng thiết kế không có điểm thử có thể bảo trì được sẽ khó kiểm tra dù công trình trông đã hoàn chỉnh.</p>
+			<p class="text-gray-700 leading-relaxed">Vì vậy bảng thiết bị phải nêu rõ mỗi hạng mục thuộc đâu và chịu sự điều chỉnh của tài liệu hay bản vẽ đã duyệt nào. Trụ chữa cháy nổi SS100/65 là hạng mục của tuyến ống cấp nước trong khuôn viên, còn đầu nối bơm chữa cháy SQD100-1.6 là đầu nối cấp nước cho bơm với hai đầu vào DN65, một đầu ra mặt bích DN100 và cấp áp suất 1.6 MPa được công bố trong tài liệu sản phẩm. Hãy xác nhận vai trò của nó theo bản vẽ dự án thay vì gán nó vào một tiêu chuẩn chỉ dựa trên tên gọi.</p>
+
+			<h2 id="nfpa-en-gb-local" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. NFPA, EN 12845, GB và việc áp dụng tại địa phương</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tài liệu NFPA, EN 12845 và các tài liệu GB thuộc những hệ tiêu chuẩn khác nhau. Chúng có thể đề cập thiết bị tương tự nhau, nhưng chủ đề tương tự không làm cho các yêu cầu trở nên thay thế được cho nhau. Thuật ngữ, giả định thiết kế, hồ sơ nghiệm thu và bằng chứng sản phẩm có thể khác nhau.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Với một gói thầu quốc tế, hãy xác định hệ tiêu chuẩn chủ đạo trước, rồi xác định cơ quan nào áp dụng hoặc sửa đổi hệ đó. Ở Hoa Kỳ và các thị trường chịu ảnh hưởng NFPA, cơ quan có thẩm quyền có thể áp dụng một bản cụ thể cùng quy chuẩn xây dựng và phòng cháy địa phương. Ở châu Âu, EN 12845 có thể được dùng song song với quy định quốc gia, yêu cầu của hãng bảo hiểm và các phê duyệt riêng của dự án. Ở Trung Quốc, yêu cầu GB và việc nghiệm thu phòng cháy tại địa phương có thể xác định cơ sở áp dụng. Câu trả lời đúng phụ thuộc từng dự án.</p>
+			<p class="text-gray-700 leading-relaxed">Đừng ghép một yêu cầu thiết kế NFPA với một giả định nghiệm thu EN chỉ vì van có đúng cỡ danh nghĩa. Nếu hồ sơ mời thầu cho phép phương án thay thế, hãy yêu cầu tư vấn nêu phương pháp tương đương và hồ sơ kèm theo. Hướng dẫn tuân thủ CE và EN 12845 bao quát phía châu Âu; hướng dẫn về tiêu chuẩn trụ chữa cháy và van cung cấp thêm bối cảnh về đầu nối và tiêu chuẩn.</p>
+
+			<h2 id="supplier-documentation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Nhà cung cấp phải lập những hồ sơ gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một nhà cung cấp đáng tin cậy phải có khả năng nhận diện đúng sản phẩm được chào và gắn nó với nhiệm vụ trong hồ sơ kỹ thuật. Hãy yêu cầu tài liệu dữ liệu, bản vẽ kích thước, vật liệu, kiểu đấu nối, thông tin áp suất, hướng dẫn vận hành và hướng dẫn bảo trì. Với hạng mục được liệt kê hoặc chứng nhận, hãy yêu cầu đúng phạm vi model và bằng chứng chứng chỉ hoặc liệt kê hiện hành theo yêu cầu dự án.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nhận diện:</strong> nhà sản xuất, model, kích thước, đầu nối, phiên bản và dập nhãn sản phẩm có thể truy xuất.</li>
+				<li><strong>Cấu tạo:</strong> thân, cụm phụ trợ, gioăng, lớp phủ và mọi công bố vật liệu liên quan đến hồ sơ mời thầu.</li>
+				<li><strong>Hiệu năng:</strong> thông tin áp suất, nhiệt độ, lưu lượng hoặc vận hành được công bố áp dụng cho đúng model.</li>
+				<li><strong>Bằng chứng:</strong> biên bản thử tại xưởng, biên bản kiểm tra, giấy liệt kê hoặc chứng chỉ bên thứ ba khi được yêu cầu.</li>
+				<li><strong>Vòng đời:</strong> thông tin lắp đặt, thử nghiệm, bảo trì, phụ tùng và thay thế mà chủ sở hữu cần.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hướng dẫn về van chữa cháy được liệt kê UL giải thích vì sao chỉ một logo là chưa đủ. Với các bước kiểm soát mua hàng cho van và thiết bị chữa cháy, hãy dùng danh mục kiểm tra mua van B2B và yêu cầu nhà cung cấp trả lời từng dòng bằng văn bản.</p>
+
+			<h2 id="read-spec-package" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Cách đọc một bộ hồ sơ kỹ thuật</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy bắt đầu từ phần ghi chú quy chuẩn và phê duyệt, không phải từ bảng sản phẩm. Đánh dấu cơ quan có thẩm quyền, bản được cơ quan đó áp dụng, các sửa đổi địa phương, yêu cầu của hãng bảo hiểm và mọi cơ sở thay thế đã được duyệt. Sau đó lần theo từng dòng thiết bị tới mặt bằng, sơ đồ ống đứng, bài tính thủy lực, bảng bơm và yêu cầu chạy thử.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Tiếp theo, hãy tách yêu cầu bắt buộc khỏi mô tả mang tính ưu tiên. “OS&Y” có thể mô tả cách vận hành và chỉ thị vị trí của van; “UL/FM” có thể là yêu cầu liệt kê; “kiểu rãnh” có thể mô tả kiểu đấu nối. Mỗi câu phải được trả lời bằng đúng model chào hàng và bằng chứng tương ứng. Nếu một dòng chỉ ghi “tuân thủ NFPA” mà không nêu nhiệm vụ, hãy yêu cầu làm rõ trước khi so giá.</p>
+			<p class="text-gray-700 leading-relaxed">Cuối cùng, hãy lập danh mục hồ sơ hoàn công ngay trong lúc mua. Danh mục gồm bản vẽ đã duyệt, biên bản thử, chứng chỉ, dữ liệu vận hành và bảo trì, khuyến nghị phụ tùng dự phòng, thẻ nhận diện và trách nhiệm đào tạo. Đây là cách góc nhìn bảo trì của NFPA 25 ảnh hưởng tới việc mua hàng: lối tiếp cận, khả năng thử và hồ sơ phải được thiết kế vào gói thiết bị thay vì phát hiện sau bàn giao.</p>
+			<p class="text-gray-700 leading-relaxed">Với mua hàng ở nước ngoài, hãy yêu cầu nhà cung cấp giữ mã tham chiếu dự án trên mọi bản vẽ và biên bản thử. Một dòng catalogue có thể gồm nhiều kích thước hoặc biến thể đầu nối, và một chứng chỉ chỉ nêu tên dòng sản phẩm sẽ khó khớp khi nghiệm thu. Đúng model, kích thước, đầu nối và phiên bản phải luôn hiển thị từ báo giá đến khi giao hàng.</p>
+			<p class="text-gray-700 leading-relaxed">Với nhà phân phối, hãy giữ cùng mức truy xuất đó trong hồ sơ bán lại. Nếu sau này nhà thầu hỏi xin van, trụ chữa cháy hoặc đầu nối bơm thay thế, cơ sở tiêu chuẩn ban đầu và model đã duyệt hữu ích hơn một lời hứa thay thế chung chung. Cách làm này bảo vệ cả đơn vị lắp đặt, cơ quan có thẩm quyền và chủ sở hữu cuối.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần gói thiết bị cấp nước chữa cháy theo NFPA?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi cơ sở tiêu chuẩn chủ đạo, bản được áp dụng, bảng thiết bị và ghi chú của cơ quan có thẩm quyền — kỹ sư của chúng tôi có thể ánh xạ phạm vi van, trụ chữa cháy và đầu nối bơm cho dự án của bạn.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=NFPA%20Fire%20Protection%20Equipment" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20fire%20protection%20equipment%20for%20an%20NFPA%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

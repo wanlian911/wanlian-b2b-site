@@ -1,0 +1,167 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Công tắc dòng chảy trong hệ sprinkler ướt là gì?',
+		answer: 'Công tắc dòng chảy là thiết bị kiểu cánh hoặc mái chèo, phát hiện nước chuyển động trong ống sprinkler và biến chuyển động đó thành tín hiệu báo cháy bằng điện. Dòng ZSJZ dùng cánh mềm và đầu ra tiếp điểm khô; thiết bị không thay thế van báo động ướt hay van điều khiển hệ thống.'
+	},
+	{
+		question: 'Nên lắp công tắc dòng chảy kiểu cánh ở đâu?',
+		answer: 'Thiết bị thường được lắp trên ống cấp nhánh hoặc ống cấp vùng, nơi có thể nhận biết dòng chảy phát sinh từ một đầu phun đang xả. Cụm ống đứng cũng có thể dùng công tắc dòng chảy khi thiết kế dự án yêu cầu một tín hiệu cho vùng lớn hơn. Nhà thiết kế phải xác nhận cỡ ống, hướng lắp, khả năng tiếp cận và cách phân vùng báo động.'
+	},
+	{
+		question: 'Chức năng trễ điều chỉnh được dùng để làm gì?',
+		answer: 'Độ trễ ngăn một xung áp ngắn, một sự cố va đập thủy lực hoặc chuyển động van bị báo thành xả đầu phun đã xác nhận. Chỉ đặt độ trễ trong phạm vi của thiết bị và theo quy trình chạy thử; không được để nó che giấu dòng chảy thật hay dùng thay cho việc đỡ ống và vận hành van đúng cách.'
+	},
+	{
+		question: 'Công tắc dòng chảy có đấu trực tiếp vào tủ báo cháy không?',
+		answer: 'ZSJZ cung cấp tiếp điểm khô SPDT với thông số DC24V / 3A trong tài liệu sản phẩm. Mạch cuối, giám sát đầu cuối tuyến, loại cáp và lập trình tủ do nhà thiết kế báo cháy và cơ quan có thẩm quyền quy định.'
+	},
+	{
+		question: 'Công tắc dòng chảy sprinkler được thử như thế nào?',
+		answer: 'Dùng đầu nối thử của người kiểm tra đã được chấp thuận hoặc bố trí thử và xả để tạo dòng chảy có kiểm soát, kiểm tra độ trễ, xác nhận báo động tại tủ và đưa van về vị trí giám sát bình thường. Ghi lại kết quả và kiểm tra cánh, vỏ, dây dẫn và gioăng trong các kỳ bảo trì định kỳ.'
+	},
+	{
+		question: 'RFQ cần nêu những thông tin gì?',
+		answer: 'Hãy nêu cỡ ống, cách đấu nối, áp suất hệ thống, vị trí lắp, ngưỡng báo dòng chảy, yêu cầu độ trễ, kiểu tiếp điểm, giao diện tủ, cách giám sát, yêu cầu về vỏ và hồ sơ cần cung cấp. Yêu cầu nhà cung cấp xác nhận sự phù hợp với đúng loại ống và thiết kế hệ thống đã được duyệt.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'separate-flow-detection', label: '1. Vì sao phát hiện dòng chảy tách khỏi van báo động' },
+	{ id: 'how-vane-indicator-works', label: '2. Công tắc kiểu cánh làm việc như thế nào' },
+	{ id: 'indicator-switch-pressure', label: '3. So sánh công tắc dòng chảy và công tắc áp suất' },
+	{ id: 'installation-orientation', label: '4. Vị trí lắp, hướng lắp và tuyến ống' },
+	{ id: 'delay-false-alarms', label: '5. Đặt độ trễ, thử nghiệm và bảo trì' },
+	{ id: 'rfq-specification', label: '6. Cần ghi gì trên RFQ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'water-flow-indicator-zsjz', name: 'Công tắc dòng chảy kiểu cánh ZSJZ', img: '/assets/products/water-flow-indicator-zsjz.png', desc: 'DN50-DN200, độ trễ điều chỉnh được và tiếp điểm khô' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Van báo động có buồng trễ và công tắc áp suất' },
+	{ slug: 'glass-bulb-fire-sprinkler-zst', name: 'Đầu phun sprinkler bầu thủy tinh ZST', img: '/assets/products/glass-bulb-fire-sprinkler-zst.webp', desc: 'Đầu phun tự động cho hệ ướt' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Van bướm wafer kiểu rãnh có tín hiệu', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80-overlay.png', desc: 'Giám sát vị trí van, dải DN50-DN300' }
+];
+---
+
+<Layout
+	title="Công tắc dòng chảy cho hệ sprinkler ướt: hướng dẫn chọn"
+	description="Chọn công tắc dòng chảy cho hệ sprinkler ướt: cấu tạo cánh, vị trí trên nhánh và ống đứng, đặt độ trễ, đấu dây tủ báo cháy, thử nghiệm và dữ liệu RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Công tắc dòng chảy</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ sprinkler ướt</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Công tắc dòng chảy và thiết bị báo dòng cho hệ sprinkler</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: công tắc dòng chảy là thiết bị báo cho tủ báo cháy biết nước đang chuyển động trong một vùng sprinkler. Thiết bị bổ sung chứ không thay thế van báo động ướt. Cánh, vị trí lắp, độ trễ điều chỉnh được, cách đấu tiếp điểm khô và phương pháp thử đều phải khớp với thiết kế thủy lực và logic của tủ.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="separate-flow-detection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao phát hiện dòng chảy tách khỏi van báo động</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một hệ sprinkler ướt đảm nhận nhiều nhiệm vụ khác nhau mà trên đơn đặt hàng rất dễ nhầm lẫn. Van điều khiển cách ly nguồn cấp nước. Van báo động ướt giữ hệ thống luôn đầy nước và dùng dòng chảy thủy lực để vận hành cụm báo động. Công tắc dòng chảy, thường gọi là công tắc dòng sprinkler, nhận biết chuyển động trong một đoạn ống và báo bằng tín hiệu điện về tủ báo cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Các chức năng này trùng nhau khi hệ thống xả thật nhưng không thay thế được cho nhau. Van báo động trên ống đứng có thể cung cấp báo động thủy lực tại chỗ và một tiếp điểm công tắc áp suất, trong khi công tắc trên ống nhánh chia tòa nhà thành các vùng báo động. Vì vậy van báo động ướt ZSFZ được chỉ định cho cụm ống đứng; công tắc dòng chảy ZSJZ được chỉ định ở nơi kỹ sư cần tín hiệu dòng chảy từ một nhánh hoặc một vùng.</p>
+			<p class="text-gray-700 leading-relaxed">Sự phân biệt này quan trọng với người mua nước ngoài vì bản vẽ tủ báo cháy, cách phân vùng thủy lực và lối tiếp cận bảo trì có thể do các nhà thầu khác nhau lập. Hãy xác nhận hồ sơ mời thầu muốn một thiết bị kiểu cánh, một công tắc áp suất, một chuông động cơ nước hay cả cụm van báo động hoàn chỉnh. Hướng dẫn về các loại van trong hệ sprinkler giải thích cách các cụm này ăn khớp với nhau.</p>
+
+			<h2 id="how-vane-indicator-works" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Công tắc kiểu cánh làm việc như thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Công tắc dòng chảy kiểu cánh đặt một mái chèo mềm trong lòng ống nước. Ở trạng thái nghỉ, mái chèo nằm dọc theo ống và công tắc điện giữ nguyên trạng thái bình thường. Khi nước chuyển động theo hướng thiết kế, mái chèo bị lệch. Một cơ cấu liên kết cơ khí sau đó đổi trạng thái tiếp điểm, giúp mạch báo cháy nhận ra dòng chảy duy trì.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Tài liệu sản phẩm ZSJZ nêu cỡ DN50-DN200, lựa chọn áp suất làm việc 1.2 MPa / 1.6 MPa và độ nhạy công tắc 15 &lt; Q &lt; 37.5 L/min. Tài liệu cũng nêu tiếp điểm khô SPDT DC24V / 3A, hộp điện ABS kỹ thuật IP54, thân yên ngựa bằng gang cầu QT450-10 và cánh bằng polymer mềm kết hợp thép không gỉ. Đó là dữ liệu mua hàng của đúng model này, không phải giả định áp dụng cho mọi công tắc dòng chảy.</p>
+			<p class="text-gray-700 leading-relaxed">Thiết bị được thiết kế để cảm nhận dòng chảy mà không cản trở đáng kể lòng ống chính. Kiểu lắp có thể là yên ngựa, ren hoặc mặt bích/kiểu rãnh tùy cấu hình được chọn. Đường ống phải tương thích với thân van đặt hàng và cánh phải đủ dài cho đường kính trong đó. Không cắt cánh để gắng lắp một công tắc sai cỡ: hãy yêu cầu đúng cấu hình theo bản vẽ đường ống.</p>
+
+			<h2 id="indicator-switch-pressure" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. So sánh công tắc dòng chảy và công tắc áp suất</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">“Công tắc dòng chảy”, “flow switch” và “công tắc dòng sprinkler” thường được dùng cho cùng một sản phẩm kiểu cánh, còn công tắc áp suất là một phương pháp cảm biến khác. Hãy dùng bảng so sánh này khi rà soát bảng kê vật tư.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thiết bị</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cảm nhận gì</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhiệm vụ điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Công tắc dòng chảy kiểu cánh</td><td class="px-4 py-3 text-gray-700">Nước chuyển động trong ống</td><td class="px-4 py-3 text-gray-700">Báo dòng chảy theo vùng hoặc nhánh, có độ trễ điều chỉnh được</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Van báo động ướt</td><td class="px-4 py-3 text-gray-700">Dòng chảy mở nắp van</td><td class="px-4 py-3 text-gray-700">Chức năng một chiều trên ống đứng, báo động thủy lực và tín hiệu áp suất</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Công tắc áp suất</td><td class="px-4 py-3 text-gray-700">Thay đổi áp suất tại một điểm đấu nối</td><td class="px-4 py-3 text-gray-700">Báo động điện hoặc tín hiệu giám sát khi thiết kế có điểm áp suất</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Công tắc áp suất có thể phản ứng với một sự kiện áp suất mà không cần đặt cánh trong ống, nhưng nó không tự động cung cấp cùng mức xác nhận dòng chảy theo vùng. Hãy chọn thiết bị cảm biến theo sơ đồ đã được duyệt, không chỉ theo một lần tìm từ khóa.</p>
+
+			<h2 id="installation-orientation" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Vị trí lắp, hướng lắp và tuyến ống</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lắp trên ống nhánh cho tủ một báo động khu trú: nhà thầu có thể xác định tầng, khu vực hoặc vùng được bảo vệ nào đang có dòng chảy. Lắp trên ống đứng cho báo động rộng hơn và có thể được chọn khi cụm ống đứng đã xác định ranh giới báo động. Điểm lắp đúng là điểm được thể hiện trên bản vẽ thủy lực và bản vẽ báo cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy làm theo mũi tên trên thân thiết bị và lắp cánh theo đúng chiều dòng chảy dự định. Giữ công tắc ở vị trí dễ kiểm tra, bảo vệ hộp điện khỏi va đập và chừa đủ khoảng trống để tháo nắp. Tránh đặt ngay cạnh khuỷu tạo xoáy, đầu xả bơm, ống thu nhỏ hoặc van đang mở một phần, trừ khi nhà sản xuất và nhà thiết kế chấp thuận cách bố trí đó.</p>
+			<p class="text-gray-700 leading-relaxed">Yêu cầu về đoạn ống thẳng tùy theo model và dự án. Vì tài liệu sản phẩm chỉ nêu các lựa chọn đấu nối và dải kích thước chứ không nêu một khoảng cách thượng lưu/hạ lưu chung, RFQ nên yêu cầu bản vẽ lắp đặt. Hãy phối hợp công tắc với van bướm wafer kiểu rãnh có tín hiệu để điểm cách ly được giám sát vẫn dễ tiếp cận và trạng thái van giám sát không bị nhầm với báo động dòng chảy.</p>
+
+			<h2 id="delay-false-alarms" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Đặt độ trễ, thử nghiệm và bảo trì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Theo tài liệu sản phẩm, mạch trễ của ZSJZ điều chỉnh được từ 2 đến 60 giây. Mục đích là loại bỏ các nhiễu ngắn, không phải làm chậm một báo động thật một cách không cần thiết. Độ trễ dài có thể khiến tủ nhận biết sự cố đang phát triển chậm hơn; độ trễ ngắn có thể khiến dao động áp suất bình thường gây phiền. Hãy chạy thử giá trị đặt với đúng tuyến ống, tủ báo cháy và bố trí thử của người kiểm tra.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong một lần thử chức năng, hãy mở dần đầu nối thử đã được chấp thuận, ghi nhận thời điểm bắt đầu có dòng chảy, xác nhận công tắc tác động sau độ trễ đã chọn, kiểm tra đúng tên vùng trên tủ và kiểm tra mọi đường thông báo từ xa. Sau đó đóng van thử, để hệ thống ổn định và xác nhận báo động trở về trạng thái thiết kế. Không bao giờ thử bằng cách mở ngẫu nhiên một van xả hay để van điều khiển ở vị trí không rõ ràng.</p>
+			<p class="text-gray-700 leading-relaxed">Bảo trì cần gồm kiểm tra bằng mắt nắp, đầu nối cáp, ống luồn dây, khu vực cánh và mối ghép lắp. Xác nhận tủ nhận thấy mạch giám sát bình thường khi hệ thống nghỉ. Va đập thủy lực, cánh bị hỏng, nắp lỏng và điện trở tủ bị thay đổi là những nguyên nhân phổ biến gây báo nhầm hoặc bỏ sót báo động. Hãy lưu hồ sơ theo vùng và theo thiết bị để có thể truy nguyên lỗi lặp lại.</p>
+
+			<h2 id="rfq-specification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Cần ghi gì trên RFQ</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Ống và đấu nối:</strong> đường kính danh nghĩa, vật liệu, kiểu đấu yên ngựa/ren/mặt bích hoặc kiểu rãnh, và chiều dòng chảy.</li>
+				<li><strong>Nhiệm vụ thủy lực:</strong> áp suất làm việc của hệ thống, điều kiện dòng chảy dự kiến và khái niệm ngưỡng lưu lượng tối thiểu đã được duyệt. Không yêu cầu nhà cung cấp tự đặt ra một ngưỡng nằm ngoài thiết kế.</li>
+				<li><strong>Mạch báo động:</strong> SPDT hoặc kiểu tiếp điểm khác theo yêu cầu, điện áp và dòng của tủ, giám sát đầu cuối tuyến và chi tiết đầu vào cáp.</li>
+				<li><strong>Độ trễ:</strong> dải điều chỉnh yêu cầu và phương pháp chạy thử. Dải của ZSJZ là 2-60 giây; hãy xác nhận giá trị đặt tại công trường.</li>
+				<li><strong>Môi trường:</strong> vị trí trong nhà hay ngoài trời, yêu cầu về vỏ và khả năng tiếp cận, mức nhiệt độ và điều kiện ăn mòn.</li>
+				<li><strong>Hồ sơ:</strong> tài liệu dữ liệu sản phẩm, bản vẽ lắp đặt, sơ đồ đấu dây, biên bản thử và nhận diện đúng model được cấp.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Với một gói mua hệ ướt hoàn chỉnh, hãy khớp công tắc dòng chảy với bảng đầu phun và cụm van báo động. Hướng dẫn về hệ sprinkler ướt, khô và tiền hành động bao quát việc chọn hệ thống, còn danh mục kiểm tra mua van B2B giúp bộ phận mua hàng yêu cầu một bộ hồ sơ có thể rà soát trước khi giao hàng.</p>
+			<p class="text-gray-700 leading-relaxed">Với nhà phân phối, nên tách mô tả thương mại và mô tả kỹ thuật. “Công tắc dòng sprinkler” có thể là từ khóa tìm kiếm, nhưng người mua dự án sẽ cần đúng cỡ danh nghĩa, cách lắp, định mức tiếp điểm và sơ đồ đấu dây. Hãy đưa các trường đó vào báo giá để sau này có thể khớp thiết bị thay thế mà không phải dựa vào ảnh chụp hay tên đã dịch.</p>
+			<p class="text-gray-700 leading-relaxed">Với nhà thầu, hãy phối hợp công tắc với trình tự lắp ống. Một thiết bị được đặt hàng sau khi tuyến nhánh đã hoàn thành có thể buộc phải dùng đấu nối không phù hợp hoặc hướng lắp khó tiếp cận. Xác nhận bản vẽ thi công đã duyệt trước khi gia công, và chừa chỗ để người kiểm tra vận hành đầu nối thử và đọc nhãn thiết bị mà không phải tháo bỏ các cấu kiện đã hoàn thiện.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần công tắc dòng chảy và van báo động?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi cỡ ống, cách phân vùng báo động, giao diện tủ và bản vẽ lắp đặt — kỹ sư của chúng tôi có thể xác nhận cấu hình công tắc dòng chảy và gói van.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Water%20Flow%20Indicator%20System" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20water%20flow%20indicators%20for%20a%20sprinkler%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,301 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'what-the-strainer-actually-protects', label: '1. Lọc thực sự bảo vệ cái gì' },
+	{ id: 'y-t-and-basket-strainers-compared', label: '2. So sánh lọc Y, lọc T và lọc giỏ' },
+	{ id: 'screen-mesh-and-opening-size', label: '3. Cỡ mắt lưới: khớp khe hở với thiết bị phía sau' },
+	{ id: 'sizing-open-area-and-pressure-drop', label: '4. Chọn cỡ: đường kính tuyến, diện tích thông và tổn thất áp' },
+	{ id: 'telescopic-versus-standard-bodies', label: '5. Thân lọc ống lồng và thân tiêu chuẩn' },
+	{ id: 'installation-orientation-and-access', label: '6. Lắp đặt: hướng, chiều dòng và khoảng tiếp cận' },
+	{ id: 'maintenance-cleaning-and-records', label: '7. Bảo trì, chu kỳ vệ sinh và hồ sơ' },
+	{ id: 'rfq-checklist-for-pipeline-strainers', label: '8. Danh mục RFQ cho lọc tuyến ống' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// FAQ: real buyer questions (renders FAQPage JSON-LD)
+const faq = [
+	{
+		question: 'Tuyến nước nên đặt lọc cỡ mắt lưới bao nhiêu?',
+		answer: 'Với nước, hãy đặt loại lưới thô mà vẫn bảo vệ được thiết bị yếu nhất phía sau. SGL41H được cấp kèm lưới 18-30 mesh cho nhiệm vụ nước và 40-100 mesh cho hơi, bằng thép không gỉ 304 hoặc 316. Tuyến nước chữa cháy hay tuyến nước sinh hoạt có van điều khiển thủy lực phía sau nằm gọn trong dải 18-30; chỉ dùng mịn hơn khi một linh kiện cụ thể đòi hỏi, vì mỗi cấp mịn hơn nhân tần suất vệ sinh lên. Như một mốc tham khảo, vải lưới dệt tiêu chuẩn có khe hở khoảng 0.8-0.9 mm ở 20 mesh, 0.5-0.6 mm ở 30 mesh, 0.4 mm ở 40 mesh và khoảng 0.15 mm ở 100 mesh - con số chính xác phụ thuộc đường kính dây, nên hãy lấy số từ bản vẽ lưới của nhà cung cấp thay vì từ một bảng chung.'
+	},
+	{
+		question: 'Có thực sự cần lọc phía trước một van điều khiển thủy lực không?',
+		answer: 'Trong thực tế là có, và phần lớn tranh chấp bảo hành đều bắt nguồn từ việc bỏ nó đi. Một van điều khiển bằng thí điểm như van điều khiển mức nước F745X, van giảm áp 500X hay van phao 100X-16P là một van chính màng lớn được điều khiển bằng những đường rất nhỏ: một thí điểm phao, một van kim và tuyến ống thí điểm bằng đồng hoặc thép không gỉ. Cát sạn mà một van cửa trên tuyến chính cho qua vô hại sẽ giữ kim thí điểm rời khỏi đế, và triệu chứng xuất hiện vài tuần sau đó dưới dạng bồn tràn hoặc một vùng có áp suất trôi. Lọc là linh kiện rẻ nhất trong mạch đó và là thứ ngăn được lần gọi cứu hộ đắt nhất.'
+	},
+	{
+		question: 'Chọn lọc Y hay lọc T cho tuyến nước chữa cháy lớn?',
+		answer: 'Hãy chọn theo khả năng tiếp cận và lượng cặn, không theo giá. Lọc Y nằm cùng trục với tuyến, bầu lưới nghiêng về phía dòng ra, dễ xả và vệ sinh, phù hợp tuyến ngang nơi bầu lọc có thể treo thoáng khỏi sàn - SGL41H bao DN50 - DN600 ở 1.0 hoặc 1.6 MPa. Lọc T (kiểu giỏ) chứa diện tích lưới lớn hơn trong cùng cỡ danh nghĩa nên bẩn chậm hơn ở lưu lượng cao, nhưng cần khoảng trống phía trên tuyến để nhấc giỏ lưới ra. Với DN200 trở lên, khi bầu lọc Y trở nên nặng và diện tích lưới nhỏ so với ống, kiểu giỏ thường là lựa chọn thủy lực tốt hơn nếu buồng van cho phép nhấc ra.'
+	},
+	{
+		question: 'Lọc có làm giảm lưu lượng không, và giảm bao nhiêu?',
+		answer: 'Nó thêm trở lực, và mức trở lực thay đổi khi lưới bẩn dần. Một lưới sạch có diện tích thông đủ tạo tổn thất nhỏ, gần theo quy luật bình phương với lưu lượng; một lưới bị bịt một phần tạo tổn thất lớn và khó đoán, trở thành lỗ tiết lưu điều khiển trên tuyến của bạn. Vì vậy một đặc tả trung thực yêu cầu hai con số - diện tích thông sạch của lưới và đường cong tổn thất áp theo lưu lượng cho cỡ đề xuất - thay vì chấp nhận một DN chỉ khớp với ống. Nếu nhiệm vụ quan trọng, hãy kiểm chứng khi vận hành: một đồng hồ lưu lượng điện từ (DN10 - DN2000, cấp chính xác 0.5% hoặc 1.0%, ngõ ra xung hoặc 4-20 mA, RS485 Modbus) biến nghi ngờ lưới bị bịt thành một dữ kiện đo được.'
+	},
+	{
+		question: 'Lưới có vệ sinh được không, hay là vật tư tiêu hao?',
+		answer: 'Lưới vệ sinh được; bộ gioăng mới là vật tư tiêu hao. Lưới SGL41H bằng thép không gỉ 304/316 và có thể chải, xả lại nhiều lần, trong khi thân bằng gang cầu QT450-10 phủ epoxy và đệm trục bằng NBR hoặc graphite. Hãy đặt gioăng bầu lọc và một lưới dự phòng cùng lúc với van, không phải sau lần dừng máy đầu tiên. Nơi bố trí tuyến khiến bầu lọc khó với tới, thân ống lồng là cách xử lý thực tế: ống nối giãn tích hợp thu lại để rút lưới ra mà không phải cắt ống, cùng ý tưởng dùng trên van cửa đế đàn hồi ống lồng.'
+	},
+	{
+		question: 'Tiêu chuẩn của dự án tôi có thực sự yêu cầu lọc không?',
+		answer: 'Hãy coi đó là câu hỏi về đặc tả, không phải câu hỏi về catalogue. Người thiết kế hệ thống thường yêu cầu lọc trên các mạch thí điểm, nạp mồi và bộ phụ kiện xả ngập chính vì đó là những đường không thể cho cặn đi qua, và yêu cầu đó nằm trong tiêu chuẩn được nêu trong hồ sơ hợp đồng chứ không nằm trong bảng dữ liệu van. Hãy đọc bản vẽ đường ống và thiết bị đo, kiểm tra xem có lọc được thể hiện tại mỗi van điều khiển hay không, và nếu hồ sơ im lặng, hãy nêu trong câu hỏi làm rõ khi dự thầu và nhận câu trả lời bằng văn bản. Hướng dẫn tiêu chuẩn NFPA và hướng dẫn tuân thủ CE / EN 12845 của chúng tôi trình bày cách truy một thiết bị về tiêu chuẩn điều chỉnh nó.'
+	}
+];
+
+// Related products: slugs match vi-parts product data
+const products = [
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'Lọc Y ống lồng SGL41H', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 - DN600, lưới SS304/316, tích hợp ống nối giãn' },
+	{ slug: 'hydraulic-water-level-control-valve-f745x', name: 'Van điều khiển mức nước F745X', img: '/assets/products/hydraulic-water-level-control-valve-f745x.webp', desc: 'DN50 - DN400, 1.0/1.6 MPa, thí điểm phao bằng đồng' },
+	{ slug: 'adjustable-pressure-reducing-valve-500x', name: 'Van giảm áp 500X', img: '/assets/products/adjustable-pressure-reducing-valve-500x.webp', desc: 'DN20 - DN600, đặt 0.1 - 1.6 MPa, thí điểm được bảo vệ' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van một chiều báo động ướt ZSFZ', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'DN100 - DN200 PN16 kèm buồng trễ và chuông' }
+];
+---
+
+<Layout
+	title="Lọc Y: chọn mắt lưới, cỡ DN và bảo vệ van"
+	description="Cách chọn lọc Y hoặc lọc ống lồng cho tuyến nước và chữa cháy: cỡ mắt lưới, chọn cỡ DN, tổn thất áp, lắp đặt và dữ liệu RFQ."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Chọn lọc Y</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn van điều khiển thủy lực</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Chọn lọc Y: cỡ mắt lưới, chọn cỡ và bảo vệ van điều khiển thủy lực</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: lọc tuyến ống tồn tại để bảo vệ đường nhỏ nhất phía sau nó, và trên một van điều khiển nước thì đường đó là một kim thí điểm chỉ vài milimét. Với phần lớn nhiệm vụ nước chữa cháy và cấp nước đô thị, lựa chọn thực tế là lọc thân Y với lưới thép không gỉ vệ sinh được - <a href="/vi/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">lọc Y ống lồng SGL41H</a> bao DN50 - DN600 ở 1.0 hoặc 1.6 MPa với lưới 18-30 mesh cho nước. Điều quyết định lọc có làm tốt việc của nó trong nhiều năm hay không là số mesh, diện tích thông ở cỡ đó, hướng bầu lọc và việc có ai thực sự với tới để vệ sinh hay không. Cả bốn nội dung ở dưới, kèm các dòng RFQ để đặc tả.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-the-strainer-actually-protects" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Lọc thực sự bảo vệ cái gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Người mua thường coi lọc là thủ tục - một DN khớp với ống, đặt cùng van mà nó đứng trước. Đó chính là quyết định về sau hiện ra dưới dạng khiếu nại bảo hành. Lọc không bảo vệ đường ống. Nó bảo vệ mọi thứ không thể cho một vật thể đi qua mà không rò, kẹt hoặc đọc sai, và trong phạm vi điều khiển nước thì danh sách đó ngắn và cụ thể.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van điều khiển kiểu thí điểm.</strong> Một <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">van điều khiển mức nước thủy lực F745X</a> là van chính kiểu màng DN50 - DN400 được dẫn hướng bởi một thí điểm phao bằng đồng đặc, một van kim và tuyến ống thí điểm bằng đồng hoặc thép không gỉ. Van chính chịu được cát sạn; van kim thì không. Một kim nâng hé cho nước đi qua liên tục, nên bồn không bao giờ đạt mức đóng và tràn. Logic tương tự áp dụng cho <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">van giảm áp 500X</a> (DN20 - DN600, điều chỉnh 0.1 - 1.6 MPa), nơi một thí điểm bị bẩn cảm nhận sai áp suất hạ lưu và vùng nó cấp bị trôi khỏi giá trị đặt. Hãy xem hướng dẫn van giảm áp để biết vòng cảm nhận đó được bố trí thế nào.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Bộ phụ kiện báo động và xả ngập.</strong> <a href="/vi/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">Van một chiều báo động ướt ZSFZ</a> báo dòng chảy qua buồng trễ, công tắc áp suất và chuông động cơ nước, với phụ kiện mạ kẽm hoặc đồng ở giữa. <a href="/vi/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">Van báo động xả ngập ZSFM</a> giữ kín nhờ cân bằng áp trong buồng màng và nhận một thí điểm solenoid DC24V / 0.5A cùng bộ phụ kiện thép không gỉ hoặc đồng. Cả hai đều báo động trên những đường nhỏ. Một đường báo động bị tắc không ngăn hệ thống xả - nó ngăn việc có người được thông báo, và đó mới là lỗi quan trọng khi kiểm toán.</p>
+			<p class="text-gray-700 leading-relaxed"><strong>Đo đếm và thiết bị đo.</strong> Một <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">đồng hồ lưu lượng</a> không có gì trong lòng ống để bị bẩn, nhưng cát sạn làm xước điện cực hoặc lớp lót sẽ thay đổi vĩnh viễn việc hiệu chuẩn. Xi phông đồng hồ, điểm lấy mẫu và vòng lấy mẫu đều nhỏ hơn tuyến ống mà chúng gắn vào. Nơi dự án còn dùng một <a href="/vi/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">van phao inox 100X-16P</a> trên bồn yêu cầu vệ sinh, thân inox chống ăn mòn nhưng mạch thí điểm vẫn là chỗ hẹp nhất trong hệ thống.</p>
+
+			<h2 id="y-t-and-basket-strainers-compared" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. So sánh lọc Y, lọc T và lọc giỏ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Ba dạng thân phủ gần như mọi nhiệm vụ nước và chữa cháy. Chúng khác nhau về diện tích lưới, về cách lấy cặn ra, và trên hết là việc kỹ thuật viên bảo trì có rút được lưới ra mà không phải cắt ống hay xả một khoang hay không.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung kiểm tra</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lọc Y</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lọc T / giỏ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Lọc Y ống lồng (SGL41H)</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Hướng lưới</td>
+							<td class="px-4 py-3 text-gray-700">Bầu nghiêng khỏi trục, hướng về phía dòng ra</td>
+							<td class="px-4 py-3 text-gray-700">Giỏ nằm ngang dòng chảy, nắp ở trên hoặc bên cạnh</td>
+							<td class="px-4 py-3 text-gray-700">Bầu nghiêng, ống lồng thu lại để rút lưới</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khả năng chứa cặn</td>
+							<td class="px-4 py-3 text-gray-700">Trung bình so với cỡ; cần vệ sinh thường hơn</td>
+							<td class="px-4 py-3 text-gray-700">Diện tích lưới lớn nhất trên mỗi DN, lâu phải vệ sinh nhất</td>
+							<td class="px-4 py-3 text-gray-700">Như lọc Y; lợi ích là tiếp cận, không phải dung lượng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tiếp cận vệ sinh</td>
+							<td class="px-4 py-3 text-gray-700">Nút bầu hoặc bu lông nắp; cần khoảng trống dưới ống</td>
+							<td class="px-4 py-3 text-gray-700">Cần khoảng trống trên tuyến để nhấc giỏ ra</td>
+							<td class="px-4 py-3 text-gray-700">Rút lưới theo bầu sau khi ống lồng thu lại</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Diện tích chiếm chỗ trong hào</td>
+							<td class="px-4 py-3 text-gray-700">Gọn; bầu không được chạm thành hào</td>
+							<td class="px-4 py-3 text-gray-700">Lớn nhất; phải quy hoạch buồng quanh nó</td>
+							<td class="px-4 py-3 text-gray-700">Thân dài hơn lọc Y thường đúng bằng hành trình ống lồng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Dải cỡ trong catalogue này</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN600 ở 1.0 / 1.6 MPa</td>
+							<td class="px-4 py-3 text-gray-700">Cấp theo đặc tả dự án khi có yêu cầu</td>
+							<td class="px-4 py-3 text-gray-700">DN50 - DN600, 1.0 / 1.6 MPa, thử 1.5 / 2.4 / 3.75 MPa</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nơi phù hợp</td>
+							<td class="px-4 py-3 text-gray-700">Đầu vào van điều khiển, đầu hút bơm, cụm đồng hồ</td>
+							<td class="px-4 py-3 text-gray-700">Tuyến chính lớn, nhiều cặn, chu kỳ kiểm tra dài</td>
+							<td class="px-4 py-3 text-gray-700">Buồng chôn, hố van chật, tuyến cần bảo trì được</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Sai lầm cần tránh là chọn lọc Y vì rẻ hơn rồi chỉ định nó ở nơi không ai lấy được lưới ra. Một lọc không vệ sinh được chỉ để trang trí. Trên tuyến ngang trong buồng van, ống nối giãn tích hợp của SGL41H là thứ biến một việc hai giờ với máy cắt thành một việc mười phút với cờ lê - cùng logic bảo trì khi đặt một <a href="/vi/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">van cửa đế đàn hồi ống lồng</a> trong hố cách ly bị chôn.</p>
+
+			<h2 id="screen-mesh-and-opening-size" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Cỡ mắt lưới: khớp khe hở với thiết bị phía sau</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mesh là con số người mua tự đổi mà không hỏi nhà máy, thường là để cho chắc. Lưới mịn hơn không an toàn hơn; nó là một gánh nặng bảo trì hiện ra sau bàn giao. Khe hở lưới phải nhỏ hơn rõ rệt so với đường nhỏ nhất mà nó bảo vệ, và đủ lớn rõ rệt để không bóp nghẹt lưu lượng thiết kế giữa hai lần vệ sinh theo kế hoạch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">SGL41H được cấp với lưới 18-30 mesh cho nước và 40-100 mesh cho hơi, bằng thép không gỉ 304 hoặc 316. Nhiệm vụ nước trên tuyến chữa cháy, tuyến nạp bồn hay đầu hút bơm thuộc dải 18-30. Hơi và các dịch vụ có độ nhớt thấp biện minh cho lưới mịn hơn vì đường phía sau nhỏ hơn và nước ngưng sạch hơn.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cỡ điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Khe hở xấp xỉ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nhiệm vụ điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Gánh nặng vệ sinh</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">10 - 16 mesh</td>
+							<td class="px-4 py-3 text-gray-700">1.2 - 1.6 mm</td>
+							<td class="px-4 py-3 text-gray-700">Nước thô, cửa lấy sông hồ, chỉ để bảo vệ bơm</td>
+							<td class="px-4 py-3 text-gray-700">Trở lực thấp, thường xuyên vớt cặn lớn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">18 - 30 mesh</td>
+							<td class="px-4 py-3 text-gray-700">0.5 - 0.9 mm</td>
+							<td class="px-4 py-3 text-gray-700">Dải nước tiêu chuẩn cho van điều khiển thủy lực, đầu vào van báo động, cụm đồng hồ</td>
+							<td class="px-4 py-3 text-gray-700">Cân bằng - mặc định cho tuyến chính và tuyến nạp bồn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">40 - 60 mesh</td>
+							<td class="px-4 py-3 text-gray-700">0.25 - 0.4 mm</td>
+							<td class="px-4 py-3 text-gray-700">Mạch thí điểm mịn, nước HVAC kín, thiết bị đo nhạy</td>
+							<td class="px-4 py-3 text-gray-700">Tăng - rút ngắn khoảng cách giữa các lần vệ sinh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">80 - 100 mesh</td>
+							<td class="px-4 py-3 text-gray-700">khoảng 0.15 mm</td>
+							<td class="px-4 py-3 text-gray-700">Dịch vụ hơi và khí, vòi phun, đường kính rất nhỏ</td>
+							<td class="px-4 py-3 text-gray-700">Cao - cần giám sát chênh áp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai quy tắc thực tế rút ra từ bảng đó. Thứ nhất, hãy xác nhận vật liệu: inox 304 là mặc định, và 316 là lựa chọn cho nước ven biển, nước lợ hoặc nước có clo, nơi lưới thép carbon hay mác thấp sẽ ăn mòn thủng và tự tạo cặn cho phía sau. Vật liệu thân là quyết định riêng với vật liệu lưới - xem hướng dẫn chọn vật liệu thân van để cân nhắc gang cầu và inox.</p>
+			<p class="text-gray-700 leading-relaxed">Thứ hai, hãy ghi số mesh và tiêu chuẩn lưới lên đơn đặt hàng. Ghi kèm lọc là chưa đủ; đó là cách một dự án nhận được tấm đột lỗ thô ở nơi định lấy lưới dệt. Vì ký hiệu mesh thay đổi theo đường kính dây, hãy yêu cầu bản vẽ lưới có nêu khe hở danh nghĩa và diện tích thông, và coi mọi bảng quy đổi chung - kể cả bảng ở trên - là phép kiểm tra nhanh chứ không phải nguồn dữ liệu.</p>
+
+			<h2 id="sizing-open-area-and-pressure-drop" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Chọn cỡ: đường kính tuyến, diện tích thông và tổn thất áp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lọc được báo giá theo cỡ danh nghĩa, điều đó khiến mọi người có xu hướng đặt đúng đường kính ống. Hãy kiểm tra ba điều trước khi chấp nhận.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Diện tích thông, không phải cỡ danh nghĩa.</strong> Lưới, không phải thân, quyết định trở lực. Một lọc Y DN150 có bầu chỉ bằng nửa đường kính trục có thể có diện tích thông nhỏ hơn van DN100 bên cạnh. Hãy hỏi nhà máy diện tích thông của lưới tính bằng cm2 cho cỡ đề xuất, và so với lòng ống. Đây là con số hữu ích nhất trong bảng dữ liệu lọc và cũng là con số ít được chủ động cung cấp nhất.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Lưu lượng và tổn thất kéo theo.</strong> Hãy cho lưu lượng thiết kế theo m3/h, không chỉ DN. Lấy đường cong tổn thất áp theo lưu lượng cho đúng cỡ và đúng mesh, rồi kiểm tra tổn thất ở lưu lượng đỉnh cũng như ở lưu lượng trung bình. Tổn thất tăng gần theo bình phương vận tốc, nên một nhiệm vụ tăng gấp đôi ở điều kiện thử chạy hoặc xả rửa có thể làm tổn thất qua lưới sạch tăng gấp bốn - và còn cao hơn nhiều khi lưới đã bẩn. Nơi hồ sơ nêu một chế độ thử, hãy khớp nó với cách diễn đạt của hướng dẫn thử API 598 để các con số báo cáo có cùng nghĩa ở cả hai đầu.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Điều gì xảy ra khi lọc bẩn.</strong> Một lưới bị bịt trở thành lỗ tiết lưu điều khiển của tuyến. Triệu chứng phía sau khá tầm thường và dễ chẩn đoán nhầm: một lần nạp mất gấp đôi thời gian thiết kế, một van giảm áp có vùng bị tụt khi nhánh khác mở, một bơm bị xâm thực vào ngày nóng. Trước khi đổ lỗi cho van, hãy đo. Hai điểm lấy áp hai bên lọc gần như không tốn kém và biến phỏng đoán thành số đọc; phương án khác là một <a href="/vi/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">đồng hồ lưu lượng</a> trên tuyến, thứ cũng cho việc chạy thử một con số và có thể báo qua 4-20 mA hoặc RS485 Modbus về hệ thống tòa nhà.</p>
+			<p class="text-gray-700 leading-relaxed">Dải cỡ trong catalogue này là DN50 - DN600 ở 1.0 hoặc 1.6 MPa, nhiệt độ làm việc tới 80°C và thân gang cầu QT450-10 phủ epoxy. Nơi dự án cần cấp áp cao hơn, hãy hỏi trước khi mặc định - cấp áp, kiểu khoan mặt bích và áp thử phải thay đổi cùng nhau, và tiêu chuẩn khoan (ANSI, EN 1092, JIS hoặc GB) phải khớp với tuyến ống. Bài so sánh tiêu chuẩn mặt bích trình bày vì sao chỉ DN và PN chưa đủ để đặc tả một mối nối.</p>
+
+			<h2 id="telescopic-versus-standard-bodies" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Thân lọc ống lồng và thân tiêu chuẩn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">SGL41H kết hợp một lọc Y và một ống nối giãn kiểu ống lồng trong cùng một thân, với thân lọc gang cầu, ống lồng bằng thép carbon hoặc gang cầu, lưới inox 304/316, đệm trục NBR hoặc graphite và bu lông ống lồng bằng thép carbon trung bình. Mục đích trong catalogue được nêu rõ: bảo vệ van điều khiển nước thủy lực và máy móc chính xác khỏi bị tắc, với ống lồng được lắp để có thể tháo lọc mà không phải cắt tuyến.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Sự kết hợp đó xứng đáng với phần chênh giá trong ba tình huống, và lãng phí tiền trong mọi tình huống còn lại.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Buồng lắp sát sàn hoặc bị chôn.</strong> Nếu bầu lọc nằm dưới cao độ sàn hoặc sát thành hào, lọc tiêu chuẩn không có chỗ để rút lưới ra. Ống lồng thu lại giải quyết việc đó mà không cần thêm khớp nối hay đoạn ống chêm.</li>
+				<li><strong>Cụm van điều khiển cần bảo trì.</strong> Một cụm nạp bồn gồm <a href="/vi/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X</a>, van cửa cách ly và lọc được vệ sinh theo kế hoạch. Lọc ống lồng cùng <a href="/vi/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">van cửa cách ly Z41X</a> (DN50 - DN700, PN10/PN16, nêm bọc EPDM toàn phần) cho phép mở toàn bộ cụm mà không phải dịch chuyển tuyến ống.</li>
+				<li><strong>Công trình mới với khả năng tiếp cận tương lai chưa rõ.</strong> Người bảo trì nhà máy ở năm thứ tám không phải người thiết kế nó. Hãy mua khoảng trống rút lưới ngay từ bây giờ.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Nơi lọc nằm trong phòng máy thoáng, có van xả dưới bầu và khoảng trống cho cờ lê phía trước, thân Y tiêu chuẩn là lựa chọn trung thực và khoản tiết kiệm là thật. Cần lưu ý nguyên lý ống lồng không dành riêng cho lọc - cùng ý tưởng đó mang một van cửa trong <a href="/vi/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">van cửa đế đàn hồi ống lồng</a> (DN50 - DN600, 1.0/1.6 MPa, bù giãn khoảng 25 mm), nên một gói cách ly và lọc cho đô thị có thể giữ nhất quán ở cả hai vai trò.</p>
+
+			<h2 id="installation-orientation-and-access" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Lắp đặt: hướng, chiều dòng và khoảng tiếp cận</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Phần lớn lỗi lọc bị báo là lỗi sản phẩm thực ra là lỗi lắp đặt. Bốn quy tắc ngăn được phần lớn trong số đó.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Đi theo mũi tên, trên ống ngang, bầu hướng xuống hoặc xuống và ra trước.</strong> Thân đúc có dấu chiều dòng; bầu lọc cũng là túi chứa cặn. Một lọc Y lắp với bầu nghiêng lên sẽ đổ cặn trở lại tuyến ngay khi dòng đảo chiều hoặc dừng, và không thể xả trước khi mở nắp.</li>
+				<li><strong>Không treo một bầu nặng vào thành hào.</strong> Từ DN200 trở lên, một lưới inox đầy cặn trong thân gang cầu là nặng, và mối mặt bích phải chịu mô men uốn. Hãy làm giá đỡ hoặc đổi hình học trước khi đóng tuyến ống.</li>
+				<li><strong>Để lại khoảng trống để vệ sinh.</strong> Xác nhận cung quay của cờ lê, khoảng cách tháo nắp và, với loại ống lồng, toàn bộ hành trình ống lồng. Cũng xác nhận đường xả: một nút hoặc van xả ở điểm thấp cho phép kỹ thuật viên xả bầu vào xô thay vì ra sàn.</li>
+				<li><strong>Xả rửa trước khi đấu mạch thí điểm.</strong> Trên mọi công trình có van điều khiển thủy lực, cát sạn thi công là nguyên nhân hàng đầu làm thí điểm hỏng sớm. Hãy xả tuyến chính, rút và vệ sinh lưới, rồi mới đấu tuyến ống thí điểm và van kim. Trình tự chạy thử cho bản thân van được trình bày trong <a href="/vi/guides/water-level-control-valve-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn van điều khiển mức nước</a>.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4">Vị trí so với thiết bị khác theo cùng logic của phần còn lại trong phòng bơm: lọc thuộc về nơi có thiết bị nhạy, phía trước nó, và thường phía sau mọi bồn hở hay giếng nơi cặn sinh ra. Trên đầu hút bơm và chỗ xuyên thành bồn, lọc không phải biện pháp bảo vệ duy nhất - một <a href="/vi/products/suction-vortex-preventer-en12845/" class="text-brand-blue font-semibold hover:underline">thiết bị chống xoáy đầu hút</a> (inox 304/316, DN50 - DN1000, chế tạo theo EN 12845 và GB 50974-2014) giữ khí ra khỏi bơm để lọc không phải giải bài toán khí lẫn. Bố trí tổng thể phòng bơm được trình bày trong hướng dẫn van phòng bơm chữa cháy.</p>
+			<p class="text-gray-700 leading-relaxed">Thêm một quyết định bố trí: một tuyến bypass có van cách ly riêng cho phép vệ sinh lọc bị bẩn trong khi hệ thống vẫn làm việc. Trên tuyến chữa cháy đó không phải tiện nghi - nếu con đường duy nhất tới lưới đòi phải xả khối nước được bảo vệ, lưới sẽ không được vệ sinh đúng hạn.</p>
+
+			<h2 id="maintenance-cleaning-and-records" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Bảo trì, chu kỳ vệ sinh và hồ sơ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Không có chu kỳ vệ sinh chung, vì chu kỳ phụ thuộc vào thứ có trong nước. Hãy đặt nó từ nguồn nước, rồi điều chỉnh theo bằng chứng.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nguồn nước</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Tác nhân gây bẩn</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Điểm khởi đầu thực tế</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tuyến cấp nước đô thị đã xử lý</td>
+							<td class="px-4 py-3 text-gray-700">Cáu cặn ống, cặn thi công, thỉnh thoảng sạn từ việc sửa tuyến</td>
+							<td class="px-4 py-3 text-gray-700">Kiểm tra sau chạy thử, rồi hằng năm; luôn kiểm tra sau mọi lần vỡ tuyến hoặc đấu nối mới</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nước ngầm / giếng khoan</td>
+							<td class="px-4 py-3 text-gray-700">Cát, bùn, kết tủa sắt hoặc mangan</td>
+							<td class="px-4 py-3 text-gray-700">Hằng quý trong năm đầu, sau đó đặt theo chênh áp đo được</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Cửa lấy nước mặt hoặc hồ chứa</td>
+							<td class="px-4 py-3 text-gray-700">Chất hữu cơ, màng sinh học, tảo theo mùa</td>
+							<td class="px-4 py-3 text-gray-700">Hằng tháng trong mùa sinh trưởng; cân nhắc thêm một cấp lọc thô phía trước</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Tuyến chữa cháy, tĩnh / ít khi chảy</td>
+							<td class="px-4 py-3 text-gray-700">Sản phẩm ăn mòn từ chính tuyến, bị khuấy lên khi thử</td>
+							<td class="px-4 py-3 text-gray-700">Kiểm tra sau mỗi lần thử lưu lượng hoặc thử chạy bơm, và trong lần kiểm tra bảo trì tại công trình</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Hãy làm cho công việc khả thi với người giữ giấy phép làm việc. Nghĩa là số mesh, cỡ bu lông nắp, mã bộ gioăng và hành trình ống lồng được ghi một lần, trên một bản mô tả công việc một trang lưu cùng bảng dữ liệu lọc. Đặt vật tư dự phòng theo cùng hồ sơ đó: một lưới inox và một bộ gioăng bầu cho mỗi cỡ đủ dùng cho phần lớn nhà máy trong nhiều năm, và cả hai đều rẻ hơn nhiều khi mua cùng đơn hàng gốc so với mua trong lúc dừng máy. Tình trạng thân và lớp phủ quan trọng như lưới - các lựa chọn bảo trì và vật liệu được bàn trong hướng dẫn vật liệu thân van.</p>
+			<p class="text-gray-700 leading-relaxed">Trên hệ thống mà lọc bảo vệ một chức năng báo động, hãy gắn việc kiểm tra vào cùng lần đến thử báo động. <a href="/vi/products/dry-alarm-valve-zsfc/" class="text-brand-blue font-semibold hover:underline">Van báo động khô ZSFC</a> cùng buồng trễ, chuông và đồng hồ, và các bản tương ứng của hệ ướt, được kiểm tra theo lần kích hoạt và báo động nhầm; một đường thí điểm hay bộ phụ kiện bị bịt một nửa sẽ hiện ra trong lần thử đó rất lâu trước khi có ai mở lọc.</p>
+
+			<h2 id="rfq-checklist-for-pipeline-strainers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Danh mục RFQ cho lọc tuyến ống</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Lọc thường được báo giá sơ sài theo mặc định. Hãy đưa các dòng sau vào thư hỏi hàng và các chào giá trở nên so sánh được, kể cả với các van mà chúng bảo vệ.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Dịch vụ và môi chất.</strong> Nước hay sản phẩm dầu, có dùng cho nước sinh hoạt hay không, nhiệt độ tới 80°C, và tuyến có bao giờ chạy khô không.</li>
+				<li><strong>Cỡ và cấp.</strong> DN cùng áp suất danh nghĩa - DN50 - DN600 ở 1.0 hoặc 1.6 MPa với thân này - và áp thử bạn mong đợi trên bảng dữ liệu (1.5 / 2.4 / 3.75 MPa cho các cấp đó).</li>
+				<li><strong>Thân và lớp phủ.</strong> Gang cầu QT450-10 phủ epoxy là tiêu chuẩn; nêu hệ lớp phủ và chiều dày nếu tuyến bị chôn hoặc nước có tính ăn mòn.</li>
+				<li><strong>Vật liệu lưới và mesh.</strong> SS304 hoặc SS316, cùng số mesh (18-30 cho nước, 40-100 cho hơi) và yêu cầu bản vẽ lưới có khe hở danh nghĩa cùng diện tích thông.</li>
+				<li><strong>Kiểu thân.</strong> Y tiêu chuẩn hay ống lồng, quyết định theo khả năng tiếp cận - và nếu ống lồng thì nêu hành trình ống lồng và vật liệu bu lông.</li>
+				<li><strong>Đầu nối.</strong> Mặt bích kèm tiêu chuẩn khoan (ANSI, EN 1092, JIS hoặc GB) để khớp tuyến ống, theo hướng dẫn tiêu chuẩn mặt bích.</li>
+				<li><strong>Phụ kiện.</strong> Nút hoặc van xả ở điểm thấp, gioăng nắp, một lưới dự phòng, và bố trí lấy chênh áp hai bên lưới nếu nhiệm vụ quan trọng.</li>
+				<li><strong>Tài liệu.</strong> Biên bản thử thân và đế hoặc thử thân cho cỡ giao hàng (xem hướng dẫn thử API 598), chứng chỉ vật liệu cho thân và lưới, và đường cong tổn thất áp tại lưu lượng của bạn.</li>
+				<li><strong>Đóng gói cùng thứ nó bảo vệ.</strong> Người mua thường tiết kiệm nhất khi đặt lọc trên cùng dòng hàng với van điều khiển - <a href="/vi/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X</a>, <a href="/vi/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">van cửa điều khiển solenoid GKZF-1</a> hay cụm van báo động - và chạy danh mục 8 điểm kiểm chứng nhà cung cấp trước khi trao đơn.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Các phạm vi mua hàng liên quan trên site này: <a href="/vi/guides/backflow-prevention-guide/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống ô nhiễm ngược</a> cho những gì thuộc phía trước một đầu nối bồn, <a href="/vi/guides/water-hammer-protection-fire-water-systems/" class="text-brand-blue font-semibold hover:underline">hướng dẫn chống va đập thủy lực</a> cho tốc độ đóng và xung áp, và hướng dẫn bảng kê vật tư hệ sprinkler thương mại cho việc lập trọn gói van và báo động trên một đơn đặt hàng.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần lọc cho van điều khiển hoặc tuyến nước chữa cháy?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi DN, cấp áp, môi chất, yêu cầu mesh và thiết bị mà lọc bảo vệ - kỹ sư của chúng tôi xác nhận lưới và bố trí thân rồi báo giá trong 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Telescopic%20Y-Strainer%20SGL41H" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20pipeline%20strainers%20for%20hydraulic%20control%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

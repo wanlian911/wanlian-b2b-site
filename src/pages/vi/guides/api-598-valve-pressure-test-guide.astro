@@ -1,0 +1,233 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Thử theo API 598 có phải là thử thủy tĩnh không?',
+		answer: 'Thử thủy tĩnh là bất kỳ phép thử nào dùng nước có áp suất; API 598 là tiêu chuẩn quy định cách thử một van mới, thử ở áp suất nào, trong bao lâu và cho phép rò bao nhiêu. Thử thân theo API 598 là một phép thử thủy tĩnh, nhưng điều ngược lại không đúng: một nhà máy thử theo quy tắc riêng của mình sẽ tạo ra báo cáo không đáp ứng API 598.'
+	},
+	{
+		question: 'Vì sao áp suất thử lại cao hơn áp suất trên nhãn?',
+		answer: 'Nhãn ghi cấp áp suất mà van có thể gặp khi làm việc. API 598 cố ý thử cao hơn: thông thường 1.5 lần định mức tại 38°C cho thử thân và 1.1 lần cho thử đệm. Với van PN16, con số tương ứng khoảng 2.4 MPa và 1.76 MPa. Phép nhân được thực hiện trên định mức tại 38°C, không phải trên số cấp.'
+	},
+	{
+		question: 'Nhà cung cấp báo rò bằng không trên van đệm kim loại. Có nên chấp nhận?',
+		answer: 'Mức không là có thể nhưng không phổ biến, và một báo cáo ghi như vậy cho mọi cỡ trong lô lớn thì đáng phải hỏi lại. Hãy kiểm tra xem có ghi giá trị đo thực hay chữ “không” được in sẵn, có thử cả hai phía đệm hay không, và đồng hồ đo có còn hiệu lực hiệu chuẩn hay không. Mức không có đo thực thì vẫn hợp lệ; mức không không được đo là một lỗ hổng hồ sơ.'
+	},
+	{
+		question: 'Tôi có phải trực tiếp chứng kiến thử nghiệm không?',
+		answer: 'Không cần với mọi chiếc. Phần lớn người mua đặt chiếc đầu tiên làm điểm chứng kiến và dựa vào báo cáo kèm ảnh cho phần còn lại. Nếu hợp đồng nêu một tổ chức giám định, phiếu giải phóng của họ thay chữ ký của bạn — nhưng hãy giao tiêu chí nghiệm thu bằng văn bản cho giám định viên, vì một người không có giới hạn sẽ ký bất cứ thứ gì không chảy rõ ra ngoài.'
+	},
+	{
+		question: 'Van cửa gang cầu PN16 cần thử áp thế nào?',
+		answer: 'Ở PN16 (1.6 MPa), thử thân khoảng 2.4 MPa và thử đệm khoảng 1.76 MPa, với thời gian giữ theo dải kích thước. PN10 tương ứng khoảng 1.5 MPa và 1.1 MPa. Hãy xác nhận các giá trị này theo bản tiêu chuẩn được nêu trong hợp đồng của bạn.'
+	},
+	{
+		question: 'Van có thể được thử lại sau khi sửa không?',
+		answer: 'Có, và phải thử lại, nhưng báo cáo phải thể hiện điều đó: lỗi gì, thay gì, và lặp lại đầy đủ trình tự thử thân rồi thử đệm sau đó. Điều không thể chấp nhận là một khuyết tật đúc chịu áp được vá kín mà không có quyết định xử lý bằng hồ sơ do người mua phê duyệt, chứ không chỉ do xưởng đúc phê duyệt.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'why-test-reports', label: '1. Vì sao người mua yêu cầu báo cáo thử' },
+	{ id: 'shell-seat-backseat', label: '2. Thử thân, thử đệm và thử đệm lưng' },
+	{ id: 'pressure-duration-leakage', label: '3. Áp suất, thời gian giữ và giới hạn rò' },
+	{ id: 'test-report-contents', label: '4. Báo cáo thử phải chứa những gì' },
+	{ id: 'witnessing-fat', label: '5. Chứng kiến FAT và các lỗi thường gặp' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra quy định kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Van cửa OS&Y UL/FM', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: '2"-10", gang cầu, đầu nối kiểu rãnh' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Van cửa đệm đàn hồi Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50-DN700, PN10 / PN16, nêm EPDM' },
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Van một chiều bi cầu HQ44X', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'DN50-DN400, PN16, đóng êm không va đập' },
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'Van bướm wafer D71X', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'DN50-DN200, lót EPDM, điều khiển bằng tay gạt' }
+];
+---
+
+<Layout
+	title="Thử áp van theo API 598: thử thân, thử đệm và FAT"
+	description="Thử thân và thử đệm theo API 598 chứng minh điều gì, hệ số áp suất, thời gian giữ theo cỡ, giới hạn rò theo kiểu đệm và nội dung báo cáo thử."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Thử áp API 598</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn thử nghiệm van</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Thử áp theo API 598: thử thân, thử đệm và báo cáo thử</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: báo cáo thử áp là bằng chứng duy nhất mà người mua có để biết một chiếc van sẽ kín khi tuyến ống đầy nước. API 598 quy định cách thử thân, thử đệm và — khi thiết kế có đệm lưng — thử đệm lưng cho van mới, ở áp suất suy ra từ cấp áp suất của van, với giới hạn rò phụ thuộc kiểu đệm. Bài viết này bao quát hệ số áp suất, thời gian giữ, tiêu chí nghiệm thu và bộ hồ sơ đáng yêu cầu.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-test-reports" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Vì sao người mua yêu cầu báo cáo thử</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai tài liệu quyết định việc chấp nhận một lô hàng: chứng chỉ vật liệu, cho biết van được làm bằng gì, và báo cáo thử áp, cho biết van có giữ kín hay không. Phần lớn người mua chạy theo tài liệu thứ nhất và chỉ lưu tài liệu thứ hai, nên rò rỉ xuất hiện lúc chạy thử chứ không phải ở cổng nhà máy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Một chiếc van có thể hoàn hảo về kích thước mà vẫn rỉ ở mối nắp, ở hộp nhồi hay ở đệm. Những điều đó không hiện ra trong kiểm tra kích thước. Nó hiện ra khi tuyến ống được nạp nước, tại công trường, khi lớp cách nhiệt đã bọc xong. Tháo và thử lại tại nhà máy tốn một buổi chiều; cùng chỗ rò đó ở công trường tốn một lần dừng hệ thống và một chiếc van thay thế.</p>
+			<p class="text-gray-700 leading-relaxed">API 598 bao quát việc kiểm tra và thử áp van cửa, van chặn, van nút, van bi, van bướm và van một chiều mới bằng vật liệu gang, thép và hợp kim. Đây là tiêu chuẩn theo từng chiếc van: mỗi van đều được thử, không thử mẫu. Nếu nhà cung cấp đưa ra phương án lấy mẫu thay thế, báo cáo chỉ mô tả những chiếc đã được thử. Khi độ rò phải được biểu diễn theo cấp thay vì đếm giọt, ISO 5208 là tài liệu thường được nêu kèm.</p>
+
+			<h2 id="shell-seat-backseat" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Thử thân, thử đệm và thử đệm lưng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thử thân.</strong> Khoang thân được tạo áp với hai đầu bịt kín và không yêu cầu bộ phận đóng phải kín, nên áp suất tác động lên thành thân, mối nắp và hộp nhồi. Phép thử này chứng minh độ đặc chắc của vật đúc và tính toàn vẹn của mối ghép, và không nói gì về đệm: một chiếc van có đĩa bị xước vẫn qua thử thân mọi lần. Đây là phép thử phát hiện rỗ khí, lõi đúc xấu hoặc gioăng lắp khô rồi bị chèn lệch.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thử đệm.</strong> Van được đóng, áp suất đặt vào một phía và phía kia để thông khí quyển để có thể nhìn và đo rò. Với van hai chiều, cả hai phía đệm đều được thử, mỗi lần một phía — một báo cáo chỉ có kết quả một phía cho van hai đệm nghĩa là mới thử một nửa sản phẩm. Với van một chiều, phép thử chạy theo chiều ngược, chiều duy nhất mà bộ phận đóng phải giữ kín.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Thử đệm lưng.</strong> Phép thử này chỉ tồn tại khi thiết kế có đệm lưng. Với van mở hoàn toàn và trục được kéo lùi, áp suất xác nhận lớp đệm thứ cấp cho phép thay hộp nhồi khi tuyến vẫn đang có áp — lý do thực tế khiến van cửa OS&Y là van cách ly mặc định trên cụm ống đứng sprinkler. Van bi, van bướm và van một chiều không có đệm lưng, nên một kết quả đệm lưng in kèm van bướm wafer chỉ là mẫu biểu, không phải kết quả thử.</p>
+			<p class="text-gray-700 leading-relaxed">Thứ tự có ý nghĩa: thân trước, rồi đệm, rồi đệm lưng — nếu thử đệm trước, một chỗ rò ở thân có thể bị giàn thử che mất.</p>
+
+			<h2 id="pressure-duration-leakage" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Áp suất, thời gian giữ và giới hạn rò</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Áp suất thử là bội số của định mức van, không phải của số cấp. API 598 thông thường dùng 1.5 lần định mức tại 38°C cho thử thân và 1.1 lần cho thử đệm, với định mức lấy từ tiêu chuẩn định mức áp dụng — ASME B16.34 đối với van thép. Vì vậy một van thép carbon cấp 150 có định mức khoảng 19.6 bar tại 38°C sẽ được thử thân ở khoảng 29 bar, còn van cửa gang cầu PN16 định mức 16 bar được thử thân ở khoảng 24 bar.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Phép thử</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Mục đích</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cơ sở áp suất</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nghiệm thu</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thân</td>
+							<td class="px-4 py-3 text-gray-700">Thành thân, độ đặc chắc vật đúc, mối nắp, hộp nhồi, bu lông thân</td>
+							<td class="px-4 py-3 text-gray-700">Thông thường 1.5 lần định mức tại 38°C</td>
+							<td class="px-4 py-3 text-gray-700">Không rò, không thấm, không biến dạng vĩnh viễn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đệm</td>
+							<td class="px-4 py-3 text-gray-700">Độ kín của bộ phận đóng, theo từng phía đệm và từng chiều</td>
+							<td class="px-4 py-3 text-gray-700">Thông thường 1.1 lần định mức tại 38°C</td>
+							<td class="px-4 py-3 text-gray-700">Đệm đàn hồi: không rò thấy được; đệm kim loại: cho phép một mức rò nhỏ có đo</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đệm lưng</td>
+							<td class="px-4 py-3 text-gray-700">Lớp kín giữa trục và nắp khi van mở, cho phép thay hộp nhồi khi có áp</td>
+							<td class="px-4 py-3 text-gray-700">Thông thường 1.1 lần định mức tại 38°C</td>
+							<td class="px-4 py-3 text-gray-700">Không rò qua đệm lưng</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Thử thân bằng khí nén (theo thỏa thuận)</td>
+							<td class="px-4 py-3 text-gray-700">Khi không thể dùng nước cho van hoặc cho bàn thử</td>
+							<td class="px-4 py-3 text-gray-700">Thỏa thuận với người mua và ghi vào kế hoạch thử</td>
+							<td class="px-4 py-3 text-gray-700">Không tạo bọt khí, không biến dạng; năng lượng tích trữ làm phép thử yếu hơn</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Thời gian giữ tăng theo kích thước: thân lớn cần lâu hơn để nạp đầy, ổn định và phát hiện chỗ rỉ ở đầu xa của vật đúc. Các dải thời gian thay đổi giữa các bản tiêu chuẩn, nên hãy nêu rõ bản áp dụng và đọc bảng cho đúng cỡ của bạn.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Dải kích thước</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Thời gian giữ tối thiểu điển hình</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Vì sao dải thay đổi</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Đến khoảng DN50 (2")</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 15 giây</td>
+							<td class="px-4 py-3 text-gray-700">Khoang nhỏ nạp đầy và ổn định nhanh</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Khoảng DN65-DN150 (2.5"-6")</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 60 giây</td>
+							<td class="px-4 py-3 text-gray-700">Đường nước dài hơn, ổn định chậm hơn</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN200 (8") trở lên</td>
+							<td class="px-4 py-3 text-gray-700">Khoảng 120 giây, lâu hơn ở đầu trên của dải</td>
+							<td class="px-4 py-3 text-gray-700">Thể tích vật đúc lớn, chiều dài mối ghép cần quan sát nhiều hơn</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Tiêu chí nghiệm thu phân theo kiểu đệm, không theo kiểu van. Van đệm đàn hồi hoặc đệm mềm — nêm bọc EPDM của van cửa đệm đàn hồi Z41X, lớp lót của van bướm wafer D71X, bi bọc cao su của van một chiều bi cầu HQ44X — được kỳ vọng không có rò nhìn thấy được. Elastomer biến dạng theo mặt đệm nên không có lý do kỹ thuật nào để chấp nhận một giọt rò.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Van đệm kim loại thì khác: kim loại với kim loại không thể biến dạng theo nhau, nên tiêu chuẩn cho phép một mức rò nhỏ, tính bằng giọt hoặc bọt khí mỗi phút và giảm dần khi kích thước tăng. Mức cho phép đó tồn tại vì đệm kim loại được chọn cho nhiệt độ cao hoặc môi trường mài mòn, nơi elastomer sẽ hỏng, chứ không phải giấy phép để rò trong vận hành. Nếu dự án cần đệm kim loại kín tuyệt đối, bề mặt đệm phải được rà và yêu cầu đó phải được ghi vào đơn hàng, vì tiêu chuẩn không tự mang lại điều đó.</p>
+
+			<h2 id="test-report-contents" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Báo cáo thử phải chứa những gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Một báo cáo trở thành bằng chứng khi nó gắn được với một chiếc van cụ thể. Đây là mức tối thiểu còn giá trị khi bị kiểm toán hoặc khiếu nại.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Phần đầu và truy xuất.</strong> Nhà sản xuất, số báo cáo, đơn đặt hàng, mã tham chiếu giao hàng và ngày thử, không phải ngày in.</li>
+				<li><strong>Nhận diện duy nhất.</strong> Model, kích thước theo DN và NPS, cấp hoặc PN, vật liệu thân kèm số mẻ nấu, và số serial hoặc số lô xuất hiện trên van hay trên thẻ treo.</li>
+				<li><strong>Tiêu chuẩn và bản áp dụng.</strong> API 598 kèm năm ban hành, cùng mọi tiêu chuẩn sản phẩm: mã liệt kê với van chữa cháy, GB/T 13927 với van thông dụng.</li>
+				<li><strong>Điều kiện thử.</strong> Môi chất và nhiệt độ, áp suất thử thân và thử đệm, thời gian giữ, và nhận diện đồng hồ đo kèm dải đo và hạn hiệu chuẩn.</li>
+				<li><strong>Kết quả dưới dạng số đo.</strong> Đạt hay không đạt theo từng phép thử, với độ rò tính bằng giọt hoặc bọt khí mỗi phút ở nơi được phép có rò. Một cột ghi “không” cho mọi cỡ là mẫu biểu, không phải số đo.</li>
+				<li><strong>Chữ ký.</strong> Người thử, người kiểm tra và dấu chất lượng, cùng tên và ngày của người chứng kiến nếu có chứng kiến.</li>
+				<li><strong>Tài liệu kèm theo.</strong> Chứng chỉ vật liệu theo EN 10204 3.1 hoặc tương đương của dự án, biên bản kích thước và ngoại quan, độ dày lớp phủ nếu được quy định, và mọi điểm không phù hợp kèm cách xử lý.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Các lỗ hổng có thể đoán trước: cả container chỉ có một trang báo cáo, không có hồ sơ hiệu chuẩn đồng hồ, các con số rò giống hệt nhau ở những cỡ không liên quan, áp suất chỉ ghi “đã thử PN16” mà không có con số, và ngày thử trước lần sơn cuối. Sơn phủ lên chỗ rỉ sẽ che mất nó, nên phép thử phải là bước tạo áp cuối cùng trước khi đóng gói. Hướng dẫn nhận diện thiết bị chữa cháy giả bao quát các bước kiểm tra hồ sơ xung quanh.</p>
+
+			<h2 id="witnessing-fat" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Chứng kiến FAT và các lỗi thường gặp</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Chỉ đúng chiếc van.</strong> Yêu cầu lấy một chiếc từ khu thành phẩm, không phải chiếc đang chờ trên bàn thử, và khớp thẻ treo của nó với báo cáo.</li>
+				<li><strong>Nhìn đồng hồ đo.</strong> Ghi lại dải đo và tem hiệu chuẩn, xác nhận số đọc nằm trong dải mà tiêu chuẩn yêu cầu cho cấp đó.</li>
+				<li><strong>Xác nhận bộ phận đóng đã được hành trình.</strong> Thử đệm trên một chiếc van chưa từng được đóng mở chứng minh được rất ít.</li>
+				<li><strong>Yêu cầu thử cả hai phía đệm.</strong> Với van hai đệm, hãy xem cả hai chiều. Đây là bước tắt phổ biến nhất trong ngành.</li>
+				<li><strong>Kiểm tra mặt bích sau khi thử.</strong> Vết kẹp hoặc mặt gờ bị hỏng là khuyết tật vận chuyển, kể cả khi áp suất đã giữ được.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Các lỗi thường tập trung thành nhóm. Rỉ ở gioăng nắp thường do gioăng lắp khô, bị nén quá mức hoặc siết không đều. Đệm rò mãi thường do rác, do elastomer bị hỏng vì siết quá chặt, hoặc do mặt đệm bị gia công lệch tâm. Trên van cửa hàn xếp lớp dùng cho hơi hoặc dầu truyền nhiệt, mối hàn xếp lớp là hạng mục quyết định: rò ở đó là lỗi phát thải khuếch tán và không thể khắc phục bằng cách siết thêm hộp nhồi.</p>
+			<p class="text-gray-700 leading-relaxed">Khi van có giấy liệt kê phòng cháy chữa cháy, hãy kiểm tra rằng giấy liệt kê bao đúng model và kích thước đang được thử. Một báo cáo cho model tương tự trong cùng dòng sản phẩm không chuyển được sang, và cơ quan có thẩm quyền sẽ không chấp nhận.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra quy định kỹ thuật</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nêu tiêu chuẩn và bản áp dụng.</strong> “Đã thử theo API 598” là chưa đủ; các bảng thay đổi giữa các bản.</li>
+				<li><strong>Nêu rõ các phép thử yêu cầu.</strong> Tối thiểu là thân và đệm; chỉ thêm đệm lưng khi thiết kế có đệm lưng, và nói rõ cần làm gì nếu không có.</li>
+				<li><strong>Nêu tiêu chí nghiệm thu.</strong> Không rò thấy được với đệm đàn hồi, mức rò được nêu cụ thể với đệm kim loại, không biến dạng sau thử thân.</li>
+				<li><strong>Nêu môi chất và cách xử lý sau thử.</strong> Mặc định dùng nước; xả, sấy khô và bịt đầu khi giao hàng.</li>
+				<li><strong>Quyết định thử từng chiếc hay lấy mẫu.</strong> Mặc định là thử từng van; nếu chấp nhận lấy mẫu, hãy ghi lại báo cáo mô tả những chiếc nào.</li>
+				<li><strong>Đặt điểm dừng.</strong> Chứng kiến chiếc đầu tiên, báo cáo cho phần còn lại, ảnh chụp ở nơi không đáng để đi lại.</li>
+				<li><strong>Yêu cầu một bộ hồ sơ duy nhất.</strong> Báo cáo thử, chứng chỉ vật liệu, biên bản kích thước và mã liệt kê — cách làm được mô tả trong danh mục kiểm tra mua van B2B.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Người mua đang so sánh van cách ly cho tuyến cấp nước chữa cháy cũng nên đọc bài so sánh van cửa và van bướm, vì van bướm không có đệm lưng để báo cáo.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần van có báo cáo thử kiểm toán được?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi kích thước, cấp áp suất và tiêu chí nghiệm thu mà dự án yêu cầu — chúng tôi xác nhận chế độ thử và mẫu báo cáo ngay trong báo giá.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=API%20598%20Pressure%20Tested%20Valves" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20valves%20with%20API%20598%20test%20reports" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

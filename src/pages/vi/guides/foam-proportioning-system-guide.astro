@@ -1,0 +1,167 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Trong hệ pha bọt, “3% AFFF” nghĩa là gì?',
+		answer: 'Nghĩa là cách bố trí pha bọt được thiết kế để trộn 3 phần chất tạo bọt với phần nước còn lại ở điều kiện làm việc quy định. Sản phẩm PSG30 được công bố cho AFFF 3%. Chỉ dùng tổ hợp chất tạo bọt và thiết bị pha đã được phê duyệt cho dự án; không giả định mọi chất tạo bọt đều thay thế được cho nhau.'
+	},
+	{
+		question: 'Vì sao nguy cơ nhóm B thường dùng bọt nở thấp?',
+		answer: 'Bọt nở thấp tạo một lớp phủ tương đối đặc trên bề mặt chất lỏng dễ cháy. Lớp này giúp tách nhiên liệu khỏi không khí và có thể giảm lượng hơi thoát ra. Nước đơn thuần có thể làm loang một số nhiên liệu lỏng hoặc chảy xuống dưới bề mặt, nên phương pháp phun và tính tương thích của bọt phải do nhà thiết kế phòng cháy chữa cháy chọn.'
+	},
+	{
+		question: 'Áp suất làm việc và tầm phun của PSG30 là bao nhiêu?',
+		answer: 'Tài liệu sản phẩm PSG30 nêu áp suất làm việc 0.5-0.8 MPa và tầm phun ít nhất 6 mét. Độ nở bọt được công bố là ít nhất 4.5. Hãy xác nhận nguồn cấp thủy lực thực tế và cách ứng dụng tại công trường với kỹ sư dự án trước khi đặt hàng.'
+	},
+	{
+		question: 'Tủ PSG30 có thể nối với trụ chữa cháy hoặc lăng phun không?',
+		answer: 'Tủ là một bộ bọt đóng gói gồm bồn chứa, thiết bị pha, cuộn vòi và đầu phun bọt. Một tuyến lăng phun hoặc trụ chữa cháy riêng có thể được ghép với thiết bị bọt khi thiết kế hệ thống cung cấp lưu lượng, áp suất, chất tạo bọt và chi tiết đấu nối tương thích. Lăng phun thủ công dòng PS được chỉ định cho nước và bọt, nhưng toàn bộ cách bố trí vẫn cần được rà soát kỹ thuật.'
+	},
+	{
+		question: 'Chất tạo bọt nên được tồn trữ và bảo trì như thế nào?',
+		answer: 'Hãy tồn trữ chất tạo bọt trong đúng loại bình và môi trường mà nhà sản xuất khuyến nghị, bảo vệ khỏi nhiễm bẩn, đóng băng hoặc nhiệt độ quá cao, và giữ nhận diện sản phẩm có thể truy xuất. Kiểm tra định kỳ bồn, van, cuộn vòi, đầu phun và thiết bị pha. Tình trạng chất tạo bọt và yêu cầu lấy mẫu thuộc quy trình bảo trì đã được phê duyệt.'
+	},
+	{
+		question: 'RFQ cho hệ bọt cần gồm những gì?',
+		answer: 'Hãy nêu nguy cơ cháy, loại nhiên liệu, phương pháp phun, tỷ lệ pha yêu cầu, loại chất tạo bọt, lưu lượng và áp suất, kỳ vọng về độ nở, cách bố trí tồn trữ, giao diện cuộn vòi và lăng phun, vật liệu tủ, lớp phủ, hồ sơ và yêu cầu phê duyệt tại địa phương.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'foam-vs-water', label: '1. Bọt làm được gì mà nước không làm được' },
+	{ id: 'three-percent-proportioning', label: '2. Hệ pha bọt 3% làm việc như thế nào' },
+	{ id: 'expansion-ratio-classes', label: '3. Tỷ lệ nở: thấp, trung bình và cao' },
+	{ id: 'psg30-packaged-unit', label: '4. Tủ bọt kiểu PSG như một bộ đóng gói' },
+	{ id: 'monitors-hose-integration', label: '5. Ghép bọt với lăng phun và cuộn vòi' },
+	{ id: 'foam-rfq-storage', label: '6. Tồn trữ chất tạo bọt, thử nghiệm và dữ liệu RFQ' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'foam-fire-hydrant-cabinet-psg30', name: 'Tủ trụ chữa cháy bọt PSG30', img: '/assets/products/foam-fire-hydrant-cabinet-psg30.webp', desc: 'AFFF 3%, 0.5-0.8 MPa, bộ bọt nở thấp đóng gói' },
+	{ slug: 'manual-fire-water-cannon-ps', name: 'Lăng phun nước chữa cháy thủ công dòng PS', img: '/assets/products/manual-fire-water-cannon-ps-overlay.png', desc: 'Lăng phun nước và bọt, ngắm hướng bằng tay' },
+	{ slug: 'fire-hose-pvc-rubber-lining-8-65', name: 'Vòi chữa cháy lót cao su PVC 8-65', img: '/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg', desc: 'Vòi dẹt có lớp lót cao su PVC' },
+	{ slug: 'adjustable-pistol-grip-fire-nozzle', name: 'Đầu phun chữa cháy tay cầm súng điều chỉnh', img: '/assets/products/adjustable-pistol-grip-fire-nozzle.jpg', desc: 'Đầu phun 150-500 LPM, tia hoặc sương điều chỉnh' }
+];
+---
+
+<Layout
+	title="Hệ pha bọt 3% AFFF cho nguy cơ nhóm B: hướng dẫn chọn"
+	description="Hiểu hệ pha bọt nở thấp cho nguy cơ nhóm B: AFFF 3%, pha sẵn và tồn trữ riêng, thông số tủ PSG30, ghép cuộn vòi và lăng phun."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hệ pha bọt</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn chữa cháy bằng bọt</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hệ pha bọt: AFFF 3% và bọt nở thấp</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: bọt nở thấp được chọn cho nhiều nguy cơ nhóm B vì một lớp phủ ổn định có thể tách chất lỏng dễ cháy khỏi không khí đồng thời giảm lượng hơi thoát ra. Hệ pha bọt AFFF 3% phải cấp đúng tỷ lệ chất tạo bọt tại lưu lượng và áp suất yêu cầu. Bài viết này giải thích khái niệm pha bọt, các cấp độ nở, tủ PSG30, giao diện đấu nối và các bước kiểm tra khi mua hàng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="foam-vs-water" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Bọt làm được gì mà nước không làm được</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nước phát huy hiệu quả khi nhiệm vụ chính là làm mát và thấm ướt. Bề mặt chất lỏng dễ cháy lại tạo ra một vấn đề khác. Nhiên liệu có thể chảy loang, cháy trên diện rộng và thoát hơi phía trên mặt chất lỏng. Tùy theo nhiên liệu và cách ứng dụng, một tia nước trực tiếp có thể không tạo được lớp phủ tách ly cần thiết để kiểm soát bề mặt và có thể làm loang chất lỏng đang cháy.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Bọt nở thấp trộn nước với chất tạo bọt và cuốn vào một lượng không khí được kiểm soát tại thiết bị phun. Bọt thành phẩm tương đối đặc nên có thể phủ bề mặt chất lỏng, giảm tiếp xúc với không khí và giúp hạn chế hơi thoát ra. Bọt không phải vật liệu thay thế phổ quát cho nước: tính tương thích, mật độ phun, thoát nước, rủi ro cháy lại, yêu cầu môi trường và đúng loại nguy cơ vẫn là các quyết định thiết kế.</p>
+			<p class="text-gray-700 leading-relaxed">Khi mua hàng, hãy tách thành ba câu hỏi: nguy cơ là gì, chất tạo bọt nào được phê duyệt, và bọt thành phẩm sẽ được phun bằng cách nào. Tủ trụ chữa cháy bọt PSG30 giải quyết một ứng dụng cuộn vòi đóng gói, trong khi một lăng phun hoặc bố trí phun cố định có thể phục vụ nguy cơ ngoài trời lớn hơn. Thiết bị phải được chọn như một hệ thống, không phải theo chữ “bọt” trên trang catalogue.</p>
+
+			<h2 id="three-percent-proportioning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. Hệ pha bọt 3% làm việc như thế nào</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hệ pha bọt 3% đưa chất tạo bọt vào dòng nước theo tỷ lệ thiết kế. Nói đơn giản, dung dịch thành phẩm phần lớn là nước với một lượng chất tạo bọt được kiểm soát. Thiết bị pha phải làm việc trong dải lưu lượng và áp suất quy định, còn chất tạo bọt phải sẵn có mà không bị tắc, nhiễm bẩn hay gặp vật liệu gioăng không tương thích.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Có hai cách bố trí lớn. Trong hệ pha sẵn (premix), nước và chất tạo bọt được hòa trộn trước khi dung dịch tới thiết bị phun. Trong cách bố trí tồn trữ riêng, chất tạo bọt được chứa riêng và được thiết bị pha đưa vào tuyến nước trong lúc vận hành. Pha sẵn có thể đơn giản cho một bộ nhỏ chuyên dụng nhưng kéo theo các vấn đề tồn trữ và xử lý. Tồn trữ chất tạo bọt riêng có thể phục vụ mạng lớn hơn nhưng cần thêm van, van một chiều, nhãn nhận diện và công tác bảo trì.</p>
+			<p class="text-gray-700 leading-relaxed">Tài liệu sản phẩm PSG30 xác định AFFF 3% và áp suất làm việc 0.5-0.8 MPa. Thiết bị pha và đầu phun được nêu là hợp kim đồng thau đặc / nhôm chịu tải nặng, và độ nở bọt được công bố là ít nhất 4.5. Đó là các giá trị công bố của model này. Không chuyển các giá trị đó sang một thiết bị pha, chất tạo bọt hay đầu phun khác mà chưa có xác nhận của nhà thiết kế hệ thống.</p>
+
+			<h2 id="expansion-ratio-classes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Tỷ lệ nở: thấp, trung bình và cao</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tỷ lệ nở mô tả thể tích bọt thành phẩm tạo ra so với thể tích dung dịch bọt lỏng dùng để tạo ra nó. Cấp độ này giúp nhà thiết kế chọn phương pháp phun, nhưng tự nó không chứng minh một hệ thống phù hợp với một loại nhiên liệu hay nguy cơ. So sánh thực dụng mang tính định tính:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Cấp độ</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Đặc tính vật lý</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Logic lựa chọn điển hình</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nở thấp</td><td class="px-4 py-3 text-gray-700">Lớp phủ đặc, tương đối ướt, có tầm với hữu ích từ đầu phun hoặc lăng phun</td><td class="px-4 py-3 text-gray-700">Lựa chọn phổ biến khi phun lên bề mặt chất lỏng dễ cháy và cần tầm với cùng độ phủ bề mặt</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nở trung bình</td><td class="px-4 py-3 text-gray-700">Thể tích lớn hơn và lớp phủ nhẹ hơn so với nở thấp</td><td class="px-4 py-3 text-gray-700">Chọn khi cần lấp đầy bề mặt hoặc khống chế hơi nhiều hơn và cách ứng dụng được thiết kế cho việc đó</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Nở cao</td><td class="px-4 py-3 text-gray-700">Thể tích bọt rất lớn với kết cấu nhẹ</td><td class="px-4 py-3 text-gray-700">Chỉ dùng để lấp đầy không gian kín khi nguy cơ, thông gió và thiết kế hệ thống cho phép</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">PSG30 được mô tả là bộ nở thấp và công bố độ nở ít nhất 4.5. Hãy dùng con số đó như đặc tính sản phẩm của tủ này, không phải định nghĩa chung cho mọi hệ bọt nở thấp.</p>
+
+			<h2 id="psg30-packaged-unit" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Tủ bọt kiểu PSG như một bộ đóng gói</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Tủ trụ chữa cháy bọt giúp giảm số linh kiện rời mà người vận hành phải tìm trong tình huống sự cố. PSG30 đóng gói bồn chứa, thiết bị pha chất tạo bọt, cuộn vòi và đầu phun bọt chuyên dụng trong một tủ gắn tường. Nhờ đó tủ phù hợp cho một điểm ứng cứu đã xác định, nhưng vẫn cần đúng đầu nối nước, lối tiếp cận, biển báo và kế hoạch kiểm tra.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Dữ liệu công bố của PSG30 nêu tầm phun ít nhất 6 mét, áp suất làm việc 0.5-0.8 MPa và AFFF 3%. Cuộn vòi có thể tùy chỉnh tới 30 mét. Vỏ tủ bằng thép carbon cán nguội với sơn bột đỏ chống tia UV. Bồn chứa chất tạo bọt bằng polyethylene mật độ cao / sợi thủy tinh; thiết bị pha và đầu phun bằng hợp kim đồng thau đặc / nhôm chịu tải nặng; vòi là cao su EPDM gia cố bằng sợi polyester độ bền cao.</p>
+			<p class="text-gray-700 leading-relaxed">Trước khi đặt hàng, hãy kiểm tra diện tích chiếm chỗ của tủ, chiều mở cánh cửa, tầm với của vòi, đầu vào nước, chỗ xả và lối bảo trì so với mặt bằng công trình. Một tủ lắp sau đống hàng hóa thì về kỹ thuật là có mặt nhưng không dùng được khi vận hành. Hãy đưa nhận diện chất tạo bọt và quy trình nạp lại vào hồ sơ bàn giao.</p>
+
+			<h2 id="monitors-hose-integration" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Ghép bọt với lăng phun và cuộn vòi</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Nguy cơ nhiên liệu và công nghệ ngoài trời thường cần tầm với lớn hơn khả năng của tủ gắn tường. Lăng phun nước chữa cháy thủ công dòng PS được công bố với dải lưu lượng 20-200 L/s, tầm phun tối đa 50-110 mét, áp suất định mức 0.8-1.2 MPa, quay ngang 360° và chuyển động dọc từ -30° đến +70°. Các giá trị này thuộc dải sản phẩm PS và phải được kiểm tra theo thiết kế nước và dung dịch bọt thực tế.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Đấu nối vòi không phải phụ kiện nhỏ. Vòi dẹt lót cao su PVC model 8-65 dùng thân sợi tổng hợp dệt với lớp lót cao su PVC và khớp nối vòi chữa cháy bằng nhôm / đồng thau tiêu chuẩn. Tài liệu sản phẩm nêu đường kính trong từ 19 mm đến 400 mm cùng chiều dài, đường kính và logo có thể tùy chỉnh. Hãy xác nhận đúng cấu hình vòi, kiểu khớp nối và tính tương thích với bọt trước khi giao hàng.</p>
+			<p class="text-gray-700 leading-relaxed">Ở phía người vận hành, đầu phun chữa cháy tay cầm súng điều chỉnh được công bố với lưu lượng thay đổi 150-500 LPM, lựa chọn đầu vào 1.5, 2 và 2.5 inch, thân hợp kim nhôm và các chế độ từ tia thẳng đến sương. Hướng dẫn chọn lăng phun nước chữa cháy và hướng dẫn mua vòi chữa cháy có thể dùng để rà soát phần lựa chọn xung quanh, nhưng cả hai đều không thay thế bài tính phun bọt của dự án.</p>
+
+			<h2 id="foam-rfq-storage" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Tồn trữ chất tạo bọt, thử nghiệm và dữ liệu RFQ</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Chất tạo bọt là hàng tồn trữ đang vận hành, không chỉ là chất lỏng dự phòng trong bồn. Hãy giữ tên sản phẩm, thông tin lô, điều kiện tồn trữ và ngày nạp lại có thể truy xuất. Tuân theo hướng dẫn của nhà sản xuất chất tạo bọt về nhiệt độ, tính tương thích của bình chứa, lấy mẫu và xử lý bỏ. Thiết bị pha không thể sửa chữa một chất tạo bọt đã bị nhiễm bẩn, bị trộn với sản phẩm không tương thích hoặc tồn trữ ngoài giới hạn.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nguy cơ:</strong> nhóm nhiên liệu hoặc hóa chất, hình học vùng tràn, điều kiện trong nhà/ngoài trời và kịch bản bắt lửa.</li>
+				<li><strong>Cơ sở bọt:</strong> tên chất tạo bọt, tỷ lệ 3% hoặc tỷ lệ khác theo yêu cầu, độ nở thấp/trung bình/cao và các hạn chế môi trường.</li>
+				<li><strong>Thủy lực:</strong> áp suất khả dụng, lưu lượng, cỡ ống, thiết bị phun, tầm với và các điểm làm việc đồng thời.</li>
+				<li><strong>Bộ thiết bị:</strong> kích thước và vật liệu tủ, lớp phủ, vật liệu bồn, chiều dài vòi, đầu phun, thiết bị pha và tiêu chuẩn đấu nối.</li>
+				<li><strong>Nghiệm thu:</strong> phương pháp thử khi chạy thử, yêu cầu mẫu chất tạo bọt, đào tạo, phụ tùng và hồ sơ.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Hãy yêu cầu tài liệu dữ liệu và bản vẽ lắp đặt theo đúng model thay vì chấp nhận một mô tả chung “hệ bọt”. Để kiểm tra nhà cung cấp và hồ sơ, danh mục kiểm tra mua van B2B cung cấp một khung mua hàng hữu ích, còn hướng dẫn tuân thủ CE và EN 12845 giải thích vì sao yêu cầu của điểm đến phải được xác nhận theo từng dự án.</p>
+			<p class="text-gray-700 leading-relaxed">Với nhà phân phối ở nước ngoài, hồ sơ tồn kho hữu ích nhất không chỉ là mã model của tủ. Hãy giữ cùng nhau nhận diện chất tạo bọt, tỷ lệ bọt, chiều dài vòi, đầu vào của đầu phun, gioăng thay thế và hướng dẫn vận hành. Điều đó ngăn việc nạp lại tủ bằng một chất tạo bọt chưa được xác minh hoặc một đầu phun trông giống nhưng làm thay đổi đặc tính phun.</p>
+			<p class="text-gray-700 leading-relaxed">Với nhà thầu, hãy kiểm tra toàn bộ đường đi của dòng trước khi chạy thử: đầu vào nước, thiết bị pha, ống hút từ bồn, cuộn vòi, đầu phun và chỗ xả. Xác nhận người vận hành có thể tới tủ, triển khai vòi và hiểu trình tự điều khiển. Ghi lại các bước kiểm tra áp suất và tỷ lệ pha theo thiết kế đã duyệt, sau đó dán nhãn rõ sản phẩm nạp lại để phục vụ bảo trì về sau.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần một bộ pha bọt?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi nguy cơ nhóm B, loại chất tạo bọt, nguồn cấp nước và phương pháp phun yêu cầu — kỹ sư của chúng tôi có thể khớp phạm vi tủ PSG30, cuộn vòi, đầu phun hoặc lăng phun.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=Foam%20Proportioning%20System" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20a%20foam%20proportioning%20system%20for%20a%20Class%20B%20hazard" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

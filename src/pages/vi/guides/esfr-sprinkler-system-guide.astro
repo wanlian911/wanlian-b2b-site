@@ -1,0 +1,211 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import TableOfContents from '../../../components/sections/TableOfContents.astro';
+
+// FAQ: câu hỏi thực tế của người mua, hiển thị trên trang và trong FAQPage JSON-LD
+const faq = [
+	{
+		question: 'Đầu phun ESFR khác đầu phun tiêu chuẩn ở điểm nào?',
+		answer: 'Đầu phun tiêu chuẩn được thiết kế để kiểm soát đám cháy cho đến khi đội chữa cháy tới. Đầu phun ESFR (Early Suppression Fast Response) được thiết kế để dập chính đám cháy: nó dùng K-factor lớn và bầu cảm nhiệt phản ứng nhanh để đưa một lượng nước lớn hơn nhiều trực tiếp lên hàng hóa đang cháy trong một hoặc hai phút đầu. Nhờ đó hệ ESFR thường bảo vệ được kho xếp cao mà không cần đầu phun trong kệ, điều mà đầu phun tiêu chuẩn không làm được.'
+	},
+	{
+		question: 'Đầu phun ESFR có thay thế được đầu phun trong kệ không?',
+		answer: 'Với nhiều cách bố trí kho xếp cao thì có — đó là lý do thương mại chính để chọn ESFR. NFPA 13 cho phép bảo vệ bằng ESFR cho các cách bố trí xếp hàng đã xác định mà không cần đầu phun trong kệ, nhưng chỉ trong giới hạn chiều cao xếp hàng và chiều cao trần ứng với K-factor và áp suất thiết kế cụ thể. Nếu hệ kệ, chiều rộng lối đi hoặc phân loại hàng hóa nằm ngoài các giới hạn đó thì vẫn phải có đầu phun trong kệ. Quyết định cuối thuộc nhà thiết kế và cơ quan có thẩm quyền.'
+	},
+	{
+		question: 'Nên chỉ định K-factor nào?',
+		answer: 'K-factor phụ thuộc chiều cao xếp hàng, chiều cao trần và áp suất thiết kế. Dải ESFR của chúng tôi gồm các model tương đương K14.0 (ESFR-202), K16.8 (ESFR-242) và K25.2 (ESFR-363), tất cả ở 74°C (165°F). K-factor lớn hơn cho phép chiều cao xếp hàng lớn hơn và áp suất đầu phun cuối thấp hơn, nhưng cũng đòi hỏi nguồn cấp nước nhiều hơn, nên bơm và bồn phải được tính theo K-factor đã chọn chứ không phải ngược lại.'
+	},
+	{
+		question: 'Vì sao nhiệt độ định mức của ESFR cố định ở 74°C?',
+		answer: 'ESFR dựa vào phản ứng nhiệt nhanh, và 74°C (165°F) là mức định mức tiêu chuẩn cho môi trường kho và công nghiệp có nhiệt độ xung quanh ở mức vừa phải. Đầu phun ESFR thông thường không được cung cấp ở các mức nhiệt độ cao hơn dùng cho đầu phun thường, vì một liên kết cảm nhiệt chậm hơn sẽ phá vỡ mục tiêu dập cháy sớm. Nếu công trường của bạn nóng — gần lò, máy sấy hoặc kính mái — hãy cho chúng tôi biết nhiệt độ môi trường trước khi đặt hàng.'
+	},
+	{
+		question: 'ESFR có lắp được trên hệ ống khô hoặc tiền hành động không?',
+		answer: 'ESFR về bản chất là công nghệ của hệ ướt: thiết kế giả định nước đã có sẵn tại đầu phun và đến ngay lập tức. NFPA 13 hạn chế ESFR trên hệ khô, và mọi cách bố trí tạo ra độ trễ cấp nước đều làm suy yếu toàn bộ khái niệm. Với kho không có sưởi, giải pháp thông thường là hệ ướt có sưởi, một thiết kế tiền hành động được cơ quan có thẩm quyền rà soát, hoặc một phương án không dùng ESFR — hãy quyết định ở giai đoạn ý tưởng, không phải sau khi đã lắp ống.'
+	},
+	{
+		question: 'Một đơn hàng đầu phun ESFR thường gồm những gì?',
+		answer: 'Đầu phun được cấp kiểu treo (PY) hoặc kiểu đứng (UY) với ren NPT R1/2" hoặc R3/4", đóng 50 chiếc mỗi hộp, và chúng tôi gửi kèm cờ lê chuyên dụng cùng tủ đựng đầu phun dự phòng theo yêu cầu. Số lượng theo dự án được báo giá theo bảng đầu phun; hãy gửi sơ đồ bố trí để chúng tôi xác nhận hướng lắp, kiểu ren và số lượng mỗi hộp trước khi sản xuất.'
+	}
+];
+
+// TOC: mỗi mục tương ứng một id h2 trong thân bài
+const toc = [
+	{ id: 'what-esfr-does', label: '1. Hệ ESFR thực sự làm được gì' },
+	{ id: 'esfr-vs-standard', label: '2. ESFR so với đầu phun tiêu chuẩn' },
+	{ id: 'k-factor-and-pressure', label: '3. K-factor, áp suất và chiều cao xếp hàng' },
+	{ id: 'system-components', label: '4. Hệ thống còn cần những gì' },
+	{ id: 'design-limits', label: '5. Giới hạn thiết kế và các lỗi thường gặp' },
+	{ id: 'specification-checklist', label: '6. Danh mục kiểm tra quy định kỹ thuật' },
+	{ id: 'faq', label: 'Câu hỏi thường gặp' }
+];
+
+// Sản phẩm liên quan: slug khớp với src/utils/vi-parts/
+const products = [
+	{ slug: 'esfr-sprinkler-head', name: 'Đầu phun ESFR dập cháy sớm', img: '/assets/products/esfr-sprinkler-head.webp', desc: 'K202 / K242 / K363, 74°C, kiểu treo và kiểu đứng' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Van báo động ướt ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'DN100-DN200, cửa báo động và buồng trễ' },
+	{ slug: 'water-flow-indicator-zsjz', name: 'Công tắc dòng chảy kiểu cánh ZSJZ', img: '/assets/products/water-flow-indicator-zsjz.png', desc: 'DN50-DN200, độ trễ điều chỉnh 2-60 giây' },
+	{ slug: 'glass-bulb-fire-sprinkler-zst', name: 'Đầu phun bầu thủy tinh ZST', img: '/assets/products/glass-bulb-fire-sprinkler-zst.webp', desc: 'Đầu phun kiểu kiểm soát, phản ứng tiêu chuẩn' }
+];
+---
+
+<Layout
+	title="Hệ sprinkler ESFR: K-factor và giới hạn xếp hàng"
+	description="Hệ sprinkler ESFR dập cháy kho xếp cao mà không cần đầu phun trong kệ: chọn K-factor, áp suất thiết kế và các van cần cho nhà kho."
+	type="article"
+	locale="vi"
+	faq={faq}
+	breadcrumbs={[{ name: 'Trang chủ', href: '/vi/' }, { name: 'Hướng dẫn' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/vi/" class="hover:text-blue-600">Trang chủ</a>
+			<span>/</span>
+			<span class="text-gray-600">Hướng dẫn</span>
+			<span>/</span>
+			<span class="text-gray-600">Hệ ESFR</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hướng dẫn hệ sprinkler</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Hệ sprinkler ESFR: K-factor, chiều cao xếp hàng và hướng dẫn thiết kế</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">Tóm lại: hệ ESFR được chỉ định khi công trình xếp hàng cao và chủ sở hữu không muốn dùng đầu phun trong kệ. Đầu phun phải tự dập được đám cháy, nên nó dùng K-factor lớn, bầu cảm nhiệt nhanh 74°C và áp suất thiết kế cao. Bài viết này trình bày ESFR làm được gì, cách chọn K-factor và những gì phần còn lại của hệ thống phải đáp ứng.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/vi/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="what-esfr-does" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Hệ ESFR thực sự làm được gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Mỗi đầu phun được thiết kế cho một kịch bản cháy, và kịch bản quyết định thiết bị. Đầu phun chữa cháy kiểu kiểm soát thông thường giả định đám cháy sẽ tiếp tục phát triển cho đến khi lực lượng chữa cháy tới và xử lý; nhiệm vụ của đầu phun là giữ cho đám cháy không lan và giữ kết cấu không sụp. Ngược lại, đầu phun ESFR được yêu cầu dập tắt đám cháy — hoặc ít nhất giữ nó ở kích thước mà công trình còn chịu được — chỉ bằng lượng nước cấp từ trần.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Yêu cầu đó xuất phát từ chính việc xếp hàng. Trong một nhà kho có hệ kệ cao ba hoặc bốn tầng, một đám cháy phát sinh ở tầng thấp bị hàng hóa phía trên che khuất khỏi trần. Nước từ trần phải xuyên qua vật cản đó, làm mát khoảng trống giữa các khối hàng và thấm ướt hàng hóa trước khi đám cháy đủ năng lượng để nhảy qua lối đi. Đầu phun tiêu chuẩn làm việc ở mật độ thông thường thường không cấp đủ nước nhanh như vậy — đó là lý do việc bảo vệ kho xếp cao theo cách truyền thống vốn phụ thuộc vào đầu phun trong kệ.</p>
+			<p class="text-gray-700 leading-relaxed">ESFR thay đổi bài toán kinh tế của công trình. Nó kết hợp lưu lượng xả rất lớn với phần tử phản ứng nhanh, nên những đầu phun tác động đầu tiên tạo một cột nước dày lên đám cháy khi đám cháy còn nhỏ. Khi cách bố trí nằm trong giới hạn của tiêu chuẩn, đầu phun trong kệ biến mất khỏi bản vẽ: ít phụ kiện hơn, ít ống trong kệ hơn, không hỏng thiết bị bảo vệ khi xe nâng va vào chân kệ, và chi phí cải tạo thấp hơn nhiều. Dải đầu phun ESFR của chúng tôi giới thiệu các model đang được sản xuất.</p>
+
+			<h2 id="esfr-vs-standard" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. ESFR so với đầu phun tiêu chuẩn</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Hai dòng sản phẩm trả lời hai câu hỏi khác nhau, và nhầm lẫn giữa chúng là lỗi quy định kỹ thuật phổ biến nhất mà chúng tôi gặp. Bảng dưới đây là bản tóm tắt mà người mua có thể dùng ngay trong cuộc họp.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nội dung so sánh</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ESFR</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Kiểm soát tiêu chuẩn</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Mục tiêu thiết kế</td>
+							<td class="px-4 py-3 text-gray-700">Dập đám cháy chỉ bằng các đầu phun trên trần</td>
+							<td class="px-4 py-3 text-gray-700">Kiểm soát đám cháy cho đến khi lực lượng chữa cháy tới</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phản ứng</td>
+							<td class="px-4 py-3 text-gray-700">Phản ứng nhanh, bầu 74°C (165°F)</td>
+							<td class="px-4 py-3 text-gray-700">Phản ứng tiêu chuẩn hoặc nhanh, dải 57-141°C</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">K-factor</td>
+							<td class="px-4 py-3 text-gray-700">Cao: dải của chúng tôi gồm K202, K242 và K363 theo hệ mét</td>
+							<td class="px-4 py-3 text-gray-700">Thường là K80-K115 theo hệ mét</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Áp suất làm việc</td>
+							<td class="px-4 py-3 text-gray-700">Cao; do thiết kế quy định, thường vài bar tại đầu phun</td>
+							<td class="px-4 py-3 text-gray-700">Thấp; theo mật độ phun, thường dưới 1 bar tại đầu phun</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Chiều cao xếp hàng</td>
+							<td class="px-4 py-3 text-gray-700">Xếp cao, giới hạn do K-factor và áp suất quyết định</td>
+							<td class="px-4 py-3 text-gray-700">Hạn chế; thường cần đầu phun trong kệ khi cao quá 3.7 m</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Nhu cầu nước</td>
+							<td class="px-4 py-3 text-gray-700">Ít đầu phun, lưu lượng mỗi đầu rất lớn</td>
+							<td class="px-4 py-3 text-gray-700">Nhiều đầu phun hơn, lưu lượng mỗi đầu vừa phải</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Phù hợp nhất</td>
+							<td class="px-4 py-3 text-gray-700">Kho kệ và kho pallet, kho lạnh, trung tâm phân phối</td>
+							<td class="px-4 py-3 text-gray-700">Văn phòng, nguy cơ nhẹ, sản xuất xếp thấp</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Một hệ quả thực tế: hệ ESFR không phải bản nâng cấp lắp vào là xong cho một hệ kho hiện hữu. Cỡ ống, đường đặc tính bơm và nguồn cấp nước đều phải được rà soát lại, vì cùng một công trình từng đạt yêu cầu với thiết kế kiểm soát sẽ hiếm khi đạt yêu cầu ESFR mà không thay đổi nguồn cấp.</p>
+
+			<h2 id="k-factor-and-pressure" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. K-factor, áp suất và chiều cao xếp hàng</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">K-factor là hệ số xả của đầu phun: lưu lượng thay đổi theo căn bậc hai của áp suất, nên K lớn hơn cấp nhiều nước hơn ở cùng áp suất, hoặc cùng lượng nước ở áp suất thấp hơn. Chính quan hệ này khiến việc tăng K-factor thêm 25 mm làm thay đổi toàn bộ việc chọn bơm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Trong dải ESFR của chúng tôi, các model tương ứng với những K-factor hệ inch quen thuộc trong phần lớn hồ sơ mời thầu quốc tế:</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>ESFR-202 (K202 hệ mét, tương đương K14.0)</strong> — lựa chọn chủ lực cho chiều cao xếp hàng vừa phải; nhu cầu nước thấp nhất trong ba model.</li>
+				<li><strong>ESFR-242 (K242 hệ mét, tương đương K16.8)</strong> — lựa chọn ở giữa, dùng khi chiều cao xếp hàng hoặc chiều cao trần vượt giới hạn của K14.</li>
+				<li><strong>ESFR-363 (K363 hệ mét, tương đương K25.2)</strong> — model lớn nhất, cho chiều cao xếp hàng lớn nhất và cách bố trí khắt khe nhất, đồng thời đòi hỏi nguồn cấp nước nhiều nhất.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Chiều cao xếp hàng, chiều cao trần và áp suất yêu cầu tại đầu phun cuối được đánh đổi lẫn nhau trong các bảng thiết kế của NFPA 13 (và GB 50084 với dự án tại Trung Quốc). Với một K-factor cố định, chiều cao xếp hàng lớn hơn nghĩa là áp suất thiết kế cao hơn; nếu áp suất vượt quá khả năng của bơm thì câu trả lời là chọn K-factor lớn hơn, không phải giảm biên an toàn.</p>
+			<p class="text-gray-700 leading-relaxed">Luôn thiết kế ngược từ nguồn cấp nước. Hãy xác nhận lưu lượng và áp suất khả dụng tại cụm ống đứng, rồi chọn K-factor phù hợp với cách bố trí xếp hàng trong phạm vi đó. Chọn đầu phun trước rồi hy vọng bơm theo kịp là cách các nhà kho kết thúc bằng một hệ thống trượt nghiệm thu.</p>
+
+			<h2 id="system-components" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Hệ thống còn cần những gì</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Đầu phun là phần nhìn thấy được; các van quyết định hệ thống có làm việc hay không. Một hệ kho ESFR thông thường cần bốn thành phần ngoài chính các đầu phun.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van báo động.</strong> Hệ ESFR ướt dùng van báo động ướt như ZSFZ-150, van này giữ áp suất hệ thống, mở khi có dòng chảy và gửi báo động qua buồng trễ để một dao động áp suất nhỏ không tạo ra một cuộc gọi nhầm.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Phát hiện dòng chảy.</strong> Công tắc dòng chảy kiểu cánh ZSJZ trên mỗi nhánh xác nhận nước thực sự đang chuyển động, với độ trễ điều chỉnh 2-60 giây để lọc các xung va đập thủy lực. Đầu ra tiếp điểm khô của thiết bị đấu vào tủ báo cháy và, ở công trình lớn hơn, vào hệ thống quản lý tòa nhà.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong>Van điều khiển và đầu nối thử.</strong> Van cửa OS&Y tại cụm ống đứng cho người kiểm tra thấy rõ trạng thái mở/đóng; van xả chính và đầu nối thử dòng chảy giúp nhà thầu chứng minh áp suất tại đầu phun cuối khi chạy thử. Van cửa OS&Y UL/FM của chúng tôi bao dải 2"-10" với đầu nối kiểu rãnh để lắp cơ khí nhanh.</p>
+			<p class="text-gray-700 leading-relaxed">Nếu bạn đang lập một gói bảo vệ nhà kho thay vì mua một sản phẩm đơn lẻ, danh mục vật tư hệ sprinkler cho công trình thương mại liệt kê các cấu kiện theo kiểu hệ thống, một cách lập danh sách mua hàng nhanh hơn so với làm từng van một.</p>
+
+			<h2 id="design-limits" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Giới hạn thiết kế và các lỗi thường gặp</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ESFR mạnh nhưng có phạm vi hẹp. Những điểm sau gây ra phần lớn sự cố tại công trường mà chúng tôi được nhờ xử lý.</p>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Khoảng trống tránh vật cản.</strong> Tấm làm lệch dòng cần khoảng trống bên dưới theo yêu cầu của giấy liệt kê. Hệ kệ được nâng cao sau khi chạy thử, hoặc đèn được lắp dưới đầu phun, có thể âm thầm làm mất hiệu lực thiết kế.</li>
+				<li><strong>Lối đi và khoảng trống giữa các khối hàng.</strong> ESFR phụ thuộc vào việc nước tới được khoảng trống giữa các pallet. Sàn kệ bằng tấm đặc, hoặc pallet xếp đôi bịt kín khoảng trống, sẽ vô hiệu hóa nguyên lý — và không đầu phun nào bù được.</li>
+				<li><strong>Phân loại hàng hóa.</strong> Nhựa nói riêng làm thay đổi bài tính. Một khối nhựa nhóm A không phải cùng bài toán thiết kế với hàng giấy đóng thùng, và thiết kế phải nêu rõ nó bao trường hợp nào.</li>
+				<li><strong>Hệ khô và chất chống đông.</strong> ESFR giả định nước có sẵn tại đầu phun. Các bố trí ống khô hoặc dùng chất chống đông làm chậm cấp nước đều bị hạn chế vì lý do chính đáng; hãy tính phương án sưởi hoặc một sơ đồ khác.</li>
+				<li><strong>Bỏ đầu phun trong kệ “vì đã có ESFR”.</strong> Miễn trừ đầu phun trong kệ chỉ đúng trong giới hạn của cách bố trí. Khi hệ kệ hoặc chiều cao xếp hàng vượt ra ngoài, đầu phun trong kệ phải quay lại thiết kế.</li>
+				<li><strong>Trộn lẫn thương hiệu đầu phun.</strong> Không nên trộn các đầu phun thuộc những giấy liệt kê khác nhau trên cùng một hệ thống. Hãy giữ một model cho mỗi hệ và để đầu phun dự phòng cùng model trong tủ.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Không điểm nào trong số này là lý do để tránh ESFR — đó là lý do để khóa cách bố trí xếp hàng vào hồ sơ thiết kế, và để bộ phận vận hành hiểu rằng chiều cao kệ là một tham số được bảo vệ, không phải biến số tự do.</p>
+
+			<h2 id="specification-checklist" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Danh mục kiểm tra quy định kỹ thuật</h2>
+			<ul class="list-disc pl-6 space-y-2 text-gray-700 leading-relaxed mb-4">
+				<li><strong>Nêu cơ sở thiết kế.</strong> NFPA 13, GB 50084 hoặc quy chuẩn địa phương của dự án, kèm bản áp dụng. Các bảng khác nhau giữa các bản.</li>
+				<li><strong>Cho biết chiều cao xếp hàng và chiều cao trần.</strong> Cả hai, tính bằng mét, kèm nhóm hàng hóa. Thiếu những số này thì không thể chọn K-factor một cách có trách nhiệm.</li>
+				<li><strong>Xác nhận nguồn cấp nước.</strong> Lưu lượng và áp suất khả dụng tại cụm ống đứng, đường đặc tính bơm, dung tích bồn. Các thất bại của ESFR thường là thất bại của nguồn cấp.</li>
+				<li><strong>Chọn hướng lắp và kiểu ren.</strong> Kiểu treo (PY) hoặc kiểu đứng (UY); ren NPT R1/2" hoặc R3/4". Đầu phun kiểu đứng thường dùng khi tấm làm lệch dòng phải nằm trên ống.</li>
+				<li><strong>Lên kế hoạch van cùng với đầu phun.</strong> Van báo động, van điều khiển OS&Y, công tắc dòng chảy và đầu nối thử nên được đặt hàng thành một gói để kích thước khớp nhau.</li>
+				<li><strong>Yêu cầu đúng hồ sơ sẽ bị hỏi.</strong> Chứng chỉ vật liệu, biên bản thử theo lô và mã liệt kê của đúng model được cấp — mức cẩn trọng tương tự được mô tả trong danh mục kiểm tra mua van B2B.</li>
+			</ul>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Câu hỏi thường gặp</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Cần đầu phun ESFR và van cho hệ thống?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Hãy gửi chiều cao xếp hàng, chiều cao trần, nhóm hàng hóa và dữ liệu nguồn cấp nước — kỹ sư của chúng tôi xác nhận K-factor và báo giá toàn bộ gói van trong vòng 12 giờ.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/vi/contact/?product=ESFR%20Sprinkler%20System" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Yêu cầu báo giá</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20ESFR%20sprinklers%20for%20a%20warehouse%20project" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat trên WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
