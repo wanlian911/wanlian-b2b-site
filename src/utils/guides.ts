@@ -739,4 +739,14 @@ export const guides: Guide[] = [
     readTime: '12 min read',
     tags: ['industrial-valves', 'procurement']
   },
+  {
+    title: 'Electromagnetic Flow Meter Guide: Sizing and Installation (2026)',
+    description: 'Size and specify an electromagnetic flow meter for water and fire networks: velocity sizing, liner and electrode choice, straight runs, signals, RFQ.',
+    href: '/guides/electromagnetic-flow-meter-selection-guide/',
+    tocPreview: ['1. Why a Flow Meter Ends Up on a Valve Order', '2. What a Magnetic Meter Actually Measures', '3. Magnetic, Mechanical or Insertion: Choosing the Technology'],
+    date: '2026-12',
+    category: 'Hydraulic Safety',
+    readTime: '12 min read',
+    tags: ['backflow-prevention', 'industrial-valves', 'procurement']
+  },
 ];

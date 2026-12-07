@@ -1,0 +1,284 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+// FAQ: real buyer questions, rendered as visible content and reused for structured data
+const faq = [
+	{
+		question: 'Can an electromagnetic flow meter measure the water in my fire loop if the loop is dead for months at a time?',
+		answer: 'It can, and that is exactly the case to design for. A magnetic meter has no moving parts to seize, so unlike a multi-jet or piston mechanical meter it does not freeze up after a long stationary period with minerals settled on the impeller. What it cannot do is measure a pipe that is not full or a liquid that is not conductive. On a fire loop that has been static for months the practical risks are trapped air at a high point and a readings error at very low flow, because the error of a magmeter is a percentage of the instantaneous rate. If the purpose is to detect trickle theft or a slow leak, size the meter so the smallest flow you care about still sits inside the published accuracy band, and ask for the low-flow performance figure with the accuracy class.'
+	},
+	{
+		question: 'Do we need a grounding ring when the meter is installed in plastic or lined pipe?',
+		answer: 'Almost always, yes. The measurement is a voltage taken between two electrodes through the liquid, so the liquid has to sit at a stable reference potential. Through unlined metal pipework that is normally achieved by bonding across the flanges; through PVC, PE or a cement-lined main the liquid is electrically isolated from the pipe and the meter body, and a shorting or earthing ring at each side of the meter is the standard fix. Our published catalogue lists the measuring tube body in carbon steel (WCB) or stainless steel 304, so state the pipe material in the enquiry and have the earthing arrangement drawn on the general arrangement drawing rather than improvised on site.'
+	},
+	{
+		question: 'Which is the better order: accuracy class 0.5% or class 1.0%?',
+		answer: 'Neither is universally better; they answer different questions. Our catalogue publishes both classes for the same family, which means the size, liner and electrode choices stay the same and only the performance guarantee changes. Buy 0.5% when the number settles money or proves a performance guarantee - a water balance for a municipal contract, a pump acceptance test against a specified duty, a bulk supply custody transfer. Buy 1.0% when the meter is a monitoring instrument whose job is trend, alarm and section-level leak indication, where the dominant error in the system is usually elsewhere: air, partial full pipe, or a velocity that sits near the bottom of the range. Then spend the difference on the wet calibration record instead of the class.'
+	},
+	{
+		question: 'Can the meter be installed right after a bend or a reducer?',
+		answer: 'It should not be, and this is the most common reason a newly commissioned meter drifts or reads in the wrong direction. The magnetic meter needs a stable, symmetric velocity profile at the electrode plane. An elbow, a tee, a partially open gate valve or a reducer upstream swirls the flow, and the meter reports a swirl-dependent number rather than the true one. The usual specification is a straight, unobstructed run of the same bore upstream - commonly quoted as five to ten pipe diameters - and about three downstream, but the manufacturer figure for the exact model governs, so fix the number on the drawing before the fitter decides it. Where the space genuinely does not exist, the honest options are a flow conditioner, a different location, or accepting a stated additional error in writing.'
+	},
+	{
+		question: 'What signal do I ask for if the reading has to reach an existing SCADA system?',
+		answer: 'Ask for two outputs, not one. Our published specification carries pulse and 4-20 mA signal output, and the catalogue features list an RS485 interface with Modbus digital communication. The 4-20 mA loop is the robust analogue choice for a plant controller that only wants instantaneous flow, the pulse output drives totalisation on simple counters and billing-style registers, and RS485 Modbus gives you the register values a modern system actually wants - instantaneous and totalised flow, plus diagnostics such as the empty-pipe state. Confirm on the order which of the three structures you need (compact, remote split or submersible), the converter enclosure rating, and the Modbus register map, because a meter that cannot be polled is a meter somebody will walk around with a clipboard.'
+	},
+	{
+		question: 'Do you supply the meter with a calibration certificate?',
+		answer: 'The catalogue line for this product family states that the meter is built to the standard specified for the project and that calibration and certification documents are available on request. Treat that as a documentation option you must select at order rather than an assumption: state the required accuracy class, whether you want a wet calibration against a reference run rather than a dry or geometric check, the test medium and pressure, and the format of the record you will submit to the engineer. A calibration document that only certifies the converter electronics has tested something different from one that certifies the whole meter in water.'
+	}
+];
+
+// TOC: one entry per H2 id in the body
+const toc = [
+	{ id: 'why-metering-lands-on-a-valve-order', label: '1. Why a Flow Meter Ends Up on a Valve Order' },
+	{ id: 'what-a-magnetic-meter-measures', label: '2. What a Magnetic Meter Actually Measures' },
+	{ id: 'choosing-the-meter-technology', label: '3. Magnetic, Mechanical or Insertion: Choosing the Technology' },
+	{ id: 'sizing-by-velocity', label: '4. Sizing by Velocity, Not by Pipe Diameter' },
+	{ id: 'liner-and-electrode-selection', label: '5. Liner and Electrode Selection' },
+	{ id: 'installation-rules', label: '6. Installation Rules That Decide Whether the Meter Reads' },
+	{ id: 'signals-power-and-integration', label: '7. Signals, Power and Network Integration' },
+	{ id: 'failure-modes-to-design-out', label: '8. Failure Modes to Design Out Before Order' },
+	{ id: 'documentation-and-rfq', label: '9. Documentation, Calibration and the RFQ Lines' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+// Related products: slugs match src/utils/products.ts
+const products = [
+	{ slug: 'smart-electromagnetic-flow-meter', name: 'Electromagnetic Flow Meter', img: '/assets/products/smart-electromagnetic-flow-meter.webp', desc: 'DN10 - DN2000, class 0.5% or 1.0%, pulse / 4-20mA, RS485 Modbus' },
+	{ slug: 'telescopic-y-strainer-sgl41h', name: 'SGL41H Telescopic Y-Strainer', img: '/assets/products/telescopic-y-strainer-sgl41h.webp', desc: 'DN50 - DN600, SS304 / SS316 screen, strainer and expansion joint in one body' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Flanged Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'DN50 - DN700, PN10 / PN16, the isolation valve either side of the meter' },
+	{ slug: 'iot-smart-ground-fire-hydrant-ss100zn', name: 'IoT Smart Ground Hydrant', img: '/assets/products/iot-smart-ground-fire-hydrant-ss100zn.webp', desc: 'NB-IoT / LTE-M pressure and flow monitoring at the hydrant' }
+];
+---
+
+<Layout
+	title="Electromagnetic Flow Meter Guide: Sizing and Installation"
+	description="Size and specify an electromagnetic flow meter for water and fire networks: velocity sizing, liner and electrode choice, straight runs, signals, RFQ."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Electromagnetic Flow Meter Guide' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumb -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Electromagnetic Flow Meter Guide</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Hydraulic Safety Guide</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Electromagnetic Flow Meter Selection Guide: Sizing, Liners, Installation and RFQ (2026)</h1>
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">A procurement officer ordering twenty gate valves and a hydrant package is rarely asked to specify the flow meter - until the client wants the network balanced, the pump tested, the non-revenue water measured, or one tenant's consumption separated from a shared main. Then the meter appears as a line on the same purchase order, sized by whoever is holding the pen. That is where the money goes wrong: a magnetic meter chosen at line size reads badly at low flow, one fitted after a bend reads a swirl instead of a duty, and one ordered in plastic pipe without earthing rings reads noise. This guide covers what an electromagnetic flow meter actually measures, when to choose it over a mechanical meter, how to size it from velocity rather than pipe diameter, which liner and electrode you are buying, the installation rules that decide whether it works, and the order lines that make the whole thing provable.</p>
+
+			<TableOfContents headings={toc} />
+
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<h2 id="why-metering-lands-on-a-valve-order" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Why a Flow Meter Ends Up on a Valve Order</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Metering arrives in a valve enquiry for four recurring reasons, and each one wants a slightly different instrument. <strong>Performance verification:</strong> a fire pump has to be proved at 100, 150 and occasionally 200 per cent of rated duty, or a yard main has to demonstrate that it can deliver the agreed flow at the residual pressure the designer assumed. <strong>Consumption separation:</strong> a landlord, an industrial park or a municipal operator splitting one supply among users who pay for what they take. <strong>Leak and theft detection:</strong> the minimum-night-flow trick, where the whole point is that the meter still tells the truth at a trickle. <strong>Process control:</strong> a dosing skid, a balancing circuit or a tank filling programme that needs the flow signal as an input rather than as a report.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">What these four have in common is that none of them is solved by buying the meter that matches the pipe. The flow range a fire pump acceptance test walks through is enormous compared with the range a billing meter lives in; a leak-detection meter has to be accurate at a flow two orders of magnitude below its nominal duty. The single most expensive decision on this line item is therefore the size you write down, and it is decided by the flow range, not by the 150 mm main the meter happens to sit in.</p>
+			<p class="text-gray-700 leading-relaxed">The reason the <a href="/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">electromagnetic flow meter</a> has become the default answer on water and fire duty is that its performance does not degrade the way an impeller meter degrades, and it puts nothing in the stream. That has consequences for pressure loss, for clogging, for what happens after six months of standing water in a fire loop - and consequences for what you still have to get right, because a magnetic meter is not self-installing. The rest of this guide is about those.</p>
+
+			<h2 id="what-a-magnetic-meter-measures" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. What a Magnetic Meter Actually Measures</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A magnetic meter is a velocity instrument built on Faraday's law of electromagnetic induction: a coil set behind the wall of the measuring tube puts a magnetic field across the bore, and the moving liquid acts as the conductor. A voltage appears between two electrodes mounted opposite each other in the liner, and that voltage is proportional to the mean velocity across the bore. Multiply by the internal cross-sectional area and the converter reports volumetric flow. The published catalogue line for our meter family states the practical consequence of this design: the reading is completely unaffected by fluid density, viscosity or temperature, and there are no obstructing parts in the measuring tube, so the meter adds essentially no pressure loss to the line.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Three corollaries follow directly from the physics, and they explain almost every specification argument about this instrument.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>The liquid must conduct.</strong> Tap water, fire main water, sewage, brine and most aqueous solutions conduct comfortably. Deionised or distilled water, and hydrocarbons, do not - and neither does a liquid with a conductivity that varies with temperature by a wide margin. If a supplier does not ask what the medium is, they have not sized anything.</li>
+				<li><strong>The pipe must be full.</strong> The measurement is velocity times area, and the area it uses is the tube bore. A pipe running part full has a free surface; the meter does not know that, and it reports a flow that the pipe is not carrying. This is why mounting orientation, high-point location and the empty-pipe alarm matter more than the accuracy class.</li>
+				<li><strong>Nothing sticks out into the stream.</strong> No impeller, no piston, no orifice plate, no turbine rotor. That is why the meter tolerates dirty water and solids-laden flow better than a mechanical meter, why it does not seize after a stationary season, and why it does not add a permanent head loss to a pump curve.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">What the physics does not give you is immunity from installation. The induced voltage is small - microvolts per unit of velocity - which is why our catalogue calls out a 16-bit embedded processor with strong anti-interference design and a backlit display with a readable menu, and why grounding, cable screening and distance from variable-speed drives turn up in commissioning complaints far more often than instrument error does. The velocity profile also has to be orderly at the electrode plane, which is the whole content of section 6.</p>
+
+			<h2 id="choosing-the-meter-technology" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Magnetic, Mechanical or Insertion: Choosing the Technology</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">"Flow meter" is not one product. On water duty a B2B buyer usually chooses between a magnetic meter, a mechanical meter (multi-jet or piston type, still the classic domestic and small-commercial choice) and an insertion or clamp-on instrument, and the trade-offs are structural rather than a matter of brand.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">What you are comparing</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Magnetic (magmeter)</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Mechanical, multi-jet or piston</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Insertion or clamp-on</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Moving parts in the stream</td>
+							<td class="px-4 py-3">None - the published catalogue states no obstructing parts and zero added pressure loss</td>
+							<td class="px-4 py-3">Impeller or piston chamber, bearings and a strainer nozzle set</td>
+							<td class="px-4 py-3">A probe through the wall, or nothing at all for clamp-on ultrasonic</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Behaviour with dirty or solids-laden water</td>
+							<td class="px-4 py-3">Tolerant, provided the liner and electrode suit the abrasion</td>
+							<td class="px-4 py-3">Jams and wears; performance decays as the mechanism fouls</td>
+							<td class="px-4 py-3">Probe fouling for insertion; ultrasonic needs a clean pipe wall</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Accuracy after years of standing water</td>
+							<td class="px-4 py-3">Holds, because there is nothing to seize</td>
+							<td class="px-4 py-3">Degrades - the classic failure on a dormant fire loop</td>
+							<td class="px-4 py-3">Depends on probe condition and coupling</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Added head loss</td>
+							<td class="px-4 py-3">Negligible - full-bore tube</td>
+							<td class="px-4 py-3">Real, and it grows as the mechanism wears</td>
+							<td class="px-4 py-3">Small probe wake, or none for clamp-on</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Hard requirement on the medium</td>
+							<td class="px-4 py-3">Must be electrically conductive and must run full bore</td>
+							<td class="px-4 py-3">Clean enough not to foul the mechanism</td>
+							<td class="px-4 py-3">Known pipe material, lining and wall condition</td>
+						</tr>
+						<tr class="border-b border-gray-100">
+							<td class="px-4 py-3 font-bold text-gray-900">Where it wins on a water or fire project</td>
+							<td class="px-4 py-3">Mains, pump test duty, dosing, balancing, monitoring, large bores</td>
+							<td class="px-4 py-3">Small billing connections with clean water and low budget</td>
+							<td class="px-4 py-3">Temporary surveys, or where the line cannot be cut</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Typical commercial weakness</td>
+							<td class="px-4 py-3">Higher unit price than a small mechanical meter; installation discipline is part of the price</td>
+							<td class="px-4 py-3">Replacement cost and hidden maintenance on a network of them</td>
+							<td class="px-4 py-3">Accuracy claims that assume perfect installation</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Notice what is not in that table: brand, and country of origin. The technology decision is settled by the medium, the pipe and the flow range long before a supplier list is opened, which is why a quotation comparison that treats a magmeter and a multi-jet meter as interchangeable line items is not a comparison at all. The same discipline that makes a valve order auditable - write the function you need, then price the build that meets it - is set out in the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B valve sourcing checklist</a>.</p>
+			<p class="text-gray-700 leading-relaxed">One honest caveat for fire protection buyers. If the meter is on the fire main itself, remember that a full-bore magnetic tube with nothing in it is the right kind of obstruction-free device for a line that also carries foam solution or debris after a discharge, but the meter is not a listed fire protection component and should never be presented or accepted as one. It is an instrument sitting in a hydraulic duty, and the piping around it - the isolation valves, the strainer, the drain - is where the fire-side decisions are made. Those are covered in the <a href="/guides/fire-pump-room-valves-guide/" class="text-brand-blue font-semibold hover:underline">fire pump room valve guide</a>.</p>
+
+			<h2 id="sizing-by-velocity" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Sizing by Velocity, Not by Pipe Diameter</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The catalogue size range for the <a href="/products/smart-electromagnetic-flow-meter/" class="text-brand-blue font-semibold hover:underline">electromagnetic flow meter</a> runs from DN10 to DN2000, which means the same duty can be filled by several sizes and only one of them is right. Sizing is a velocity calculation, exactly as it is for a valve: the flow you must measure, divided by the internal area of the meter, gives the velocity the meter will actually see. The area of a bore is pi times diameter squared over four, so a DN100 presents roughly 0.00785 square metres, a DN150 about 0.0177 and a DN200 about 0.0314.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The table below converts four common duty flows into the velocity each meter size would see. It uses the same nominal-bore-equals-internal-diameter assumption as the <a href="/guides/valve-sizing-flow-velocity-pressure-drop-guide/" class="text-brand-blue font-semibold hover:underline">valve sizing, flow and pressure drop guide</a> on this site, so the two documents can be read against each other without a unit argument in the middle.</p>
+			<div class="overflow-x-auto my-6">
+				<table class="w-full text-left text-sm border-collapse">
+					<thead>
+						<tr class="bg-gray-50 border-y border-gray-200">
+							<th class="px-4 py-3 font-bold text-gray-900">Meter size</th>
+							<th class="px-4 py-3 font-bold text-gray-900">Bore area</th>
+							<th class="px-4 py-3 font-bold text-gray-900">At 20 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">At 50 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">At 100 m3/h</th>
+							<th class="px-4 py-3 font-bold text-gray-900">At 200 m3/h</th>
+						</tr>
+					</thead>
+					<tbody class="text-gray-700">
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN50</td><td class="px-4 py-3">0.00196 m2</td><td class="px-4 py-3">2.8 m/s</td><td class="px-4 py-3">7.1 m/s</td><td class="px-4 py-3">beyond range</td><td class="px-4 py-3">beyond range</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN80</td><td class="px-4 py-3">0.00503 m2</td><td class="px-4 py-3">1.1 m/s</td><td class="px-4 py-3">2.8 m/s</td><td class="px-4 py-3">5.5 m/s</td><td class="px-4 py-3">beyond range</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN100</td><td class="px-4 py-3">0.00785 m2</td><td class="px-4 py-3">0.7 m/s</td><td class="px-4 py-3">1.8 m/s</td><td class="px-4 py-3">3.5 m/s</td><td class="px-4 py-3">7.1 m/s</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN150</td><td class="px-4 py-3">0.0177 m2</td><td class="px-4 py-3">0.3 m/s</td><td class="px-4 py-3">0.8 m/s</td><td class="px-4 py-3">1.6 m/s</td><td class="px-4 py-3">3.1 m/s</td></tr>
+						<tr class="border-b border-gray-100"><td class="px-4 py-3 font-bold text-gray-900">DN200</td><td class="px-4 py-3">0.0314 m2</td><td class="px-4 py-3">0.2 m/s</td><td class="px-4 py-3">0.4 m/s</td><td class="px-4 py-3">0.9 m/s</td><td class="px-4 py-3">1.8 m/s</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">DN300</td><td class="px-4 py-3">0.0707 m2</td><td class="px-4 py-3">0.08 m/s</td><td class="px-4 py-3">0.2 m/s</td><td class="px-4 py-3">0.4 m/s</td><td class="px-4 py-3">0.8 m/s</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Read it as a buyer, not as a theorist. A 50 m3/h duty - the flow the sizing guide on this site works through as 13.9 L/s - puts 1.8 m/s across a DN100 meter and only 0.4 m/s across a DN200. Put the same 50 m3/h through a DN200 main at line size and the instrument is spending its whole life at the bottom of its range, where a percentage-of-reading specification means the absolute error is largest relative to what you are trying to see. Now drop that DN200 meter to 5 m3/h during the night and the velocity is about 0.04 m/s: the meter is not broken, it is simply being asked to measure something it cannot resolve, and any leak-detection programme built on that reading is fiction.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Practical bands for water duty, before the manufacturer figure overrides them: continuous measurement is normally placed somewhere between about 1 and 3 m/s, the low end protected so the meter is not living on its zero drift, and the high end limited by abrasion of the liner and by the pressure drop and noise of everything else in the line. Sustained duty below roughly 0.3 m/s is a warning sign on a specification; brief excursions to 5 m/s or above during a fire flow are usually acceptable, but they are an excursion, not a design point. Where the duty genuinely spans a hundred-to-one range - a meter that must both bill a normal daytime draw and reveal a night trickle - the correct engineering answer is not a heroic meter, it is a bypass: a small meter in parallel with the main one, or two sizes on two paths with valving to select. Line-size reduction is the other answer and it is legitimate precisely because a magnetic tube adds no pressure loss: a DN150 meter in a DN200 main with concentric reducers costs nothing in head and buys three times the velocity signal.</p>
+			<p class="text-gray-700 leading-relaxed">Two order-side consequences follow. First, the enquiry has to carry the flow range, not just the pipe size: minimum, normal and maximum flow, in one unit, plus the medium and its temperature. Second, reducers belong in the same purchase as the meter, with the angle stated, because a sudden contraction immediately upstream destroys the profile the meter needs. The pressure-reduction and control-valve logic that governs what sits upstream of a metering run is treated in the <a href="/guides/hydraulic-control-valve-model-code-guide/" class="text-brand-blue font-semibold hover:underline">hydraulic control valve model code guide</a> and the <a href="/guides/pressure-reducing-valve-guide/" class="text-brand-blue font-semibold hover:underline">500X pressure reducing valve guide</a>.</p>
+
+			<h2 id="liner-and-electrode-selection" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Liner and Electrode Selection</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Two wetted decisions decide how long this meter lasts, and both are simple line items on the order because the published catalogue states the options. The tube body is carbon steel (WCB) or stainless steel 304. The internal liner is PTFE or polychloroprene rubber. The electrodes are stainless steel 316L or Hastelloy C. Everything else in the quotation is negotiable; these three have to match the water.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Polychloroprene rubber liner</strong> is the conventional choice for clean water, raw water and fire mains. An elastomer liner absorbs impact and handles the rounded grit that turns up in a municipal main better than a thin rigid liner, and it needs a genuinely clean, burr-free spigot to seat against during manufacture. It is the wrong choice when the water carries oils, solvents or hydrocarbon residue, which is a real possibility on an industrial site where a fire main shares routing with process drainage.</li>
+				<li><strong>PTFE liner</strong> is selected when chemistry or temperature takes the service outside what a moulded elastomer is rated for: dosed water, aggressive industrial effluent, hot returns from a plant circuit. It is chemically the more forgiving of the two and it tolerates higher temperature, but it is less tolerant of a vacuum or of a liner that gets pulled by siphoning, so the installation has to keep the pipe full.</li>
+				<li><strong>316L electrodes</strong> are the default for water and the correct answer for almost every municipal and fire duty in this catalogue. <strong>Hastelloy C</strong> earns its premium where chlorides or aggressive chemistry will pit a 316 austenitic surface - coastal and brackish supplies, some industrial effluents, chemical dosing circuits.</li>
+				<li><strong>Tube body material</strong> is a corrosion and a grounding question at once. A stainless body in a stainless line is straightforward; a carbon steel (WCB) body in a plastic or lined line is where the earthing ring in section 6 stops being optional.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">There is a temperature trap here that catches fire-side buyers more often than water buyers. The meter and the pipework around it are separate ratings, and the catalogue for the neighbouring valves on this site is explicit about it: the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X resilient seated gate valve</a> is published for water, non-corrosive liquids and air with a working temperature from 0 to 80 degrees Celsius, and the <a href="/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H telescopic Y-strainer</a> as published carries a working temperature of 80 degrees Celsius or less with 18 to 30 mesh screen for water service. If the metering run sits downstream of a plant return, a steam tracing tie-in or a hot dosing skid, every component in the run gets checked against the same maximum, not just the instrument. Steam and thermal oil duty in this catalogue is handled by a different construction altogether - the <a href="/products/flange-manual-bellows-gate-valve/" class="text-brand-blue font-semibold hover:underline">bellows seal gate valve</a> family - and the reasoning is set out in the <a href="/guides/bellows-seal-gate-valve-guide/" class="text-brand-blue font-semibold hover:underline">bellows seal gate valve guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Finally, the liner is also the sealing surface. A gasket that intrudes past the tube bore shadows one electrode, changes the profile at the measuring plane, and can be mistaken for a faulty meter for months. The mating flanges of the metering run therefore need the same discipline as any other flanged joint on the project, which the <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">flange standard comparison</a> covers from the flange side; on the meter side the rule is simply that the gasket inside diameter must clear the tube bore, and that the full-face versus raised-face decision is written down before the joint is closed.</p>
+
+			<h2 id="installation-rules" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Installation Rules That Decide Whether the Meter Reads</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A magnetic meter can be perfectly calibrated, correctly sized and still useless, because it is an instrument whose measurement volume is the whole bore and whose signal is measured in microvolts. The rules below are the ones that actually decide commissioning, in the order a fitter will meet them.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Keep it full of liquid, not half full of water and half full of air.</strong> The classic arrangements that guarantee this are a low point in the run rather than a high point, a rising vertical section with flow upward through the meter, and a vent at the high point downstream. Where a fire loop or a test line drains down between events, plan the refill and the venting explicitly; otherwise the first reading after every charge is an air pocket.</li>
+				<li><strong>Give it straight, unobstructed bore.</strong> Elbows, tees, reducers and partially open valves upstream all leave swirl. The customary specification is five to ten pipe diameters of straight run upstream and about three downstream, and it is the manufacturer figure for the model ordered that governs - so put that number on the drawing as a dimensional requirement, not as a note.</li>
+				<li><strong>Protect it from what the main carries.</strong> A Y-strainer upstream is cheap insurance for the liner and electrodes. The <a href="/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H telescopic Y-strainer</a> is the practical form of this on water duty because it combines the strainer and an expansion joint in one body: published for DN50 to DN600 at 1.0 or 1.6 MPa with a stainless 304 or 316 screen, it can be pulled out of circuit for cleaning without cutting pipe, which is the difference between a maintained metering run and an abandoned one.</li>
+				<li><strong>Valve it in and valve it out.</strong> Isolation either side, a drain below the meter and a vent above it, and - on any run that cannot be shut down - a bypass with a throttling valve so the meter can be removed while the network keeps supplying. The <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X flanged gate valve</a> is the standard isolation choice in this catalogue for DN50 to DN700 at PN10 or PN16; the fully rubber-encapsulated wedge and the flat-bottom body that the product page calls out for sediment are exactly the two reasons a metering run wants a resilient wedge rather than a plain metal gate.</li>
+				<li><strong>Solve the potential of the liquid.</strong> Through unlined metal pipe, bonding across the flanges normally does it. Through plastic, cement-lined or heavily coated pipe, fit earthing or shorting rings both sides. Do not run the signal cable in the same tray as drive cables, and keep the manufacturer's screened cable and maximum cable length for the chosen output.</li>
+				<li><strong>Install it unstressed.</strong> The meter is not a pipe support. Bring the flanges to the meter with aligned bolt holes and correct gasket centring rather than pulling them together with the studs, and support the line either side. A body under bending load reads offset and, on a lined tube, can be damaged in a way that only shows at the next hydrostatic test.</li>
+				<li><strong>Choose the converter structure for the environment, not for the catalogue page.</strong> The published structures are compact (integral), remote split and submersible, with the converter enclosure in die-cast aluminium alloy rated IP65 or IP67. A chamber that floods, a pit, a buried box or a hot plant room each dictate a different answer, and picking the wrong one is a replacement, not a repair.</li>
+				<li><strong>Test the loop with the meter in circuit, then commission the zero.</strong> Set the zero with the pipe full and the line static, verify the empty-pipe alarm by draining or by an air pocket, and record both. The zero set and the empty-pipe check are the two pieces of commissioning evidence that make a later argument about a disputed reading resolvable.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">If the metering run is being added to an existing network rather than built into a new one, the access and isolation decisions are the same class of problem as cutting into a buried main, with the same failure modes: a chamber you can actually work in, an isolation valve that still closes, and a plan for the outage. The <a href="/guides/underground-fire-hydrant-installation-guide/" class="text-brand-blue font-semibold hover:underline">underground hydrant installation guide</a> and the <a href="/guides/municipal-fire-water-main-upgrade-guide/" class="text-brand-blue font-semibold hover:underline">municipal fire water main upgrade guide</a> cover that work from the network side.</p>
+
+			<h2 id="signals-power-and-integration" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Signals, Power and Network Integration</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The published specification for this family carries pulse and 4-20 mA signal output, and the feature list adds an RS485 interface with Modbus digital communication, a 16-bit embedded microprocessor and a high-contrast backlit display. Those are three different products wearing one instrument, and an order that says only "with output" gets you whichever one was in stock.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>Pulse output</strong> is the totaliser's friend: it drives an external counter, a data logger or a utility-style register with no protocol to negotiate. If the requirement is "we must be able to prove the volume that passed", specify the pulse value - volume per pulse - because the resolution of a coarse pulse on a large meter quietly loses the small flows you were most interested in.</li>
+				<li><strong>4-20 mA analogue</strong> is the plant-controller's friend: instantaneous flow into a PLC or a pump-control loop, simple to troubleshoot, and robust over distance. Its zero and full-scale points are a configuration step, so the range you want represented by 4 and 20 mA belongs on the order, not left to the default.</li>
+				<li><strong>RS485 Modbus</strong> is the network's friend: one pair, many devices, and access to registers a hardwired loop never carries - both directions of totalised flow, diagnostics, the empty-pipe state, device error codes. Ask for the register map before the cable is pulled, and specify termination and cable type as part of the scope.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Power and enclosure are order lines too, and they are the ones that get discovered late. The catalogue lists the converter enclosure in die-cast aluminium alloy at IP65 or IP67 and three physical structures - compact (integral), remote split and submersible - which is the difference between a meter on a wall in a dry pump room, a meter whose head sits on a pipe in a pit with the converter at eye level, and a meter made to live underwater. What the catalogue does not publish as a single fixed value is the supply, so state it: mains or 24 V DC loop power, and whether a power failure has to be ride-through-able on a battery or UPS backed logger. On a remote municipal duty where the alternative is somebody walking a route with a clipboard, that decision is usually what determines whether the data ever exists.</p>
+			<p class="text-gray-700 leading-relaxed">Once the meter is talking, the interesting question is what it is being integrated with. A fixed meter is one node in a monitoring architecture whose other nodes are the <a href="/products/iot-smart-ground-fire-hydrant-ss100zn/" class="text-brand-blue font-semibold hover:underline">IoT smart hydrant</a> - published with NB-IoT, LTE-M or GPRS communication, tilt and vibration, pressure sensing and valve status on a lithium battery with a five-year design life and optional solar assist - and the balancing and control devices that already carry Modbus on the same trunk, as covered in the <a href="/guides/hvac-digital-balancing-valve-guide/" class="text-brand-blue font-semibold hover:underline">HVAC digital balancing valve guide</a>. The trade-off between a fixed metering station and instrumented hydrants for a network-wide picture is worked through in the <a href="/guides/smart-fire-hydrant-iot-monitoring-guide/" class="text-brand-blue font-semibold hover:underline">smart fire hydrant IoT monitoring guide</a>, and the tank-filling circuits where a flow signal becomes a control input are in the <a href="/guides/water-level-control-valve-guide/" class="text-brand-blue font-semibold hover:underline">water level control valve guide</a>.</p>
+
+			<h2 id="failure-modes-to-design-out" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Failure Modes to Design Out Before You Order</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Most magnetic meter complaints are installation or specification defects wearing an instrument label. Five account for the bulk of them, and all five can be closed on paper at zero cost before a purchase order is raised.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-3 mb-4">
+				<li><strong>Reading drifts or jumps.</strong> Usually the liquid is not at a stable potential - plastic or coated pipe with no earthing rings, an unbonded flange joint, a valve with a rubber seat breaking the metallic path - or the signal cable shares a route with drive cabling. Fix on the drawing: earthing rings both sides, screened cable per the manufacturer, a defined bonding point.</li>
+				<li><strong>Non-zero reading with the line static.</strong> Air against the electrodes, a velocity profile still settling after a nearby pump, or a zero that was set on an empty pipe. Fix at commissioning: vent, fill, wait, then set zero with the pipe full and record it.</li>
+				<li><strong>Reading too low under real flow.</strong> The classic cause on a large main is a meter sized at line size, spending the working day at a fraction of a metre per second where percentage-of-reading error is largest in practice. Fix at specification: size on the flow range and reduce the bore with concentric reducers.</li>
+				<li><strong>Reading unstable after a bend or a control valve.</strong> Swirl. A magnetic meter averages across the bore; a swirling profile is not a valid measurement object. Fix by relocation, by straight run, or by accepting and documenting the additional error - never by hoping the converter filters it.</li>
+				<li><strong>Liner damage or electrode coating inside warranty.</strong> Wrong liner for the medium, an elastomer liner in an oily return, a bare 316L electrode in a chlorided supply, or debris that no strainer was fitted to catch. Fix at order: state the medium, its temperature, and what is upstream of the meter.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">The pattern to notice is that every one of these is decided by information the buyer already had and did not pass on. That is also the thesis of the <a href="/guides/china-valve-supplier-quote-guide/" class="text-brand-blue font-semibold hover:underline">guide to comparing Chinese valve supplier quotations</a>: a quotation cannot correct a specification it was never given, and the cheapest point of intervention in the whole supply chain is the sentence you add to the enquiry.</p>
+
+			<h2 id="documentation-and-rfq" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. Documentation, Calibration and the RFQ Lines That Matter</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The published line for this product family states that the meter is built to the standard specified for the project and that calibration and certification documents are available on request. That wording matters: it makes the documentation a scope item you select, and it means a quotation that is silent about calibration has not included it. A metering run that has to satisfy a client's engineer needs the same documentary discipline as a pressure-retaining valve - which is exactly what the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">API 598 valve testing guide</a> on this site explains for the valves around it.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Put these lines in the enquiry and make the answers part of the contract:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong>The duty, in three numbers:</strong> minimum, normal and maximum flow, with the medium, its temperature and the pipe material. Ask the supplier to answer with the resulting velocity in the proposed meter size, in writing. If they cannot, they have not sized it.</li>
+				<li><strong>The accuracy class and what it applies to:</strong> class 0.5 or class 1.0 as published, stated as a percentage of reading, and with the low-flow behaviour addressed - the velocity or flow below which the guarantee changes.</li>
+				<li><strong>Wet calibration:</strong> whether the meter is calibrated in water against a reference, at which flow points, with which medium and pressure, and in what form the record is issued. A geometric or dry check of the converter is a different document.</li>
+				<li><strong>The wetted materials by name:</strong> liner as PTFE or polychloroprene rubber, electrodes as 316L or Hastelloy C, tube body as WCB carbon steel or 304 stainless, and the gasket supplied with the meter so it cannot be substituted on site.</li>
+				<li><strong>Signals and configuration:</strong> pulse value, 4-20 mA range, RS485 Modbus register map, converter structure (compact, remote split or submersible) and enclosure rating IP65 or IP67, plus the supply voltage.</li>
+				<li><strong>The dimensional interface:</strong> flange standard and facing, bolt data, overall length, and whether earthing rings and the reducers and matching gaskets are included in the lot. Length discipline for flanged bodies is the subject of the <a href="/guides/valve-face-to-face-dimension-guide/" class="text-brand-blue font-semibold hover:underline">valve face-to-face dimensions guide</a>, and it applies to a meter exactly as it does to a gate valve.</li>
+				<li><strong>The spares and service story:</strong> which liner, screen and seal items to hold, and the part designations to hold them under, as the <a href="/guides/fire-valve-maintenance-spares-guide/" class="text-brand-blue font-semibold hover:underline">fire valve maintenance and spare parts guide</a> recommends for the rest of the scope.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">Last, the honest commercial note. A magnetic meter is not the cheapest line on a water project, and a buyer comparing it with a mechanical meter on unit price alone will usually be misled, because the comparison that matters is over the maintenance calendar: no impeller to foul, no recalibration driven by bearing wear, no head loss added to the pump duty. What you are actually paying for is the absence of a return visit. Verifying that the supplier quoting it really builds and tests what they claim is the same verification exercise as for any other component in the scope, covered in <a href="/guides/how-to-verify-chinese-valve-supplier/" class="text-brand-blue font-semibold hover:underline">how to verify a Chinese valve and fire-equipment supplier</a> and, for the cross-border contract terms behind it, the <a href="/guides/cross-border-procurement-risk-whitepaper/" class="text-brand-blue font-semibold hover:underline">cross-border procurement risk whitepaper</a>.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- Dual CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Send Us the Flow Range and the Pipe - We Will Size the Meter</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Give us the minimum, normal and maximum flow, the medium and its temperature, the pipe material and the signal your system has to talk to. Our engineers answer with the meter size and the velocity it produces, the liner and electrode build for that water, the straight-run and earthing arrangement drawn out, and the calibration option that makes the number provable - within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Electromagnetic%20Flow%20Meter%20DN10-DN2000" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20an%20electromagnetic%20flow%20meter%20-%20here%20are%20my%20flow%20range%2C%20pipe%20size%20and%20pipe%20material" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
