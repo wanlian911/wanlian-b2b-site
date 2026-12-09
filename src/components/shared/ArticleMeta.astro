@@ -1,0 +1,36 @@
+---
+// 指南页正文里可见的发布/更新日期与署名字号。
+//
+// 与 Layout 输出的 Article JSON-LD 同源（utils/guide-dates.ts，值取自 git 真实提交记录）：
+// 结构化数据准则要求不得标记页面上读者看不到的内容，所以 datePublished / dateModified /
+// author 三者都必须在这里渲染出来，不能只写在 JSON-LD 里。
+import { guideDates } from '../../utils/guide-dates';
+import { articleDateLabels } from '../../i18n/article-dates';
+import { localeFromPath, LOCALE_HREFLANG, type Locale } from '../../i18n/locales';
+
+const locale: Locale = localeFromPath(Astro.url.pathname);
+const meta = guideDates[Astro.url.pathname];
+const labels = articleDateLabels[locale];
+
+// 按页面语言本地化呈现；固定 UTC 零点，避免服务器时区把日期抖成前一天。
+const fmt = (iso: string) =>
+	new Date(`${iso}T00:00:00Z`).toLocaleDateString(LOCALE_HREFLANG[locale], {
+		year: 'numeric',
+		month: 'short',
+		day: 'numeric',
+		timeZone: 'UTC',
+	});
+---
+
+{meta && (
+	<p class="article-meta text-sm text-gray-500 font-medium mt-4 mb-8 flex flex-wrap items-center gap-x-2 gap-y-1">
+		<span>{labels.published} <time datetime={meta.published}>{fmt(meta.published)}</time></span>
+		{meta.modified !== meta.published && (
+			<span aria-label={labels.updated}>
+				<span aria-hidden="true">·</span> {labels.updated} <time datetime={meta.modified}>{fmt(meta.modified)}</time>
+			</span>
+		)}
+		<span aria-hidden="true">·</span>
+		<span>Wanlian Fluid</span>
+	</p>
+)}

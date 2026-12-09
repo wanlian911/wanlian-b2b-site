@@ -5,6 +5,7 @@ import WhatsAppButton from '../components/shared/WhatsAppButton.astro';
 import FloatingLeadButton from '../components/inquiry/FloatingLeadButton.astro';
 import { localeFromPath, stripLocale, localeHrefFor, availableLocalesFor, DEFAULT_LOCALE, LOCALE_HREFLANG, LOCALE_DIR, type Locale } from '../i18n/locales';
 import { t } from '../i18n/ui';
+import { guideDates } from '../utils/guide-dates';
 
 interface Props {
 	title: string;
@@ -158,6 +159,30 @@ const breadcrumbJsonLd = crumbItems.length ? {
 		}))
 	]
 } : null;
+
+// Article 结构化数据 (JSON-LD) —— 只有指南页命中（页面均传 type="article"）。
+// 日期来自 git，由 scripts/gen-guide-dates.mjs 生成，并由 ArticleMeta 组件渲染到正文：
+// 结构化数据准则要求不得标记页面上读者看不到的内容。
+// image 有意留空：指南正文没有本文配图，仅有的 <img> 是底部关联产品缩略图，
+// 不能代表文章内容（"images must represent the marked up content"），宁缺不造假。
+const guideMeta = type === 'article' ? guideDates[Astro.url.pathname] : undefined;
+const articleJsonLd = guideMeta ? {
+	"@context": "https://schema.org",
+	"@type": "Article",
+	"@id": `${canonical}#article`,
+	headline: title,
+	description,
+	inLanguage: langAttr,
+	datePublished: guideMeta.published,
+	dateModified: guideMeta.modified,
+	mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+	author: {
+		"@type": "Organization",
+		"name": "Wanlian Fluid",
+		"url": "https://wanlian911.com/about/"
+	},
+	publisher: { "@id": "https://wanlian911.com/#organization" }
+} : null;
 ---
 
 <!doctype html>
@@ -204,6 +229,12 @@ const breadcrumbJsonLd = crumbItems.length ? {
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content={absoluteUrl(image)} />
+		{articleJsonLd && (
+			<>
+				<meta property="article:published_time" content={guideMeta.published} />
+				<meta property="article:modified_time" content={guideMeta.modified} />
+			</>
+		)}
 
 		<!-- Twitter -->
 		<meta property="twitter:card" content="summary_large_image" />
@@ -215,6 +246,9 @@ const breadcrumbJsonLd = crumbItems.length ? {
 		<!-- JSON-LD Structured Data -->
 		<script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
 		<script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+		{articleJsonLd && (
+			<script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+		)}
 		{productJsonLd && (
 			<script type="application/ld+json" set:html={JSON.stringify(productJsonLd)} />
 		)}
