@@ -789,4 +789,14 @@ export const guides: Guide[] = [
     readTime: '13 min read',
     tags: ['procurement', 'certification']
   },
+  {
+    title: 'Factory-Direct vs US Distributor: How Fire Valve Costs Are Built',
+    description: 'Where fire valve prices really come from in each channel: the cost stacks, who bears each element, and when factory-direct or the local counter wins.',
+    href: '/guides/factory-direct-vs-distributor-cost-structure/',
+    tocPreview: ['1. The Three Cost Layers Behind Every Valve', '2. What a Factory-Direct Price Actually Contains', '3. What a US Distributor Price Actually Contains'],
+    date: '2026-12-09',
+    category: 'Procurement',
+    readTime: '12 min read',
+    tags: ['procurement', 'certification']
+  },
 ];
