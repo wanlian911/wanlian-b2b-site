@@ -1,0 +1,199 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleMeta from '../../components/shared/ArticleMeta.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Is FM approval granted to a company or to a product?',
+		answer: 'To a product. FM Approvals issues approval records for a specific manufacturer, model, size range, pressure rating and end connection, not a blanket company-level certificate. A company can legitimately hold approval for one valve family and have no approval at all for another. Any list that names manufacturers without naming the record behind each name is not usable evidence.'
+	},
+	{
+		question: 'Why does this page not publish a ready-made list of manufacturers?',
+		answer: 'Because a copied list is unverifiable at the moment you need it. Approval records change: scopes are extended, sizes are added, and records can lapse. The official Approval Guide holds the current record and it requires a registered account, so the only responsible list is one you generate yourself on a stated date and keep with the project file. This page gives that workflow and the exact fields to capture.'
+	},
+	{
+		question: 'Can a supplier show a certificate instead of a directory entry?',
+		answer: 'A certificate can support the claim, but the directory record is what an engineer or insurer will check. Ask for both: the certificate or approval reference, and the current Approval Guide entry printed or saved with its date. If only a certificate exists and no record can be located, treat the item as unapproved until the issuing body confirms it.'
+	},
+	{
+		question: 'Does a deluge valve approval also cover the trim, pressure switch and alarm line?',
+		answer: 'Not necessarily. A deluge valve group is an assembly: the valve body, the trim, the priming and pressure devices and the alarm connection can each be governed by the scope wording of the record. Read the description fields in the entry against your bill of materials, and ask the manufacturer to point to the exact configuration that was approved.'
+	},
+	{
+		question: 'What should I do if no listed manufacturer meets the commercial requirement?',
+		answer: 'Do not quietly relax the specification. Either re-price against the approved scope, or submit an alternative for written acceptance by the specifying engineer, stating clearly which requirement the alternative does not meet and what compensating evidence exists. An undocumented substitution is the most common cause of rejected fire protection deliveries.'
+	},
+	{
+		question: 'How often should the list be re-checked before an order?',
+		answer: 'Re-check at the moment of award, not months earlier. Record the date next to each entry. For long lead-time projects, re-verify the specific record for the ordered model within 30 days of shipment and compare it to the nameplate marking at delivery.'
+	}
+];
+
+const toc = [
+	{ id: 'why-company-lists-mislead', label: '1. Why Manufacturer Lists Mislead' },
+	{ id: 'what-a-record-covers', label: '2. What an FM Record Actually Covers' },
+	{ id: 'directory-workflow', label: '3. Building the List From the Directory' },
+	{ id: 'six-fields', label: '4. The Six Fields to Record per Candidate' },
+	{ id: 'screening-table', label: '5. Screening Table for Candidate Manufacturers' },
+	{ id: 'rfq-language', label: '6. RFQ Language That Filters Bad Bids' },
+	{ id: 'what-we-publish', label: '7. What We Publish and What We Refuse' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+const products = [
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Deluge Alarm Valve Group ZSFM', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Open-head deluge and monitor service' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'UL/FM Resilient Seated OS&Y Gate Valve', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Model-level listing scope you can cite' },
+	{ slug: 'wet-alarm-check-valve-zsfz-150', name: 'Wet Alarm Valve ZSFZ-150', img: '/assets/products/wet-alarm-check-valve-zsfz-150.webp', desc: 'Riser assembly with alarm trim' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Resilient Seated Flanged Gate Valve Z41X', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Flanged isolation for deluge supply' }
+];
+---
+
+<Layout
+	title="FM Approved Deluge Valve Manufacturers: How to Verify"
+	description="How to verify FM Approved deluge valve manufacturers: model-level records, the six fields to log per candidate, RFQ wording and a dated evidence trail."
+	type="article"
+	faq={faq}
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'FM Approved Deluge Valve Manufacturers' }]}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">FM Approved Deluge Valve Manufacturers</span>
+		</nav>
+
+		<ArticleMeta />
+
+		<header class="mb-10">
+			<p class="text-brand-red font-black uppercase tracking-widest text-sm mb-3">Procurement Checklists</p>
+			<h1 class="text-4xl sm:text-5xl font-black text-gray-900 mb-6 leading-[1.15] tracking-tight">FM Approved Deluge Valve Manufacturers: How to Build and Verify the List</h1>
+			<p class="text-lg text-gray-600 leading-relaxed">A deluge valve is the last device standing between a detection signal and the whole water supply, so when a specification says &ldquo;FM Approved&rdquo; the buyer needs a record, not a rumour. This guide shows how to build a defensible list of candidate manufacturers from the official approval directory, which six fields to capture for every name, and what to refuse to publish &mdash; including on this page.</p>
+		</header>
+
+		<TableOfContents headings={toc} />
+
+		<article class="prose prose-lg prose-slate">
+			<h2 id="why-company-lists-mislead" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Why Manufacturer Lists Mislead</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Search results for &ldquo;FM approved deluge valve manufacturers&rdquo; almost always return company-level claims: a badge in a website footer, a certification strip in a brochure, a marketplace profile that says the factory is &ldquo;UL &amp; FM certified.&rdquo; None of that survives an engineering review, for three structural reasons.</p>
+			<ul class="list-disc space-y-3 my-5 text-gray-700 leading-relaxed pl-6">
+				<li><strong class="text-gray-900">Approval attaches to a model, not a company.</strong> The record names a manufacturer together with a specific product, its sizes, pressure rating and end connections. A manufacturer with one approved family has not earned approval for the rest of its catalogue.</li>
+				<li><strong class="text-gray-900">Scope wording is where bids fail.</strong> A deluge valve group is an assembly. The valve body, trim, priming arrangement and alarm devices must match what the record describes. Marketing pages never show that granularity.</li>
+				<li><strong class="text-gray-900">Records move.</strong> Scopes are extended, sizes are added, and approvals can lapse or be withdrawn. A list copied last year is a snapshot of somebody&rsquo;s claim, and it may now be wrong in either direction.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">The practical consequence: the deliverable is not a list of names, it is a dated evidence log you produced yourself from the authority that owns the record. Names are the by-product.</p>
+
+			<h2 id="what-a-record-covers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. What an FM Record Actually Covers</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">FM Approvals tests and approves products against its own approval standards, and the resulting entry is a product record rather than a company certificate. For deluge service, read the record as four matched pairs against your bill of materials.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Field in the record</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What it constrains</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">How a bid goes wrong here</th></tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Manufacturer and factory</td><td class="px-4 py-3 text-gray-700">Which legal entity and which plant the approval belongs to</td><td class="px-4 py-3 text-gray-700">A trading company quotes an approval held by a different factory or brand owner</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Model or product designation</td><td class="px-4 py-3 text-gray-700">The exact type the approval was issued for</td><td class="px-4 py-3 text-gray-700">An updated or renamed model is offered as &ldquo;the same valve&rdquo;</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Sizes and pressure rating</td><td class="px-4 py-3 text-gray-700">The dimensional and rating range inside the approval</td><td class="px-4 py-3 text-gray-700">The project needs a size at the edge of, or just outside, the approved range</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">End connection and configuration</td><td class="px-4 py-3 text-gray-700">Flanged, grooved or threaded variants and the trim arrangement described</td><td class="px-4 py-3 text-gray-700">The approved valve is offered in an end type or trim that the record does not describe</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">If your specification cites other approval regimes as alternatives, read them as separate records rather than equivalents. The differences between them are set out in <a href="/guides/ul-fm-ulc-ce-cccf-approval-marks/" class="text-brand-blue font-semibold hover:underline">the approval marks comparison</a>, and the directory steps for the two most-requested marks are in <a href="/guides/how-to-verify-chinese-valve-supplier/" class="text-brand-blue font-semibold hover:underline">the supplier verification guide</a>.</p>
+
+			<h2 id="directory-workflow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Building the List From the Directory</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Six steps. Budget one working session; the output is a spreadsheet, not a paragraph.</p>
+			<ol class="list-decimal space-y-3 my-5 text-gray-700 leading-relaxed pl-6">
+				<li><strong class="text-gray-900">Open the approval guide from the approval body&rsquo;s own site</strong> rather than from a search result, so you are on the live database and not a cached copy. Access requires a registered account: registration is free, but it is a step you cannot skip.</li>
+				<li><strong class="text-gray-900">Search by product, not by brand.</strong> Start from the deluge valve product class, then use keyword search as a cross-check. Brand-first searching hides manufacturers whose approved product carries a different trade name.</li>
+				<li><strong class="text-gray-900">Collect every candidate entry</strong> whose size and rating range intersects your schedule, before you start judging commercial fit.</li>
+				<li><strong class="text-gray-900">Capture the six fields in the next section for each entry</strong>, together with the entry URL and the date you read it.</li>
+				<li><strong class="text-gray-900">Reconcile against your own document requirements</strong> &mdash; per-valve test reports, material certificates and the assembly records described in <a href="/guides/fire-valve-compliance-documents/" class="text-brand-blue font-semibold hover:underline">the compliance documents guide</a>. An approved model with no traceable records is still a delivery risk.</li>
+				<li><strong class="text-gray-900">Freeze the list at award and re-verify the chosen entry before shipment.</strong> The dated record you saved is what you will argue from if a nameplate at delivery does not match.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Access note, verified on 9 December 2026.</strong> When we prepared this guide, the approval guide database presented only a sign-in and registration screen to an anonymous visitor, and the direct guide hostname refused the connection. That is why this page publishes a method instead of a copied list: an anonymous reader cannot confirm a single entry, and neither could we at that moment. Do not accept any published list &mdash; ours or anyone&rsquo;s &mdash; that carries no lookup date and no record behind each name.</p>
+
+			<h2 id="six-fields" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. The Six Fields to Record per Candidate</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Build these six columns before you add a single manufacturer name. Any candidate that cannot fill all six is not yet a candidate.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">#</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Field</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Accept only if</th></tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">1</td><td class="px-4 py-3 text-gray-700">Legal manufacturer name and plant as written in the record</td><td class="px-4 py-3 text-gray-700">It matches the nameplate and the shipping documents, not only the brand on the quote</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">2</td><td class="px-4 py-3 text-gray-700">Approved model designation</td><td class="px-4 py-3 text-gray-700">The quoted model string is identical, including revision or suffix letters</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">3</td><td class="px-4 py-3 text-gray-700">Size range and pressure rating inside the approval</td><td class="px-4 py-3 text-gray-700">Every schedule line sits inside the range, not adjacent to it</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">4</td><td class="px-4 py-3 text-gray-700">End connection and trim configuration described</td><td class="px-4 py-3 text-gray-700">The installed configuration is the approved configuration</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">5</td><td class="px-4 py-3 text-gray-700">Record locator: entry URL or reference, plus the date read</td><td class="px-4 py-3 text-gray-700">A third party can reopen the same record from what you saved</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">6</td><td class="px-4 py-3 text-gray-700">Delivery evidence promised: nameplate marking, test report identity</td><td class="px-4 py-3 text-gray-700">The valve arriving can be tied back to fields 1&ndash;4 at goods-in</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="screening-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Screening Table for Candidate Manufacturers</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Use this as the second pass, after the directory pass, when you are deciding whom to invite to quote. It is written so that two buyers reaching the same conclusions from the same evidence can defend them.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Screen</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Green signal</th><th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Stop signal</th></tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Approval granularity</td><td class="px-4 py-3 text-gray-700">Quotes cite model, size and record reference unprompted</td><td class="px-4 py-3 text-gray-700">Only company-level badges; specifics appear only after challenge</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Scope honesty</td><td class="px-4 py-3 text-gray-700">Says plainly when a required size or end type sits outside the approved scope</td><td class="px-4 py-3 text-gray-700">Asserts the whole range is approved regardless of configuration</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Assembly knowledge</td><td class="px-4 py-3 text-gray-700">Distinguishes the valve body from trim, switch and alarm devices</td><td class="px-4 py-3 text-gray-700">Quotes the group as one inseparable item</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Traceability</td><td class="px-4 py-3 text-gray-700">Offers per-valve records tied to serial or heat identity</td><td class="px-4 py-3 text-gray-700">Supplies a generic certificate only</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Counterfeit exposure</td><td class="px-4 py-3 text-gray-700">Explains how markings are verified at goods-in</td><td class="px-4 py-3 text-gray-700">Treats marking checks as an insult; see <a href="/guides/detect-fake-valves-fire-equipment-counterfeits/" class="text-brand-blue font-semibold hover:underline">detecting falsified valves</a></td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Document turnaround</td><td class="px-4 py-3 text-gray-700">Draft pack reviewed while valves are still in the works</td><td class="px-4 py-3 text-gray-700">All paperwork promised &ldquo;after shipment&rdquo;</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Comparative sourcing across well-known Chinese fire-system manufacturers should follow the same rule as approval claims: publish only what the record supports. Our head-to-head pages describe product range, manufacturing and commercial structure, and deliberately do not restate third-party approval claims about any company.</p>
+
+			<h2 id="rfq-language" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. RFQ Language That Filters Bad Bids</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Three sentences in the enquiry remove most of the noise, because they make an unsupported claim expensive to assert.</p>
+			<div class="bg-gray-50 rounded-xl border border-gray-100 p-6 my-5">
+				<ol class="list-decimal space-y-3 text-gray-700 leading-relaxed pl-6">
+					<li>&ldquo;State the approval reference, approved model designation, approved size range and approved end connection for each quoted line, and attach the dated directory record you read.&rdquo;</li>
+					<li>&ldquo;Where any quoted line falls outside the approved scope, identify it in the quotation rather than in correspondence after award.&rdquo;</li>
+					<li>&ldquo;Delivery is conditional on nameplate marking matching the cited record, verified at goods-in against the per-valve test report.&rdquo;</li>
+				</ol>
+			</div>
+			<p class="text-gray-700 leading-relaxed">The wider enquiry structure is in <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">the B2B valve sourcing checklist</a>, and the deluge technical requirements that must sit alongside the approval wording are in <a href="/guides/deluge-valve-selection-guide/" class="text-brand-blue font-semibold hover:underline">the deluge valve selection guide</a>.</p>
+
+			<h2 id="what-we-publish" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. What We Publish and What We Refuse</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Wanlian Fluid Equipment manufactures fire valves and hydrant equipment in Quanzhou, and we are quoted against approval requirements every week. Two rules govern what appears on this site.</p>
+			<ul class="list-disc space-y-3 my-5 text-gray-700 leading-relaxed pl-6">
+				<li><strong class="text-gray-900">We publish model-level evidence, or we publish nothing.</strong> Product pages carry the listing scope where we hold a dated record for that model and size range. Our <a href="/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">UL/FM resilient seated OS&amp;Y gate valve</a> is presented that way. For deluge valve groups we do not print an approval claim we cannot point to in the directory, and this guide does not start now.</li>
+				<li><strong class="text-gray-900">We do not restate approval claims about competitors.</strong> Names such as CA-FIRE and FOREDE circulate in comparative marketing for Chinese fire-system supply, alongside claims about various marks. Whether any of them holds an approval for a given deluge model and size is a question for the approval body&rsquo;s current record, on a date you choose, not for a competitor&rsquo;s brochure.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed">If your project requires an FM Approved deluge valve and we cannot show you a record for the exact configuration, we will say so in the quotation and you can award elsewhere without losing schedule. That trade-off is deliberate: a supplier who invents a status once will invent one again at delivery.</p>
+			<p class="text-gray-700 leading-relaxed">This page contains no prices and no commercial offers; the only follow-up it asks for is a documented enquiry.</p>
+
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center text-white">
+					<h2 class="text-2xl font-black text-white tracking-tight">Specifying a Deluge Valve Group?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Send the flow and pressure schedule, the required approval scope and the trim arrangement. We confirm line by line which items we can evidence and which we cannot, then quote within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Deluge%20Valve%20Group" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Request a Quote</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20FM%20approval%20scope%20confirmed%20for%20a%20deluge%20valve" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
