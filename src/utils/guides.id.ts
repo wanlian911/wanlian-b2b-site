@@ -113,14 +113,14 @@ export const guidesId: Guide[] = [
     tocPreview: ['Checklist Verifikasi 8 Poin', 'Ringkasan Tanda Bahaya', 'Cara Meminta Penawaran Terverifikasi'],
   },
   {
-    title: 'Cara Memilih Katup Pemadam Terdaftar UL | Panduan 2026',
-    description: 'Panduan B2B memilih katup pemadam terdaftar UL: jenis, UL vs FM, spesifikasi, verifikasi sertifikat, dan checklist pemasok China.',
+    title: 'Cara Verifikasi Katup Pemadam UL & FM: 4 Cek Resmi',
+    description: 'Verifikasi sendiri listing UL atau FM katup pemadam: langkah Product iQ, jebakan model dan ukuran, dan dokumen yang perlu disimpan.',
     href: '/id/guides/how-to-choose-ul-listed-fire-valves/',
     date: '2026-10-13',
     category: 'Fire Protection',
-    readTime: readTime('7'),
+    readTime: readTime('10'),
     tags: ['certification', 'fire-protection', 'industrial-valves'],
-    tocPreview: ['1. Arti listing UL untuk katup pemadam', '2. Jenis katup pemadam yang perlu dispesifikasikan', '3. Spesifikasi utama untuk perbandingan'],
+    tocPreview: ["1. Apa yang Sebenarnya Dibuktikan Listing UL","2. Verifikasi Listing UL: Pemeriksaan Product iQ 4 Langkah","3. Verifikasi Persetujuan FM di Approval Guide"],
   },
   {
     title: 'Panduan Membeli Monitor Pemadam: Tetap atau Otomatis?',

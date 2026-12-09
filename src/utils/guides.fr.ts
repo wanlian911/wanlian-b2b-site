@@ -122,13 +122,13 @@ export const guidesFr: GuideFr[] = [
     tags: ['procurement', 'certification', 'industrial-valves']
   },
   {
-    title: 'Comment Choisir des Vannes Incendie Certifiées UL pour Votre Projet (Guide 2026)',
-    description: 'Ce que signifie réellement la certification UL, UL vs FM, quels types de vannes sont certifiés, comment vérifier l’authenticité des certificats et une checklist d’approvisionnement pour les acheteurs B2B.',
+    title: 'Vérifier une Certification UL ou FM de Vannes Incendie',
+    description: 'Vérifiez vous-même un listage UL ou une approbation FM : étapes Product iQ et Approval Guide, pièges de modèle et de taille, dossier à conserver.',
     href: '/fr/guides/how-to-choose-ul-listed-fire-valves/',
-    tocPreview: ["1. Ce que signifie la certification UL pour les vannes incendie","2. Les types de vannes que vous spécifierez réellement","3. Les spécifications clés à comparer"],
+    tocPreview: ["1. Ce qu’un listage UL prouve réellement","2. Vérifier un listage UL : le contrôle Product iQ en 4 étapes","3. Vérifier une approbation FM dans l’Approval Guide"],
     date: '2026-09-11',
     category: 'Protection Incendie',
-    readTime: '7 min de lecture',
+    readTime: '10 min de lecture',
     tags: ['certification', 'fire-protection', 'industrial-valves']
   },
   {

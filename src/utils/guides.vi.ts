@@ -844,15 +844,15 @@ export const guidesVi: Guide[] = [
     cardDescription: "Trong nhà hay ngoài trời, cấp áp PN16/PN25, tiêu chuẩn đầu ra và chứng nhận cho dự án đô thị, công nghiệp.",
   },
   {
-    title: "Cách chọn van chữa cháy có giấy liệt kê UL (2026)",
-    description: "Hướng dẫn chuyên sâu chọn van chữa cháy có giấy liệt kê UL/FM: so sánh van cửa OS&Y, van bướm, van một chiều và van xả ngập, cách xác minh chứng chỉ UL.",
+    title: "Cách tự xác minh van chữa cháy UL và FM: 4 bước",
+    description: "Tự xác minh giấy liệt kê UL hoặc phê duyệt FM cho van chữa cháy: các bước trên Product iQ và Approval Guide, bẫy model và cỡ, hồ sơ cần lưu.",
     href: "/vi/guides/how-to-choose-ul-listed-fire-valves/",
-    tocPreview: ["1. Giấy liệt kê UL nghĩa là gì với van chữa cháy", "2. Những loại van chữa cháy bạn thực sự sẽ chỉ định", "3. Các thông số chính cần so sánh"],
+    tocPreview: ["1. Giấy liệt kê UL thực sự chứng minh điều gì","2. Tự xác minh giấy liệt kê UL: 4 bước trên Product iQ","3. Xác minh phê duyệt FM trên Approval Guide"],
     date: "2026-12-07",
     category: "Phòng cháy chữa cháy",
-    readTime: "7 phút đọc",
+    readTime: "10 phút đọc",
     tags: ["certification", "fire-protection", "industrial-valves"],
-    cardTitle: "Chọn van chữa cháy có chứng nhận UL",
-    cardDescription: "Giấy liệt kê UL nghĩa là gì, các loại van chữa cháy thường chỉ định và thông số cần so sánh.",
+    cardTitle: "Cách tự xác minh van chữa cháy UL và FM: 4 bước",
+    cardDescription: "Tự xác minh giấy liệt kê UL hoặc phê duyệt FM cho van chữa cháy: các bước trên Product iQ và Approval Guide, bẫy model và cỡ, hồ sơ cần lưu.",
   }
 ];

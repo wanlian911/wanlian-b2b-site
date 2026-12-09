@@ -113,13 +113,13 @@ export const guidesAr: GuideAr[] = [
     tags: ['procurement', 'certification', 'industrial-valves']
   },
   {
-    title: 'كيف تختار صمامات حريق مدرجة UL لمشروعك (دليل 2026)',
-    description: 'ماذا يعني تدريج UL حقًا، UL مقابل FM، أي أنواع الصمامات المدرجة، وكيف تتحقق من صحة الشهادات، وقائمة توريد للمشترين B2B.',
+    title: 'التحقق من صمامات الحريق المعتمدة UL وFM: 4 فحوص',
+    description: 'تحقق بنفسك من اعتماد UL أو FM لصمامات الحريق: خطوات Product iQ وApproval Guide، وأفخاخ النموذج والمقاس، وما يجب حفظه.',
     href: '/ar/guides/how-to-choose-ul-listed-fire-valves/',
-    tocPreview: ["1. ما يعنيه اعتماد UL لصمامات الحريق","2. أنواع صمامات الحريق التي ستخصصها فعليًا","3. مواصفات رئيسية للمقارنة"],
+    tocPreview: ["1. ما يثبته اعتماد UL فعليًا","2. تحقّق من اعتماد UL: فحص Product iQ بأربع خطوات","3. تحقّق من اعتماد FM في دليل الاعتماد"],
     date: '2026-09-14',
     category: 'حماية الحريق',
-    readTime: '7 دقائق قراءة',
+    readTime: '10 دقائق قراءة',
     tags: ['certification', 'fire-protection', 'industrial-valves']
   },
   {

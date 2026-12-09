@@ -102,13 +102,13 @@ export const guidesTr: Guide[] = [
     tags: ["procurement", "certification", "industrial-valves"],
   },
   {
-    title: "UL Listeli Yangın Vanaları Nasıl Seçilir? | 2026 Rehberi",
-    description: "UL listeli yangın vanalarını seçme rehberi: vana tipleri, UL ve FM sertifikaları, teknik özellikler, belge doğrulama ve B2B satın alma kontrol listesi.",
+    title: "UL ve FM Listeli Yangın Vanaları Nasıl Doğrulanır?",
+    description: "UL veya FM yangın vanası listesini kendiniz doğrulayın: Product iQ ve FM Approval Guide adımları, model ve ölçü tuzakları, dosyalanacaklar.",
     href: "/tr/guides/how-to-choose-ul-listed-fire-valves/",
-    tocPreview: ["1. UL listesinin yangın vanaları için anlamı","2. Projede gerçekten belirtilecek yangın vana tipleri","3. Karşılaştırılacak temel teknik özellikler"],
+    tocPreview: ["1. UL Listesi Aslında Neyi Kanıtlar","2. UL Listesini Kendiniz Doğrulayın: 4 Adımlı Product iQ Kontrolü","3. FM Onayını Approval Guide’da Doğrulayın"],
     date: "2026-10-11",
     category: "Yangın Koruma",
-    readTime: "7 dk okuma",
+    readTime: "10 dk okuma",
     tags: ["certification", "fire-protection", "industrial-valves"],
   },
   {
