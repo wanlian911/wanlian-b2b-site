@@ -11,7 +11,7 @@ export const guidesRu: Guide[] = [
     description: 'Группа ZSFM: принцип работы, подбор по расходу и времени срабатывания, способы пуска, открытые оросители, испытания и данные для запроса цены.',
     href: '/ru/guides/deluge-valve-selection-guide/',
     tocPreview: ["1. Когда системе нужна дренчерная защита", "2. Как работает группа дренчерного клапана ZSFM", "3. Выбор способа срабатывания"],
-    date: '2026-10',
+    date: '2026-10-28',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -21,7 +21,7 @@ export const guidesRu: Guide[] = [
     description: 'Сравнение пожарных гидрантов AWWA C502/C503 и EN 14461: давление, выходы, материалы, испытания и требования к спецификации для B2B-закупки.',
     href: '/ru/guides/awwa-c502-c503-vs-en-14461-fire-hydrants/',
     tocPreview: ["1. Какой стандарт фактически указан в спецификации", "2. Номинальное давление и рабочая глубина", "3. Схема выходов и соединительные головки"],
-    date: '2026-10',
+    date: '2026-10-28',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['fire-hydrant', 'procurement']
@@ -31,7 +31,7 @@ export const guidesRu: Guide[] = [
     description: 'Расчёт бака противопожарного запаса воды, две всасывающие линии, противовихревые устройства, заполнение и контроль уровня для пожарного насоса.',
     href: '/ru/guides/fire-pump-suction-water-tank-guide/',
     tocPreview: ["1. Откуда берётся противопожарный запас воды", "2. Расчёт противопожарного запаса воды", "3. Правило двух всасывающих линий и проходки бака"],
-    date: '2026-10',
+    date: '2026-10-28',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['fire-protection', 'industrial-valves']
@@ -41,7 +41,7 @@ export const guidesRu: Guide[] = [
     description: 'Практическое руководство по RFQ для китайских заводов клапанов: спецификация, сравнение предложений, скрытые расходы, оценка и проверки до заказа.',
     href: '/ru/guides/china-valve-supplier-quote-guide/',
     tocPreview: ["1. Почему предложения на один клапан различаются", "2. Как составить RFQ для точных предложений", "3. Построчное чтение предложения"],
-    date: '2026-10',
+    date: '2026-10-28',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'certification']
@@ -51,7 +51,7 @@ export const guidesRu: Guide[] = [
     description: 'Пенные дренчерные и водопенные распылительные системы для риска класса B: клапан, дозирование, пенообразователь, устройства выпуска и испытания.',
     href: '/ru/guides/foam-deluge-system-guide/',
     tocPreview: ["1. Когда пена эффективнее воды", "2. Состав пенной дренчерной системы", "3. Сравнение вариантов дозирования"],
-    date: '2026-10',
+    date: '2026-10-28',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['fire-protection', 'sprinkler-systems']
@@ -63,7 +63,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Когда сетям питьевой воды нужны двойные обратные клапаны и как HS41X защищает от обратного потока.',
     href: '/ru/guides/backflow-prevention-guide/',
     tocPreview: ["1. Почему важно предотвращать обратный поток","2. Классы опасности и типы устройств","3. Принцип работы двойной сборки HS41X"],
-    date: '2026-08',
+    date: '2026-09-11',
     category: 'Гидравлическая защита',
     readTime: readTime('8'),
     tags: ['backflow-prevention', 'industrial-valves', 'fire-protection']
@@ -75,7 +75,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Барабаны JPS0.8-19, пенные шкафы PSG30 и клапаны SN65 — что нужно для полной внутренней пожарной станции.',
     href: '/ru/guides/fire-hose-reel-cabinet-guide/',
     tocPreview: ["1. Роль рукавных барабанов и пожарных шкафов","2. Рукавной барабан против пожарного шкафа: определения","3. Длина, диаметр и давление рукава"],
-    date: '2026-08',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['fire-hose-reel', 'fire-protection']
@@ -87,7 +87,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Ручные мониторы PS vs автоматические стволы ZDMS: расход, дальность, управление и взрывозащищённые опции.',
     href: '/ru/guides/fire-water-monitor-selection-guide/',
     tocPreview: ["1. Ручные мониторы (серия PS): управление оператором","2. Автоматические следящие мониторы (ZDMS): автономный отклик","3. Прямое сравнение"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('6'),
     tags: ['fire-water-cannon', 'fire-protection']
@@ -97,7 +97,7 @@ export const guidesRu: Guide[] = [
     description: 'Принцип работы мокрого сигнального клапана ZSFZ, дренчерного ZSFM и преакшн-системы ZSFY, роль сигнализатора потока ZSJZ и когда специфицировать каждый тип.',
     href: '/ru/guides/fire-sprinkler-system-valves-guide/',
     tocPreview: ["1. Системы с мокрым заполнением: мокрый сигнальный клапан ZSFZ","2. Дренчерные системы: дренчерный клапан ZSFM","3. Системы предварительного действия (преакшн): клапан ZSFY с двойным срабатыванием"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -107,7 +107,7 @@ export const guidesRu: Guide[] = [
     description: 'Чек-лист из 8 пунктов: проверка сертификатов, протоколов испытаний по партиям, аудит завода, образцы и тревожные сигналы при закупке клапанов в Китае.',
     href: '/ru/guides/b2b-valve-sourcing-checklist/',
     tocPreview: ["Чек-лист проверки из 8 пунктов","Сводка тревожных признаков","Как запросить проверенное коммерческое предложение"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('6'),
     tags: ['procurement', 'certification', 'industrial-valves']
@@ -117,7 +117,7 @@ export const guidesRu: Guide[] = [
     description: 'Что означает перечень UL, отличие UL от FM, какие клапаны сертифицированы, как проверить подлинность сертификатов и чек-лист закупок для B2B-покупателей.',
     href: '/ru/guides/how-to-choose-ul-listed-fire-valves/',
     tocPreview: ["1. Что такое листинг UL для пожарных клапанов","2. Типы пожарных клапанов, которые вы действительно специфицируете","3. Ключевые характеристики для сравнения"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['certification', 'fire-protection', 'industrial-valves']
@@ -129,7 +129,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Фиксированный, дистанционный или интеллектуальный? Дальность струи, расход и факторы установки для тушения на крупных площадях.',
     href: '/ru/guides/fire-water-cannon-buying-guide/',
     tocPreview: ["1. Нужен ли вам лафетный ствол?","2. Стационарный, дистанционный или автоматический следящий?","3. Подбор расхода и дальности струи"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('6'),
     tags: ['fire-water-cannon', 'fire-protection']
@@ -141,7 +141,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Сравнение конфигураций мокрых, сухих и преакшн-систем для соответствия классу опасности вашего здания.',
     href: '/ru/guides/fire-sprinkler-system-wet-dry-preaction/',
     tocPreview: ["1. Сравнение трёх типов систем","2. Выбор спринклерных оросителей","3. Компоненты, которые нужны в BOM"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -153,7 +153,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Внутренний vs наружный, сухотрубный vs мокрый, стандарты выходов и классы давления для муниципальных и промышленных проектов.',
     href: '/ru/guides/how-to-choose-a-fire-hydrant/',
     tocPreview: ["1. Сначала определите требования к гидранту","2. Типы пожарных гидрантов","3. Ключевые характеристики для сравнения"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-hydrant', 'fire-protection']
@@ -165,7 +165,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Сравнение герметичности, пропускной способности, потерь давления и стоимости для правильного выбора изолирующего клапана в пожарных и водных сетях.',
     href: '/ru/guides/gate-valve-vs-butterfly-valve-fire-protection/',
     tocPreview: ["1. Как они работают: краткое сравнение","2. Сравнение: задвижка против дискового затвора","3. Где какой клапан уместен в системах пожаротушения"],
-    date: '2026',
+    date: '2026-09-11',
     category: 'Запорная арматура',
     readTime: readTime('7'),
     tags: ['industrial-valves', 'fire-protection']
@@ -177,7 +177,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Роль каждого управляющего клапана в спринклерной системе и как совместно работают OS&Y, дисковый и обратный клапаны.',
     href: '/ru/guides/fire-sprinkler-control-valve-types/',
     tocPreview: ["1. Что делают управляющие клапаны спринклеров","2. Задвижки OS&Y: контролируемая основная отсечка","3. Сигнальные дисковые затворы для секционного управления"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -187,7 +187,7 @@ export const guidesRu: Guide[] = [
     description: 'Принцип двойного уплотнения с приварной гофрой, области применения, стандарты ANSI/GB и чек-лист B2B-спецификации для пара и термического масла.',
     href: '/ru/guides/bellows-seal-gate-valve-guide/',
     tocPreview: ["1. Что такое задвижка с сильфонным уплотнением","2. Как работает двойное уплотнение","3. Где специфицируются задвижки с сильфоном"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Запорная арматура',
     readTime: readTime('7'),
     tags: ['industrial-valves', 'bellows-seal-gate-valve']
@@ -199,7 +199,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Как пилотные редукционные клапаны защищают оборудование на напорной стороне, регулируют давление и предотвращают гидравлический удар.',
     href: '/ru/guides/pressure-reducing-valve-guide/',
     tocPreview: ["1. Что такое гидравлический клапан-регулятор давления?","2. Как работает саморегулируемый редукционный клапан 500X","3. Клапан-регулятор, регулирование уровня и поплавковый клапан"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Гидравлическая защита',
     readTime: readTime('8'),
     tags: ['backflow-prevention', 'industrial-valves']
@@ -211,7 +211,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Шаровый с качающимся шаром vs подвесной клапан: сопротивление, поведение при закрытии и наиболее подходящие применения для каждого типа.',
     href: '/ru/guides/check-valve-types-guide/',
     tocPreview: ["1. Что такое обратный клапан?","2. Типы обратных клапанов в одном обзоре","3. Шаровый скользящий и поворотный обратный клапан"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Запорная арматура',
     readTime: readTime('8'),
     tags: ['industrial-valves', 'backflow-prevention']
@@ -223,7 +223,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'Пожары классов A/B/C/E, классификации ISO 7165 и B2B-экспортная упаковка для переносных огнетушителей.',
     href: '/ru/guides/fire-extinguisher-selection-guide/',
     tocPreview: ["1. Почему огнетушители — лидирующая позиция в закупках","2. Классы пожаров и огнетушащие вещества","3. Спецификация порошковых огнетушителей ABC"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-protection', 'procurement']
@@ -233,7 +233,7 @@ export const guidesRu: Guide[] = [
     description: 'Плоские рукава для тушения и перекачки воды: конструкция, герметизация кромок, подбор диаметра и длины, головки Storz/BS336/NIST, насадки, OEM-чек-лист.',
     href: '/ru/guides/fire-hose-buying-guide/',
     tocPreview: ["1. Плосколежащий пожарный рукав против рукавного барабана","2. Конструкция рукава: чехол, покрытие и герметизация кромок","3. Подбор: диаметр, длина и применение"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-protection', 'procurement']
@@ -243,7 +243,7 @@ export const guidesRu: Guide[] = [
     description: 'Wanlian Fluid против American AVK для закупок 2026: ассортимент, гидранты AWWA C502, системы качества, стоимость и сроки — что определяет выбор поставщика.',
     href: '/ru/guides/wanlian-fluid-vs-american-avk/',
     tocPreview: ["1. American AVK: что это на самом деле","2. Wanlian Fluid: что это на самом деле","3. Сравнение продуктовых линеек"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'fire-hydrant', 'industrial-valves']
@@ -253,7 +253,7 @@ export const guidesRu: Guide[] = [
     description: 'Проверка поставщика из Китая в 5 шагах: ISO 9001, протоколы испытаний по нужному стандарту, независимая инспекция, признаки подделок и импортная документация.',
     href: '/ru/guides/how-to-verify-chinese-valve-supplier/',
     tocPreview: ["1. Проверяйте компанию, а не буклет","2. Сверьте продукт со стандартом из вашего заказа","3. Требуйте испытания по каждой единице и независимую инспекцию"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('7'),
     tags: ['procurement', 'certification']
@@ -265,7 +265,7 @@ export const guidesRu: Guide[] = [
     cardDescription: 'AWWA C502, NFPA 1961, EN 14384, BS 750 — какой стандарт применим к вашему заказу и как проверить соответствие.',
     href: '/ru/guides/fire-hydrant-valve-standards-guide/',
     tocPreview: ["1. Пять семей стандартов, с которыми вы реально столкнётесь","2. Как сопоставлять стандарт с протоколом испытаний","3. Что на практике означают классы давления"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-protection', 'procurement']
@@ -275,7 +275,7 @@ export const guidesRu: Guide[] = [
     description: 'CE и EN 12845 для B2B-покупателей: всасывание насоса, маркировка по моделям, испытания EN 12266-1, соединения Storz/BS336/KWS и границы ISO 7165 против CCCF.',
     href: '/ru/guides/ce-en12845-fire-protection-compliance/',
     tocPreview: ["1. Почему европейское соответствие важно для противопожарного оборудования","2. Основы маркировки CE: уровень модели, никогда не уровня серии","3. EN 12845 и пакет всаса пожарного насоса"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['certification', 'fire-protection']
@@ -285,7 +285,7 @@ export const guidesRu: Guide[] = [
     description: 'Подбор спринклерных оросителей: коэффициент K (K=80/K=115), температура и цвет колбы, быстрый или стандартный отклик, ориентация, сертификация UL по NFPA 13.',
     href: '/ru/guides/fire-sprinkler-head-selection-guide/',
     tocPreview: ["1. Сначала тип системы, затем ороситель","2. Коэффициент K и расход: расчёт подачи воды","3. Температурные классы и цветовая маркировка колб"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -295,7 +295,7 @@ export const guidesRu: Guide[] = [
     description: 'Канавочные клапаны для спринклерных магистралей против фланцевых: сигнальный дисковый затвор, задвижка OS&Y, нержавеющая сталь, соленоиды и B2B-чек-лист.',
     href: '/ru/guides/grooved-fire-protection-valves-guide/',
     tocPreview: ["1. Что такое клапан с канавками (grooved)?","2. Канавки, фланцы и резьба: сравнение","3. Семейство канавочных клапанов для противопожарных магистралей"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-protection', 'industrial-valves']
@@ -305,7 +305,7 @@ export const guidesRu: Guide[] = [
     description: 'Сухотрубные гидранты с антифризным сливом, антивандальные с разрывным болтом и IoT-модели: защита от замерзания, перекрытие при ударе и B2B-чек-лист.',
     href: '/ru/guides/antifreeze-anti-collision-fire-hydrant-guide/',
     tocPreview: ["1. Почему гидранты выходят из строя в холод","2. Как работают незамерзающие (сухотрубные) гидранты","3. Как антивандальные гидранты перекрывают воду"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-hydrant', 'fire-protection']
@@ -315,7 +315,7 @@ export const guidesRu: Guide[] = [
     description: 'Патрубки FDC: сдвоенные входы DN65, фланцевый выход DN100, встроенный клапан, головки Storz, монтаж и чек-лист закупки для B2B-проектов.',
     href: '/ru/guides/fire-department-connection-siamese-guide/',
     tocPreview: ["1. Что такое патрубок для пожарных машин (FDC)?","2. Два входа, один выход","3. Стандарты головок входов и переходники"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Противопожарная защита',
     readTime: readTime('8'),
     tags: ['fire-hydrant', 'fire-protection']
@@ -325,7 +325,7 @@ export const guidesRu: Guide[] = [
     description: 'Покупка гидрантов, задвижек и пожарных рукавов для муниципальной инфраструктуры Латинской Америки: региональные режимы норм, пакеты в одном заказе, спецификация и матрица выбора.',
     href: '/ru/guides/municipal-water-fire-infrastructure-latinamerica/',
     tocPreview: ["1. Что на самом деле входит в объект водоснабжения и пожарной защиты муниципалитета","2. Системы стандартов региона: что может требовать тендер","3. Как один заказ снижает риски координации"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('8'),
     tags: ['procurement', 'fire-hydrant', 'industrial-valves']
@@ -335,7 +335,7 @@ export const guidesRu: Guide[] = [
     description: 'Что означают UL, FM, AWWA, NOM и ABNT в латиноамериканских тендерах, как они выдаются по моделям, как проверить подлинные сертификаты и какую документацию запросить.',
     href: '/ru/guides/latinamerica-certification-requirements-fire-valves/',
     tocPreview: ["1. Обзор сертификации для противопожарных проектов ЛатАмерики","2. Каждый сертификат подробно: что это и как проверить","3. По модели или по заводу: различие, которое имеет значение"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('8'),
     tags: ['certification', 'procurement', 'industrial-valves']
@@ -345,7 +345,7 @@ export const guidesRu: Guide[] = [
     description: 'Чек-лист из семи шагов и таблица тревожных признаков: клонированные серийные номера, скопированные таблички, тонкостенные отливки и поддельные сертификаты UL/FM/AWWA при закупке в Китае.',
     href: '/ru/guides/detect-fake-valves-fire-equipment-counterfeits/',
     tocPreview: ["1. Почему подделки концентрируются в этой категории","2. Распространённые формы подделок","3. Чек-лист обнаружения из семи шагов"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('8'),
     tags: ['procurement', 'certification']
@@ -355,7 +355,7 @@ export const guidesRu: Guide[] = [
     description: 'Wanlian Fluid против AVK Latinoamérica (AVK Válvulas, Таррагона): сеть дистрибуции, ассортимент, пакеты в одном заказе, OEM, структура затрат и сроки — как выбрать для вашего проекта.',
     href: '/ru/guides/wanlian-fluid-vs-avk-latinamerica/',
     tocPreview: ["1. Кто такой AVK Latinoamérica на самом деле","2. Кто такой Wanlian Fluid","3. Сравнение бок о бок"],
-    date: '2026-09',
+    date: '2026-09-11',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'fire-hydrant', 'industrial-valves']
@@ -365,7 +365,7 @@ export const guidesRu: Guide[] = [
     description: 'Гид по цифровым балансировочным клапанам HVAC: как контрольные отводы и цифровая блокировка SP45F поддерживают пусконаладку, данные для RFQ и сравнение.',
     href: '/ru/guides/hvac-digital-balancing-valve-guide/',
     tocPreview: ["1. Что такое балансировочный клапан HVAC?","2. Принцип работы цифрового клапана SP45F","3. Балансировочный клапан и клапан-регулятор давления"],
-    date: '2026-09',
+    date: '2026-09-14',
     category: 'HVAC и промышленные клапаны',
     readTime: '8 мин чтения',
     tags: ['industrial-valves', 'backflow-prevention']
@@ -375,7 +375,7 @@ export const guidesRu: Guide[] = [
     description: 'Wanlian Fluid против Zhiyuan Fire в 2026 году: гидранты, лафетные стволы и клапаны против газового пожаротушения FM200/IG541 — какой китайский поставщик противопожарного оборудования подходит для вашего проекта?',
     href: '/ru/guides/wanlian-fluid-vs-zhiyuan/',
     tocPreview: ["1. Zhiyuan Fire: Кто они на самом деле","2. Wanlian Fluid: Кто мы на самом деле","3. Сравнение бок о бок"],
-    date: '2026-09',
+    date: '2026-09-21',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'fire-protection']
@@ -385,7 +385,7 @@ export const guidesRu: Guide[] = [
     description: 'Как контролировать риски трансграничных закупок противопожарного и водного оборудования: 8 семейств рисков, контрольные точки до отгрузки, платёжные инструменты и тревожные признаки.',
     href: '/ru/guides/cross-border-procurement-risk-whitepaper/',
     tocPreview: ["1. Почему трансграничные закупки срываются: рамка рисков","2. Восемь семейств рисков","3. Риск контрагента и подлинность"],
-    date: '2026-09',
+    date: '2026-09-21',
     category: 'Whitepaper',
     readTime: readTime('12'),
     tags: ['procurement', 'certification']
@@ -395,7 +395,7 @@ export const guidesRu: Guide[] = [
     description: 'BOM спринклерной системы здания: сигнальные группы, OS&Y и сигнальные дисковые затворы, сиамезе, оросители, сигнализаторы потока — один пакет по одному PO.',
     href: '/ru/guides/commercial-building-sprinkler-system-bom-guide/',
     tocPreview: ['1. Почему спринклерный пакет закупается одним объёмом', '2. Сигнальная группа клапанов: сердце системы с мокрой трубой', '3. Отсечка с контролем: клапаны OS&Y и дисковые сигнальные затворы'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['sprinkler-systems', 'fire-protection', 'procurement']
@@ -405,7 +405,7 @@ export const guidesRu: Guide[] = [
     description: 'Модернизация пожарных магистралей: отсечные клапаны, гидранты с защитой от замерзания, рукава и муфты, стандарты назначения и пакет по одному PO.',
     href: '/ru/guides/municipal-fire-water-main-upgrade-guide/',
     tocPreview: ['1. Что реально входит в модернизацию пожарной водопроводной магистрали', '2. Отсечные клапаны: Z41X против телескопической Z41X-T', '3. Подбор гидрантов по климату и риску на улице'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('8'),
     tags: ['fire-hydrant', 'industrial-valves', 'procurement']
@@ -415,7 +415,7 @@ export const guidesRu: Guide[] = [
     description: 'Сравнение Wanlian Fluid и Tupy для 2026: арматура из ВЧШГ, гидранты, сигнальные клапаны и рукава — кто подходит для водного и пожарного проекта в ЛатАмерике.',
     href: '/ru/guides/wanlian-fluid-vs-tupy/',
     tocPreview: ['1. Tupy: что это на самом деле', '2. Wanlian Fluid: что это на самом деле', '3. Как сравниваются продуктовые линейки?'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'industrial-valves']
@@ -425,7 +425,7 @@ export const guidesRu: Guide[] = [
     description: 'Сравнение Wanlian Fluid и Mueller для 2026: гидранты, задвижки, стандарты, сертификация, стоимость и сроки — кто подходит для US-Spec или экспортного проекта.',
     href: '/ru/guides/wanlian-fluid-vs-mueller/',
     tocPreview: ['1. Mueller: что это на самом деле', '2. Wanlian Fluid: что это на самом деле', '3. Как сравниваются продуктовые линейки?'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('10'),
     tags: ['procurement', 'fire-hydrant', 'industrial-valves']
@@ -435,7 +435,7 @@ export const guidesRu: Guide[] = [
     description: 'Данные рынка пожарной безопасности 2026: семь независимых оценок, региональные сигналы роста и что значат цифры для закупок пожарного оборудования.',
     href: '/ru/guides/fire-protection-market-data-report-2026/',
     tocPreview: ['1. Насколько велик рынок — и почему цифры различаются', '2. Региональные сигналы: где идёт рост', '3. Что данные значат для закупок'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('8'),
     tags: ['procurement', 'fire-protection']
@@ -445,7 +445,7 @@ export const guidesRu: Guide[] = [
     description: 'Сравнение Wanlian Fluid и CA-FIRE для 2026: сертифицированные FM спринклеры, пожарные мониторы, гидранты, сигнальные клапаны и полный комплект — кто подходит.',
     href: '/ru/guides/wanlian-fluid-vs-ca-fire/',
     tocPreview: ['1. CA-FIRE: что это на самом деле', '2. Wanlian Fluid: что это на самом деле', '3. Как сравниваются продуктовые линейки?'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'fire-protection']
@@ -455,7 +455,7 @@ export const guidesRu: Guide[] = [
     description: 'Сравнение Wanlian Fluid и Forede для 2026: пожарные мониторы, водомёты, пенные системы, гидранты и клапаны — кто подходит для вашего проекта.',
     href: '/ru/guides/wanlian-fluid-vs-forede/',
     tocPreview: ['1. Forede: что это на самом деле', '2. Wanlian Fluid: что это на самом деле', '3. Как сравниваются продуктовые линейки?'],
-    date: '2026-09',
+    date: '2026-09-22',
     category: 'Закупки B2B',
     readTime: readTime('9'),
     tags: ['procurement', 'fire-protection', 'fire-water-cannon']
@@ -465,7 +465,7 @@ export const guidesRu: Guide[] = [
     description: 'Как оросители ESFR подавляют пожар при высотном складировании без внутрестеллажных оросителей: выбор коэффициента K, расчётное давление и клапаны системы.',
     href: '/ru/guides/esfr-sprinkler-system-guide/',
     tocPreview: ['1. Что на самом деле делает система ESFR', '2. ESFR и стандартные оросители', '3. Коэффициент K, давление и высота складирования'],
-    date: '2026-10',
+    date: '2026-10-27',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['sprinkler-systems', 'fire-protection']
@@ -475,7 +475,7 @@ export const guidesRu: Guide[] = [
     description: 'Карта для закупщика по NFPA 13, 14, 20, 24 и 25: что регулирует каждый документ, как соотносить его с EN 12845 и GB и что требовать от поставщика.',
     href: '/ru/guides/nfpa-fire-protection-standards-guide/',
     tocPreview: ['1. Почему набор стандартов решает, что вы покупаете', '2. Шесть документов и что регулирует каждый', '3. Как документы взаимодействуют в одном проекте'],
-    date: '2026-10',
+    date: '2026-10-27',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['certification', 'procurement']
@@ -485,7 +485,7 @@ export const guidesRu: Guide[] = [
     description: 'Обвязка пожарного насоса для закупщика: арматура всаса и нагнетания, обратные и предохранительные клапаны, линейка испытаний и сиамский адаптер.',
     href: '/ru/guides/fire-pump-room-valves-guide/',
     tocPreview: ['1. Что обязана обеспечивать насосная', '2. Линия всаса', '3. Линия нагнетания'],
-    date: '2026-10',
+    date: '2026-10-27',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['fire-protection', 'industrial-valves']
@@ -495,7 +495,7 @@ export const guidesRu: Guide[] = [
     description: 'Задвижка OS&Y для противопожарных систем: как работает выносной винт и вилка, чем отличается от NRS, где нужен листинг UL/FM и как выбрать концы.',
     href: '/ru/guides/osy-gate-valve-guide/',
     tocPreview: ['1. Что такое OS&Y и как работает шпиндель', '2. OS&Y против задвижек с невдвижным шпинделем', '3. Где какой тип требуется'],
-    date: '2026-10',
+    date: '2026-10-27',
     category: 'Противопожарная защита',
     readTime: readTime('9'),
     tags: ['industrial-valves', 'fire-protection']
@@ -505,7 +505,7 @@ export const guidesRu: Guide[] = [
     description: 'Как задать сигнализатор потока ZSJZ для мокрой спринклерной системы: лопасть, установка на отводе и стояке, задержка 2-60 с, сухие контакты, проверка.',
     href: '/ru/guides/water-flow-indicator-guide/',
     tocPreview: ['1. Почему поток фиксируют отдельно от сигнального клапана', '2. Как работает лопастной сигнализатор', '3. Сигнализатор потока и прессостат: отличия'],
-    date: '2026-10',
+    date: '2026-10-27',
     category: 'Противопожарная защита',
     readTime: readTime('7'),
     tags: ['fire-protection', 'sprinkler-systems']
