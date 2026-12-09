@@ -123,13 +123,13 @@ export const guidesEs: Guide[] = [
     tags: ['procurement', 'certification', 'industrial-valves']
   },
   {
-    title: 'Cómo Elegir Válvulas Contra Incendios Certificadas UL (Guía 2026)',
-    description: 'Qué significa realmente el listado UL, UL vs FM, qué tipos de válvulas están listadas, cómo verificar certificados genuinos y una lista de compra para compradores B2B.',
+    title: 'Cómo Verificar Válvulas Contra Incendios UL y FM (2026)',
+    description: 'Verifique usted mismo el listado UL o la aprobación FM: pasos en Product iQ y Approval Guide, trampas de modelo y tamaño, y qué archivar.',
     href: '/es/guides/how-to-choose-ul-listed-fire-valves/',
-    tocPreview: ["1. Qué Significa el Listado UL para Válvulas Contra Incendios","2. Tipos de Válvulas Contra Incendios que Realmente Especificará","3. Especificaciones Clave para Comparar"],
+    tocPreview: ["1. Qué Prueba Realmente el Listado UL","2. Verificar un Listado UL: la Comprobación en 4 Pasos en Product iQ","3. Verificar una Aprobación FM en la Approval Guide"],
     date: '2026-09-04',
     category: 'Protección Contra Incendios',
-    readTime: readTime('7'),
+    readTime: readTime('10'),
     tags: ['certification', 'fire-protection', 'industrial-valves']
   },
   {

@@ -322,13 +322,13 @@ export const guides: Guide[] = [
     tags: ['procurement', 'certification', 'industrial-valves']
   },
   {
-    title: 'How to Choose UL Listed Fire Valves: Complete 2026 B2B Sourcing Guide',
-    description: 'What UL listing really means, UL vs FM, which valve types are listed, how to verify genuine certificates and a procurement checklist for B2B buyers.',
+    title: 'How to Verify UL & FM Listed Fire Valves: 4 Official Checks',
+    description: 'Verify a UL or FM fire valve listing yourself: Product iQ and FM Approval Guide steps, model and size traps, and what to file.',
     href: '/guides/how-to-choose-ul-listed-fire-valves/',
-    tocPreview: ["1. What UL Listing Means for Fire Valves","2. Fire Valve Types You Will Actually Specify","3. Key Specifications to Compare"],
+    tocPreview: ["1. What UL Listing Actually Proves","2. Verify a UL Listing: the 4-Step Product iQ Check","3. Verify an FM Approval in the Approval Guide"],
     date: '2026-08-18',
     category: 'Fire Protection',
-    readTime: '7 min read',
+    readTime: '10 min read',
     tags: ['certification', 'fire-protection', 'industrial-valves']
   },
   {

@@ -113,13 +113,13 @@ export const guidesRu: Guide[] = [
     tags: ['procurement', 'certification', 'industrial-valves']
   },
   {
-    title: 'Как выбрать сертифицированные UL пожарные клапаны (гайд 2026)',
-    description: 'Что означает перечень UL, отличие UL от FM, какие клапаны сертифицированы, как проверить подлинность сертификатов и чек-лист закупок для B2B-покупателей.',
+    title: 'Как проверить листинг UL и одобрение FM пожарных клапанов',
+    description: 'Проверьте листинг UL или одобрение FM пожарного клапана сами: Product iQ, Approval Guide, ловушки по модели и размеру.',
     href: '/ru/guides/how-to-choose-ul-listed-fire-valves/',
-    tocPreview: ["1. Что такое листинг UL для пожарных клапанов","2. Типы пожарных клапанов, которые вы действительно специфицируете","3. Ключевые характеристики для сравнения"],
+    tocPreview: ["1. Что на самом деле доказывает листинг UL","2. Проверка листинга UL: 4 шага в Product iQ","3. Проверка одобрения FM в Approval Guide"],
     date: '2026-09-11',
     category: 'Противопожарная защита',
-    readTime: readTime('7'),
+    readTime: readTime('10'),
     tags: ['certification', 'fire-protection', 'industrial-valves']
   },
   {

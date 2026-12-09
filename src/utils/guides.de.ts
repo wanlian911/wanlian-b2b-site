@@ -107,13 +107,13 @@ export const guidesDe: Guide[] = [
     tags: ["procurement", "certification", "industrial-valves"]
   },
   {
-    title: "UL-gelistete Brandschutzventile auswählen | Leitfaden 2026",
-    description: "Erfahren Sie, wie Sie UL-gelistete Brandschutzventile auswählen: Ventiltypen, UL vs. FM, Spezifikationen, Zertifikatsprüfung und Beschaffungscheckliste.",
+    title: "UL- und FM-Zertifikate für Brandschutzventile prüfen",
+    description: "UL- oder FM-Brandschutzventile selbst prüfen: Product iQ und FM Approval Guide, Fallen bei Modell und Größe, Unterlagen für den Prüfer.",
     href: "/de/guides/how-to-choose-ul-listed-fire-valves/",
-    tocPreview: ["1. Was die UL-Listung für Brandschutzventile bedeutet", "2. Brandschutzventiltypen für die konkrete Spezifikation", "3. Wichtige Vergleichsspezifikationen"],
+    tocPreview: ["1. Was eine UL-Listung tatsächlich belegt","2. UL-Listung prüfen: der 4-Schritte-Check in Product iQ","3. FM-Zulassung im Approval Guide prüfen"],
     date: "2026-10-11",
     category: "Brandschutz",
-    readTime: readTime("7"),
+    readTime: readTime("10"),
     tags: ["certification", "fire-protection", "industrial-valves"]
   },
   {
