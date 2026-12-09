@@ -107,11 +107,26 @@ const productJsonLd = productData ? {
 		"@type": "Brand",
 		"name": "Wanlian Fluid"
 	},
-	"additionalProperty": Object.entries(productData.specs ?? {}).map(([name, value]) => ({
-		"@type": "PropertyValue",
-		name,
-		value
-	}))
+	// B2 (2026-12-09): 全字段机器可读 —— specs 原样输出；materials 键名加 " (Material)" 后缀
+	// 避免与 specs 同名键（如 Body / Body Material）冲突；dimensions 按行输出，表头做键名。
+	// 只输出数据里真实存在的字段，缺字段输出空数组，绝不虚构参数。
+	"additionalProperty": [
+		...Object.entries(productData.specs ?? {}).map(([name, value]) => ({
+			"@type": "PropertyValue",
+			name,
+			value
+		})),
+		...Object.entries(productData.materials ?? {}).map(([name, value]) => ({
+			"@type": "PropertyValue",
+			name: name + ' (Material)',
+			value
+		})),
+		...((productData.dimensions && productData.dimensions.rows) ?? []).map((row: string[]) => ({
+			"@type": "PropertyValue",
+			name: ((productData.dimensions.headers[0] ?? 'Size') + ' ' + row[0]).trim(),
+			value: productData.dimensions.headers.slice(1).map((h: string, i: number) => h + ': ' + row[i + 1]).join('; ')
+		}))
+	]
 } : null;
 
 // FAQPage 结构化数据 (JSON-LD)
