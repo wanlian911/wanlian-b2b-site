@@ -7,6 +7,7 @@ const toc = [
 	{ id: 'zhiyuan-overview', label: '1. Zhiyuan Fire: What They Actually Are' },
 	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: What We Actually Are' },
 	{ id: 'side-by-side', label: '3. Side-by-Side Comparison' },
+	{ id: 'compatibility-reference', label: 'Interface & Compatibility Reference' },
 	{ id: 'water-vs-gas', label: '4. The Real Question: Water-Based or Gas-Based?' },
 	{ id: 'quality-and-certifications', label: '5. Quality Systems & Certifications' },
 	{ id: 'where-each-wins', label: '6. Where Each Manufacturer Wins' },
@@ -39,7 +40,20 @@ const faq = [
 	{
 		question: 'Can one project use both companies without conflict?',
 		answer: 'Yes — this is common in petrochemical, industrial and energy projects: water-based protection (hydrants, sprinklers, monitors, valves) for process areas and buildings from one supplier, and gas suppression for electrical rooms, server rooms and battery rooms from another. The two scopes do not overlap, so they can be quoted, inspected and shipped independently. Our procurement whitepaper covers how to manage the verification and payment controls for each scope.'
+	},
+	{
+		question: "Can Wanlian supply FM-200, IG541 or CO2 systems as a replacement for Zhiyuan Fire?",
+		answer: "No. Wanlian's published range is water-based fire protection and valves; the only extinguishing-agent product published is the portable ABC dry powder extinguisher (5 kg, ISO 7165 / CCCF). Server rooms, substations and battery containers specified for gas agents need a gas-system specialist — substituting water-based equipment there is a design error, not a savings."
 	}
+];
+
+// B3 兼容事实表数据：数值逐字复制自 src/utils/products.ts 的 specs/materials，缺失即写 Not published
+const compatRows = [
+	{ fn: "Glass-bulb sprinkler", slug: "glass-bulb-fire-sprinkler-zst", model: "ZST Glass Bulb Fire Sprinkler", size: "DN15 (R1/2\") / DN20 (R3/4\")", press: "Not published on product data", ends: "K=80 ±4 / K=115 ±9; CCCF published", mat: "Body frame: precision forged brass (H59-1)" },
+	{ fn: "Wet alarm check valve", slug: "wet-alarm-check-valve-zsfz-150", model: "ZSFZ-150 Wet Alarm Check Valve", size: "DN100 / DN150 / DN200", press: "1.6 MPa", ends: "GB5135.2 / factory standard", mat: "Cast Iron / Ductile Iron" },
+	{ fn: "Pre-action system", slug: "pre-action-alarm-system-zsfy", model: "ZSFY Pre-action Deluge Alarm System", size: "DN80 - DN250", press: "1.6 MPa; system-side air 0.03 - 0.05 MPa", ends: "Pneumatic / electric / manual trigger; built to project standard", mat: "Ductile Iron QT450" },
+	{ fn: "Auto-tracking monitor", slug: "auto-tracking-jet-suppression-cannon-zdms", model: "ZDMS Auto-Tracking Fire Cannon", size: "Flow-rated: 5 / 10 / 20 / 30 L/s (customizable up to 150 L/s)", press: "0.6 - 0.8 MPa", ends: "Inlet interface not published; explosion-proof option Exde II BT4 Gb", mat: "Not published on product data" },
+	{ fn: "Portable extinguisher", slug: "abc-dry-powder-fire-extinguisher-5kg", model: "ABC Dry Powder Fire Extinguisher (5kg)", size: "5 kg (3 kg / 4 kg options)", press: "Not published on product data", ends: "ISO 7165 / CCCF published; Class A, B, C, E", mat: "Carbon Steel (cylinder)" },
 ];
 
 const productRows = [
@@ -193,6 +207,37 @@ const productRows = [
 				</table>
 			</div>
 			<p class="text-gray-700 leading-relaxed"><strong>Practical rule:</strong> if the scope document says "hydrant," "sprinkler," "monitor," "water cannon," "gate valve" or "fire hose," you are looking at a water-based supplier. If it says "FM200," "IG541," "inert gas," "aerosol," "heptafluoropropane," "C6" or "battery room protection," you are looking at a gas-suppression supplier. A tender that contains both families needs both suppliers — that is normal, not a conflict.</p>
+
+<!-- B3 (2026-12-09): 接口兼容事实表 —— 全部数值逐字来自 products.ts 已发布规格；"Not published" 单元格即源数据缺失，不虚构。 -->
+			<h2 id="compatibility-reference" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Interface &amp; Compatibility Reference</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Zhiyuan Fire publishes gas-based suppression (FM-200, IG541, IG100, CO2, aerosol, C6, fine water mist); Wanlian publishes water-based equipment. There is no substitution between those technologies — what this table covers is the water-side gear a mixed project still needs alongside a gas system, with our published interface data verbatim.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published size range</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published pressure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published end connections / standards</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published body material</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						{compatRows.map(r => (
+							<tr>
+							<td class="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">{r.fn}</td>
+							<td class="px-4 py-3"><a href={`/products/${r.slug}/`} class="text-brand-blue font-semibold hover:underline">{r.model}</a><br /><a href={`/assets/spec-sheets/${r.slug}.pdf`} class="text-[11px] text-gray-500 hover:text-brand-blue">Spec sheet (PDF)</a></td>
+							<td class="px-4 py-3 text-gray-700">{r.size}</td>
+							<td class="px-4 py-3 text-gray-700">{r.press}</td>
+							<td class="px-4 py-3 text-gray-700">{r.ends}</td>
+							<td class="px-4 py-3 text-gray-700">{r.mat}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+<p class="text-sm text-gray-500 leading-relaxed mb-4"><strong>How to read this table:</strong> size, pressure, connection and material cells reproduce Wanlian&apos;s published product data verbatim from the linked product pages; cells marked &quot;Not published&quot; are absent from that data — request the drawing before specifying a substitution. Replacement compatibility is defined by the project dimensional standard, face-to-face length, bolt pattern and mating coupling, not by competitor model numbers, which we do not restate here. Competitor figures mentioned on this page come only from the sources listed in the Sources section.</p>
 
 			<h2 id="quality-and-certifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Quality Systems &amp; Certifications</h2>
 			<p class="text-gray-700 leading-relaxed mb-4"><strong>Zhiyuan Fire</strong> publishes a strong Chinese-market credential set: fire product certification from the Fire Product Certification Center of the Ministry of Emergency Management for its suppression products, a Grade 1 fire-facility engineering contracting qualification, a fire protection technical service qualification, and a special equipment inspection &amp; testing institution approval that also underpins its pressure-cylinder inspection business. If your project is in China, or you want a supplier who can also carry the installation scope, those qualifications are meaningful. For an export scope, the question to ask is per-system documentation: the exact certificate for the exact system model you specify, issued for your destination.</p>

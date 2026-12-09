@@ -7,6 +7,7 @@ const toc = [
 	{ id: 'forede-overview', label: '1. Forede: What They Actually Are' },
 	{ id: 'wanlian-overview', label: '2. Wanlian Fluid: What We Actually Are' },
 	{ id: 'product-lines-compared', label: '3. How Do Their Product Lines Compare?' },
+	{ id: 'compatibility-reference', label: 'Interface & Compatibility Reference' },
 	{ id: 'monitors-deep-dive', label: '4. Fire Monitors: The Head-to-Head' },
 	{ id: 'quality-and-certifications', label: '5. Quality Systems & Certifications' },
 	{ id: 'where-each-wins', label: '6. Where Each Manufacturer Wins' },
@@ -39,7 +40,21 @@ const faq = [
 	{
 		question: 'How do I verify quality before placing a bulk order with either factory?',
 		answer: 'Request from both: ISO 9001 certificate and scope, per-model test reports matched to your destination standard, FM/UL listing certificates where claimed, per-unit pressure and leakage test records, third-party inspection options (SGS/BV/TÜV) and regional references. Then run a sample order before committing volume. The step-by-step method is in our how to verify a Chinese supplier guide.'
+	},
+	{
+		question: "Does Wanlian publish monitors matching Forede's truck-mounted and oscillating models?",
+		answer: "No. Wanlian publishes the manual PS series (20–200 L/s, 0.8–1.2 MPa, DN100/DN150/DN200 inlets) and the ZDMS auto-tracking series (5–30 L/s, customizable up to 150 L/s). Fire-truck cannons, portable wildland monitors and water-powered oscillators appear in Forede's published range, not ours — for those line items a broader monitor catalog is the right source."
 	}
+];
+
+// B3 兼容事实表数据：数值逐字复制自 src/utils/products.ts 的 specs/materials，缺失即写 Not published
+const compatRows = [
+	{ fn: "Manual water monitor", slug: "manual-fire-water-cannon-ps", model: "PS Manual Fire Water Monitor", size: "Flow 20–200 L/s; inlet flange DN100 / DN150 / DN200", press: "0.8 - 1.2 MPa rated", ends: "Built to project standard; horizontal 360°, vertical -30° to +70°", mat: "Not published on product data" },
+	{ fn: "Auto-tracking monitor", slug: "auto-tracking-jet-suppression-cannon-zdms", model: "ZDMS Auto-Tracking Fire Cannon", size: "Flow-rated: 5 / 10 / 20 / 30 L/s (customizable up to 150 L/s)", press: "0.6 - 0.8 MPa", ends: "Inlet interface not published; explosion-proof option Exde II BT4 Gb", mat: "Not published on product data" },
+	{ fn: "Deluge alarm valve", slug: "deluge-alarm-valve-zsfm", model: "ZSFM Deluge Alarm Valve Group", size: "DN50 - DN300", press: "1.6 MPa working; 3.2 MPa test (shell 6.4 MPa)", ends: "Flanged / grooved", mat: "Not published on product data" },
+	{ fn: "Pre-action system", slug: "pre-action-alarm-system-zsfy", model: "ZSFY Pre-action Deluge Alarm System", size: "DN80 - DN250", press: "1.6 MPa; system-side air 0.03 - 0.05 MPa", ends: "Pneumatic / electric / manual trigger; built to project standard", mat: "Ductile Iron QT450" },
+	{ fn: "Siamese connection", slug: "sqd100-1-6-fire-pump-adapter", model: "SQD100-1.6 Fire Pump Adapter", size: "2 × DN65 (2.5\") inlets / DN100 (4\") flanged outlet", press: "1.6 MPa", ends: "Inlet coupling to SQS 65 / KWS 65", mat: "Not published (powder-coated red finish)" },
+	{ fn: "Overground fire hydrant", slug: "overground-fire-hydrant-ss100", model: "SS100/65 Overground Antifreeze Hydrant", size: "DN100 (4\")", press: "1.6 MPa working / 2.4 MPa test", ends: "2x 65mm + 1x 100mm outlets; coupling to KWS or BS 336 per destination market", mat: "Not published on product data" },
 ];
 
 const productRows = [
@@ -183,6 +198,37 @@ const productRows = [
 			<p class="text-gray-700 leading-relaxed mb-4">This is where the two companies meet most directly — and where the difference is a <em>shape of catalog</em>, not a fight over the same SKU. Forede's monitor range is built for breadth: fixed manual and fixed remote monitors (including a wireless remote model at 1200–2400 LPM and stainless-steel 3000/4800 LPM units), portable monitors for wildland use, hydrant-mount monitors with GOST and BS 336 connections, trailer-mounted units, elevated manual monitors, monitor nozzles, water-powered oscillators — and on top of that a separate fire-truck water cannon line (manual, electric, pneumatic, hydraulic) with rotating joints. If your tender lists monitors by flow rate, mounting style or truck integration, Forede's 92-page catalog is the one you will find easier to match line by line.</p>
 			<p class="text-gray-700 leading-relaxed mb-4">Wanlian Fluid's monitor line is narrower but deeper in one specific direction: the <a href="/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">ZDMS series auto-tracking jet suppression cannon</a>, where flame detection and self-positioning are the product's core function — the machine finds the fire and tracks it without an operator at the joystick — plus the manual PS series for conventional fixed protection. If your project is a tank farm, jetty, chemical storage area or fuel depot where unattended automatic suppression is the specification, that is the exact product class to shortlist, and it is what we would push you to test against Forede's automatic monitor options side by side.</p>
 			<p class="text-gray-700 leading-relaxed"><strong>Fair summary:</strong> breadth of monitor catalog — Forede; flame-tracking automatic cannons as a core line — Wanlian Fluid. For a mixed project, it is legitimate to take truck cannons from one source and the auto-tracking cannon from the other.</p>
+
+<!-- B3 (2026-12-09): 接口兼容事实表 —— 全部数值逐字来自 products.ts 已发布规格；"Not published" 单元格即源数据缺失，不虚构。 -->
+			<h2 id="compatibility-reference" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Interface &amp; Compatibility Reference</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Forede&apos;s published catalog is the broader monitor range (8 categories plus fire-truck cannons). This table is not a claim of equal breadth — it is the interface data for the monitor, hydrant and alarm-valve classes Wanlian does publish, so a buyer can see exactly which line items map and which do not.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published size range</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published pressure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published end connections / standards</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published body material</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						{compatRows.map(r => (
+							<tr>
+							<td class="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">{r.fn}</td>
+							<td class="px-4 py-3"><a href={`/products/${r.slug}/`} class="text-brand-blue font-semibold hover:underline">{r.model}</a><br /><a href={`/assets/spec-sheets/${r.slug}.pdf`} class="text-[11px] text-gray-500 hover:text-brand-blue">Spec sheet (PDF)</a></td>
+							<td class="px-4 py-3 text-gray-700">{r.size}</td>
+							<td class="px-4 py-3 text-gray-700">{r.press}</td>
+							<td class="px-4 py-3 text-gray-700">{r.ends}</td>
+							<td class="px-4 py-3 text-gray-700">{r.mat}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+<p class="text-sm text-gray-500 leading-relaxed mb-4"><strong>How to read this table:</strong> size, pressure, connection and material cells reproduce Wanlian&apos;s published product data verbatim from the linked product pages; cells marked &quot;Not published&quot; are absent from that data — request the drawing before specifying a substitution. Replacement compatibility is defined by the project dimensional standard, face-to-face length, bolt pattern and mating coupling, not by competitor model numbers, which we do not restate here. Competitor figures mentioned on this page come only from the sources listed in the Sources section.</p>
 
 			<h2 id="quality-and-certifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Quality Systems &amp; Certifications</h2>
 			<p class="text-gray-700 leading-relaxed mb-4"><strong>Forede</strong> holds ISO 9001:2015 (obtained 2019 per its published timeline) and operates two Chinese production bases plus stated local bases in some countries. Its dedicated <em>UL / FM Equipment</em> category is the credential signal to take seriously: FM alarm check valves, UL FM water flow detectors and FM-listed sprinkler heads are all published there. "Listed" in a category title is not the same as a verified listing on the exact model you order — request the current FM/UL listing certificate by model number and check it against the certificate holder before you specify.</p>

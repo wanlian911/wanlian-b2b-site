@@ -7,6 +7,7 @@ const toc = [
 	{ id: 'avk-latinamerica-overview', label: '1. Who AVK Latinoamérica Actually Is' },
 	{ id: 'wanlian-fluid-overview', label: '2. Who Wanlian Fluid Is' },
 	{ id: 'side-by-side', label: '3. Side-by-Side Comparison' },
+	{ id: 'compatibility-reference', label: 'Interface & Compatibility Reference' },
 	{ id: 'quality-and-certification', label: '4. Quality & Certification Posture' },
 	{ id: 'cost-and-lead-time', label: '5. Cost & Lead Time' },
 	{ id: 'which-to-choose', label: '6. Which One Should You Choose?' },
@@ -38,7 +39,21 @@ const faq = [
 	{
 		question: 'Which supplier has the shorter lead time for delivery to Latin America?',
 		answer: 'AVK Latinoamérica holds regional stock (Tarragona, Madrid, Sevilla), so deliveries from within its distribution network can be fast for stocked references. Wanlian Fluid ships from its Quanzhou plant, so lead time includes China-to-LatAm ocean freight plus the production schedule for non-stock items. The right answer depends on your specific models and quantities — request a confirmed schedule from both for your actual specification.'
+	},
+	{
+		question: "Can Wanlian valves substitute AVK-group valves on a Latin American tender?",
+		answer: "Line by line, yes — brand by brand, no. Our published ranges cover the same functions (resilient-seat gate to DN700, telescopic gate, wafer and grooved butterfly, check, strainer, PRV) to GB / ANSI / DIN / JIS per project specification. Brazilian tenders often name ABNT NBR standards; that is a per-model confirmation item — send the exact standard, size and class and we answer against published drawings before quoting."
 	}
+];
+
+// B3 兼容事实表数据：数值逐字复制自 src/utils/products.ts 的 specs/materials，缺失即写 Not published
+const compatRows = [
+	{ fn: "Resilient-seated gate valve", slug: "resilient-seat-flanged-gate-valve-z41x", model: "Z41X Flanged Gate Valve", size: "DN50 - DN700 (2\" to 28\")", press: "1.0 MPa / 1.6 MPa (PN10 / PN16)", ends: "Flanged; GB / ANSI / DIN / JIS per project specification", mat: "Ductile Iron (QT450-10)" },
+	{ fn: "Telescopic gate valve", slug: "telescopic-resilient-seat-gate-valve-z41x-t", model: "Telescopic Resilient Seat Gate Valve", size: "DN50 - DN600", press: "1.0 MPa / 1.6 MPa", ends: "GB / ANSI / DIN / JIS per project specification; telescopic range ± 25mm", mat: "Ductile Iron QT450" },
+	{ fn: "Wafer butterfly valve", slug: "wafer-type-butterfly-valve-d71x", model: "D71X Wafer Butterfly Valve", size: "DN50 - DN200 (2\" to 8\")", press: "1.0 MPa / 1.6 MPa", ends: "Wafer; ANSI / DIN / JIS / GB", mat: "Ductile Iron QT450 / Cast Iron" },
+	{ fn: "Check valve", slug: "spherical-ball-check-valve-hq44x", model: "HQ44X-16 Spherical Ball Check Valve", size: "DN50 - DN400 (2\" to 16\")", press: "1.6 MPa (PN16)", ends: "Testing per GB/T13927; end flanges not published", mat: "Nodular Cast Iron / Ductile Iron" },
+	{ fn: "Pressure reducing valve", slug: "adjustable-pressure-reducing-valve-500x", model: "500X Hydraulic Pressure Reducing Valve", size: "DN20 - DN600 (3/4\" to 24\")", press: "1.0 MPa / 1.6 MPa / 2.5 MPa; adjustment 0.1 MPa to 1.6 MPa", ends: "ANSI / JIS / GB design standard", mat: "Ductile Iron (QT450-10)" },
+	{ fn: "Y-strainer", slug: "telescopic-y-strainer-sgl41h", model: "SGL41H Telescopic Y-Strainer", size: "DN50 - DN600", press: "1.0 MPa / 1.6 MPa", ends: "GB / ANSI / DIN / JIS per project specification", mat: "Ductile Iron (QT450)" },
 ];
 
 const productRows = [
@@ -168,6 +183,37 @@ const productRows = [
 					</tbody>
 				</table>
 			</div>
+
+<!-- B3 (2026-12-09): 接口兼容事实表 —— 全部数值逐字来自 products.ts 已发布规格；"Not published" 单元格即源数据缺失，不虚构。 -->
+			<h2 id="compatibility-reference" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Interface &amp; Compatibility Reference</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">AVK Latinoamérica distributes the AVK Group&apos;s valve range into Iberia and Latin America. Where your BOQ names an AVK-group valve, the practical substitution check is standard-plus-size, not brand. These are Wanlian&apos;s published interface figures for the same functions, exactly as shown on the linked product pages.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published size range</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published pressure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published end connections / standards</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published body material</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						{compatRows.map(r => (
+							<tr>
+							<td class="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">{r.fn}</td>
+							<td class="px-4 py-3"><a href={`/products/${r.slug}/`} class="text-brand-blue font-semibold hover:underline">{r.model}</a><br /><a href={`/assets/spec-sheets/${r.slug}.pdf`} class="text-[11px] text-gray-500 hover:text-brand-blue">Spec sheet (PDF)</a></td>
+							<td class="px-4 py-3 text-gray-700">{r.size}</td>
+							<td class="px-4 py-3 text-gray-700">{r.press}</td>
+							<td class="px-4 py-3 text-gray-700">{r.ends}</td>
+							<td class="px-4 py-3 text-gray-700">{r.mat}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+<p class="text-sm text-gray-500 leading-relaxed mb-4"><strong>How to read this table:</strong> size, pressure, connection and material cells reproduce Wanlian&apos;s published product data verbatim from the linked product pages; cells marked &quot;Not published&quot; are absent from that data — request the drawing before specifying a substitution. Replacement compatibility is defined by the project dimensional standard, face-to-face length, bolt pattern and mating coupling, not by competitor model numbers, which we do not restate here. Competitor figures mentioned on this page come only from the sources listed in the Sources section.</p>
 
 			<h2 id="quality-and-certification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Quality &amp; Certification Posture</h2>
 			<p class="text-gray-700 leading-relaxed mb-4"><strong>AVK Latinoamérica</strong> leans on the AVK Group&#39;s heritage — including being one of the first valve makers to develop the resilient-seated gate valve — and on a European warehouse operation with an assembly workshop and test bench. Its catalogue of 4,000+ references means that, for many LatAm specifications, a documented, stocked, group-branded product can be quoted quickly.</p>
