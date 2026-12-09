@@ -6,6 +6,7 @@ import FloatingLeadButton from '../components/inquiry/FloatingLeadButton.astro';
 import { localeFromPath, stripLocale, localeHrefFor, availableLocalesFor, DEFAULT_LOCALE, LOCALE_HREFLANG, LOCALE_DIR, type Locale } from '../i18n/locales';
 import { t } from '../i18n/ui';
 import { guideDates } from '../utils/guide-dates';
+import { guideImageBySlug } from '../utils/guide-images';
 
 interface Props {
 	title: string;
@@ -23,8 +24,10 @@ interface Props {
 
 const { 
 	title, 
-	description = "Wanlian Fluid - Professional B2B industrial fluid system solutions.", 
-	image = "/og-image.jpg",
+	description = "Wanlian Fluid - Professional B2B industrial fluid system solutions.",
+	// No default here on purpose: guide pages resolve their own hero image below,
+	// and a pre-set default would outrank it. See ogImage.
+	image,
 	canonicalURL,
 	noindex = false,
 	type = 'website',
@@ -163,9 +166,16 @@ const breadcrumbJsonLd = crumbItems.length ? {
 // Article 结构化数据 (JSON-LD) —— 只有指南页命中（页面均传 type="article"）。
 // 日期来自 git，由 scripts/gen-guide-dates.mjs 生成，并由 ArticleMeta 组件渲染到正文：
 // 结构化数据准则要求不得标记页面上读者看不到的内容。
-// image 有意留空：指南正文没有本文配图，仅有的 <img> 是底部关联产品缩略图，
-// 不能代表文章内容（"images must represent the marked up content"），宁缺不造假。
+// image 来自 src/utils/guide-images.ts：按指南 slug 查表，取该产品自己在产品库里的
+// 主图（alt 用 Product.name，不另编）。查不到就不输出 image —— Article 没有任何必填
+// 属性，而 Google 要求配图必须"represent the marked up content"，对比类文章硬配单品照
+// 或用站内通用图都属于误导，宁缺不造假。
 const guideMeta = type === 'article' ? guideDates[Astro.url.pathname] : undefined;
+const guideSlug = type === 'article' ? /\/guides\/([^/]+)\/?$/.exec(enPath)?.[1] : undefined;
+const guideImage = guideImageBySlug(guideSlug);
+const DEFAULT_OG_IMAGE = '/og-image.jpg';
+// 显式传了 image 的页面优先；其次是指南自己的配图；最后才是站内默认图
+const ogImage = image ?? guideImage?.src ?? DEFAULT_OG_IMAGE;
 const articleJsonLd = guideMeta ? {
 	"@context": "https://schema.org",
 	"@type": "Article",
@@ -173,6 +183,16 @@ const articleJsonLd = guideMeta ? {
 	headline: title,
 	description,
 	inLanguage: langAttr,
+	...(guideImage ? {
+		// ImageObject rather than a bare URL so alt travels with the image.
+		"image": {
+			"@type": "ImageObject",
+			"@id": `${canonical}#hero-image`,
+			"url": absoluteUrl(guideImage.src),
+			"caption": guideImage.alt,
+			"inLanguage": langAttr
+		}
+	} : {}),
 	datePublished: guideMeta.published,
 	dateModified: guideMeta.modified,
 	mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
@@ -228,7 +248,16 @@ const articleJsonLd = guideMeta ? {
 		<meta property="og:url" content={canonical} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={absoluteUrl(image)} />
+		<meta property="og:image" content={absoluteUrl(ogImage)} />
+		{/* Dimensions and alt are declared up front so WhatsApp / Facebook / LinkedIn
+		    render the large card on the first fetch instead of a second pass. */}
+		{guideImage && (
+			<>
+				<meta property="og:image:width" content={String(guideImage.width)} />
+				<meta property="og:image:height" content={String(guideImage.height)} />
+				<meta property="og:image:alt" content={guideImage.alt} />
+			</>
+		)}
 		{articleJsonLd && (
 			<>
 				<meta property="article:published_time" content={guideMeta.published} />
@@ -241,7 +270,7 @@ const articleJsonLd = guideMeta ? {
 		<meta property="twitter:url" content={canonical} />
 		<meta property="twitter:title" content={title} />
 		<meta property="twitter:description" content={description} />
-		<meta property="twitter:image" content={absoluteUrl(image)} />
+		<meta property="twitter:image" content={absoluteUrl(ogImage)} />
 
 		<!-- JSON-LD Structured Data -->
 		<script type="application/ld+json" set:html={JSON.stringify(organizationJsonLd)} />
