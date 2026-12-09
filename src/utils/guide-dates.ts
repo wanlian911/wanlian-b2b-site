@@ -243,6 +243,7 @@ export const guideDates: Record<string, GuideDates> = {
   "/guides/smart-fire-hydrant-iot-monitoring-guide/": { published: "2026-11-09", modified: "2026-12-09" },
   "/guides/solenoid-operated-fire-water-valve-guide/": { published: "2026-11-11", modified: "2026-12-09" },
   "/guides/standpipe-system-classes-hose-valve-guide/": { published: "2026-11-12", modified: "2026-12-09" },
+  "/guides/top-china-fire-valve-manufacturers/": { published: "2026-12-09", modified: "2026-12-09" },
   "/guides/ul-fm-ulc-ce-cccf-approval-marks/": { published: "2026-12-09", modified: "2026-12-09" },
   "/guides/underground-fire-hydrant-installation-guide/": { published: "2026-11-29", modified: "2026-12-09" },
   "/guides/valve-body-material-selection-guide/": { published: "2026-10-26", modified: "2026-12-09" },
