@@ -94,6 +94,7 @@ const GUIDE_IMAGES: Record<string, GuideImage> = {
 	"smart-fire-hydrant-iot-monitoring-guide": { src: "/assets/products/iot-smart-ground-fire-hydrant-ss100zn.webp", alt: "IoT Smart Ground Fire Hydrant (SS100/65-1.6ZN)", width: 1600, height: 1600 },
 	"solenoid-operated-fire-water-valve-guide": { src: "/assets/products/groove-solenoid-control-gate-valve-gkzf1.webp", alt: "Groove Solenoid Control Gate Valve (GKZF-1)", width: 2048, height: 2048 },
 	"standpipe-system-classes-hose-valve-guide": { src: "/assets/products/indoor-fire-hydrant-head-sn65.jpg", alt: "Indoor Fire Hydrant Head SN65", width: 1280, height: 1596 },
+	"top-china-fire-valve-manufacturers": { src: "/assets/products/resilient-seat-flanged-gate-valve-z41x.webp", alt: "Ductile Iron Resilient Seat Flanged Gate Valve (Z41X)", width: 1600, height: 1600 },
 	"ul-fm-ulc-ce-cccf-approval-marks": { src: "/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp", alt: "Fire Protection Resilient Seated OS&Y Gate Valve", width: 1600, height: 1600 },
 	"underground-fire-hydrant-installation-guide": { src: "/assets/products/underground-fire-hydrant-sa.webp", alt: "Underground Fire Hydrant (SA Series)", width: 1024, height: 1024 },
 	"valve-body-material-selection-guide": { src: "/assets/products/resilient-seat-flanged-gate-valve-z41x.webp", alt: "Ductile Iron Resilient Seat Flanged Gate Valve (Z41X)", width: 1600, height: 1600 },
