@@ -59,6 +59,7 @@ const GUIDE_IMAGES: Record<string, GuideImage> = {
 	"electromagnetic-flow-meter-selection-guide": { src: "/assets/products/smart-electromagnetic-flow-meter.webp", alt: "Smart Electromagnetic Flow Meter (DN100)", width: 1000, height: 1000 },
 	"esfr-sprinkler-system-guide": { src: "/assets/products/esfr-sprinkler-head.webp", alt: "ESFR Early Suppression Fast Response Sprinkler", width: 1024, height: 1024 },
 	"factory-direct-vs-distributor-cost-structure": { src: "/assets/products/resilient-seat-flanged-gate-valve-z41x.webp", alt: "Ductile Iron Resilient Seat Flanged Gate Valve (Z41X)", width: 1600, height: 1600 },
+	"us-import-duty-fire-valves-hydrants": { src: "/assets/products/overground-fire-hydrant-ss100.webp", alt: "Overground Antifreeze Fire Hydrant SS100/65", width: 1600, height: 1600 },
 	"fire-department-connection-siamese-guide": { src: "/assets/products/sqd100-1-6-fire-pump-adapter.webp", alt: "SQD100-1.6 Fire Pump Adapter (Siamese Connection)", width: 1423, height: 1600 },
 	"fire-extinguisher-selection-guide": { src: "/assets/products/abc-dry-powder-fire-extinguisher-5kg.webp", alt: "ABC Dry Powder Fire Extinguisher (5kg)", width: 1246, height: 1600 },
 	"fire-hose-buying-guide": { src: "/assets/products/fire-hose-pvc-rubber-lining-8-65.jpg", alt: "PVC Rubber Lining Layflat Fire Hose (Model 8-65)", width: 750, height: 750 },

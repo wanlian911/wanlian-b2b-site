@@ -799,4 +799,14 @@ export const guides: Guide[] = [
     readTime: '12 min read',
     tags: ['procurement', 'certification']
   },
+  {
+    title: 'US Import Duty on Fire Valves and Hydrants: The Verified HTS Guide',
+    description: 'Official HTS codes, duty rates and classification logic for fire valves, hydrants, sprinkler heads and hose from China — verified line by line against the 2026 HTS and CBP rulings.',
+    href: '/guides/us-import-duty-fire-valves-hydrants/',
+    tocPreview: ['1. What You Actually Pay at US Entry', '2. How Fire Valves Get Classified', '3. Verified HTS Table: Fire-Protection Products'],
+    date: '2026-12-10',
+    category: 'Procurement',
+    readTime: '13 min read',
+    tags: ['procurement', 'certification']
+  },
 ];
