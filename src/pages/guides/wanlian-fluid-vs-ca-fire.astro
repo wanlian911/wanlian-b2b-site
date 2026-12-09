@@ -7,6 +7,7 @@ const toc = [
 	{ id: 'ca-fire-overview', label: '1. CA-FIRE: What They Actually Are' },
 	{ id: 'wanlian-fluid-overview', label: '2. Wanlian Fluid: What They Actually Are' },
 	{ id: 'product-lines-compared', label: '3. How Do Their Product Lines Compare?' },
+	{ id: 'compatibility-reference', label: 'Interface & Compatibility Reference' },
 	{ id: 'quality-and-certifications', label: '4. Quality Systems & Certifications' },
 	{ id: 'where-each-wins', label: '5. Where Each Manufacturer Wins' },
 	{ id: 'cost-and-lead-time', label: '6. Cost, Pricing Model & Lead Time' },
@@ -39,7 +40,21 @@ const faq = [
 	{
 		question: 'How do I verify quality before placing a bulk order with either factory?',
 		answer: 'Ask both for: ISO 9001 certificate and scope, per-model test reports matched to your standard, FM/CCCF labels where claimed, per-unit pressure and leakage test records, third-party inspection options (SGS/BV/TÜV) and references in your region. Then run a sample order before committing volume. The full 5-step method is in our Chinese supplier verification guide.'
+	},
+	{
+		question: "Do Wanlian alarm and deluge valves cover the same sizes as CA-FIRE's published range?",
+		answer: "Close but not identical on the top end. Wanlian publishes ZSFZ wet alarm DN100–DN200, ZSFM deluge DN50–DN300 and ZSFY pre-action DN80–DN250. CA-FIRE publishes alarm check DN50–DN200 and deluge DN50–DN350 on its own site. Where a tender needs a deluge above DN300, that size is outside our published data and should not be assumed — treat it as a coverage gap and confirm alternatives per project."
 	}
+];
+
+// B3 兼容事实表数据：数值逐字复制自 src/utils/products.ts 的 specs/materials，缺失即写 Not published
+const compatRows = [
+	{ fn: "Wet alarm check valve", slug: "wet-alarm-check-valve-zsfz-150", model: "ZSFZ-150 Wet Alarm Check Valve", size: "DN100 / DN150 / DN200", press: "1.6 MPa", ends: "GB5135.2 / factory standard", mat: "Cast Iron / Ductile Iron" },
+	{ fn: "Deluge alarm valve", slug: "deluge-alarm-valve-zsfm", model: "ZSFM Deluge Alarm Valve Group", size: "DN50 - DN300", press: "1.6 MPa working; 3.2 MPa test (shell 6.4 MPa)", ends: "Flanged / grooved", mat: "Not published on product data" },
+	{ fn: "Pre-action system", slug: "pre-action-alarm-system-zsfy", model: "ZSFY Pre-action Deluge Alarm System", size: "DN80 - DN250", press: "1.6 MPa; system-side air 0.03 - 0.05 MPa", ends: "Pneumatic / electric / manual trigger; built to project standard", mat: "Ductile Iron QT450" },
+	{ fn: "Glass-bulb sprinkler", slug: "glass-bulb-fire-sprinkler-zst", model: "ZST Glass Bulb Fire Sprinkler", size: "DN15 (R1/2\") / DN20 (R3/4\")", press: "Not published on product data", ends: "K=80 ±4 / K=115 ±9; CCCF published", mat: "Body frame: precision forged brass (H59-1)" },
+	{ fn: "Overground fire hydrant", slug: "overground-fire-hydrant-ss100", model: "SS100/65 Overground Antifreeze Hydrant", size: "DN100 (4\")", press: "1.6 MPa working / 2.4 MPa test", ends: "2x 65mm + 1x 100mm outlets; coupling to KWS or BS 336 per destination market", mat: "Not published on product data" },
+	{ fn: "Auto-tracking monitor", slug: "auto-tracking-jet-suppression-cannon-zdms", model: "ZDMS Auto-Tracking Fire Cannon", size: "Flow-rated: 5 / 10 / 20 / 30 L/s (customizable up to 150 L/s)", press: "0.6 - 0.8 MPa", ends: "Inlet interface not published; explosion-proof option Exde II BT4 Gb", mat: "Not published on product data" },
 ];
 
 const productRows = [
@@ -174,6 +189,37 @@ const productRows = [
 					</tbody>
 				</table>
 			</div>
+
+<!-- B3 (2026-12-09): 接口兼容事实表 —— 全部数值逐字来自 products.ts 已发布规格；"Not published" 单元格即源数据缺失，不虚构。 -->
+			<h2 id="compatibility-reference" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Interface &amp; Compatibility Reference</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">CA-FIRE publishes a sprinkler-centric range (18 head types, alarm check DN50–DN200, deluge DN50–DN350 per its own site). Where a project wants the same classes of device from one Wanlian PO, this table gives our published size, pressure and connection figures so you can map line items yourself — cells marked &quot;Not published&quot; are genuinely absent from our published data.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published size range</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published pressure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published end connections / standards</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published body material</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						{compatRows.map(r => (
+							<tr>
+							<td class="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">{r.fn}</td>
+							<td class="px-4 py-3"><a href={`/products/${r.slug}/`} class="text-brand-blue font-semibold hover:underline">{r.model}</a><br /><a href={`/assets/spec-sheets/${r.slug}.pdf`} class="text-[11px] text-gray-500 hover:text-brand-blue">Spec sheet (PDF)</a></td>
+							<td class="px-4 py-3 text-gray-700">{r.size}</td>
+							<td class="px-4 py-3 text-gray-700">{r.press}</td>
+							<td class="px-4 py-3 text-gray-700">{r.ends}</td>
+							<td class="px-4 py-3 text-gray-700">{r.mat}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+<p class="text-sm text-gray-500 leading-relaxed mb-4"><strong>How to read this table:</strong> size, pressure, connection and material cells reproduce Wanlian&apos;s published product data verbatim from the linked product pages; cells marked &quot;Not published&quot; are absent from that data — request the drawing before specifying a substitution. Replacement compatibility is defined by the project dimensional standard, face-to-face length, bolt pattern and mating coupling, not by competitor model numbers, which we do not restate here. Competitor figures mentioned on this page come only from the sources listed in the Sources section.</p>
 
 			<h2 id="quality-and-certifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Quality Systems &amp; Certifications</h2>
 			<p class="text-gray-700 leading-relaxed mb-4"><strong>CA-FIRE</strong> holds an FM Approvals listing for its sprinkler heads (FM 2030) — the single most valuable credential in North American and FM-insured projects — together with CCCF (GB 5135), ISO 9001/14001/45001 and PICC product-liability insurance. UL certification for heads and alarm check valves is in progress, which is exactly the right disclosure for a buyer to note: as of this writing, their UL status is <em>pending</em>, not granted.</p>

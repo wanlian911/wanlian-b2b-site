@@ -7,6 +7,7 @@ const toc = [
 	{ id: 'american-avk-overview', label: '1. American AVK: What They Actually Are' },
 	{ id: 'wanlian-fluid-overview', label: '2. Wanlian Fluid: What They Actually Are' },
 	{ id: 'product-lines-compared', label: '3. How Do Their Product Lines Compare?' },
+	{ id: 'compatibility-reference', label: 'Interface & Compatibility Reference' },
 	{ id: 'quality-and-certifications', label: '4. Quality Systems & Certifications' },
 	{ id: 'cost-and-lead-time', label: '5. Cost & Lead Time' },
 	{ id: 'which-should-you-choose', label: '6. Which One Should You Choose?' },
@@ -38,7 +39,21 @@ const faq = [
 	{
 		question: 'Which is better for a hospital project in Southeast Asia needing hydrants, valves and hose?',
 		answer: 'Wanlian Fluid is the more direct fit: the full product set ships under one PO with export documentation, and OEM options support local distributor branding.'
+	},
+	{
+		question: "Is the Z41X gate valve a dimensional replacement for an AWWA-spec resilient-seated gate valve?",
+		answer: "The Z41X is published at DN50 - DN700, PN10 / PN16, built to GB / ANSI / DIN / JIS per project specification. Dimensional interchangeability with an AWWA C500-pattern valve depends on size, face-to-face length and bolt pattern — send the required standard and size and we confirm against drawings before any order. Do not assume interchangeability from brand names alone."
 	}
+];
+
+// B3 兼容事实表数据：数值逐字复制自 src/utils/products.ts 的 specs/materials，缺失即写 Not published
+const compatRows = [
+	{ fn: "Resilient-seated gate valve", slug: "resilient-seat-flanged-gate-valve-z41x", model: "Z41X Flanged Gate Valve", size: "DN50 - DN700 (2\" to 28\")", press: "1.0 MPa / 1.6 MPa (PN10 / PN16)", ends: "Flanged; GB / ANSI / DIN / JIS per project specification", mat: "Ductile Iron (QT450-10)" },
+	{ fn: "Fire-service OS&Y gate valve", slug: "ul-fm-resilient-seat-osy-gate-valve", model: "Resilient Seated OS&Y Gate Valve", size: "2\" - 10\" (DN50 - DN250)", press: "Not published on product data", ends: "Grooved ends; listed configuration on request (holder named at quotation)", mat: "Nodular Cast Iron" },
+	{ fn: "Wafer butterfly valve", slug: "wafer-type-butterfly-valve-d71x", model: "D71X Wafer Butterfly Valve", size: "DN50 - DN200 (2\" to 8\")", press: "1.0 MPa / 1.6 MPa", ends: "Wafer; ANSI / DIN / JIS / GB", mat: "Ductile Iron QT450 / Cast Iron" },
+	{ fn: "Grooved butterfly (gear operated)", slug: "d381x-16q-grooved-butterfly-valve", model: "D381X-16Q Grooved Butterfly Valve", size: "DN50 - DN300", press: "PN16", ends: "Grooved ends; worm gear with handwheel", mat: "Nodular Cast Iron (QT450)" },
+	{ fn: "Check valve", slug: "spherical-ball-check-valve-hq44x", model: "HQ44X-16 Spherical Ball Check Valve", size: "DN50 - DN400 (2\" to 16\")", press: "1.6 MPa (PN16)", ends: "Testing per GB/T13927; end flanges not published", mat: "Nodular Cast Iron / Ductile Iron" },
+	{ fn: "Dry-barrel fire hydrant", slug: "overground-fire-hydrant-ss100", model: "SS100/65 Overground Antifreeze Hydrant", size: "DN100 (4\")", press: "1.6 MPa working / 2.4 MPa test", ends: "2x 65mm + 1x 100mm outlets; coupling to KWS or BS 336 per destination market", mat: "Not published on product data" },
 ];
 
 const productRows = [
@@ -167,6 +182,37 @@ breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Wanlian Fluid vs Amer
 					</tbody>
 				</table>
 			</div>
+
+<!-- B3 (2026-12-09): 接口兼容事实表 —— 全部数值逐字来自 products.ts 已发布规格；"Not published" 单元格即源数据缺失，不虚构。 -->
+			<h2 id="compatibility-reference" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">Interface &amp; Compatibility Reference</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Where American AVK publishes AWWA-specified valves and the Series 27 dry-barrel hydrant, buyers often ask whether a Chinese resilient-seated range can substitute line by line. The honest answer is per-size and per-standard, so this table gives you Wanlian&apos;s published interface data exactly as it appears on the linked product pages — match it against your project&apos;s dimensional standard rather than against a competitor model number.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Function</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Wanlian model</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published size range</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published pressure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published end connections / standards</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Published body material</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						{compatRows.map(r => (
+							<tr>
+							<td class="px-4 py-3 font-bold text-gray-900 whitespace-nowrap">{r.fn}</td>
+							<td class="px-4 py-3"><a href={`/products/${r.slug}/`} class="text-brand-blue font-semibold hover:underline">{r.model}</a><br /><a href={`/assets/spec-sheets/${r.slug}.pdf`} class="text-[11px] text-gray-500 hover:text-brand-blue">Spec sheet (PDF)</a></td>
+							<td class="px-4 py-3 text-gray-700">{r.size}</td>
+							<td class="px-4 py-3 text-gray-700">{r.press}</td>
+							<td class="px-4 py-3 text-gray-700">{r.ends}</td>
+							<td class="px-4 py-3 text-gray-700">{r.mat}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+<p class="text-sm text-gray-500 leading-relaxed mb-4"><strong>How to read this table:</strong> size, pressure, connection and material cells reproduce Wanlian&apos;s published product data verbatim from the linked product pages; cells marked &quot;Not published&quot; are absent from that data — request the drawing before specifying a substitution. Replacement compatibility is defined by the project dimensional standard, face-to-face length, bolt pattern and mating coupling, not by competitor model numbers, which we do not restate here. Competitor figures mentioned on this page come only from the sources listed in the Sources section.</p>
 
 			<h2 id="quality-and-certifications" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Quality Systems &amp; Certifications</h2>
 			<p class="text-gray-700 leading-relaxed mb-4"><strong>American AVK</strong> anchors its quality story in traceability and long-life design: the one-piece encapsulated main valve, stainless stems, anode lugs for cathodic protection and serialized records on every hydrant. It is positioned for AWWA-specified municipal work, where documented provenance and decades of field service matter.</p>
