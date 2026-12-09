@@ -779,4 +779,14 @@ export const guides: Guide[] = [
     readTime: '12 min read',
     tags: ['procurement', 'certification', 'sprinkler-systems']
   },
+  {
+    title: 'Top China Fire Valve Manufacturers: A Sourced Directory',
+    description: 'Nine China-based fire valve manufacturers documented from public sources with per-entry dates, plus six checks to verify any supplier yourself.',
+    href: '/guides/top-china-fire-valve-manufacturers/',
+    tocPreview: ['1. How This List Was Built and What "Top" Means', '2. The Nine Manufacturers at a Glance', '3. Manufacturer Profiles'],
+    date: '2026-12-09',
+    category: 'Procurement',
+    readTime: '13 min read',
+    tags: ['procurement', 'certification']
+  },
 ];
