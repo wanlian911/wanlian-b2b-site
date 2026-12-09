@@ -749,4 +749,34 @@ export const guides: Guide[] = [
     readTime: '12 min read',
     tags: ['backflow-prevention', 'industrial-valves', 'procurement']
   },
+  {
+    title: 'UL, FM, ULC, CE or CCCF: Fire Valve Marks Explained',
+    description: 'What each fire valve approval mark certifies, who stands behind it, where it is accepted, and how a buyer verifies the listing record for the exact model.',
+    href: '/guides/ul-fm-ulc-ce-cccf-approval-marks/',
+    tocPreview: ['1. What Each Mark Is and Who Stands Behind It', '2. The Five Marks Side by Side', '3. UL: Listed, Classified and Recognized'],
+    date: '2026-12-09',
+    category: 'Standards & Compliance',
+    readTime: '13 min read',
+    tags: ['procurement', 'certification']
+  },
+  {
+    title: 'Fire Valve Compliance Documents: 9 Records to Request',
+    description: 'The nine-document pack a fire valve buyer should require: per-valve test reports, material certificates, listing evidence, inspection records, red flags.',
+    href: '/guides/fire-valve-compliance-documents/',
+    tocPreview: ['1. Why Documents Decide Acceptance', '2. The Nine-Document Compliance Pack', '3. Factory Tests: Per Valve or Per Lot'],
+    date: '2026-12-09',
+    category: 'Procurement',
+    readTime: '14 min read',
+    tags: ['procurement', 'certification', 'industrial-valves']
+  },
+  {
+    title: 'FM Approved Deluge Valve Manufacturers: How to Verify',
+    description: 'How to verify FM Approved deluge valve manufacturers: model-level records, the six fields to log per candidate, RFQ wording and a dated evidence trail.',
+    href: '/guides/fm-approved-deluge-valve-manufacturers/',
+    tocPreview: ['1. Why Manufacturer Lists Mislead', '2. What an FM Record Actually Covers', '3. Building the List From the Directory'],
+    date: '2026-12-09',
+    category: 'Procurement',
+    readTime: '12 min read',
+    tags: ['procurement', 'certification', 'sprinkler-systems']
+  },
 ];
