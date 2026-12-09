@@ -1,0 +1,272 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleMeta from '../../components/shared/ArticleMeta.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'What HTS code do fire valves from China fall under?',
+		answer: 'It depends on three facts about the valve, not on the words "fire" or "China": what the valve does (a check valve, pressure-reducing valve or safety valve has its own named subheading), how it is operated (hand-operated valves sit under 8481.80, non-hand-operated ones fall to 8481.80.90), and the body material (copper 4%, iron or steel 5.6 percent, other materials 3 percent for hand-operated valves). A ductile-iron hand-wheel gate valve therefore classifies to 8481.80.30; an automatic deluge valve group follows the non-hand-operated line at 8481.80.90. The verified table in section 3 maps each common fire-protection product to its line.'
+	},
+	{
+		question: 'Are Chinese fire valves subject to Section 301 duties on top of the normal rate?',
+		answer: 'Possibly — and this page deliberately does not pretend to know which codes are on which list today. Section 301 additional duties are imposed through Chapter 99 of the HTS, not through a footnote on the rate page for 8481 or 8424, so the absence of a marking on a duty-rate page proves nothing. List coverage moves with exclusions and reviews; USTR opened the second Four-Year Review of the China Section 301 actions on May 6, 2026. The workable answer: before each entry, have your customs broker check the current Chapter 99 U.S. Note 20 list and the live CSMS messages for your exact 10-digit code.'
+	},
+	{
+		question: 'Is a sprinkler head classified as a valve?',
+		answer: 'No. CBP ruling HQ 085842 holds that a ceiling fire-sprinkler head is a non-mechanical part of a mechanical sprinkling system and classifies it under 8424.90.90 as a part of a mechanical appliance for spraying liquid — even though the head itself is a copper casting, which is why classification under the copper articles heading was expressly rejected. If you buy sprinkler heads and valves on one order, they enter under different lines.'
+	},
+	{
+		question: 'What is the HTS code for a complete fire hydrant?',
+		answer: 'CBP has established the direction, without, in the rulings we verified, giving the finished article a number of its own. Ruling NY D87794 states plainly that "the fire hydrant is a hand operated valve," and classifies a hydrant base casting as a part of a hand-operated iron valve under 8481.90.3000 at 5 percent. By that logic a complete cast-iron hydrant points to 8481.80.30 (hand-operated, of iron or steel), but that is our reading, not a published holding — we flag it as unconfirmed and recommend your broker confirm it, or a ruling request if volumes justify.'
+	},
+	{
+		question: 'Do fire extinguishers come in duty-free?',
+		answer: 'Under the general (MFN) column, yes: 8424.10.00, fire extinguishers whether or not charged, carries a Free general rate, and extinguisher parts sit at 8424.90.05, also Free. What that does not answer is whether any additional programme — a Section 301 Chapter 99 provision, for example — reaches the code at the time of your entry. Free on the rate page is the starting point, not the landed number.'
+	},
+	{
+		question: 'A CBP ruling says the duty rate is 3.7 percent, but your table says 2 percent. Which is right?',
+		answer: 'The current HTS. Ruling letters quote the rate in force on the day they were written — NY 883971, from 1993, quotes 3.7 percent for the pre-action valve assembly; the same subheading on today\'s table carries a 2 percent general rate. Treat a ruling as authority for the classification (the number and the reasoning) and the HTS as authority for the rate. CBP\'s own rulings carry a standing notice that duty rates are provided for convenience and are subject to change, with the current text published on usitc.gov.'
+	},
+	{
+		question: 'Will Wanlian Fluid put an HTS code on the commercial invoice?',
+		answer: 'We state a reference classification on the commercial documents together with the product facts that drive it — body material, operating method, whether the item is a valve, a part or a system assembly — and our documents pack supports your entry the way the compliance-documents guide sets out. But the operative classification is your call as importer of record, confirmed by your broker: CBP states it makes the final determination of the correct rate of duty, not the importer. Anyone who sells you a "guaranteed" duty outcome is guessing with your money.'
+	}
+];
+
+const toc = [
+	{ id: 'duty-stack', label: '1. What You Actually Pay at US Entry' },
+	{ id: 'classification-logic', label: '2. How Fire Valves Get Classified' },
+	{ id: 'hts-table', label: '3. Verified HTS Table: Fire-Protection Products' },
+	{ id: 'borderline', label: '4. Borderline Items: Hydrants, Heads, Hose' },
+	{ id: 'rulings-search', label: '5. How to Search CBP Rulings Yourself' },
+	{ id: 'mistakes', label: '6. Classification Mistakes We See Repeatedly' },
+	{ id: 'verification-status', label: '7. What This Page Verifies — and What It Does Not' },
+	{ id: 'workflow', label: '8. A Pre-Entry Classification Workflow' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+const products = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Overground Antifreeze Fire Hydrant SS100/65', img: '/assets/products/overground-fire-hydrant-ss100.webp', desc: 'CBP calls the hydrant a hand-operated valve — see section 4' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Deluge Alarm Valve Group (ZSFM)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Automatic valve groups follow the non-hand-operated line' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Resilient Seated OS&Y Gate Valve', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Hand-operated, ductile iron — the 8481.80.30 profile' },
+	{ slug: 'spherical-ball-check-valve-hq44x', name: 'Spherical Ball Check Valve (HQ44X)', img: '/assets/products/spherical-ball-check-valve-hq44x.webp', desc: 'Check valves have their own named subheading, 8481.30' }
+];
+---
+
+<Layout
+	title="US Import Duty on Fire Valves & Hydrants: HTS Guide"
+	description="HTS codes, duty rates and classification logic for fire valves, hydrants, sprinklers and hose from China — verified against the 2026 HTS and CBP rulings."
+breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'US Import Duty & HTS' }]}
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">US Import Duty &amp; HTS</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Trade &amp; Import</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">US Import Duty on Fire Valves and Hydrants: The Verified HTS Classification Guide</h1>
+			<ArticleMeta />
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: the duty you pay on a container of Chinese fire valves is decided by three physical facts — what the valve does, how it is operated, and what the body is made of — and by nothing else. The words "fire" and "China" do not appear as classification criteria anywhere in heading 8481. Every code, description and rate on this page was read directly from the official USITC HTS site and CBP ruling texts on 10 December 2026 (HTS version: 2026 Revision 24), and everything we could not verify is listed as unverified rather than guessed. It is a working reference for importers and their brokers, not customs advice: U.S. Customs and Border Protection states plainly that "CBP makes the final determination of what the correct rate of duty is, not the importer."</p>
+
+			<!-- Product strip -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="duty-stack" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. What You Actually Pay at US Entry</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The landed duty on a fire-protection entry is a stack of up to four layers, and each layer has its own authority, its own list and its own clock. Layer one is the <strong class="text-gray-900">general (MFN) rate</strong> in Column 1 of the HTS — the numbers in section 3 below; for China this column applies because normal trade-relations treatment is in force. Layer two is any <strong class="text-gray-900">Section 301</strong> additional duty specific to Chinese products, which is administered through Chapter 99 provisions, not through the rate pages for 8481 or 8424 — a fact that trips up a lot of buyers, because the duty-rate page for 8481.80.30 shows no China marking at all and that absence proves nothing about Chapter 99 coverage. Layer three is any applicable <strong class="text-gray-900">Section 232</strong> measure on steel or aluminium derivatives, which CBP maintains alongside its other trade-remedy programmes. Layer four is whatever has happened to the <strong class="text-gray-900">2025-era IEEPA tariff measures</strong>: as of CBP's own page, the agency launched the CAPE process in ACE on 20 April 2026 to process refunds of IEEPA duties "as authorized by court order," with ACE removing the corresponding Chapter 99 line from affected entries.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Because layers two through four move administratively — exclusions are extended, actions are suspended, reviews are opened — any duty number quoted from a static article, including this one, is a snapshot. The dated facts we verified on the framework pages: CBP's trade-remedies index (last modified 4 December 2026) still lists the Section 301 China programme and the Section 232 programmes side by side; USTR's Four-Year Review page records the initiation of a second review of the China 301 actions on 6 May 2026; and the Federal Register notice at 90 FR 50947 records that the maritime-sector 301 responsive actions were suspended from 10 November 2025 through 9 November 2026.</p>
+			<p class="text-gray-700 leading-relaxed">Two more stack notes. Column 2 of the HTS shows higher rates (35 to 47 percent across the valve lines below) — those apply only to the few Column 2 countries and not to Chinese-origin goods. And entry fees, merchandise-processing and harbour-maintenance, are charged on top of duty by CBP; they are not part of the HTS rate and your broker will apply them to every entry regardless of classification.</p>
+
+			<h2 id="classification-logic" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. How Fire Valves Get Classified</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Heading 8481 covers "Taps, cocks, valves and similar appliances, for pipes, boiler shells, tanks, vats or the like, including pressure-reducing valves and thermostatically controlled valves; parts thereof." Inside it, four subheadings grab the named categories first: <strong class="text-gray-900">8481.10</strong> pressure-reducing valves, <strong class="text-gray-900">8481.20</strong> valves for oleohydraulic or pneumatic transmissions, <strong class="text-gray-900">8481.30</strong> check (non-return) valves and <strong class="text-gray-900">8481.40</strong> safety or relief valves. Everything that is none of those falls to <strong class="text-gray-900">8481.80</strong>, "Other appliances," and here the page structure does the rest of the work: an unnumbered line "<em>Hand operated:</em>" sits above three material-based subheadings — of copper (4 percent), of iron or steel (5.6 percent), of other materials (3 percent) — while <strong class="text-gray-900">8481.80.90</strong>, described simply "Other," sits at the same level as the catch-all beside them.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">One wording note that matters when you read old rulings: the current 2026 HTS page contains no "Other than hand-operated:" line — the phrase you will see quoted from CBP ruling NY 883971 ("other than hand-operated, check, pressure reducing, or safety") was that ruling's own 1993 summary of the subheading's scope, not text from today's page. The practical meaning is unchanged and comes from the hierarchy: 8481.80.90 is where non-hand-operated valves that are not otherwise named end up.</p>
+			<p class="text-gray-700 leading-relaxed">So the classification walk for a fire valve asks, in order: Is it a check, pressure-reducing or safety valve? (Then 8481.30, .10 or .40.) Is it hand-operated? (Then 8481.80 by body material.) Neither? (Then 8481.80.90.) Is it a loose part rather than a complete valve? (Then 8481.90, with the same copper / iron-or-steel / other split.) And the answers for fire service hardware frequently disagree with intuition: a wet-pipe sprinkler <em>head</em> is not in 8481 at all, a <em>hydrant</em> is treated as a valve, and a <em>hose</em> is textile or rubber, not hardware.</p>
+
+			<h2 id="hts-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Verified HTS Table: Fire-Protection Products</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Every row below was read from the official page shown in its source column on 10 December 2026 under HTS "2026 Revision 24." Descriptions are the official wording, verbatim. "General" is the Column 1 general (MFN) rate that applies to Chinese-origin goods before any Chapter 99 programme.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Product (fire-service example)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">HTS line</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Official description (verbatim)</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">General</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Hand-operated gate / butterfly valves, ductile or cast iron or steel bodies (Z41X, OS&amp;Y, D71X)</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.80.30</td>
+							<td class="px-4 py-3 text-gray-700">"Of iron or steel" — 10-digit suffixes split iron (.10 gate, .15 globe, .20 plug, .25 ball, .30 butterfly, .40 other) from steel (.55–.90 same order). Ductile iron falls on the "Of iron" side by the wording.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">5.6%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Hand-operated copper(-alloy) valves, pressure rating 850 kPa or over (brass gate types)</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.80.10</td>
+							<td class="px-4 py-3 text-gray-700">"Of copper" — ≥850 kPa splits by type: .60 gate, .70 globe, .75 plug, .85 ball, .90 butterfly, .95 other (below 850 kPa the suffixes are faucets and supply stops).</td>
+							<td class="px-4 py-3 font-bold text-gray-900">4%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Hand-operated valves of other materials</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.80.50</td>
+							<td class="px-4 py-3 text-gray-700">"Of other materials" — .40 pressure spray-can valves, .60 bath/shower/sink faucets, .90 other.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">3%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Automatic valve groups — deluge (ZSFM) and pre-action (ZSFY) assemblies whose essential function is controlling water flow</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.80.90 (.50)</td>
+							<td class="px-4 py-3 text-gray-700">"Other" — statistical suffix .50 "Other". NY 883971 classified a pre-action modular fire system at 8481.80.9050 on GRI 3(b): "the essential function … is to control water flow and … the valve assembly constitutes the principal component."</td>
+							<td class="px-4 py-3 font-bold text-gray-900">2%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Check (non-return) valves, incl. iron swing/ball pattern fire-service checks (HQ44X)</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.30.20</td>
+							<td class="px-4 py-3 text-gray-700">"Check (nonreturn) valves:" split by material — .10 copper 3%, .20 iron or steel 5% (suffixes .10 of iron, .90 of steel), .90 other 3%. No fire-specific subheading exists in the whole heading.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">5%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Pressure-reducing valves</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.10.00</td>
+							<td class="px-4 py-3 text-gray-700">"Pressure-reducing valves" — statistical split is hydraulic / pneumatic / other, not by application.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">2%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Safety or relief valves</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.40.0000</td>
+							<td class="px-4 py-3 text-gray-700">"Safety or relief valves" — single line, no lower statistical split.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">2%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Valve parts (bodies, wedges, hydrant castings), hand-operated valve types, iron or steel</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.90.30</td>
+							<td class="px-4 py-3 text-gray-700">Under "Of hand operated and check appliances:" — .10 copper 3%, .30 iron or steel 5%, .50 other materials 3%, .90 other Free.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">5%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Sprinkler heads (ceiling fire types)</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8424.90.90</td>
+							<td class="px-4 py-3 text-gray-700">"Other" under Parts of heading 8424 — by CBP ruling HQ 085842: the head is "non-mechanical," classified "as a part of a mechanical appliance for spraying liquid," copper content rejected as the basis.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">Free</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Sprinkler risers with flow control</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8481.80.5090</td>
+							<td class="px-4 py-3 text-gray-700">Per NY L85461 (2005): the riser itself classifies as a valve, while loose strainers/rings were refused part-of-valve treatment because "they do not complete those valves."</td>
+							<td class="px-4 py-3 font-bold text-gray-900">3%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Nozzles and clean heads for high-pressure spraying</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8424.90.90</td>
+							<td class="px-4 py-3 text-gray-700">HQ H185723 (2016): parts of a jet-projecting machine per Section XVI Note 2(b) — not steel articles under 7326.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">Free</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Fire extinguishers, charged or not</td>
+							<td class="px-4 py-3 font-bold text-gray-900">8424.10.00</td>
+							<td class="px-4 py-3 text-gray-700">"Fire extinguishers, whether or not charged." Parts sit at 8424.90.05 "Of fire extinguishers" (NY N064718: general rate Free).</td>
+							<td class="px-4 py-3 font-bold text-gray-900">Free</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Layflat / lined textile fire hose</td>
+							<td class="px-4 py-3 font-bold text-gray-900">5909.00.20</td>
+							<td class="px-4 py-3 text-gray-700">"Textile hosepiping and similar textile tubing, with or without lining, armor or accessories of other materials" — only two splits: .10 of vegetable fibers Free, .20 other 3.3%. There is no "fire hose" subheading.</td>
+							<td class="px-4 py-3 font-bold text-gray-900">3.3%</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Rubber discharge hose (vulcanised, with or without fittings)</td>
+							<td class="px-4 py-3 font-bold text-gray-900">4009.11–.42</td>
+							<td class="px-4 py-3 text-gray-700">"Tubes, pipes and hoses, of vulcanized rubber other than hard rubber, with or without their fittings" — every sub-branch on the page carries 2.5%. Split by with/without fittings and reinforcement (none / metal / textile / other).</td>
+							<td class="px-4 py-3 font-bold text-gray-900">2.5%</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Sources: <a href="https://hts.usitc.gov/search?query=8481" class="text-brand-blue font-semibold hover:underline" rel="noopener">hts.usitc.gov — 8481 block</a>, <a href="https://hts.usitc.gov/search?query=8424" class="text-brand-blue font-semibold hover:underline" rel="noopener">— 8424 block</a>, <a href="https://hts.usitc.gov/search?query=5909" class="text-brand-blue font-semibold hover:underline" rel="noopener">— 5909</a>, <a href="https://hts.usitc.gov/search?query=4009" class="text-brand-blue font-semibold hover:underline" rel="noopener">— 4009</a>, and <a href="https://rulings.cbp.gov" class="text-brand-blue font-semibold hover:underline" rel="noopener">rulings.cbp.gov</a> for the cited ruling letters; all opened 2026-12-10.</p>
+			<p class="text-gray-700 leading-relaxed">Two honest caveats on the table. First, the Special column of these lines grants Free treatment to a list of treaty partners and, for 8481.80.30, a 2.8 percent rate for Japan — none of which changes the China-origin number, so we have kept it out of the General column above. Second, where a CBP ruling supplied the classification, the ruling binds the described article; your product has to actually match the described facts (material, operating method, assembly state). That matching is exactly what section 7 of our <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B sourcing checklist</a> tells you to document before shipment.</p>
+
+			<h2 id="borderline" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Borderline Items: Hydrants, Sprinkler Heads, Hose, Monitors</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Fire hydrants.</strong> CBP's own words settle the concept: "The fire hydrant is a hand operated valve consisting of a valve body and an internal valve mechanism for controlling the flow of water" (NY D87794, 1999, ruling on a Chinese cast-iron hydrant base). That ruling classifies the base casting as a part of a hand-operated iron valve at 8481.90.3000 (5 percent). It does not hand you a number for the complete hydrant, and neither did any ruling we could find; the direction that follows from CBP's own "hand operated valve" characterisation is 8481.80.30 (iron or steel, 5.6 percent) for a complete cast-iron unit — but say it plainly, <em>that step is our reading, not a published holding</em>. Confirm with your broker, and if you import hydrants in volume, a ruling request turns the reading into certainty.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Sprinkler heads.</strong> The single most mis-declared fire item. Intuition says valve (it holds water back until it fuses) or copper article (it is mostly copper). CBP says neither: HQ 085842 classifies the head as a non-mechanical <em>part</em> of the sprinkling system under 8424.90.90 (Free general) and expressly rejects the copper-articles route. The same logic lands spray nozzles at the same line (HQ H185723). If your packing list calls heads "valves," your entry papers already contradict your product.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Fire hose.</strong> There is no fire-hose subheading in the HTS. Textile-jacketed lined hose is classified on its textile facts under heading 5909 ("with or without lining, armor or accessories"), split only vegetable-fiber Free versus other 3.3 percent; a synthetic layflat hose is 5909.00.20. All-rubber discharge hose goes to 4009 at 2.5 percent, split by fittings and reinforcement. The old trap of hunting for a rubber-lined "hard rubber" subheading fails at the heading text itself: 4009 covers vulcanised rubber "other than hard rubber."</p>
+			<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">Water monitors and cannon.</strong> Unresolved as far as official text goes: heading 8424's pages contain no "monitor," "cannon" or "water cannon" wording, and our search of CBP rulings for "fire monitor" returned gas detectors and camera monitors, not a classification ruling for the fire appliance. Treat any 10-digit number you are given for a monitor as unverified until it is traced to current HTS text or a ruling on a matching article, and have the broker decide the entry line.</p>
+
+			<h2 id="rulings-search" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. How to Search CBP Rulings Yourself</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The CROSS database is public and free: search <a href="https://rulings.cbp.gov" class="text-brand-blue font-semibold hover:underline" rel="noopener">rulings.cbp.gov</a> by plain article nouns — "sprinkler head," "fire hydrant," "check valve," "hose piping" — rather than by HTS number, because rulings describe goods, not codes. The four rulings behind this page were all reached that way. Open the ruling text itself (the search snippet is not the ruling), and read three things: the article description, the HOLDING paragraph with its classification number, and the date.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Then apply the two rules that keep rulings honest. A ruling's <em>number and reasoning</em> travel; its <em>quoted duty rate</em> does not — rates are re-set by HTS revisions every year, which is why 883971's "3.7 percent" (1993) and the same line's current 2 percent both appear above without contradiction. And rulings can be revoked — HQ H185723 is itself titled a revocation of two older nozzle rulings — so check whether later action is noted on the ruling page before relying on an old letter.</p>
+			<p class="text-gray-700 leading-relaxed">One more professional habit: rulings interpret the described article, so the search that matters for your purchase is the one on <em>your</em> product facts. A buyer importing "pre-action valve groups" should read 883971 before entry; a buyer importing the same group under a different assembly description may find the facts no longer match. When the right answer is genuinely unclear and the volume justifies it, importers can request a binding ruling from CBP before entry — that is the formal route from argument to certainty.</p>
+
+			<h2 id="mistakes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Classification Mistakes We See Repeatedly</h2>
+			<div class="space-y-3 mb-4">
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">1. Ghost codes.</strong> Spreadsheets circulate 8481.80.60 and 8481.80.70 for "gate" and "globe" valves. Under 2026 Revision 24 those subheadings do not exist — the official search returns zero results, and 8481.80 contains only .10, .30, .50 and .90. Valve type is a 10-digit statistical suffix under the material line, not an 8-digit code.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">2. Declaring sprinkler heads as valves.</strong> Heads go to 8424.90.90 as parts (HQ 085842), not to 8481. The rate difference (Free general vs 4–5.6 percent) makes this a high-visibility audit target either way you get it wrong.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">3. "Sprinkler, therefore 8424.82."</strong> 8424.82.00 is "Agricultural or horticultural" — that is where lawn impulse sprinklers sit (NY N310819), not ceiling fire heads. That same ruling also shows why Chapter 99 matters: it cites the U.S. Note 20 provision adding 25 percent to those Chinese lawn sprinklers.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">4. Quoting rates out of rulings.</strong> A 1993 ruling's 3.7 percent is a 1993 fact. CBP's own standing notice on rulings: duty rates are "provided for convenience and are subject to change," with the current text on usitc.gov.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">5. Reading "no 301 marking" from the duty-rate page.</strong> The 8481 and 8424 rate pages carry no Section 301 annotation — because 301 duties live in Chapter 99. Coverage must be checked per 10-digit code against the current Note 20 list and CSMS messages at entry time, exactly as this page's own Section 7 discloses it did not do.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">6. Inventing a fire subheading for hose.</strong> 5909 has two splits, 4009 splits on fittings and reinforcement. A "fire hose line" is not in the book; declaring on one is declaring on nothing.</p>
+				<p class="text-gray-700 leading-relaxed"><strong class="text-gray-900">7. Outsourcing the liability to the seller.</strong> Factoring documents and "HS code" fields on a proforma are courtesy references. The legal obligation sits with the importer of record, and CBP's line is unambiguous: "CBP makes the final determination of what the correct rate of duty is, not the importer."</p>
+			</div>
+
+			<h2 id="verification-status" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. What This Page Verifies — and What It Does Not</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Verified 2026-12-10</strong> (pages opened, text transcribed, collection date noted on every item): all 8481 lines and statistical suffixes quoted above, including the non-existence of .60/.70; 8424.10/.82/.89/.90; 5909.00; 4009; the four rulings HQ 085842, NY 883971, NY D87794, HQ H185723 plus three cross-check rulings, read in full text; and the framework pages — CBP trade-remedies index (modified 2026-12-04), the IEEPA duty-refund (CAPE) page, USTR's Section 301 actions index and Four-Year Review page (second review initiated 2026-05-06), and Federal Register notice 2025-19873 (90 FR 50947, maritime-301 suspension window).</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Not verified — and deliberately not guessed:</strong> which of these codes sit on current Section 301 Chapter 99 lists (requires the Note 20 list and live CSMS, outside this page's collection); whether Section 232 steel/aluminium derivative measures reach fire-valve lines; a published ruling giving the complete hydrant its own number; a 10-digit number for water monitors; the current-rate treatment of wet-alarm-check valve types we could not map to a ruling; and the classification reading "ductile iron is 'of iron'" — which follows the page wording but is a material-science reading, not a quoted holding.</p>
+			<p class="text-gray-700 leading-relaxed">This split is the point of the page. A duty reference you cannot audit is a liability; audit ours line by line and let your broker close the gaps with live data. On the supply side, what we do guarantee is documentary: the material, operating-method and assembly facts your classification walk needs are the same facts our <a href="/guides/fire-valve-compliance-documents/" class="text-brand-blue font-semibold hover:underline">compliance documents pack</a> records per valve, and our listing-scope practice is set out on the <a href="/ul-fire-valves/" class="text-brand-blue font-semibold hover:underline">UL &amp; FM valves page</a>.</p>
+
+			<h2 id="workflow" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. A Pre-Entry Classification Workflow</h2>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">Write the article facts first.</strong> Function (gate, check, deluge group…), actuation (hand-wheel, pilot-operated, solenoid…), body material, pressure rating, and whether each line is a finished valve, a valve group, a part, or an appliance like a head or monitor.</li>
+				<li><strong class="text-gray-900">Walk the tree in order.</strong> Named subheading (8481.10/.20/.30/.40) beats 8481.80; hand-operated status beats .90; material picks the line; the statistical suffix is your last two digits. Heads, nozzles, extinguishers and hose leave 8481 entirely.</li>
+				<li><strong class="text-gray-900">Check Chapter 99 for your exact 10-digit code.</strong> Section 301 and any other additional programmes apply from there — not from the duty-rate page. Do this at booking, not at customs release.</li>
+				<li><strong class="text-gray-900">Search CROSS on your facts.</strong> Open the rulings, read the HOLDING, note the date and any revocation.</li>
+				<li><strong class="text-gray-900">Have the broker confirm before the sailing</strong>, so a disagreement costs a conversation instead of a bonded warehouse week. Our landed-cost framework for the freight-and-duty conversation sits in the <a href="/guides/factory-direct-vs-distributor-cost-structure/" class="text-brand-blue font-semibold hover:underline">factory-direct vs distributor cost guide</a>.</li>
+			</ol>
+			<p class="text-gray-700 leading-relaxed">Done in that order, classification is a five-minute exercise per line item. Done from a colleague's old spreadsheet, it is the two most expensive words in importing: "it always was."</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Importing Fire Valves and Need the Facts That Drive Classification?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Send us the specification — type, DN/PN, body material, actuation — and the quotation comes with the product facts your broker needs for entry paperwork, plus the full test-and-certificate pack. We answer within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=US%20Import%20Documentation%20Pack" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Talk to Our Engineers</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20need%20fire%20valves%20for%20US%20import" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

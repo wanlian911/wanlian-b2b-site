@@ -204,6 +204,7 @@ export const guideDates: Record<string, GuideDates> = {
   "/guides/electromagnetic-flow-meter-selection-guide/": { published: "2026-12-07", modified: "2026-12-09" },
   "/guides/esfr-sprinkler-system-guide/": { published: "2026-10-26", modified: "2026-12-09" },
   "/guides/factory-direct-vs-distributor-cost-structure/": { published: "2026-12-10", modified: "2026-12-10" },
+  "/guides/us-import-duty-fire-valves-hydrants/": { published: "2026-12-10", modified: "2026-12-10" },
   "/guides/fire-department-connection-siamese-guide/": { published: "2026-09-11", modified: "2026-12-09" },
   "/guides/fire-extinguisher-selection-guide/": { published: "2026-09-04", modified: "2026-12-09" },
   "/guides/fire-hose-buying-guide/": { published: "2026-09-04", modified: "2026-12-09" },
