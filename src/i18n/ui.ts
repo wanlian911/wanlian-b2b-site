@@ -12,7 +12,6 @@ export interface NavItem {
 export interface UIStrings {
   nav: NavItem[];
   header: {
-    alibabaStore: string;
     inquireNow: string;
     language: string;
     tagline: string;
@@ -53,7 +52,6 @@ export interface UIStrings {
     };
     bottom: {
       linkedin: string;
-      alibaba: string;
       blog: string;
       privacy: string;
       terms: string;
@@ -146,7 +144,6 @@ const en: UIStrings = {
     { name: 'Contact Us', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Alibaba Store',
     inquireNow: 'Inquire Now',
     language: 'Language',
     tagline: 'Manufacturer & Exporter of Fluid Equipment',
@@ -216,7 +213,6 @@ const en: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Alibaba Store',
       blog: 'Blog',
       privacy: 'Privacy',
       terms: 'Terms',
@@ -313,7 +309,6 @@ const es: UIStrings = {
     { name: 'Contacto', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Tienda Alibaba',
     inquireNow: 'Solicitar Cotización',
     language: 'Idioma',
     tagline: 'Fabricante y Exportador de Equipos de Fluidos',
@@ -383,7 +378,6 @@ const es: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Tienda Alibaba',
       blog: 'Blog',
       privacy: 'Privacidad',
       terms: 'Términos',
@@ -480,7 +474,6 @@ const ru: UIStrings = {
     { name: 'Контакты', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Магазин на Alibaba',
     inquireNow: 'Запросить цену',
     language: 'Язык',
     tagline: 'Производитель и экспортёр оборудования для жидкостных систем',
@@ -550,7 +543,6 @@ const ru: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Магазин на Alibaba',
       blog: 'Блог',
       privacy: 'Конфиденциальность',
       terms: 'Условия',
@@ -648,7 +640,6 @@ const fr: UIStrings = {
     { name: 'Contact', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Boutique Alibaba',
     inquireNow: 'Demander un Devis',
     language: 'Langue',
     tagline: 'Fabricant et Exportateur d\'Équipements Fluides',
@@ -718,7 +709,6 @@ const fr: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Boutique Alibaba',
       blog: 'Blog',
       privacy: 'Confidentialité',
       terms: 'Conditions',
@@ -819,7 +809,6 @@ const ar: UIStrings = {
     { name: 'اتصل بنا', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'متجر علي بابا',
     inquireNow: 'اطلب عرض سعر',
     language: 'اللغة',
     tagline: 'صانع ومصدّر معدات السوائل',
@@ -889,7 +878,6 @@ const ar: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'متجر علي بابا',
       blog: 'المدونة',
       privacy: 'الخصوصية',
       terms: 'الشروط',
@@ -985,7 +973,6 @@ const pt: UIStrings = {
     { name: 'Contato', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Loja Alibaba',
     inquireNow: 'Solicitar Cotação',
     language: 'Idioma',
     tagline: 'Fabricante e Exportador de Equipamentos de Fluidos',
@@ -1055,7 +1042,6 @@ const pt: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Loja Alibaba',
       blog: 'Blog',
       privacy: 'Privacidade',
       terms: 'Termos',
@@ -1152,7 +1138,6 @@ const de: UIStrings = {
     { name: 'Kontakt', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Alibaba-Shop',
     inquireNow: 'Jetzt Anfragen',
     language: 'Sprache',
     tagline: 'Hersteller & Exporteur von Industriearmaturen und Brandschutzausrüstung',
@@ -1222,7 +1207,6 @@ const de: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Alibaba-Shop',
       blog: 'Blog',
       privacy: 'Datenschutz',
       terms: 'Nutzungsbedingungen',
@@ -1321,7 +1305,6 @@ const tr: UIStrings = {
     { name: 'İletişim', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Alibaba Mağazası',
     inquireNow: 'Teklif Alın',
     language: 'Dil',
     tagline: 'Endüstriyel Vana ve Yangın Güvenlik Ekipmanları Üreticisi ve İhracatçısı',
@@ -1391,7 +1374,6 @@ const tr: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Alibaba Mağazası',
       blog: 'Blog',
       privacy: 'Gizlilik Politikası',
       terms: 'Kullanım Koşulları',
@@ -1490,7 +1472,6 @@ const id: UIStrings = {
     { name: 'Kontak', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Toko Alibaba',
     inquireNow: 'Minta Penawaran',
     language: 'Bahasa',
     tagline: 'Produsen & Eksportir Katup Industri dan Peralatan Proteksi Kebakaran',
@@ -1560,7 +1541,6 @@ const id: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Toko Alibaba',
       blog: 'Blog',
       privacy: 'Kebijakan Privasi',
       terms: 'Syarat & Ketentuan',
@@ -1659,7 +1639,6 @@ const vi: UIStrings = {
     { name: 'Liên hệ', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'Gian hàng Alibaba',
     inquireNow: 'Yêu cầu báo giá',
     language: 'Ngôn ngữ',
     tagline: 'Nhà sản xuất và xuất khẩu van công nghiệp, thiết bị chữa cháy',
@@ -1731,7 +1710,6 @@ const vi: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'Gian hàng Alibaba',
       blog: 'Tin kỹ thuật',
       privacy: 'Chính sách bảo mật',
       terms: 'Điều khoản sử dụng',
@@ -1830,7 +1808,6 @@ const th: UIStrings = {
     { name: 'ติดต่อเรา', href: '/contact/' },
   ],
   header: {
-    alibabaStore: 'ร้านค้า Alibaba',
     inquireNow: 'ขอใบเสนอราคา',
     language: 'ภาษา',
     tagline: 'ผู้ผลิตและผู้ส่งออกวาล์วอุตสาหกรรมและอุปกรณ์ดับเพลิง',
@@ -1902,7 +1879,6 @@ const th: UIStrings = {
     },
     bottom: {
       linkedin: 'LinkedIn',
-      alibaba: 'ร้านค้า Alibaba',
       blog: 'บทความเทคนิค',
       privacy: 'นโยบายความเป็นส่วนตัว',
       terms: 'ข้อกำหนดการใช้งาน',
