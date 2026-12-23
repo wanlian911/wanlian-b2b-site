@@ -1,0 +1,317 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleMeta from '../../components/shared/ArticleMeta.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: "Should I buy fire valves FOB or FCA when they ship in a container?",
+		answer: "FCA, in most container cases. ICC's own training material states that FOB should not normally be used for container shipments, because the seller usually loses control of the container once it reaches the export terminal, before it is loaded, yet FOB leaves the seller carrying port terminal handling charges and loading risk. FCA lets you nominate the place where the goods are handed over. The historic objection was that banks want an on-board bill of lading - which is exactly what Incoterms 2020 fixed: under FCA, articles A6/B6, the parties can agree that the buyer will instruct the carrier to issue an on-board bill of lading to the seller once the goods are loaded."
+	},
+	{
+		question: "Under CIF, does the seller pay the import duty?",
+		answer: "No. CIF is a port-to-port shipment rule: the seller pays carriage and buys minimum cargo insurance to the named port of destination, and the buyer handles import formalities. The rule that puts import clearance and duties on the seller is DDP. If a quotation says CIF and you read it as delivered duty paid, you have misread a two-letter difference."
+	},
+	{
+		question: "If I agree DDP, is the Chinese factory then the importer of record?",
+		answer: "Not automatically, and in the United States this is the most expensive misunderstanding on the page. An Incoterm is a contract-of-sale term; who is declared as importer of record on the entry is a customs question. CBP published an Interim Final Rule on 6 November 2026, effective 5 January 2027, imposing heightened requirements on foreign importers of record: a foreign IOR must be CTPAT validated or use a CTPAT validated licensed customs broker, and entries and entry summaries carry a new declaration of U.S. IOR status. A DDP clause does not create an import licence, a bond or an IOR number for your supplier."
+	},
+	{
+		question: "Is the insurance that comes with CIF good enough for a container of valves?",
+		answer: "Read what the rule requires before you assume. Under Incoterms 2020 the CIF seller must buy cover at the minimum level - ICC's own summary points to Institute Cargo Clauses (C) - while CIP requires the higher Institute Cargo Clauses (A) or similar clauses. Whether (C) covers the perils you care about is a question about the clauses themselves, which we did not open for this page and therefore mark as unverified. The practical move costs nothing: write the required clause and the insured value into the purchase order instead of accepting the default."
+	},
+	{
+		question: "Who is responsible for packing and marking the goods?",
+		answer: "The rules assign it, and the assignment is a seller obligation. Incoterms 2020 carries the checking, packaging and marking duties in articles A8/B8 - the seller's A8 and the buyer's B8 - one of the ten article pairs each rule is built from. What the rules do not do is write your marking specification: shipping marks, nameplate data, pallet pattern and the container loading plan for a mixed valve order are your content, placed on top of the rule."
+	},
+	{
+		question: "How exactly should the term be written on the purchase order?",
+		answer: "Rule, then named port or place, then the edition. ICC's Introduction gives the pattern as the chosen rule plus the named port, place or point plus 'Incoterms 2020', and warns that leaving the year out may cause problems that are difficult to resolve, because the parties, a judge or an arbitrator must be able to determine which version applies. 'FOB' alone is not a term. 'FCA Quanzhou, Incoterms 2020' is."
+	},
+	{
+		question: "Does the Incoterm decide when I own the goods?",
+		answer: "No, and ICC says so directly. The rules are not a contract of sale, and they do not cover when ownership (title) of the goods passes, the price or method of payment, the consequences of breaching the contract, or which law governs it - those points must be agreed separately in the sale contract. A buyer who needs title to move on payment, or on loading, needs a clause in the contract of sale; no three-letter rule will do it."
+	}
+];
+
+const toc = [
+	{ id: 'what-incoterms-decide', label: '1. What an Incoterm Decides - and What It Does Not' },
+	{ id: 'eleven-rules', label: '2. The Eleven Rules, Split by Transport Mode' },
+	{ id: 'term-matrix', label: '3. Who Books, Who Pays, Where Risk Passes' },
+	{ id: 'c-term-trap', label: '4. The C-Term Trap: Risk at the Port, Not at Your Door' },
+	{ id: 'fob-vs-fca', label: '5. FOB, FCA and the Container Problem' },
+	{ id: 'insurance-clauses', label: '6. Insurance: CIF Gives ICC (C), CIP Gives ICC (A)' },
+	{ id: 'dap-ddp-importer', label: '7. DAP, DDP and the Importer of Record' },
+	{ id: 'scenario-table', label: '8. Order Scenarios: Term to Name, Clauses to Add' },
+	{ id: 'verification-status', label: '9. What This Page Verifies - and What It Does Not' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+const products = [
+	{ slug: 'overground-fire-hydrant-ss100', name: 'Overground Antifreeze Fire Hydrant (SS100/65)', img: '/assets/products/overground-fire-hydrant-ssf100-65-1-6.webp', desc: 'Heavy break-bulk cargo where loading is a real event' },
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Fire Protection Resilient Seated OS&Y Gate Valve', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'Containerised valves - the case where FCA beats FOB' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'Deluge Alarm Valve Group (ZSFM Series)', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'High-value assemblies that justify a real insurance clause' },
+	{ slug: 'rubber-fire-hose', name: 'Rubber Lined Fire Hose', img: '/assets/products/rubber-fire-hose.webp', desc: 'Low-value, high-volume coils - freight-sensitive' }
+];
+---
+
+<Layout
+	title="Incoterms 2020 for Fire Equipment Imports from China"
+	description="What FOB, CIF, CFR, FCA, DAP and DDP each assign for freight, insurance, risk and import clearance - plus the clauses to add to the PO."
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Incoterms & Risk Transfer' }]}
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Incoterms &amp; Risk Transfer</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Trade &amp; Import</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Incoterms 2020 for Fire Protection Imports: Who Carries the Risk, the Freight and the Entry</h1>
+			<ArticleMeta />
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: the three letters on a purchase order answer two questions at once - where risk passes, and who pays for what - and under the C rules those answers differ. A container of OS&amp;Y gate valves sold CIF to a US port has a seller paying the ocean freight and a buyer carrying the loss if the container goes over the side. This page sets out what the eleven Incoterms 2020 rules assign, what the 2020 edition changed, and the clauses a buyer must add. Rule statements were read from ICC material on 2026-12-23 (section 9); unverified points are marked, not guessed.</p>
+
+			<!-- Product strip -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="what-incoterms-decide" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. What an Incoterm Decides - and What It Does Not</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ICC defines the rules as the standard for the key responsibilities, costs and risks of buyers and sellers in B2B sale contracts, and reduces each to three questions: <strong class="text-gray-900">obligations</strong> (who organises carriage, buys insurance, obtains documents and licences), <strong class="text-gray-900">risk</strong> (where the seller delivers, so where risk moves), and <strong class="text-gray-900">costs</strong> (transport, packaging, loading, checking, security). Each rule has ten article pairs, A1/B1 to A10/B10 - the A articles are the seller's duties, the B articles the buyer's - and since 2020 delivery and risk sit at A2 and A3.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">What they do not do matters as much. ICC states that the rules are not a contract of sale, only become part of one when incorporated, and do not deal with whether a contract exists, the specification of goods, payment terms, remedies for breach, sanctions, tariffs, import prohibitions, force majeure, intellectual property or dispute resolution. Above all they do not deal with transfer of property, title or ownership. Incorporate them as rule, named port or place, and the words "Incoterms 2020" - ICC warns that leaving the year out may cause problems that are difficult to resolve.</p>
+
+			<h2 id="eleven-rules" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. The Eleven Rules, Split by Transport Mode</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Seven work for any mode, including multimodal: <strong class="text-gray-900">EXW</strong> Ex Works, <strong class="text-gray-900">FCA</strong> Free Carrier, <strong class="text-gray-900">CPT</strong> Carriage Paid To, <strong class="text-gray-900">CIP</strong> Carriage and Insurance Paid To, <strong class="text-gray-900">DAP</strong> Delivered at Place, <strong class="text-gray-900">DPU</strong> Delivered at Place Unloaded, <strong class="text-gray-900">DDP</strong> Delivered Duty Paid. Four are for sea and inland waterway transport only: <strong class="text-gray-900">FAS</strong> Free Alongside Ship, <strong class="text-gray-900">FOB</strong> Free On Board, <strong class="text-gray-900">CFR</strong> Cost and Freight, <strong class="text-gray-900">CIF</strong> Cost, Insurance and Freight. Incoterms 2020 replaced the 2010 edition on 1 January 2020.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Three distinctions do most of the work. <strong class="text-gray-900">DAP against DPU:</strong> DPU, which replaced DAT in 2020, is the only rule requiring the seller to unload, and under DAP the seller does not unload. <strong class="text-gray-900">C against D:</strong> in the C rules the seller pays carriage beyond delivery; in the D rules risk passes only at destination. <strong class="text-gray-900">F against C:</strong> in the F rules the buyer arranges the main carriage. And the sea rules assume a port-to-port sale, not a container handed to a terminal days before loading.</p>
+
+			<h2 id="term-matrix" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Who Books, Who Pays, Where Risk Passes</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Keep this matrix beside the RFQ; every cell comes from the ICC rule summaries and Introduction read on 2026-12-23.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Rule</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Transport</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Who contracts carriage</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Pays main freight</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Risk passes</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Import clearance</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Insurance duty</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">FCA</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Buyer, who nominates the carrier</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">To the buyer's carrier, cleared for export</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">CPT</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">To the first carrier</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">CIP</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">To the first carrier</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">Seller: Institute Cargo Clauses (A)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DAP</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">At destination, ready for unloading</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DPU</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">At destination, unloaded</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DDP</td>
+							<td class="px-4 py-3 text-gray-700">Any mode</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">At destination; seller bears all costs and risks</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">FOB</td>
+							<td class="px-4 py-3 text-gray-700">Sea and inland waterway</td>
+							<td class="px-4 py-3 text-gray-700">Buyer, who nominates the vessel</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">On board at the port of shipment</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">CFR</td>
+							<td class="px-4 py-3 text-gray-700">Sea and inland waterway</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">On board at the port of shipment</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">None stated</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">CIF</td>
+							<td class="px-4 py-3 text-gray-700">Sea and inland waterway</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">Seller</td>
+							<td class="px-4 py-3 text-gray-700">On board at the port of shipment</td>
+							<td class="px-4 py-3 text-gray-700">Buyer</td>
+							<td class="px-4 py-3 text-gray-700">Seller: minimum cover, Clauses (C)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">The insurance column reads "none stated" rather than "none required": the ICC summary we opened attaches an insurance duty only to CIP and CIF, and we did not open the other nine rule texts.</p>
+
+			<h2 id="c-term-trap" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. The C-Term Trap: Risk at the Port, Not at Your Door</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The most expensive misreading is treating CFR, CIF, CPT and CIP as delivery terms. ICC's training material states that all C terms are shipment terms, not delivery terms, so risk passes before the main leg - and the buyer, not the seller, bears the risk that the goods may not arrive in sound condition, even though the seller paid for that leg. A CIF container lost mid-voyage is the buyer's loss; the seller's remaining insurance duty is documentary.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The named place compounds it. In the C rules the named destination is where the seller must organise and pay for carriage; it is not and never becomes the place of delivery. "CIF Los Angeles" does not promise delivery, clearance or a truck at your yard. For that, name DAP or DPU to a street address.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">US customs value turns on the same choice. CBP's informed compliance publication on deductions from customs value sets out that the "price actually paid or payable" is the total payment exclusive of costs incurred for transportation, insurance and related services incident to the international shipment. The deduction must be the <em>actual</em> cost, not an estimate - CBP says declaring a value that excludes freight on estimated costs may be a failure to exercise reasonable care - and unverifiable costs are not excluded. Foreign inland freight is deductible only if separately identified and incurred after the goods were sold for export and placed with a carrier for through shipment, which CBP ties to a through bill of lading.</p>
+			<p class="text-gray-700 leading-relaxed">So on FOB or FCA the forwarder bills freight separately and the supplier's invoice is the goods value; on CIF or CFR the freight sits inside that invoice and your broker must strip it out on evidence of actual cost. Our <a href="/guides/us-import-duty-fire-valves-hydrants/" class="text-brand-blue font-semibold hover:underline">US import duty and HTS guide</a> covers the rate stage.</p>
+
+			<h2 id="fob-vs-fca" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. FOB, FCA and the Container Problem</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">FOB now means the seller delivers the goods on board the vessel nominated by the buyer at the named port of shipment. The old formulation - risk passing as goods crossed the ship's rail - is gone: ICC's page on the 2010 rules records that under FOB, CFR and CIF all mention of the ship's rail was omitted in favour of delivery on board, a change ICC said avoids the dated image of risk swinging across an imaginary perpendicular line. The 2020 text carries the on-board wording forward.</p>
+			<p class="text-gray-700 leading-relaxed">Clearer, and still wrong for a container. ICC's training material is direct: FOB should not normally be used for container shipments, because the seller usually loses control of the container once it reaches the port of export before it is loaded, yet FOB leaves it bearing port terminal handling charges and loading costs and risks. Incoterms 2020 gave FCA the fix - under A6/B6 the parties can agree that the buyer will instruct the carrier to issue an on-board bill of lading to the seller once the goods are loaded, so the letter-of-credit objection becomes a drafting exercise. FOB still fits where loading over the ship's side is the delivery event, such as heavy break-bulk hydrants on a flat rack. The <a href="/guides/factory-direct-vs-distributor-cost-structure/" class="text-brand-blue font-semibold hover:underline">factory-direct vs distributor cost guide</a> maps which of these charges land on which side.</p>
+
+			<h2 id="insurance-clauses" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Insurance: CIF Gives ICC (C), CIP Gives ICC (A)</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Only two rules oblige the seller to insure, at different levels. ICC's summary: under CIF the seller must buy minimum cargo insurance, the Institute Cargo Clauses (C); under CIP, cargo insurance at the higher Institute Cargo Clauses (A) level. ICC explains the 2020 change - CIF is reserved for maritime trade and often used in commodity trading, where Clauses (C) stays the default with an option to agree more, while CIP, more often used for manufactured goods, now requires cover compliant with Clauses (A) or similar.</p>
+			<p class="text-gray-700 leading-relaxed">A container of alarm valve groups, sprinkler heads and couplings is manufactured goods, and the ocean leg is where the buyer carries the risk. On CIF the seller's default is a floor, not a ceiling, and ICC itself recommends that parties consider whether additional cover is needed for the risk of damage in transit. Write it into the contract: clause, insured value, who is insured, who claims. Three limits apply: the rule does not make the seller your insurer, because risk has already passed; it does not cover delay; and the perils in Clauses (A), (B) and (C) are set by those clauses, not by Incoterms - marked unverified in section 9.</p>
+
+			<h2 id="dap-ddp-importer" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. DAP, DDP and the Importer of Record</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">DAP and DDP both put the seller's risk at destination; DDP additionally makes the seller bear all costs and risks of bringing the goods there, including import clearance and duties. ICC warns sellers about that: with DDP the seller owes obligations performable only within the buyer's country, which may be physically or legally difficult, and a seller would be better advised to consider DAP or DPU.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">In the United States the answer is dated. CBP published an Interim Final Rule on foreign importers of record on 6 November 2026, effective 5 January 2027: a foreign importer of record must be CTPAT validated or use a CTPAT validated licensed customs broker, brokers must verify a client's U.S. IOR status before filing, and new fields on CBP Form 3461 and 7501 require a declaration of U.S. IOR status. CBP's page, last modified 11 December 2026, records warning messages from ACE until 5 May 2027 instead of rejections, and penalties where an entity is inaccurately identified as a U.S. IOR. A DDP clause creates no IOR number, bond or broker relationship for a Chinese sales office.</p>
+			<p class="text-gray-700 leading-relaxed">Nor does it move the statutory duty: CBP's informed compliance material states that under section 484 of the Tariff Act as amended the importer of record must use reasonable care to enter, classify and determine the value of the merchandise. If your company is the importer of record, a DDP price is an arrangement in which the supplier reimburses duty you are already liable for. The middle path is DAP - seller carries and holds risk to your door, you carry the entry - and the DDP clause worth adding is about status: who is declared importer of record, on which entry, through which broker. The <a href="/guides/cross-border-procurement-risk-whitepaper/" class="text-brand-blue font-semibold hover:underline">cross-border procurement risk whitepaper</a> covers the payment side.</p>
+
+			<h2 id="scenario-table" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Order Scenarios: Term to Name, Clauses to Add</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The rules are general; your order is not. These are the patterns that appear on fire-protection purchase orders.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Order scenario</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Term to name</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Why</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Clauses to add</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Full container of OS&amp;Y gate and alarm valves; buyer has a forwarder and a broker</td>
+							<td class="px-4 py-3 font-bold text-gray-900">FCA, named place</td>
+							<td class="px-4 py-3 text-gray-700">ICC advises against FOB for containers; booking stays with the buyer</td>
+							<td class="px-4 py-3 text-gray-700">A6/B6 agreement for an on-board bill of lading; named place written to the yard; who bears loading</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Mixed LCL of valves, hose and couplings; supplier arranges ocean freight</td>
+							<td class="px-4 py-3 font-bold text-gray-900">CFR or CIF, named port</td>
+							<td class="px-4 py-3 text-gray-700">C terms let the seller contract carriage; risk still passes at shipment</td>
+							<td class="px-4 py-3 text-gray-700">Insurance clause and insured value; freight and insurance as separate invoice lines; port named to the terminal</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">First import, no broker yet, goods wanted at site</td>
+							<td class="px-4 py-3 font-bold text-gray-900">DAP, named address</td>
+							<td class="px-4 py-3 text-gray-700">Seller bears risk to the door; buyer keeps the entry</td>
+							<td class="px-4 py-3 text-gray-700">Who unloads; who pays clearance, duty and storage; which documents travel with the goods</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Buyer wants one all-in delivered number including duty</td>
+							<td class="px-4 py-3 font-bold text-gray-900">DDP, named address, with eyes open</td>
+							<td class="px-4 py-3 text-gray-700">Only rule putting clearance and duties on the seller; ICC warns it may be legally difficult</td>
+							<td class="px-4 py-3 text-gray-700">Name the importer of record and the broker; confirm the foreign-IOR requirements at entry; who bears duty if classification is adjusted</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Heavy break-bulk hydrants loaded directly at a small port</td>
+							<td class="px-4 py-3 font-bold text-gray-900">FOB or CFR, named port</td>
+							<td class="px-4 py-3 text-gray-700">Loading over the ship's side is the real delivery event</td>
+							<td class="px-4 py-3 text-gray-700">Exact port of shipment; stowage and securing; who pays terminal handling and heavy-lift surcharge</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Air freight of sample valves and spares for a tender</td>
+							<td class="px-4 py-3 font-bold text-gray-900">FCA, or CIP for wider cover</td>
+							<td class="px-4 py-3 text-gray-700">FOB, CFR and CIF cannot be used for air carriage</td>
+							<td class="px-4 py-3 text-gray-700">Named airport or place; if CIP, cover at Clauses (A) to the destination by default; air waybill consignee details</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Municipal package delivered to a depot where the buyer unloads</td>
+							<td class="px-4 py-3 font-bold text-gray-900">DPU, named place</td>
+							<td class="px-4 py-3 text-gray-700">Only rule requiring the seller to unload; replaced DAT</td>
+							<td class="px-4 py-3 text-gray-700">Who supplies unloading equipment; site access and time window</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Six lines do the contractual work: the term in full (rule, named place, edition); the on-board bill of lading agreement if you chose FCA; the insurance clause and insured value; the allocation of loading, unloading and terminal handling; the importer of record and the broker by name; and the document schedule - the nine-record pack is in our <a href="/guides/fire-valve-compliance-documents/" class="text-brand-blue font-semibold hover:underline">fire valve compliance documents guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Put the term in the RFQ, not in the award - a supplier quoting CIF when you wanted FCA has quoted a different offer - and keep it identical across proforma, invoice, packing list and transport document. The <a href="/guides/china-valve-supplier-quote-guide/" class="text-brand-blue font-semibold hover:underline">supplier quote comparison guide</a> and the <a href="/guides/b2b-valve-sourcing-checklist/" class="text-brand-blue font-semibold hover:underline">B2B sourcing checklist</a> cover both steps; the <a href="/guides/how-to-verify-chinese-valve-supplier/" class="text-brand-blue font-semibold hover:underline">supplier verification guide</a> covers the counterparty check.</p>
+
+			<h2 id="verification-status" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. What This Page Verifies - and What It Does Not</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Verified 2026-12-23:</strong> the eleven rule names and their seven-and-four grouping; each rule's scope in the matrix; DAP against DPU and the end of DAT; the rule, place and edition requirement; the matters outside the rules, including title; the ten article pairs, with delivery and risk at A2/A3 and packaging and marking at A8/B8; the CIF and CIP insurance levels and ICC's reasoning for the 2020 change; the FCA on-board bill of lading agreement under A6/B6; the removal of the ship's rail reference; ICC's advice against FOB for containers and its DDP caution; and the CBP material on customs value and on foreign importers of record, including the rule of 6 November 2026, effective 5 January 2027.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Not verified, and not guessed:</strong> the full article-by-article text of the eleven rules (we read ICC's Introduction and rule summaries, not the licensed rule text); the perils covered or excluded by Institute Cargo Clauses (A), (B) and (C), whose wordings we did not open; whether a carrier will accept the FCA on-board bill of lading agreement in practice; clearance, VAT and destination charges outside the United States; whether a given country values on a CIF or an FOB basis; free-trade-agreement origin interaction; and any forwarder's terminal handling charge a named place may or may not include.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Sources, all opened 2026-12-23:</strong> <a href="https://iccwbo.org/business-solutions/incoterms-rules/" class="text-brand-blue font-semibold hover:underline" rel="noopener">iccwbo.org - Incoterms rules</a> (official ICC rule summary: names, grouping, insurance levels, FCA on-board bill of lading, matters outside the rules, the 2020 edition); <a href="https://academy.iccwbo.org/incoterms/article/incoterms-2020-cip-or-cif/" class="text-brand-blue font-semibold hover:underline" rel="noopener">academy.iccwbo.org - CIF and CIP compared</a> (ICC training body, author's views not ICC policy: risk points, shipment-term distinction, import formalities, insurance clauses); <a href="https://academy.iccwbo.org/incoterms-2020-vs-2010-whats-changed/" class="text-brand-blue font-semibold hover:underline" rel="noopener">academy.iccwbo.org - Incoterms 2020 vs 2010</a> (advice against FOB for containers); <a href="https://iccwbo.org/news-publications/icc-rules-guidelines/incoterms-rules-2010/" class="text-brand-blue font-semibold hover:underline" rel="noopener">iccwbo.org - the Incoterms 2010 rules</a> (ship's rail omitted); <a href="https://www.icc-switzerland.ch/images/723e_inco2020_eng_intro.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">ICC Switzerland - Introduction to Incoterms 2020</a> (ICC publication 723E introduction: article pairs, A8/B8, named-place logic, DDP caution, incorporation wording); <a href="https://www.cbp.gov/sites/default/files/assets/documents/2016-Apr/icp049_3.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">cbp.gov - Proper Deductions of Freight and Other Costs from Customs Value</a> (informed compliance publication, March 2000); <a href="https://www.cbp.gov/trade/strengthening-customs-enforcement/heightened-requirements-foreign-importers-record" class="text-brand-blue font-semibold hover:underline" rel="noopener">cbp.gov - Heightened Requirements for Foreign Importers of Record</a> (dates, CTPAT, new data fields, enforcement).</p>
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Need the Term Right Before the Order Goes Out?</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Tell us the rule and the named place you intend to buy on, and the quotation comes back on that basis with the packing, marking and document schedule your forwarder and broker will ask for. We answer within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Incoterms%20Delivery%20Basis" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Talk to Our Engineers</a>
+						<a href="https://wa.me/8618684324501?text=Hi%2C%20I%20want%20to%20confirm%20the%20Incoterms%20term%20for%20a%20fire%20equipment%20order" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
