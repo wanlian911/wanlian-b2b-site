@@ -809,4 +809,24 @@ export const guides: Guide[] = [
     readTime: '13 min read',
     tags: ['procurement', 'certification']
   },
+  {
+    title: 'Fire Valve Pressure Ratings Explained: PN, Class, 175 to 300',
+    description: 'PN16 and Class 150 are not the same rating. What ISO, EN 1333, ASME, AWWA, NFPA and FM publish about fire valve pressure ratings, quoted line by line.',
+    href: '/guides/fire-valve-pressure-rating-standards/',
+    tocPreview: ['1. Three Rating Systems on One Datasheet', '2. PN: What ISO 7268 and EN 1333 Actually Say', '5. Fire-Service Ratings: 175, 200, 250 and 300 psi'],
+    date: '2026-12-23',
+    category: 'Standards & Compliance',
+    readTime: '15 min read',
+    tags: ['certification', 'procurement']
+  },
+  {
+    title: 'China Fire Valve Model Codes Decoded: Z41X, D71X, ZSFM',
+    description: 'Chinese valve model codes decoded against GB/T 32808-2016, GB 5135.5 and GB 5135.6, with every code in our catalogue crosswalked and the checks that prove a code.',
+    href: '/guides/china-fire-valve-model-code-crosswalk/',
+    tocPreview: ['1. Two Naming Systems Land on One Purchase Order', '2. The Seven Positions of a Valve Model Code', '6. Fire Device Codes That Are Not Valve Codes'],
+    date: '2026-12-23',
+    category: 'Procurement',
+    readTime: '16 min read',
+    tags: ['procurement', 'certification']
+  },
 ];
