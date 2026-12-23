@@ -829,4 +829,24 @@ export const guides: Guide[] = [
     readTime: '16 min read',
     tags: ['procurement', 'certification']
   },
+  {
+    title: 'Incoterms 2020 for Fire Equipment Imports from China',
+    description: 'What FOB, CIF, CFR, FCA, DAP and DDP each assign for freight, insurance, risk and import clearance - plus the clauses to add to the PO.',
+    href: '/guides/incoterms-for-fire-protection-imports/',
+    tocPreview: ['1. What an Incoterm Decides - and What It Does Not', '2. The Eleven Rules, Split by Transport Mode', '3. Who Books, Who Pays, Where Risk Passes'],
+    date: '2026-12-23',
+    category: 'Procurement',
+    readTime: '14 min read',
+    tags: ['procurement', 'certification']
+  },
+  {
+    title: 'Fire Protection Valve Standards Map: Who Governs What',
+    description: 'A cross-system map of NFPA, UL, FM, AWWA, ASME and EAEU fire valve standards: what each governs, who enforces it, and how to verify.',
+    href: '/guides/fire-protection-valve-standards-map/',
+    tocPreview: ['1. Why One Valve Answers to Five Documents', '2. The System Matrix: What Each Body Governs', '3. Product Matrix: Standards and Required Fields'],
+    date: '2026-12-23',
+    category: 'Standards & Compliance',
+    readTime: '12 min read',
+    tags: ['certification', 'procurement', 'fire-protection']
+  },
 ];
