@@ -1,0 +1,365 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleMeta from '../../components/shared/ArticleMeta.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Is JB/T 308 still the Chinese valve model-code standard?',
+		answer: 'No. The national standard registry records JB/T 308-2004, the machinery-industry valve designation standard that older datasheets still cite, as abolished with effect from 9 August 2024. The current national standard for the same subject is GB/T 32808-2016, whose registry record publishes the English title Valves - Model designation method; it was issued 29 August 2016, came into force 1 March 2017, and is recorded as still valid after its review of 28 December 2023. One nuance most articles get wrong: the registry records no supersession relationship between them. GB/T 32808-2016 does not formally replace JB/T 308-2004 in the record; the industry standard was simply abolished on its own date and appears beside the current standard only as a related document.'
+	},
+	{
+		question: 'Is a model code like Z41X a product standard or a certification?',
+		answer: 'Neither. It is a type designation - a compressed description of valve type, actuation, connection, structure, seat material, pressure band and body material. It says nothing about which design standard the valve was built to, and nothing about whether any body tested it. Those two facts live elsewhere on the documents: the standard number and edition on the certificate or test report, and the material and pressure figures on the nameplate. A purchase-order line reading "Z41X-16Q DN200" is a description, not evidence of conformity.'
+	},
+	{
+		question: 'Do two Chinese factories selling "Z41X-16Q" sell the same valve?',
+		answer: 'Not necessarily. Designations are not registered to a manufacturer, and the system encodes only its seven positions: it does not encode face-to-face length, flange drilling standard, coating system, stem material, test standard or elastomer compound. Two factories can both be honest about "Z41X-16Q DN200" and ship valves with different end-to-end dimensions and different bolt patterns. The standard even permits a manufacturer to add its own code in front of the valve-type letter to distinguish its products, so a code can be simultaneously standard-shaped and factory-specific. Specify the dimensional and test standards as separate line items.'
+	},
+	{
+		question: 'What does ZSFM mean, and is it a GB/T 32808 code?',
+		answer: 'It is not. ZSFM belongs to GB 5135.5-2018, the sprinkler-system standard for deluge alarm valves, whose clause 5 builds the model in its own order: product code ZSF for an automatic sprinkler system deluge alarm valve, then structural form, nominal diameter in millimetres, rated working pressure in MPa, actuation mode, and an optional manufacturer code. Clause 4.1 fixes the structural letters as G push-rod, M diaphragm, S piston, D butterfly-valve type and W thermal. So the M in ZSFM is diaphragm type, and the pressure printed in that string is in MPa directly - 1.2 means 1.2 MPa, not PN12. Nothing in that code decodes by valve-designation rules.'
+	},
+	{
+		question: 'Why does the pressure position read 16 when the datasheet says 1.6 MPa?',
+		answer: 'Because the rule is written into the fire-valve product standard: clause 5.8 of GB 5135.6-2018 states that the rated working pressure code of a conventional fire valve, in accordance with GB/T 1048, is the numerical value of the pressure in megapascals multiplied by ten. So 1.6 MPa becomes 16, and the power-station standard NB/T 47037-2021 shows the same arithmetic in its worked example, where a 20 MPa valve is designated with the figure 200. Note the caveat most guides skip: GB/T 1048-2019 defines the PN number as a dimensionless designation that does not represent a measured value and shall not be used in calculation, so "PN16 equals 1.6 MPa" is a coding convention, not a rating you can size a line with.'
+	},
+	{
+		question: 'What does the trailing letter on a Chinese valve code mean?',
+		answer: 'It sits in the body-material position, and the values you can check in an official table are limited: NB/T 47037-2021 lists H grey cast iron, Q ductile (spheroidal nodular) iron, I chromium-molybdenum steel, V chromium-molybdenum-vanadium steel, P chromium-nickel stainless steel and R chromium-nickel-molybdenum stainless steel. Our catalogue is consistent with it - Z41X-16Q and D381X-16Q are ductile-iron bodies, 100X-16P is stainless steel. Two warnings. Brass is not covered by the body-material rows we could read, so treat the T in Z15W-16T as our catalogue stating forged brass rather than as a decoded letter. And the same letter means something else in the seat table, where H is alloy steel or heat-resistant stainless, not grey cast iron.'
+	},
+	{
+		question: 'Our specification says "UL listed gate valve, Z41X". Is that a valid line item?',
+		answer: 'It is contradictory, and a common tender error. A Z41X is a resilient-seat flanged gate valve described by the Chinese designation system and built to whatever valve standard the supplier names. A UL listed fire-protection gate valve is an article published in a listing directory under a listing category, with a listing number and the listing\'s own service pressure. Most Z41X valves are not listed, and listing scope is settled in the directories, not decoded from a model code - that is the four-check routine in the guide to verifying UL and FM listed fire valves. Split the requirement into two line items, or accept a non-listed valve knowingly.'
+	},
+	{
+		question: 'Is there an official English translation of the valve type names?',
+		answer: 'Not as a code table. GB/T 32808-2016 publishes one English title for the standard and keeps its tables in Chinese; there is no official bilingual designation table. What is official is the English title of each product standard, and that gives trustworthy equivalents: gate valve from GB/T 12232-2025 General purpose industrial valves - Flanged iron gate valves, butterfly valve from GB/T 12238-2008 Flanged and wafer resilient seal butterfly valves, check valve from GB/T 12236-2025, ball valve from GB/T 12237-2021, pressure reducing valve from GB/T 12246-2025, and deluge alarm valve from GB 5135.5-2018. For signal valve we found no official English term at all - GB 5135.6-2018 defines conventional valve as the collective term covering the signal variants, and we say that rather than invent one.'
+	}
+];
+
+const toc = [
+	{ id: 'two-systems', label: '1. Two Naming Systems Land on One Purchase Order' },
+	{ id: 'seven-positions', label: '2. The Seven Positions of a Valve Model Code' },
+	{ id: 'official-tables', label: '3. The Official Letter and Digit Tables You Can Check' },
+	{ id: 'worked-decodes', label: '4. Four of Our Codes, Decoded Position by Position' },
+	{ id: 'pressure-position', label: '5. The Pressure Position: Why 16 Means 1.6 MPa' },
+	{ id: 'fire-devices', label: '6. Fire Device Codes That Are Not Valve Codes' },
+	{ id: 'full-crosswalk', label: '7. Full Crosswalk: Every Code in Our Catalogue' },
+	{ id: 'code-is-not-proof', label: '8. What a Model Code Does Not Tell You' },
+	{ id: 'verification', label: '9. How to Verify a Code You Cannot Trace' },
+	{ id: 'sources', label: '10. Sources, Read Dates and Honest Gaps' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+const products = [
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Resilient Seat Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Decoded in full in section 4' },
+	{ slug: 'wafer-type-butterfly-valve-d71x', name: 'D71X Wafer Butterfly Valve', img: '/assets/products/wafer-type-butterfly-valve-d71x.webp', desc: 'Where the structural digit stays open' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'ZSFM Deluge Alarm Valve Group', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'A GB 5135.5 code, not a valve code' },
+	{ slug: 'signal-grooved-wafer-butterfly-valve-dn80', name: 'Signal Butterfly Valve', img: '/assets/products/signal-grooved-wafer-butterfly-valve-dn80.webp', desc: 'Compare the ZS signal pattern in section 6' }
+];
+---
+
+<Layout
+	title="China Fire Valve Model Codes Decoded: Z41X, D71X, ZSFM"
+	description="Chinese valve model codes decoded against GB/T 32808-2016 and the GB 5135 device standards, with every code in our catalogue crosswalked."
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'China Fire Valve Model Codes' }]}
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">China Fire Valve Model Codes</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Procurement &amp; Specification</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">China Fire Valve Model Codes Decoded: What Z41X, D71X and ZSFM Actually Promise</h1>
+			<ArticleMeta />
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: a Chinese model code is a compressed description, not a certificate and not a part number. The current national standard for valve model designation, <strong class="text-gray-900">GB/T 32808-2016</strong>, lays the code out in seven positions - type, drive, connection, structure, sealing face, pressure, body material - and stops there. It says nothing about which design standard the valve was built to, who tested it, or whether it fits the flanges on site. Worse, a fire-protection order usually carries <em class="text-gray-900">two</em> coding systems at once, because deluge valves, alarm valves and sprinklers are designated by the GB 5135 sprinkler-system standards rather than by the valve standard. This page decodes both against the standard texts and against our own catalogue. Standards, clauses and registry records were read on 23 December 2026; catalogue figures were read from the linked product pages the same day. Nothing here is a price, and nothing here claims that a code proves conformity.</p>
+
+			<!-- Product strip -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="two-systems" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Two Naming Systems Land on One Purchase Order</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Buyers arriving from a US, European or Middle Eastern specification usually carry one identifier per item: a listing number, a part number, or a catalogue code owned by a manufacturer. Chinese fire-protection supply runs on type designations instead, and there are two systems in the same container:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">The valve designation system.</strong> Governed since 2017 by GB/T 32808-2016, whose registry record publishes the English title <em class="text-gray-900">Valves - Model designation method</em>: a recommended (voluntary) national standard, issued 29 August 2016, in force 1 March 2017, recorded as still valid after its review of 28 December 2023. Its machinery-industry predecessor JB/T 308-2004 is recorded as abolished from 9 August 2024. This system covers isolation, check, control and butterfly hardware: Z41X, Z15W-16T, Z85X, D71X, D381X-16Q, HQ44X-16, HS41X-16.</li>
+				<li><strong class="text-gray-900">The sprinkler-system device system.</strong> Fire devices are designated inside the GB 5135 series for automatic sprinkler systems. GB 5135.5-2018 (English title <em class="text-gray-900">Automatic sprinkler systems - Part 5: Deluge alarm valves</em>) builds the deluge alarm valve code its own way; GB 5135.6-2018 (<em class="text-gray-900">Part 6: Conventional valves</em>, administered by the National Fire and Rescue Administration) builds the code for fire gate, butterfly, ball, globe, solenoid, signal, check and buried valves behind a ZS system prefix. That is why one sprinkler package legitimately contains ZSFZ, ZSFM, ZSFY, ZSFC, ZSJZ, ZST and SN65 side by side - and why none of them decodes the way Z41X does.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">The consequence is practical. Rules that work on a valve code produce confident nonsense when applied to a device code: there is no body-material position hidden at the end of ZSFM, and in the fire-device system manual drive is written as a letter where the valve system simply omits the position. We have seen the two systems mixed in a single tender, with a bidder quoting a ZS-format code against a valve-format specification and both sides believing them.</p>
+			<p class="text-gray-700 leading-relaxed">Where a statement here comes from a standard we could read, section 10 names the clause and the registry record; where we could not read the text, we say so instead of guessing. That split is not modesty - most arguments about a Chinese model code start exactly where "the standard says" and "the datasheet says" get blurred.</p>
+
+			<h2 id="seven-positions" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. The Seven Positions of a Valve Model Code</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Clause 3.1 of GB/T 32808-2016 states that a valve model consists of seven parts - valve type, drive mode, connection form, structure form, sealing-face or lining material, pressure, and body material - and clause 3.2 fixes that order. The identical seven-part order is printed in clause 3.1 of NB/T 47037-2021, an energy-industry standard for power-station valves whose full text downloads free from the official industry-standard platform, which is why it is the table you can audit rather than take on trust.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Position</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What it encodes</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What we see in our own codes</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 text-gray-700">1. Valve type</td>
+							<td class="px-4 py-3 text-gray-700">A capital letter for the family - what the closure element does</td>
+							<td class="px-4 py-3 text-gray-700">Z gate, D butterfly, H check</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">2. Drive mode</td>
+							<td class="px-4 py-3 text-gray-700">A digit for powered actuation. The official note matters for fire hardware: manual, handwheel and wrench drive, and automatic valves, <strong class="text-gray-900">omit this code</strong></td>
+							<td class="px-4 py-3 text-gray-700">Absent from Z41X and D71X because both are hand-operated; 3 = worm gear in D381X-16Q, which our data sheet describes as a worm-gear operator</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">3. End connection</td>
+							<td class="px-4 py-3 text-gray-700">A digit: 1 internal thread, 2 external thread, 4 flange, 6 weld, 7 wafer, 8 clamp, 9 compression sleeve</td>
+							<td class="px-4 py-3 text-gray-700">4 in Z41X (flanged), 1 in Z15W-16T (threaded), 7 in D71X (wafer), 8 in the Z85X and D381X pattern (grooved or clamped)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">4. Structure form</td>
+							<td class="px-4 py-3 text-gray-700">A digit read from the table for that valve family - gate, butterfly, ball and check each have their own</td>
+							<td class="px-4 py-3 text-gray-700">1 in Z41X is, in the gate table, a rising-stem rigid single wedge. The butterfly table is where our reading stops - see section 4</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">5. Sealing face or lining</td>
+							<td class="px-4 py-3 text-gray-700">A letter for the seat material. Where the seat is machined from the body itself, the code is W</td>
+							<td class="px-4 py-3 text-gray-700">X rubber or elastomer (Z41X, D71X, HQ44X, HS41X, Z85X, 500X, F745X), H alloy steel or heat-resistant stainless (SGL41H), W body-metal seat (Z15W)</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">6. Pressure</td>
+							<td class="px-4 py-3 text-gray-700">The nominal-pressure number - MPa multiplied by ten (section 5)</td>
+							<td class="px-4 py-3 text-gray-700">16 in HQ44X-16, HS41X-16, D381X-16Q, Z15W-16T, 100X-16P</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">7. Body material</td>
+							<td class="px-4 py-3 text-gray-700">A letter for the pressure-retaining body</td>
+							<td class="px-4 py-3 text-gray-700">Q ductile iron (Z41X-16Q, D381X-16Q), P chromium-nickel stainless (100X-16P)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Two readings carry most of the value. First, positions 6 and 7 are optional in practice: <strong class="text-gray-900">Z41X</strong> on a data sheet and <strong class="text-gray-900">Z41X-16Q</strong> on a nameplate name the same family, and the longer form carries information the shorter one withholds. Insist on the fullest form your specification can honestly document; an incomplete code is not wrong, it is under-specified, and under-specified codes are where substitutions hide. Second, the same letter is not stable across positions. H is the check-valve type letter at the head of HQ44X-16, alloy steel or heat-resistant stainless in the seat table at the tail of SGL41H, and grey cast iron in the body table - which is why lookup-by-letter tables floating around the internet mislead so often.</p>
+			<p class="text-gray-700 leading-relaxed">One more official note is commercially important: NB/T 47037-2021 states that a manufacturer may add a special code in front of the valve-type code to distinguish its products. That is the room behind names like GKZF-1, F745X, 500X and 100X in our catalogue: they are trade designations that behave like codes, not codes you can decompose position by position. Treat a code beginning with an unusual letter cluster as a name, and ask what it is.</p>
+
+			<h2 id="official-tables" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. The Official Letter and Digit Tables You Can Check</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Here is the awkward truth about the tables that circulate online as "GB/T 32808 letter meanings": we could not read GB/T 32808-2016's own tables in full. Its record on the national public service platform for standards shows the text is previewable and downloadable, but the reader is gated behind a script that will not serve pages to an automated fetch, and only a four-page publisher preview (cover, foreword, scope, clauses 3.1 and 3.2) was reachable. What we can offer instead is more useful than a screenshot: <strong class="text-gray-900">NB/T 47037-2021</strong>, an energy-industry standard for power-station valves, is downloadable as an official PDF from the industry-standard information platform, and it prints the same seven-position scheme with complete code tables. Quote it for the tables, and label its scope.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Position and table</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Codes as printed in NB/T 47037-2021</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Valve type (Table 1)</td>
+							<td class="px-4 py-3 text-gray-700">A safety valve, spring-loaded or pilot &middot; GA safety valve, lever &middot; D butterfly &middot; F feedwater distributor &middot; GJR / GJC high-pressure heater three-way &middot; H check &middot; J globe &middot; L throttle &middot; S steam trap &middot; SD hydrostatic test plug &middot; T control (regulating) &middot; WY desuperheating and pressure reducing &middot; X plug &middot; XA power-operated relief &middot; Y pressure reducing &middot; Z gate. Notes: bellows construction adds W in front of the type code; full-lift safety valves add Q; <strong class="text-gray-900">a manufacturer may add its own code in front of the type letter</strong></td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Drive mode (Table 2)</td>
+							<td class="px-4 py-3 text-gray-700">0 solenoid &middot; 1 solenoid-hydraulic &middot; 2 electric-hydraulic &middot; 3 worm gear &middot; 4 cylindrical gear &middot; 5 bevel gear &middot; 6 pneumatic &middot; 7 hydraulic &middot; 8 pneumatic-hydraulic &middot; 9 electric. Note: manual, handwheel, wrench and automatic valves omit the position</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Connection form (Table 3)</td>
+							<td class="px-4 py-3 text-gray-700">1 internal thread &middot; 2 external thread &middot; 4 flange &middot; 6 weld &middot; 7 wafer &middot; 8 clamp &middot; 9 compression sleeve</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Gate-valve structure (Table 4)</td>
+							<td class="px-4 py-3 text-gray-700">0 flexible wedge &middot; 1 rising-stem rigid single wedge &middot; 2 rising-stem rigid double wedge &middot; 3 rising-stem parallel single &middot; 4 rising-stem parallel double &middot; 5 non-rising rigid single wedge &middot; 6 non-rising rigid double wedge &middot; 8 non-rising parallel double wedge</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Check-valve structure (Table 6)</td>
+							<td class="px-4 py-3 text-gray-700">1 straight-through &middot; 2 vertical lift &middot; 3 Z-form &middot; 4 single swing &middot; 5 multi-swing &middot; 6 double swing &middot; 7 lift straight-through &middot; 8 lift throttling and recirculation</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Ball-valve structure (Table 10)</td>
+							<td class="px-4 py-3 text-gray-700">1 floating straight &middot; 3 floating Y-tee &middot; 4 floating L-tee &middot; 5 floating T-tee &middot; 6 fixed tee &middot; 7 fixed straight</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Butterfly-valve structure (Table 11)</td>
+							<td class="px-4 py-3 text-gray-700">1 single eccentric &middot; 2 double eccentric &middot; 3 triple eccentric &mdash; for power-station butterfly valves, which is exactly where the D71X problem in section 4 begins</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Seat sealing face or lining (Table 19)</td>
+							<td class="px-4 py-3 text-gray-700">B tin-based bearing alloy &middot; D nitrided steel &middot; H alloy steel or heat-resistant stainless &middot; J rubber-lined &middot; N nylon &middot; P boronised steel &middot; Q lead-lined &middot; T copper alloy &middot; X rubber &middot; Y cemented carbide &middot; L Inconel &middot; Z Hastelloy. Note: a seat machined from the body itself is coded W</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 text-gray-700">Body material (clause 3.8.1)</td>
+							<td class="px-4 py-3 text-gray-700">H grey cast iron &middot; Q ductile (spheroidal nodular) iron &middot; I chromium-molybdenum steel &middot; V chromium-molybdenum-vanadium steel &middot; P chromium-nickel stainless steel &middot; R chromium-nickel-molybdenum stainless steel</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Two limits on that table, stated plainly. It is a <em class="text-gray-900">power-station</em> standard, so the general-purpose national standard may differ in individual cells and we could not verify its tables. And the general standard's own scope list confirms it covers gate, globe, throttle, butterfly, ball, check, control, diaphragm, plug, blowdown, plunger, pressure-reducing, steam-trap, air-release and safety valves - so the type-letter scheme exists inside it, even though the cell values above are quoted from the power-station text. When a tender requires the letter table itself, buy the standard; this is a working key, not a reproduction of GB/T 32808-2016.</p>
+
+			<h2 id="worked-decodes" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Four of Our Codes, Decoded Position by Position</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The test of a decoding key is whether it survives contact with a real data sheet. Below, one column is what the standard tables say a code means; the other is what <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">our own</a> <a href="/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">product</a> <a href="/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">pages</a> publish. Where the two agree, the code is being used as written. Where they do not, we say so - and the disagreements are the most useful part of this page.</p>
+			<div class="space-y-4 mb-6">
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">Z41X-16Q &mdash; our <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">resilient-seat flanged gate valve</a></p>
+					<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Z</strong> gate valve (type table). <strong class="text-gray-900">No drive digit</strong>, exactly as the note requires for a handwheel-operated valve. <strong class="text-gray-900">4</strong> flanged connection. <strong class="text-gray-900">1</strong> rising-stem rigid single wedge - and our own data sheet describes a fully encapsulated wedge on a rising stem, so the structure digit reads correctly against the product. <strong class="text-gray-900">X</strong> rubber seat - published as EPDM fully encapsulating the wedge. <strong class="text-gray-900">16</strong> = 1.6 MPa by the multiplication rule in section 5; our page states 1.0 MPa / 1.6 MPa (PN10 / PN16), DN50 to DN700, body ductile iron QT450-10. <strong class="text-gray-900">Q</strong> ductile iron body, which lands on the body-material row. This is what a well-formed code looks like: every position lands on a published figure.</p>
+				</div>
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">Z15W-16T &mdash; our <a href="/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">forged brass gate valve</a></p>
+					<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Z</strong> gate. <strong class="text-gray-900">1</strong> internal thread - published as NPT threaded ends. <strong class="text-gray-900">5</strong> non-rising rigid single wedge - published, independently, as a non-rising stem design with a red handwheel. <strong class="text-gray-900">W</strong> seat machined from the body metal, consistent with a brass gate with no added elastomer wedge. <strong class="text-gray-900">16</strong> = 1.6 MPa; our page states PN1.6 MPa, rated 200 WOG, DN15 to DN100. <strong class="text-gray-900">T</strong> is the honest gap: copper alloy is what T means in the <em class="text-gray-900">seat-material</em> table, and our product is forged brass, but the body-material rows we could read stop at H, Q, I, V, P and R. So read T in this code as the factory stating brass, not as a letter we verified in the body table.</p>
+				</div>
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">D71X &mdash; our <a href="/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">rubber-lined wafer butterfly valve</a></p>
+					<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">D</strong> butterfly. <strong class="text-gray-900">7</strong> wafer connection - which matches the product and is the position that decides whether the valve fits between your flanges. <strong class="text-gray-900">X</strong> rubber seat - published as a rubber-lined seat and disc. <strong class="text-gray-900">1</strong> is where we stop. The power-station butterfly table gives 1 as single eccentric, while general-purpose vendor literature routinely describes D71X as a concentric or midline butterfly. That is a genuine conflict between sources of different scope, not a puzzle with a hidden answer, so this page does not resolve it. If disc eccentricity matters to your hydraulic calculation or your torque figure, get it from the manufacturer's certified general arrangement drawing, not from a digit.</p>
+				</div>
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">HQ44X-16 &mdash; our <a href="/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">spherical ball check valve</a></p>
+					<p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">H</strong> check valve. Then the code stops being clean: the second character should be a drive digit, and <strong class="text-gray-900">Q</strong> is not one - in this family the Q marks the ball type, exactly the kind of manufacturer-inserted element the standard permits inside a designation. <strong class="text-gray-900">4</strong> flanged, <strong class="text-gray-900">4</strong> a structure digit read against the check-valve table, <strong class="text-gray-900">X</strong> rubber seat - published as an EPDM-vulcanised cast-iron ball on a QT450-10 body, DN50 to DN400 at PN16, type-tested to GB/T 13927. The lesson this code teaches is the one buyers need most: a code can be industry-standard on the outside and factory-specific in the middle. Ask for the product description in words, every time.</p>
+				</div>
+			</div>
+
+			<h2 id="pressure-position" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. The Pressure Position: Why 16 Means 1.6 MPa</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The rule is written into the fire-valve product standard rather than the general PN standard, which is why so many explainers cite the wrong document. Clause 5.8 of GB 5135.6-2018 states that the rated working pressure code of a conventional fire valve, in accordance with GB/T 1048, is the numerical value of the pressure in megapascals multiplied by ten. So 1.6 MPa is coded 16, and the power-station standard demonstrates the same arithmetic in its worked example, where a valve with a nominal pressure of 20 MPa is designated with the figure 200.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Now the caveat almost nobody states, and it is a real one for an engineer: GB/T 1048-2019 defines nominal pressure as a designation made of the letters PN or Class followed by a <em class="text-gray-900">dimensionless</em> number, and adds that unless another standard says otherwise the number does not represent a measured value and shall not be used in calculations. "PN16 = 1.6 MPa" is therefore a coding convention plus a product-standard rule - not a rated pressure, and not a substitute for the shell and seat test figures in your inspection plan. We searched for a single official sentence reading "PN16 equals 1.6 MPa" and did not find one; we report that rather than cite an elegant-looking paragraph no standard contains.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The device system prints the same idea differently and more literally. In the GB 5135.5-2018 model figure the rated working pressure is written in megapascals directly, so a deluge alarm valve printed as ZSFG100-1.2C1 is DN100 at 1.2 MPa - and the same standard sets a floor: the rated working pressure of a deluge alarm valve shall not be lower than 1.2 MPa. A "1.2" in a device code and a "16" in a valve code are the same kind of information in different units. Mixing them up by a factor of ten is easy to do and expensive to discover at a hydrostatic test.</p>
+			<div class="bg-blue-50 border-l-4 border-brand-blue rounded-r-xl p-5 my-5">
+				<p class="text-gray-800 font-bold mb-2">Copy line for a specification</p>
+				<p class="text-gray-700 text-sm leading-relaxed">Instead of "Z41X-16Q DN200" alone, write: gate valve, resilient seat (compound named), ductile iron body to grade named, DN200, rated working pressure 1.6 MPa at the reference temperature stated, flanged ends to <em class="text-gray-900">named</em> standard and facing, face-to-face length to <em class="text-gray-900">named</em> standard, shell and seat test to <em class="text-gray-900">named</em> standard and edition, coating to <em class="text-gray-900">named</em> system. The model code then becomes a convenience label instead of the whole contract. Our <a href="/guides/fire-valve-pressure-rating-standards/" class="text-brand-blue font-semibold hover:underline">pressure-rating guide</a> covers what each pressure figure actually means, and the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">testing guide</a> covers the multiples a test report should show.</p>
+			</div>
+
+			<h2 id="fire-devices" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. Fire Device Codes That Are Not Valve Codes</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">This section saves a buyer the most money, because fire devices are the items a consultant specifies by function and an inspector later looks up by code. Both governing standards are current and both are publicly readable, so unlike the valve letter tables these decodes are fully citable.</p>
+			<h3 class="text-lg font-black text-gray-900 mt-6 mb-2">Deluge alarm valves: GB 5135.5-2018</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Clause 5 of GB 5135.5-2018 builds the model in this order: product code, structural-form code, nominal diameter in millimetres, rated working pressure in MPa, actuation-mode code, and an optional manufacturer type-characteristic code. Clause 4.1 fixes the structural letters - <strong class="text-gray-900">G</strong> push-rod, <strong class="text-gray-900">M</strong> diaphragm, <strong class="text-gray-900">S</strong> piston, <strong class="text-gray-900">D</strong> butterfly-valve type, <strong class="text-gray-900">W</strong> thermal - and clause 4.2 gives <strong class="text-gray-900">J</strong> for pressure-operated actuation, with the code omitted for the pressure-reducing type. The standard prints two worked examples: ZSFG100-1.2C1 is a push-rod, pressure-reducing, DN100, 1.2 MPa unit of manufacturer type C1, and ZSFS150-1.6JXSW is a piston, pressure-operated, DN150, 1.6 MPa unit of type XSW. Size range and floor are fixed too: DN25 to DN300, and rated working pressure not lower than 1.2 MPa.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">So ZSFM is diaphragm-type</strong>, and it is emphatically not "Z + S + F + M" in the Z41X sense. There is no seat-material position and no body-material position in that string; the pressure is printed in MPa rather than multiplied by ten; and drive mode is a letter where the valve system uses a digit. Our <a href="/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">deluge alarm valve group</a> is quoted against a project specification precisely because the code alone does not carry the assembly.</p>
+			<h3 class="text-lg font-black text-gray-900 mt-6 mb-2">Conventional fire valves: GB 5135.6-2018</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">Clause 5.2 of GB 5135.6-2018 reserves the two-letter system code <strong class="text-gray-900">ZS</strong> for conventional valves used in automatic sprinkler systems, and clause 3.2 defines conventional valve as the collective term covering fire gate, butterfly, ball, globe, solenoid, signal, check and buried gate valves. The standard then gives three worked examples - the clearest published decoding of a fire-valve code we found:</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">ZSCFD1T-25-16</strong> - fire solenoid valve: DN25, 1.6 MPa, copper-alloy body, internal-thread connection, electrically driven.</li>
+				<li><strong class="text-gray-900">ZSXDF7Q-100-16</strong> - fire <em class="text-gray-900">signal butterfly</em> valve: DN100, 1.6 MPa, ductile-iron body, wafer connection, manually driven. The signal function is carried by the X inside the product-name code (XD = signal butterfly), which has nothing to do with the X for a rubber seat in the valve system.</li>
+				<li><strong class="text-gray-900">ZSNF4Q-150-16</strong> - fire check valve: DN150, 1.6 MPa, ductile iron, flanged, manual.</li>
+			</ul>
+			<p class="text-gray-700 leading-relaxed mb-4">Read together those examples teach three things a buyer can use immediately. The size is a bare DN number, not a code letter. The pressure is again MPa times ten - 16 for 1.6 MPa, per clause 5.8. And manual drive is a letter here (F) where the valve system omits the position entirely, so a code is only ever readable inside the system that produced it. Our <a href="/products/signal-grooved-wafer-butterfly-valve-dn80/" class="text-brand-blue font-semibold hover:underline">signal butterfly valve</a> is that same device class: a waterproof microswitch reports handwheel position to the panel, and its own type testing is stated on the page as GB/T 13927 and EN 12266-1 rather than carried in the model string.</p>
+			<h3 class="text-lg font-black text-gray-900 mt-6 mb-2">Hydrants, monitors, reels and the standards behind them</h3>
+			<p class="text-gray-700 leading-relaxed mb-4">The remaining prefixes in our catalogue belong to their own product standards rather than to either designation system above, and the edition numbers have moved recently - worth knowing before a consultant rejects a certificate for citing a superseded year. The indoor fire hydrant standard is GB 3445-2018 (registry English title: Indoor fire hydrant). For outdoor hydrants the current edition is GB 4452-2026, issued 28 January 2026 and in force from 1 February 2027, replacing GB 4452-2011; there is no GB 4452-2019. GB 25201-2010, which circulates online as a hydrant standard, is in fact the code for maintenance management of building fire facilities - a management standard, not a product specification. Fire hose reels are GB 15090, with a 2026 edition pending implementation, and sprinklers are GB 5135.1-2019.</p>
+			<p class="text-gray-700 leading-relaxed">So when you see SN65, SS100/65, SSFT100/65, SA, SQD100-1.6, PS, PSG30 or JPS0.8-19 on a schedule, you are reading a manufacturer or legacy industry label on an article governed by its own product standard. Ask for the standard number and edition the type test was run against; the letters will not tell you.</p>
+
+			<h2 id="full-crosswalk" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Full Crosswalk: Every Code in Our Catalogue</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">One row per designation we publish, alphabetically, with the system it belongs to and the standard our own product page states. Sizes and pressure bands live in sections 4 to 6 rather than being repeated here, so that every number on this page has exactly one home.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Code as published</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">English name</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Which system</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Standard our page cites</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/adjustable-pressure-reducing-valve-500x/" class="text-brand-blue font-semibold hover:underline">500X</a></td><td class="px-4 py-3 text-gray-700">Hydraulic adjustable pressure reducing valve, DN20 to DN600, 1.0 / 1.6 / 2.5 MPa</td><td class="px-4 py-3 text-gray-700">Trade designation shaped like a code</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/remote-control-float-valve-100x/" class="text-brand-blue font-semibold hover:underline">100X-16P</a></td><td class="px-4 py-3 text-gray-700">Stainless steel remote control float valve</td><td class="px-4 py-3 text-gray-700">Valve designation with a trade prefix</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/wafer-type-butterfly-valve-d71x/" class="text-brand-blue font-semibold hover:underline">D71X</a></td><td class="px-4 py-3 text-gray-700">Ductile iron rubber-lined wafer butterfly valve</td><td class="px-4 py-3 text-gray-700">Valve designation</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/d381x-16q-grooved-butterfly-valve/" class="text-brand-blue font-semibold hover:underline">D381X-16Q</a></td><td class="px-4 py-3 text-gray-700">Grooved butterfly valve, worm gear, DN50 to DN300, PN16</td><td class="px-4 py-3 text-gray-700">Valve designation</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/hydraulic-water-level-control-valve-f745x/" class="text-brand-blue font-semibold hover:underline">F745X</a></td><td class="px-4 py-3 text-gray-700">Hydraulic water level control valve, DN50 to DN400</td><td class="px-4 py-3 text-gray-700">Trade designation shaped like a code</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/groove-solenoid-control-gate-valve-gkzf1/" class="text-brand-blue font-semibold hover:underline">GKZF-1</a></td><td class="px-4 py-3 text-gray-700">Grooved solenoid control gate valve</td><td class="px-4 py-3 text-gray-700">Enterprise prefix, not decomposable</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/anti-pollution-backflow-preventer-hs41x/" class="text-brand-blue font-semibold hover:underline">HS41X-16</a></td><td class="px-4 py-3 text-gray-700">Anti-pollution backflow preventer, DN50 to DN600, 1.0 / 1.6 / 2.5 MPa, ductile iron QT450 with EPDM seat and 304 stainless internals</td><td class="px-4 py-3 text-gray-700">Valve designation with an inserted letter</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/spherical-ball-check-valve-hq44x/" class="text-brand-blue font-semibold hover:underline">HQ44X-16</a></td><td class="px-4 py-3 text-gray-700">Spherical ball check valve, DN50 to DN400, PN16</td><td class="px-4 py-3 text-gray-700">Valve designation with an inserted letter</td><td class="px-4 py-3 text-gray-700">Type tested to GB/T 13927</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/fire-hose-reel-jpso8-19/" class="text-brand-blue font-semibold hover:underline">JPS0.8-19</a></td><td class="px-4 py-3 text-gray-700">Carbon steel fire hose reel accessories set</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/manual-fire-water-cannon-ps/" class="text-brand-blue font-semibold hover:underline">PS</a></td><td class="px-4 py-3 text-gray-700">Manual fire water monitor</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/foam-fire-hydrant-cabinet-psg30/" class="text-brand-blue font-semibold hover:underline">PSG30</a></td><td class="px-4 py-3 text-gray-700">Foam fire hydrant cabinet</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/indoor-fire-hydrant-head-sn65/" class="text-brand-blue font-semibold hover:underline">SN65</a></td><td class="px-4 py-3 text-gray-700">Indoor fire hydrant head, 65 mm outlet</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Coupling options include BS 5912</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/sqd100-1-6-fire-pump-adapter/" class="text-brand-blue font-semibold hover:underline">SQD100-1.6</a></td><td class="px-4 py-3 text-gray-700">Fire pump adapter (Siamese connection)</td><td class="px-4 py-3 text-gray-700">Fire device label, MPa printed</td><td class="px-4 py-3 text-gray-700">Inlet coupling SQS 65 / KWS 65</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/overground-fire-hydrant-ss100/" class="text-brand-blue font-semibold hover:underline">SS100/65</a></td><td class="px-4 py-3 text-gray-700">Overground antifreeze fire hydrant, DN100</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Outlets to KWS or BS 336 by market</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/anti-collision-pressure-regulating-outdoor-hydrant-ssft100/" class="text-brand-blue font-semibold hover:underline">SSFT100/65</a></td><td class="px-4 py-3 text-gray-700">Self-closing anti-collision fire hydrant, DN100 / DN150, 1.6 MPa</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">GB 4452; outlets KWS 65</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/sp45f-flange-digital-balancing-valve/" class="text-brand-blue font-semibold hover:underline">SP45F</a></td><td class="px-4 py-3 text-gray-700">Flanged digital balancing valve</td><td class="px-4 py-3 text-gray-700">Trade designation shaped like a code</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/telescopic-y-strainer-sgl41h/" class="text-brand-blue font-semibold hover:underline">SGL41H</a></td><td class="px-4 py-3 text-gray-700">Telescopic Y-strainer</td><td class="px-4 py-3 text-gray-700">Enterprise prefix over a valve-shaped tail</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/underground-fire-hydrant-sa/" class="text-brand-blue font-semibold hover:underline">SA</a></td><td class="px-4 py-3 text-gray-700">Underground fire hydrant, 1.6 MPa (PN16)</td><td class="px-4 py-3 text-gray-700">Fire device label</td><td class="px-4 py-3 text-gray-700">Outlets to KWS or BS 336 by market</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/brass-gate-valve-z15w-16t/" class="text-brand-blue font-semibold hover:underline">Z15W-16T</a></td><td class="px-4 py-3 text-gray-700">Forged brass gate valve, DN15 to DN100, 1.6 MPa, 200 WOG</td><td class="px-4 py-3 text-gray-700">Valve designation</td><td class="px-4 py-3 text-gray-700">ANSI</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X</a> / <a href="/products/telescopic-resilient-seat-gate-valve-z41x-t/" class="text-brand-blue font-semibold hover:underline">Z41X telescopic</a></td><td class="px-4 py-3 text-gray-700">Resilient seat flanged gate valve, DN50 to DN700, PN10 / PN16, 0 to 80 degrees C; telescopic variant DN50 to DN600</td><td class="px-4 py-3 text-gray-700">Valve designation</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/z85x-stainless-steel-grooved-gate-valve/" class="text-brand-blue font-semibold hover:underline">Z85X</a></td><td class="px-4 py-3 text-gray-700">Stainless steel grooved gate valve, DN40 to DN300, CF8M body</td><td class="px-4 py-3 text-gray-700">Valve designation</td><td class="px-4 py-3 text-gray-700">GB / ANSI / DIN / JIS per project</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/wet-alarm-check-valve-zsfz-150/" class="text-brand-blue font-semibold hover:underline">ZSFZ</a></td><td class="px-4 py-3 text-gray-700">Wet alarm check valve, DN100 / DN150 / DN200, 1.6 MPa</td><td class="px-4 py-3 text-gray-700">Sprinkler-system device</td><td class="px-4 py-3 text-gray-700">GB 5135.2 / factory standard</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/dry-alarm-valve-zsfc/" class="text-brand-blue font-semibold hover:underline">ZSFC100 / 150 / 200</a></td><td class="px-4 py-3 text-gray-700">Dry alarm valve, 1.6 MPa (PN16)</td><td class="px-4 py-3 text-gray-700">Sprinkler-system device</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">ZSFM</a></td><td class="px-4 py-3 text-gray-700">Deluge alarm valve group, diaphragm type</td><td class="px-4 py-3 text-gray-700">GB 5135.5-2018 designation</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/pre-action-alarm-system-zsfy/" class="text-brand-blue font-semibold hover:underline">ZSFY</a></td><td class="px-4 py-3 text-gray-700">Pre-action deluge alarm system, 1.6 MPa</td><td class="px-4 py-3 text-gray-700">Sprinkler-system device</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/water-flow-indicator-zsjz/" class="text-brand-blue font-semibold hover:underline">ZSJZ</a></td><td class="px-4 py-3 text-gray-700">Vane type water flow indicator</td><td class="px-4 py-3 text-gray-700">Sprinkler-system device</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/glass-bulb-fire-sprinkler-zst/" class="text-brand-blue font-semibold hover:underline">ZST</a> / <a href="/products/horizontal-sidewall-fire-sprinkler-t-zstbs/" class="text-brand-blue font-semibold hover:underline">T-ZSTBS</a> / <a href="/products/zstdy-concealed-fire-sprinkler/" class="text-brand-blue font-semibold hover:underline">ZSTDY</a></td><td class="px-4 py-3 text-gray-700">Glass-bulb sprinkler, DN15 / DN20; horizontal sidewall; concealed recessed</td><td class="px-4 py-3 text-gray-700">Sprinkler product naming</td><td class="px-4 py-3 text-gray-700">GB 5135.1-2019 family; CCCF route</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900"><a href="/products/auto-tracking-jet-suppression-cannon-zdms/" class="text-brand-blue font-semibold hover:underline">ZDMS</a></td><td class="px-4 py-3 text-gray-700">Auto-tracking jet suppression cannon</td><td class="px-4 py-3 text-gray-700">Enterprise prefix</td><td class="px-4 py-3 text-gray-700">Per project specification</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Storz, RK, KWS, SQS, BS 336</td><td class="px-4 py-3 text-gray-700">Hose coupling systems by market: German Storz, GOST RK-50 / RK-70, KWS, Siamese inlet SQS, British BS 336</td><td class="px-4 py-3 text-gray-700">Coupling standards, not designations</td><td class="px-4 py-3 text-gray-700">GOST 22695 / GOST 25813; GB 12514</td></tr>
+					</tbody>
+				</table>
+			</div>
+
+			<h2 id="code-is-not-proof" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. What a Model Code Does Not Tell You</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Eight items a designation cannot carry, each of which has stopped a container or started an argument on site. This is the list we hand to buyers who ask why we quote from a specification rather than from a code.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">The design standard and its edition.</strong> "Z41X" does not say whether the body follows a GB, EN, AWWA or ASME family, and it certainly does not name an edition year. Our catalogue states the applicable standard per product - the HQ44X is type tested to GB/T 13927, the signal butterfly to GB/T 13927 and EN 12266-1, the anti-collision hydrant to GB 4452 - and those statements are the contractable facts, not the code.</li>
+				<li><strong class="text-gray-900">Listing or approval status.</strong> A designation is not a listing. Whether a fire valve is listed is answered in the listing directories, which is the four-check routine in <a href="/guides/how-to-choose-ul-listed-fire-valves/" class="text-brand-blue font-semibold hover:underline">the UL and FM verification guide</a>; the mark families behind those listings are decoded in <a href="/guides/ul-fm-ulc-ce-cccf-approval-marks/" class="text-brand-blue font-semibold hover:underline">the approval-marks guide</a>.</li>
+				<li><strong class="text-gray-900">Face-to-face length and end pattern.</strong> Two valves carrying identical codes can differ in end-to-end dimension and bolt circle. The consequences are worked through in <a href="/guides/valve-face-to-face-dimension-guide/" class="text-brand-blue font-semibold hover:underline">the face-to-face dimension guide</a> and <a href="/guides/flange-standard-guide-ansi-din-jis/" class="text-brand-blue font-semibold hover:underline">the flange standard guide</a>; a wafer body clamped into a gap cut for a flanged body is the classic case, and the code warned you nowhere.</li>
+				<li><strong class="text-gray-900">The elastomer.</strong> X covers the rubber-seat family. Our data sheets distinguish EPDM from NBR item by item - the Z41X wedge is EPDM-encapsulated while some check-valve balls are NBR-covered - and the difference matters for temperature range, chlorinated water and ageing. Get the compound in writing.</li>
+				<li><strong class="text-gray-900">The temperature limit.</strong> Our Z41X is published at 0 to 80 degrees C. A code carrying "16" says nothing about the hot side, and pump rooms and rooftop mains do reach those numbers.</li>
+				<li><strong class="text-gray-900">Body alloy grade.</strong> Q says ductile iron; our data sheets say QT450-10, which is the part a code omits and a pressure test depends on. <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">Body material selection</a> is where that decision belongs.</li>
+				<li><strong class="text-gray-900">Coating and corrosion system.</strong> Epoxy thickness, colour and potable-water approval are not in the designation at all, yet they are a frequent rejection cause at inspection.</li>
+				<li><strong class="text-gray-900">Provenance.</strong> Designations are not registered to a maker, so the same string appears across many factories and, in the counterfeit case, on product that never met any standard. The document-level tells are in <a href="/guides/detect-fake-valves-fire-equipment-counterfeits/" class="text-brand-blue font-semibold hover:underline">the counterfeit-detection guide</a>.</li>
+			</ol>
+
+			<h2 id="verification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. How to Verify a Code You Cannot Trace</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Six steps, in this order. They cost about a day of correspondence and they work on any supplier, including us.</p>
+			<ol class="list-decimal pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">Ask for the nameplate photograph, not the data sheet.</strong> The nameplate carries the full designation, the standard number and the maker's mark as permanently applied product. A data sheet is marketing; a nameplate is a manufactured record. Compare size, pressure and standard on it against the purchase-order line, and treat any mismatch as a screening failure. Marking practice for industrial valves is the subject of GB/T 12220, whose current edition is 2015 with a 2026 edition issued 30 October 2026 for implementation on 1 May 2027.</li>
+				<li><strong class="text-gray-900">Ask which standard the certificate is written against, with edition.</strong> "GB standard" is not an answer; a number plus edition year is. If the certificate names a different standard family from the purchase order, the code is describing a different valve from the one being certified.</li>
+				<li><strong class="text-gray-900">Ask for the shell and seat test record with numbers.</strong> A pressure-test certificate should show the applied pressure, the hold time, the size band and the date - and the date should post-date final coating. The expected multiples and hold-time logic are in the <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">testing guide</a>. A record that states "PN16 tested" with no number is not a record.</li>
+				<li><strong class="text-gray-900">Decode against a second independent code in the same family.</strong> If a supplier's Z41X-16Q is documented as ductile iron with an EPDM wedge, and its Z15W-16T as brass with no soft seat, the letters behave consistently and the factory is using the convention rather than improvising. Inconsistency across two items is your signal to stop and re-specify in words.</li>
+				<li><strong class="text-gray-900">Check fire-device codes against the certification scheme, not the catalogue.</strong> Sprinklers, alarm valves, hydrants and cabinets are what a fire inspector looks up. Where a device code appears on a certificate or a product-identity marking, that record governs; a catalogue entry alone does not. The document pack you should receive per line is listed in the <a href="/guides/fire-valve-compliance-documents/" class="text-brand-blue font-semibold hover:underline">compliance documents guide</a>.</li>
+				<li><strong class="text-gray-900">Write the code dictionary into the contract.</strong> One clause is enough: "Model designations in this order are descriptive; the controlling requirements are the named standards, editions, dimensions, materials and test pressures stated in the specification. Substitution of a differently designated item requires written approval." That single sentence converts a code from a loophole into a label.</li>
+			</ol>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Sources, Read Dates and Honest Gaps</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Read and quoted from an official full text.</strong> GB/T 32808-2016 clauses 3.1 and 3.2 for the seven-position order and its sequence (read from the publisher preview pages that were reachable, and cross-checked against the standard's own scope list); NB/T 47037-2021 clause 3.1 and Tables 1, 2, 3, 4, 6, 10, 11 and 19 plus clause 3.8.1 and the clause 4.2 worked example, from the official PDF on the industry-standard information platform; GB 5135.5-2018 clauses 4.1, 4.2, 5, 6.2 and 6.3 including both worked examples; GB 5135.6-2018 clauses 3.2, 4.1, 5.1, 5.2, 5.7 and 5.8 including the three worked examples. Bibliographic records for every standard named were read on the national public service platform for standards or the industry-standard platform.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">First-party figures.</strong> Every model code, English product name, size range, pressure band, material grade and temperature figure attributed to our catalogue is transcribed from the linked product page, read on 23 December 2026, together with the standard numbers those pages state. The cross-checks in sections 2, 4 and 5 - the same position recurring across unrelated products and producing a consistent reading - were run against that same catalogue.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Not verified, and deliberately not asserted.</strong> GB/T 32808-2016's own letter and digit tables: we could not retrieve the table pages, so no cell above is attributed to that standard, and the structural digit of D71X is left openly unresolved because the official power-station table and general-purpose vendor literature conflict. A literal standard sentence reading "PN16 equals 1.6 MPa", which we did not find. An official English term for signal valve, which GB 5135.6-2018 does not define. Whether GB/T 32808-2016 formally supersedes JB/T 308-2004 - the registry records no replacement relationship, and we have not written one. Whether a code on any other factory's data sheet carries the meanings we publish, and the conformity status of any product from any factory including ours: conformity is a certificate question answered in the directories, not a code question.</p>
+			<p class="text-gray-700 leading-relaxed">That boundary is the point of the page. A decoding key that overreaches becomes the same kind of uncheckable claim as the "HS code" field on a pro-forma invoice. Use it to ask better questions, then make the supplier answer them with documents - which is also how our own quality pack is assembled, per the <a href="/guides/fire-valve-compliance-documents/" class="text-brand-blue font-semibold hover:underline">compliance documents guide</a>.</p>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Send Us a Code. We Will Tell You What It Buys.</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Forward the model designations from your specification or your current supplier's data sheet, and our engineers answer in writing what each position means, which standard we would build to, and where the code is silent - with the test and material documents to back it. We reply within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Model%20Code%20Decoding" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Talk to Our Engineers</a>
+						<a href="https://wa.me/861868324501?text=Hi%2C%20I%20need%20help%20decoding%20Chinese%20valve%20model%20codes" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>

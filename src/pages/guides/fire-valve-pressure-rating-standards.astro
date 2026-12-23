@@ -1,0 +1,324 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ArticleMeta from '../../components/shared/ArticleMeta.astro';
+import TableOfContents from '../../components/sections/TableOfContents.astro';
+
+const faq = [
+	{
+		question: 'Is PN16 the same as Class 150?',
+		answer: 'No, and the difference is not academic. The published ISO equivalence converts Class 150 to PN 20, not PN 16, and it adds that flanges designed to that PN number "are not identical" to the ASME ones even when deemed to comply dimensionally. The drilling proves it at DN 100: the PN 16 pattern is a 180 mm bolt circle with eight 18 mm holes for M16 bolts, while ASME Class 150 at NPS 4 is a 190.5 mm bolt circle with eight 3/4 inch holes and 5/8 inch bolts. Same nominal size, different bolt circle, so a PN16 valve and a Class 150 valve are not guaranteed to bolt to the same mating flange. The draft revision of ISO 7268 puts the principle bluntly: there is no direct correspondence between the PN, Class and K series.'
+	},
+	{
+		question: 'Is Class 150 rated at 150 psi?',
+		answer: 'No. In ASME B16.5 the word Class followed by a dimensionless number is a pressure-temperature rating designation, not a pressure. The published rating for a Group 1.1 material (carbon steel such as A105 or WCB) at minus 29 to 38 degrees C is 19.6 bar - about 285 psi, and the corresponding rating ceiling in the nonmandatory appendix is 290 psi. Read the same class at 200 degrees C and the allowable working pressure has fallen to 13.8 bar. The class number stays 150 while the permitted pressure changes by more than a quarter, which is the whole point of calling it a rating designation.'
+	},
+	{
+		question: 'Why is PN called a nominal pressure if it is not a pressure?',
+		answer: 'Because the standards say so in as many words. EN 1333 defines PN as an alphanumeric designation for reference purposes comprising the letters PN followed by a dimensionless number, and adds that the number does not represent a measurable value and should not be used for calculation except where a relevant standard says so. It goes further than most supplier articles dare: the foreword records that EN 1333 was based on ISO 7268 but that the definition of nominal pressure was omitted because it is so loosely related to the maximum allowable pressure. ISO 7268 itself calls PN a convenient round number for reference purposes. The useful consequence is EN 1333\'s Note 2 - the designation PN is not meaningful unless it is related to the relevant component standard number.'
+	},
+	{
+		question: 'What is the minimum pressure rating for a fire valve in the United States?',
+		answer: 'The floor comes from two places that are worth quoting separately. NFPA 13 requires system components to be rated for the maximum system working pressure they are exposed to, and not to be rated at less than 175 psi (12 bar) above ground or 150 psi (10 bar) underground. FM\'s examination standard for fire service water control gate valves requires that they be designed for a minimum rated working pressure of 175 psi (12 bar), and the FM Approval Guide records 175 psi as the default for its gate valve category unless the listing says otherwise. Above 175 psi, NFPA 13 requires valves to be used in accordance with their pressure ratings - so 175 psi is a floor, not a target.'
+	},
+	{
+		question: 'Where do 200, 250 and 300 psi come from?',
+		answer: 'Different documents, and it matters which one you cite. 200 psi is a waterworks design figure: AWWA C509 sets a minimum design working water pressure of 200 psi for 3 to 12 inch resilient-seated gate valves and 150 psi for 14 to 72 inch, and AWWA C500 sets 200 psig for metal-seated valves 12 inches and smaller; AWWA C515 gives 200 psig as a recommended minimum for all sizes. 250 psi and 300 psi are listed ratings you find in product listings rather than in a generic minimum - UL Product iQ listings under category HMRZ for gate valves publish rated pressures of 250 and 300 psig by model and size. Neither figure is something the standard\'s text I could read mandates for every valve.'
+	},
+	{
+		question: 'How is a listed fire valve actually pressure-tested?',
+		answer: 'In two distinct stages, and the multiples differ. FM\'s examination standard type-qualifies the body, cover and bonnet at 700 psi (48 bar) or four times the rated working pressure, whichever is greater, held for five minutes. Production testing is then performed on 100 percent of valves: body leakage at twice the rated working pressure for at least one minute, and seat leakage at the rated working pressure held for at least 15 seconds, with zero leakage allowed for resilient-seated valves. General industrial testing under API 598 works differently: the shell test for steel flanged valves refers to ASME B16.34, its own explicit multiplier of one and a half times the rating at 100 degrees F is written for Class 800 valves, and the 110 percent figure applies to high-pressure closure, backseat and the optional pneumatic shell test.'
+	},
+	{
+		question: 'Can we field-test the installed valve at the pipe test pressure?',
+		answer: 'Only within a published ceiling, and AWWA states it explicitly: if field testing of the pipe system requires valves to hold against higher pressures than their rated working pressure, the excess may cause seat leakage beyond what the standard allows, and in no case should field-test pressure applied to valves exceed twice the lowest rated working pressure of the valves, nor should valves be closed or operated during the field test against differential pressures exceeding their rated working pressures. ASME B16.5 permits flanged joints to see 1.5 times the 38 degrees C rating in a system hydrostatic test and puts anything higher on the user. If your project specification demands more than that, the resolution is a higher-rated valve, not a longer hold.'
+	},
+	{
+		question: 'The valve nameplate and the datasheet disagree on pressure. Which one wins?',
+		answer: 'The marking. FM\'s standard requires the designation, size and rated working pressure to be cast in raised letters on the cover or body, so the permanently marked figure is the one the listing was built around; a supplier PDF is editable and a purchase order is negotiable. If the two disagree, stop and get a written reconciliation naming the listing, the model and the rated working pressure before the container moves. It is the cheapest conversation in the whole procurement, and the one most often skipped.'
+	}
+];
+
+const toc = [
+	{ id: 'three-systems', label: '1. Three Rating Systems on One Datasheet' },
+	{ id: 'pn-meaning', label: '2. PN: What ISO 7268 and EN 1333 Actually Say' },
+	{ id: 'class-meaning', label: '3. Class: A Pressure-Temperature Rating, Not a Pressure' },
+	{ id: 'no-conversion', label: '4. Why PN and Class Do Not Convert - With Numbers' },
+	{ id: 'fire-service', label: '5. Fire-Service Ratings: 175, 200, 250 and 300 psi' },
+	{ id: 'test-numbers', label: '6. What the Test Multiples Really Mean' },
+	{ id: 'system-pressure', label: '7. Rating Versus System Working Pressure' },
+	{ id: 'worked-read', label: '8. Reading a Real Specification Line' },
+	{ id: 'verification', label: '9. What This Page Verifies and What It Does Not' },
+	{ id: 'sources', label: '10. Sources and Read Dates' },
+	{ id: 'faq', label: 'Frequently Asked Questions' }
+];
+
+const products = [
+	{ slug: 'ul-fm-resilient-seat-osy-gate-valve', name: 'Fire Protection Resilient Seated OS&Y Gate Valve', img: '/assets/products/ul-fm-resilient-seat-osy-gate-valve.webp', desc: 'The category the 175 psi floor applies to' },
+	{ slug: 'resilient-seat-flanged-gate-valve-z41x', name: 'Z41X Resilient Seat Gate Valve', img: '/assets/products/resilient-seat-flanged-gate-valve-z41x.webp', desc: 'Published PN10 / PN16, 1.0 / 1.6 MPa' },
+	{ slug: 'd381x-16q-grooved-butterfly-valve', name: 'D381X-16Q Grooved Butterfly Valve', img: '/assets/products/d381x-16q-grooved-butterfly-valve.webp', desc: 'PN16 at DN50 to DN300' },
+	{ slug: 'deluge-alarm-valve-zsfm', name: 'ZSFM Deluge Alarm Valve Group', img: '/assets/products/deluge-alarm-valve-zsfm.webp', desc: 'Device ratings are printed in MPa' }
+];
+---
+
+<Layout
+	title="Fire Valve Pressure Ratings Explained: PN, Class, 175 to 300"
+	description="PN16 and Class 150 are not the same rating. What ISO, EN 1333, ASME, AWWA, NFPA and FM publish about fire valve pressure ratings, quoted line by line."
+	breadcrumbs={[{ name: 'Guides', href: '/blog/' }, { name: 'Fire Valve Pressure Ratings' }]}
+	type="article"
+	faq={faq}
+>
+	<main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 mb-16">
+		<!-- Breadcrumbs -->
+		<nav class="text-xs text-gray-400 font-bold uppercase tracking-widest mb-6 flex gap-2">
+			<a href="/" class="hover:text-blue-600">Home</a>
+			<span>/</span>
+			<a href="/blog/" class="hover:text-blue-600">Guides</a>
+			<span>/</span>
+			<span class="text-gray-600">Fire Valve Pressure Ratings</span>
+		</nav>
+
+		<article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-10">
+			<p class="text-brand-red font-bold uppercase tracking-widest text-sm mb-3">Standards and Compliance</p>
+			<h1 class="text-3xl sm:text-4xl font-black text-gray-900 leading-tight tracking-tight">Fire Valve Pressure Ratings Explained: PN, Class, and the 175 psi Floor</h1>
+			<ArticleMeta />
+			<p class="mt-5 text-gray-600 leading-relaxed text-lg">In short: a pressure figure on a fire valve datasheet is one of three unrelated things, and most specification errors are people treating them as interchangeable. <strong class="text-gray-900">PN</strong> is a dimensionless reference designation - EN 1333 says the number does not represent a measurable value and should not be used in calculation, and records that ISO 7268\'s definition of nominal pressure was dropped from the European standard because it is so loosely related to the maximum allowable pressure. <strong class="text-gray-900">Class</strong> is a pressure-temperature rating designation, not a pressure: Class 150 allows carbon steel 19.6 bar near ambient and 13.8 bar at 200 degrees C. <strong class="text-gray-900">The US fire-service figures</strong> - 175, 200, 250, 300 psi - belong to NFPA rules, AWWA product standards and UL or FM listings, each with a different owner. Every clause quoted below was read on 23 December 2026 from the source named in section 10, and section 9 lists what we could not verify as well as what we could. No prices appear on this page, and nothing here is engineering design advice.</p>
+
+			<!-- Product strip -->
+			<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+				{products.map(p => (
+					<a href={`/products/${p.slug}/`} class="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden hover:border-brand-red hover:shadow-md transition">
+						<img src={p.img} alt={p.name} loading="lazy" class="w-full h-28 object-contain bg-white p-2" />
+						<div class="p-3">
+							<p class="text-xs font-bold text-gray-800 group-hover:text-brand-red leading-snug transition-colors">{p.name}</p>
+							<p class="text-[10px] text-gray-400 mt-1 line-clamp-2">{p.desc}</p>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<TableOfContents headings={toc} />
+
+			<h2 id="three-systems" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">1. Three Rating Systems on One Datasheet</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">A single purchase order for fire-protection valves can legitimately contain all three of the following, and none of them converts into another by arithmetic:</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">System</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Defined by</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What the number really is</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">PN (for example PN16)</td>
+							<td class="px-4 py-3 text-gray-700">ISO 7268 and its European twin EN 1333; in China the pressure-numbering rule used by the fire-valve standard GB 5135.6-2018</td>
+							<td class="px-4 py-3 text-gray-700">A dimensionless designation for reference purposes. Compatible mating dimensions at a given DN; not a measured pressure and not a calculation input</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Class (for example Class 150)</td>
+							<td class="px-4 py-3 text-gray-700">ASME B16.5 for flanges and flanged fittings; ASME B16.34 for valves</td>
+							<td class="px-4 py-3 text-gray-700">A pressure-temperature rating designation. The allowable pressure is read from a table by material group and temperature, and falls as temperature rises</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">Rated working pressure in psi (175, 200, 250, 300)</td>
+							<td class="px-4 py-3 text-gray-700">NFPA 13 installation rules; AWWA C500, C509 and C515 product standards; UL and FM listings for fire-protection valves</td>
+							<td class="px-4 py-3 text-gray-700">A service figure attached to a product or listing category, and the reference for the test multiples in section 6. This is the number that governs what you may install</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">The rest of this page is mostly evidence that these three are not the same animal, because the marketing habit of writing "PN16 / Class 150 / 175 psi" as if they were three dialects of one rating is persistent and occasionally expensive. Where our own catalogue publishes a figure, we name which of the three it is: the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X</a> is published in the PN system at 1.0 and 1.6 MPa, the <a href="/products/ul-fm-resilient-seat-osy-gate-valve/" class="text-brand-blue font-semibold hover:underline">OS&amp;Y fire gate valve</a> is quoted against listing scope, and the <a href="/products/deluge-alarm-valve-zsfm/" class="text-brand-blue font-semibold hover:underline">deluge alarm valve group</a> is quoted against a project specification because a device rating in MPa is a different claim from a flange class.</p>
+			<p class="text-gray-700 leading-relaxed">Two other guides finish the picture from the buyer side: how to tell a real listing from a printed mark in <a href="/guides/how-to-choose-ul-listed-fire-valves/" class="text-brand-blue font-semibold hover:underline">the UL and FM verification guide</a>, and what each mark family means in <a href="/guides/ul-fm-ulc-ce-cccf-approval-marks/" class="text-brand-blue font-semibold hover:underline">the approval-marks guide</a>. If you only take one sentence from this page, take EN 1333\'s Note 2: the designation PN is not meaningful unless it is related to the relevant component standard number.</p>
+
+			<h2 id="pn-meaning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">2. PN: What ISO 7268 and EN 1333 Actually Say</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ISO 7268 is the originating standard, and it is a short one - ISO\'s own abstract records that it gives the definition of nominal pressure for metallic piping components and states two series of PN ratings, last reviewed and confirmed in 2010. The definition itself, as amended, is disarmingly thin: nominal pressure is "a convenient round number for reference purposes", and all equipment of the same nominal size designated by the same PN number shall have compatible mating dimensions. That is the whole promise. It is a compatibility statement, not a strength statement.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">EN 1333 is where the European system is spelled out, and it is unusually candid about the gap between the label and the physics. Its definition calls PN an alphanumeric designation for reference purposes, comprising the letters PN followed by a dimensionless number, and then adds three notes that a buyer should read as a warning label. Note 1: the number following the letters PN does not represent a measurable value and should not be used for calculation purposes except where specified in the relevant standard. Note 2: the designation PN is not meaningful unless it is related to the relevant component standard number. Note 3: the maximum allowable pressure of a component depends on the PN number, the material and design of the component, and its maximum allowable temperature, with the component standards providing the pressure-temperature tables. The foreword then states that the document is based on ISO 7268 but that "the misleading definition of nominal pressure has been omitted as it is so loosely related to the maximum allowable pressure".</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The number set is closed. EN 1333 specifies that PN values shall be selected from PN 2,5, PN 6, PN 10, PN 16, PN 25, PN 40, PN 63, PN 100, PN 160, PN 250, PN 320 and PN 400. Note what is absent: there is no PN 150 in that series, which is one reason the Class-to-PN conversions quoted in supplier brochures - "Class 150 = PN 16" - cannot be right on their face, since ISO\'s own published equivalence is Class 150 to PN 20 (section 4).</p>
+			<p class="text-gray-700 leading-relaxed">Two caveats for honesty. First, ISO 7268 and EN 1333 are paid documents; the wording above comes from ISO\'s own abstract pages and from a free preview of EN 1333, so we quote the definition, notes, series and foreword rather than anything inside a paywalled table. Second, a draft revision of ISO 7268 - ISO/DIS 7268, titled for PN, Class and K together, and marked as a draft subject to change - proposes to tie the PN number explicitly to pressure-temperature capability, material properties and dimensional characteristics. We mention it only because it shows the direction of travel. It is not a published standard, so do not cite it as one.</p>
+
+			<h2 id="class-meaning" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">3. Class: A Pressure-Temperature Rating, Not a Pressure</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">ASME B16.5 states its own notation rule directly in clause 1.9: Class, followed by a dimensionless number, is the designation for pressure-temperature ratings - Class 150, 300, 400, 600, 900, 1500, 2500 - while NPS followed by a dimensionless number designates size, and NPS is related to the international DN. Then clause 2.1 tells you how to read the rating: pressure-temperature ratings are maximum allowable working gauge pressures in bar at the temperatures shown in the tables for the applicable material group and class; the companion tables give psi; linear interpolation is permitted between temperatures, and interpolation between class designations is not permitted.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The consequence is the single most useful number on this page. For Group 1.1 materials - the carbon steels such as A105 forgings and WCB castings that most valve buyers encounter - B16.5 Table 2-1.1 publishes a Class 150 working pressure of 19.6 bar at minus 29 to 38 degrees C, 19.2 bar at 50 degrees C, 17.7 bar at 100 degrees C, 15.8 bar at 150 degrees C and 13.8 bar at 200 degrees C. In the nonmandatory appendix the corresponding rating ceiling for Class 150 is 290 psi at minus 20 to 100 degrees F. So a Class 150 valve is rated near 285 psi cold and loses more than a quarter of that by 200 degrees C, and the class number never moves. That is why the class number is called an index rather than a pressure; the standard's own appendix formula text calls it the "pressure rating class index".</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Two structural points explain why the table is organised that way. Ratings are tabulated per material group - B16.5 runs from Group 1.1 through 3.19 with a list of material specifications behind them - so the same Class 150 designation carries different allowable pressures for different steels. And the mechanism behind the falling curve is stated in the appendix: the selected stress may in no case increase with increasing temperature, and ceiling pressures set an upper bound, with ratings above the ceiling values not permitted by the standard. If a supplier sends you a rating without naming the material group, the number is unanchored; ask which group and which table.</p>
+			<p class="text-gray-700 leading-relaxed">For valves specifically, the governing rating standard is ASME B16.34, whose published scope covers pressure-temperature ratings, dimensions, tolerances, materials, nondestructive examination requirements, testing and marking for flanged, threaded and welding-end and wafer valves of steel, nickel-base alloys and other alloys. Its text is paid, and we did not read it, so this page quotes B16.5 for the rating mechanics and is explicit in section 9 about what that does and does not let us claim about B16.34 itself. Note also that ductile-iron and copper alloy valves - the materials most fire-water hardware is actually made from - are not B16.34 steel valves at all, which is why their ratings come from AWWA product standards and listing categories rather than from a steel class table (section 5).</p>
+
+			<h2 id="no-conversion" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">4. Why PN and Class Do Not Convert - With Numbers</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The cleanest general statement we found is in the draft revision of ISO 7268, which places PN, Class and K side by side and says that the numeric terms for each shall be selected from its own table and that "there is no direct correspondence between the series for PN, Class, and K". The draft is not published, so treat that as the framing and go to the dimensional evidence, which is published and unambiguous.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">ISO's own flange standard went further and did the arithmetic the marketing sheets pretend does not exist. The introduction to ISO 7005-1:1992 records that the American Class ratings "have now been converted to nominal pressure (PN) designations" and lists the equivalents: Class 150 to PN 20, Class 300 to PN 50, Class 600 to PN 110, Class 900 to PN 150, Class 1500 to PN 260, Class 2500 to PN 420. Read that twice. Class 150 becomes <strong class="text-gray-900">PN 20, not PN 16</strong> - and PN 150 is a real number in that list, which is exactly why "Class 150 = PN16" is a trap. The same paragraph then adds the qualifier that matters: flanges designed to those PN numbers "are not identical but are deemed to comply with dimensions specified in ANSI/ASME B16.5 and MSS SP44 as appropriate". ISO also states plainly that this part of ISO 7005 does not specify materials or pressure-temperature ratings, and that the current 2011 edition keeps PN-series and class-series flanges as separate definitions with the choice of series left to the purchaser.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Now the drilling, because this is where it becomes a site problem rather than a paperwork one. ASME B16.5 Table 7 publishes the Class 150 drilling template: at NPS 4, an outside diameter of 230 mm, a bolt circle W of 190.5 mm, eight bolt holes of 3/4 inch, and 5/8 inch bolts. The PN 16 series at DN 100 publishes a bolt circle K of 180 mm with eight holes of 18 mm for M16 bolts, on a 220 mm outside diameter. Same nominal size, same bolt count, different bolt circle, different hole diameter, different bolt thread. At DN 80 the difference is starker: PN 16 gives eight holes on a 160 mm circle while Class 150 at NPS 3 gives four holes on a 152.4 mm circle.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Nominal size</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">EN / ISO PN 16 series</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">ASME B16.5 Class 150</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN 80 / NPS 3</td>
+							<td class="px-4 py-3 text-gray-700">200 mm outside diameter; 160 mm bolt circle; 8 holes, 18 mm; M16 bolts</td>
+							<td class="px-4 py-3 text-gray-700">190.5 mm outside diameter; 152.4 mm bolt circle; 4 holes, 3/4 in; 5/8 in bolts</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">DN 100 / NPS 4</td>
+							<td class="px-4 py-3 text-gray-700">220 mm outside diameter; 180 mm bolt circle; 8 holes, 18 mm; M16 bolts</td>
+							<td class="px-4 py-3 text-gray-700">230 mm outside diameter; 190.5 mm bolt circle; 8 holes, 3/4 in; 5/8 in bolts</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">ISO equivalence statement</td>
+							<td class="px-4 py-3 text-gray-700">PN 16 is its own series member</td>
+							<td class="px-4 py-3 text-gray-700">Class 150 maps to PN 20 in ISO 7005-1:1992, and even that is "not identical"</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed">Source quality, stated honestly: the ASME figures come from B16.5 text, the ISO statements from ISO's own published introduction, and the PN 16 column from engineering reference sites reproducing BS EN 1092-1, because EN 1092-1 itself is a paid standard we did not open. Treat the PN 16 numbers as correct-to-convention rather than standard-quoted, and check the drawing if your project lives or dies on a bolt circle. The conclusion, though, does not depend on which side of that line the numbers came from: a "PN16 valve" and a "Class 150 valve" are not guaranteed to bolt to the same mating flange, and no conversion table changes the drilling.</p>
+
+			<h2 id="fire-service" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">5. Fire-Service Ratings: 175, 200, 250 and 300 psi</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">These four numbers dominate fire-valve specification in North America, and each belongs to a different document. Attributing them to one "UL standard" is the most common error in a specification, so here is who says what.</p>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Figure</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Who publishes it</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">As written</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">175 psi (12 bar)</td>
+							<td class="px-4 py-3 text-gray-700">FM Approvals examination standard Classes 1120 and 1130, Fire Service Water Control Valves, July 2025</td>
+							<td class="px-4 py-3 text-gray-700">"Gate valves shall be designed for a minimum rated working pressure of 175 psi (12 bar)" - clause 3.2.1. It is a design floor for the listing, not a typical value</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">175 psi (1205 kPa)</td>
+							<td class="px-4 py-3 text-gray-700">FM Approval Guide, category text for gate valves, outside screw and yoke</td>
+							<td class="px-4 py-3 text-gray-700">"Unless otherwise noted in the listing, these valves have 175 psi (1205 kPa) rated working pressure." So 175 psi is the default you inherit when a listing says nothing else</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">175 psi above ground, 150 psi underground</td>
+							<td class="px-4 py-3 text-gray-700">NFPA 13, Rated Pressure rule, as printed in NFPA's own first-revision report for the standard</td>
+							<td class="px-4 py-3 text-gray-700">"System components shall be rated for the maximum system working pressure to which they are exposed but shall not be rated at less than 175 psi (12 bar) for components installed above ground and 150 psi (10 bar) for components installed underground"</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">200 psi minimum</td>
+							<td class="px-4 py-3 text-gray-700">AWWA C509, resilient-seated gate valves for water supply</td>
+							<td class="px-4 py-3 text-gray-700">"The minimum design working water pressure shall be 200 psi (1,380 kPa [gauge]) for 3 to 12 in. (75 to 300 mm) sizes and 150 psi (1,034 kPa [gauge]) for 14 to 72 in. (350 to 1,800 mm) sizes" - with the service window stated as 33 to 125 degrees F</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">200 psig minimum</td>
+							<td class="px-4 py-3 text-gray-700">AWWA C500 for metal-seated valves; AWWA C515 for reduced-wall resilient-seated gate valves</td>
+							<td class="px-4 py-3 text-gray-700">C500: "The minimum design working water pressure shall be 200 psig (1,379 kPa) for valves 12 in. (300 mm) and smaller, and 150 psig (1,034 kPa) for valves with diameters of 14 in. (350 mm) and larger." C515 words it as a recommended minimum of 200 psig for all sizes - "recommended" is a different obligation from "shall be"</td>
+						</tr>
+						<tr>
+							<td class="px-4 py-3 font-bold text-gray-900">250 and 300 psig</td>
+							<td class="px-4 py-3 text-gray-700">UL Product iQ listings under category HMRZ, Gate Valves</td>
+							<td class="px-4 py-3 text-gray-700">Listings publish rated pressure by model and size in the same file - for example one maker's OS&amp;Y and NRS flanged gate valves at 300 psig for sizes 2 to 12 in. and 250 psig for sizes 2 to 24 in. These are listed product ratings, not a generic requirement</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Where does UL's own product standard sit in that list? UL 262 is the standard for gate valves intended for piping systems supplying water for fire-protection service, covering outside-screw-and-yoke and non-rising-stem types, and its published scope says those valves are intended for use in accordance with NFPA 11, 13, 14 and 24 among others. That is as far as we are willing to go: we could not read UL 262's pressure clauses, and we did not find a sentence inside UL 262 mandating a specific psi figure. So this page attributes 175 psi to FM's standard and FM's guide, the 200 psi figures to AWWA, the 250 and 300 psig figures to listings, and nothing to a clause of UL 262 we have not read. Manufacturer data for UL-listed valves at 175, 200 and 300 psi exist and are consistent with that picture.</p>
+			<p class="text-gray-700 leading-relaxed">One more distinction that saves arguments: a waterworks rating and a fire-protection listing answer different questions. AWWA C509 speaks about design working water pressure for water supply duty with a temperature window near ambient; FM and NFPA speak about a fire-service installation. A valve can be legitimately published at 200 psi under a waterworks standard and still be the wrong purchase for a listed sprinkler riser, because the specification asked for a listing, not for a number of the same magnitude.</p>
+
+			<h2 id="test-numbers" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">6. What the Test Multiples Really Mean</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Every pressure test quoted in a valve sale is a multiple of something, and the "something" is almost always the 38 degrees C (100 degrees F) rating. That single reference temperature is what makes a test report readable, and it is also why "we test at 1.5 times" is a meaningless sentence without the base number. Two families of testing matter on a purchase order: the qualification tests behind a listing, and the production tests on your specific units.</p>
+			<div class="space-y-4 mb-6">
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">The listing side: FM 1120 and 1130</p>
+					<p class="text-sm text-gray-700 leading-relaxed">Qualification is brutal by design: valve bodies, covers and bonnets are subjected to a hydrostatic test of 700 psi (48 bar) or four times the rated working pressure, whichever is greater, for five minutes, with no cracking or permanent distortion allowed. A 175 psi valve is therefore type-tested at 700 psi; a 300 psi valve at 1200 psi. The gate or disc must not crack or deform at twice the rated working pressure. Production testing is then applied to every valve: body leakage at twice the rated working pressure held at least one minute, and seat leakage at the rated working pressure held at least 15 seconds, with leakage capped at 0.075 cubic inches for metal-seated valves and zero leakage allowed for resilient-seated valves. Note the shape of that regime: the punitive multiples belong to the type test, and the routine tests on your units are at 2 times and 1 times. A supplier offering you a "4 times production test" is describing something the standard does not ask for.</p>
+				</div>
+				<div class="bg-gray-50 rounded-xl border border-gray-100 p-5">
+					<p class="font-black text-gray-900 mb-2">The industrial side: API 598 and ASME</p>
+					<p class="text-sm text-gray-700 leading-relaxed">API 598 covers inspection, examination and pressure testing of gate, globe, plug, ball, check and butterfly valves; the current edition is the eleventh (2023), and the text quoted here is the eighth edition (2004). Its shell-test table does not state a general multiplier for steel flanged and buttweld valves - it says "per ASME B16.34" - while its own explicit multiplier, 1.5 times the pressure rating at 100 degrees F rounded up to the next 25 psi or 1 bar, is written for Class 800 valves. The 110 percent figure that circulates as "the seat test multiplier" is, in API 598's own table and clauses, the high-pressure closure and backseat test and the optional pneumatic shell test, expressed as 110 percent of the maximum allowable pressure at 100 degrees F. For the materials fire-water hardware actually uses, API 598 tabulates fixed numbers instead of a rule of thumb: a Class 150 ductile iron valve shell-tests at 400 psig (26 bar) and a Class 300 ductile iron valve at 975 psig (66 bar), with test durations of 60 seconds up to the mid sizes and 120 seconds at the largest. On the ASME side, B16.5 clause 2.6 permits flanged joints and flanged fittings to be subjected to system hydrostatic tests at 1.5 times the 38 degrees C rating, rounded up, and puts any higher pressure on the user.</p>
+				</div>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">Practically, that gives you a checklist for reading a test certificate. The base must be stated: a pressure figure with no reference to the 100 degrees F rating and no statement of which standard and edition was applied is not auditable. The multiples should look like the standard's, not like a marketing number. And the seat test should be reported at rated pressure for production units - if a certificate shows a seat test at some heroic multiple with no leakage at all across every size in the range, that uniformity is itself the warning sign, discussed in our <a href="/guides/api-598-valve-pressure-test-guide/" class="text-brand-blue font-semibold hover:underline">pressure testing guide</a>.</p>
+			<p class="text-gray-700 leading-relaxed">Two figures we deliberately do not publish as standard text: the "1.5 times for the shell test" rule as a universal API 598 statement, because API's own table defers it to B16.34 for steel flanged valves and states it explicitly only for Class 800; and the 1.5-times seat test that appears in manufacturer summaries of UL and FM regimes, which is a maker's description of its testing rather than quotable clause text from a document we opened.</p>
+
+			<h2 id="system-pressure" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">7. Rating Versus System Working Pressure</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">The rating exists to be compared against one thing: the maximum working pressure the component is actually exposed to. NFPA 13 states the rule and the floor together - system components shall be rated for the maximum system working pressure to which they are exposed, and shall not be rated at less than 175 psi (12 bar) above ground or 150 psi (10 bar) underground - and adds the operative consequence for valves: when water pressures exceed 175 psi (12 bar), valves shall be used in accordance with their pressure ratings. So the design question is never "is 175 psi the usual rating" but "what does this riser see at the pump's shut-off head, and does the valve's rating cover it".</p>
+			<p class="text-gray-700 leading-relaxed mb-4">Where do you read the answer off the product? From the valve itself. FM's marking clause requires the markings cast in raised letters on the cover or body to include the name and address of the manufacturer, the date of manufacture, and the designation, size and rated working pressure. And FM's own language throughout the standard is <em class="text-gray-900">rated working pressure</em> - that is the term the tests are multiples of and the term that should appear on your documents. "Service pressure", "working pressure" and "test pressure" on a datasheet are not synonyms, and a specification that uses them interchangeably will be quoted interchangeably.</p>
+			<p class="text-gray-700 leading-relaxed mb-4">The field test is where good ratings get destroyed, and AWWA states the limit better than any installer's guide. Its foreword to C500 warns that if field testing of the pipe system requires valves to hold against pressures above their rated working pressure, the purchaser should recognise that the excess may cause seat leakage beyond what the standard allows, that in no case should field-test pressure applied to valves exceed twice the lowest rated working pressure of the valves since component parts may be excessively stressed or deformed, and that valves should not be closed or operated during the field test against differential pressures exceeding their rated working pressures. Read that together with B16.5's 1.5-times allowance for system hydrostatic testing of flanged joints and you have the working rule for commissioning: the pipe may be tested harder than the valve's rating by a limited margin, the valve must not be cycled against a differential above its rating, and if the project specification wants more, the answer is a higher-rated valve - not a longer hold.</p>
+			<p class="text-gray-700 leading-relaxed">Temperature closes the loop. Because a Class or PN rating is a pressure-temperature pair, a system that is nominally 12 bar at ambient can outrun a valve's published figure once it is hot - and a fire installation is not the place to discover that the rating you relied on was the cold column. Our catalogue states the working temperature window item by item, for example 0 to 80 degrees C on the <a href="/products/resilient-seat-flanged-gate-valve-z41x/" class="text-brand-blue font-semibold hover:underline">Z41X</a>, precisely so this comparison can be made on paper rather than in service; the material side of that decision is covered in the <a href="/guides/valve-body-material-selection-guide/" class="text-brand-blue font-semibold hover:underline">body material guide</a>.</p>
+
+			<h2 id="worked-read" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">8. Reading a Real Specification Line</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">Here is a line of the kind we receive most often, and what each fragment actually obliges somebody to prove:</p>
+			<figure class="bg-gray-50 rounded-xl border border-gray-100 p-5 my-5">
+				<blockquote class="text-sm text-gray-800 leading-relaxed">Gate valve, OS&amp;Y, resilient seat, DN150, PN16 / Class 150, 175 psi WOG, UL &amp; FM listed, flanged ends, epoxied.</blockquote>
+				<figcaption class="text-xs text-gray-500 mt-2">A specification line of the kind we receive most often - seven fragments, and only three of them oblige anyone to prove anything.</figcaption>
+			</figure>
+			<div class="overflow-x-auto rounded-xl border border-gray-200 my-5">
+				<table class="min-w-full divide-y divide-gray-200 text-sm">
+					<thead class="bg-gray-50">
+						<tr>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">Fragment</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What it settles</th>
+							<th class="px-4 py-3 text-left font-bold text-gray-500 uppercase tracking-wider">What it leaves open, and the question to ask</th>
+						</tr>
+					</thead>
+					<tbody class="bg-white divide-y divide-gray-200">
+						<tr><td class="px-4 py-3 font-bold text-gray-900">DN150</td><td class="px-4 py-3 text-gray-700">Nominal size, on the DN series</td><td class="px-4 py-3 text-gray-700">Not the NPS equivalent nor the bore. Which flange series is being mated on site?</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">PN16 / Class 150</td><td class="px-4 py-3 text-gray-700">Nothing, because the two are written as alternatives</td><td class="px-4 py-3 text-gray-700">Which series governs the drilling? ISO equates Class 150 to PN 20, and the bolt circles at DN 150 differ. Name one series.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">175 psi WOG</td><td class="px-4 py-3 text-gray-700">A cold water, oil and gas service figure</td><td class="px-4 py-3 text-gray-700">WOG is a room-temperature convention and is not a listing rating. What is the rated working pressure on the nameplate?</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">UL &amp; FM listed</td><td class="px-4 py-3 text-gray-700">That a listing is claimed</td><td class="px-4 py-3 text-gray-700">Which listing file, which model, which size range, which rated pressure? 175, 200, 250 and 300 psi all exist in listings.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Resilient seat</td><td class="px-4 py-3 text-gray-700">A bubble-tight seat class</td><td class="px-4 py-3 text-gray-700">EPDM or NBR, and to what temperature? The elastomer is a service decision hidden in two letters.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Flanged ends</td><td class="px-4 py-3 text-gray-700">The joint type</td><td class="px-4 py-3 text-gray-700">Facing, standard, drilling and face-to-face length. "Flanged" alone has matched three different bolt circles in our own order book.</td></tr>
+						<tr><td class="px-4 py-3 font-bold text-gray-900">Epoxied</td><td class="px-4 py-3 text-gray-700">A coating was intended</td><td class="px-4 py-3 text-gray-700">Thickness, colour, and whether potable or fire-water approval is required. Not in any rating at all.</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="text-gray-700 leading-relaxed mb-4">The honest rewrite of that line, if the engineer wanted a listed fire valve that bolts to an ASME system and is documented for a US inspector, is something like: gate valve, outside screw and yoke, EPDM resilient seat, DN150 / NPS 6, ANSI Class 150 raised-face flanges to ASME B16.5 with face-to-face to the named standard, rated working pressure 200 psi listed under the named UL and FM files for this size, ductile iron body to the named grade, fusion-bonded epoxy to the named requirement. Every clause of that is checkable; the original was not.</p>
+			<p class="text-gray-700 leading-relaxed">And if your specification was written from a Chinese catalogue rather than a listing, the model designation inside it has its own decoding rules and its own traps, which we set out in <a href="/guides/china-fire-valve-model-code-crosswalk/" class="text-brand-blue font-semibold hover:underline">the guide to Chinese fire valve model codes</a> - including why a code can look standard-compliant and still be factory-specific.</p>
+
+			<h2 id="verification" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">9. What This Page Verifies and What It Does Not</h2>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Verified and quoted.</strong> The PN definition from ISO's own abstract of ISO 7268:1983 and its 1984 amendment; the PN definition, its three notes, the PN number series and the foreword remark from a free preview of EN 1333:2006; the Class and NPS notation rule, the pressure-temperature reading rule, the Group 1.1 rating values, the rating-ceiling table, the appendix wording on selected stress and ceiling pressures, and the 1.5-times system-test allowance from ASME B16.5 text; the Class to PN equivalence list and the "not identical" qualifier from ISO's published introduction to ISO 7005-1:1992; the scope and current edition of API 598 from API's own store, with the test-table wording from the eighth-edition text; the 175 psi design floor, the 700 psi or four-times qualification test, the twice-rated production body test, the seat test at rated pressure and the marking requirements from FM Approvals' own free examination standard for Classes 1120 and 1130; the rated-pressure and valve-pressure rules from an NFPA-hosted first-revision report for NFPA 13; the pressure-rating clauses of AWWA C500, C509 and C515 and the field-testing limitation from free AWWA previews.</p>
+			<p class="text-gray-700 leading-relaxed mb-4"><strong class="text-gray-900">Not verified, and therefore not asserted.</strong> The text of ASME B16.34 - the rating standard for steel valves is paid and we did not read it, so every rating figure here is quoted from B16.5 and the deferral to B16.34 is described rather than quoted. Any specific psi requirement inside UL 262 - we read only its scope, so 175 psi is attributed to FM and to the FM Approval Guide, not to UL 262. Live approval-database screens - the FM Approval Guide entry and the UL Product iQ category file used here are reproductions published with UL permission, and the databases themselves need a login. The PN 16 drilling column - reproduced from engineering reference sites, because BS EN 1092-1 is paid. The current section numbers in NFPA 13 - the wording is NFPA's, the clause numbering moved in a later edition. The eleventh edition wording of API 598 - we quote the eighth edition and note which is current. And the term "non-derating plan", which circulates in industry talk: we found it in no source we opened, so this page uses ASME's actual wording, the rating ceiling.</p>
+			<p class="text-gray-700 leading-relaxed">One correction deserves its own line, because it appears in real tender documents: the European PN standard is <strong class="text-gray-900">EN 1333</strong>, not "EN 1343-1" - EN 1343 is a standard for natural-stone kerbs. If a specification cites EN 1343 for nominal pressure, the citation is wrong and the drafter should be told before anyone quotes against it.</p>
+
+			<h2 id="sources" class="text-2xl font-black text-gray-900 mt-12 mb-4 tracking-tight scroll-mt-24">10. Sources and Read Dates</h2>
+			<p class="text-gray-700 leading-relaxed mb-4">All pages below were opened on 23 December 2026. Where a document is paid, we say so and cite only the wording that was freely readable.</p>
+			<ul class="list-disc pl-6 text-gray-700 leading-relaxed space-y-2 mb-4">
+				<li><strong class="text-gray-900">ISO.</strong> <a href="https://www.iso.org/standard/13923.html" class="text-brand-blue font-semibold hover:underline" rel="noopener">ISO 7268:1983</a> and <a href="https://www.iso.org/standard/13925.html" class="text-brand-blue font-semibold hover:underline" rel="noopener">ISO 7268:1983/Amd 1:1984</a> abstract pages, for the PN definition, the two PN series and the 2010 confirmation. The <a href="https://cdn.standards.iteh.ai/samples/44033/16bbe048b94845ec8eac8e3d835ddf93/ISO-DIS-7268.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">ISO/DIS 7268 draft</a> for the "no direct correspondence" sentence - labelled a draft throughout.</li>
+				<li><strong class="text-gray-900">CEN.</strong> <a href="https://cdn.standards.iteh.ai/samples/23994/da4f3914a0554d58a892acb8ceadd97f/SIST-EN-1333-2006.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">EN 1333:2006 free preview</a> for the definition, notes 1 to 3, the PN series and the foreword statement about ISO 7268. BS EN 1092-1 itself was not opened.</li>
+				<li><strong class="text-gray-900">ASME.</strong> The <a href="https://www.asme.org/codes-standards/find-codes-standards/b16-5-pipe-flanges-flanged-fittings-nps-1-2-nps-24-metric-inch-standard" class="text-brand-blue font-semibold hover:underline" rel="noopener">B16.5 product page</a> for scope and class series, and the <a href="https://www.asme.org/getmedia/5cc627a0-d379-4186-89b4-4f552381a98f/B16-5_Pipe-Flanges-and-Flanged-Fittings-2020.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">ASME-hosted front matter</a> cross-checked against a full-text copy for clauses 1.9, 2.1 and 2.6 and Tables 7, 2-1.1 and A-2. The <a href="https://www.asme.org/codes-standards/find-codes-standards/b16-34-valves-flanged-threaded-welding-end" class="text-brand-blue font-semibold hover:underline" rel="noopener">B16.34 product page</a> for scope only; its text is paid.</li>
+				<li><strong class="text-gray-900">ISO flanges.</strong> <a href="https://cdn.standards.iteh.ai/samples/13573/4aedf549a475443f9ea58feb079c17ed/ISO-7005-1-1992.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">ISO 7005-1:1992</a> and <a href="https://cdn.standards.iteh.ai/samples/42467/8ee273735c22479c9544f7de2e6806cc/ISO-7005-1-2011.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">ISO 7005-1:2011</a> previews, for the Class-to-PN equivalence, the "not identical" qualifier, and the separation of PN and class series.</li>
+				<li><strong class="text-gray-900">FM Approvals.</strong> <a href="https://www.fmapprovals.com/-/media/Feature/Approval-Standards/1120-30-pdf.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">Examination Standard Classes 1120 and 1130, July 2025</a> - free official PDF - for the rated working pressure floor, the qualification and production tests, and the marking requirements. The FM Approval Guide category text is quoted from a manufacturer submittal reproducing it, since the Guide itself is a login application.</li>
+				<li><strong class="text-gray-900">UL.</strong> UL 262 scope as reproduced by standards resellers, and the UL Product iQ category index for <a href="https://productiq.ulprospector.com/en/search?term=HMRZ" class="text-brand-blue font-semibold hover:underline" rel="noopener">HMRZ gate valves</a>; the rated-pressure-by-model table is quoted from a listing reproduction published with UL permission.</li>
+				<li><strong class="text-gray-900">AWWA.</strong> Free previews and publisher pages for <a href="https://webstore.ansi.org/preview-pages/awwa/preview_c500-2019.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">C500-2019</a>, <a href="https://store.awwa.org/AWWA-C509-23-Resilient-Seated-Gate-Valves-for-Water-Supply-Service" class="text-brand-blue font-semibold hover:underline" rel="noopener">C509-23</a>, <a href="https://webstore.ansi.org/preview-pages/awwa/preview_c509-09.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">C509-09</a> and <a href="https://webstore.ansi.org/standards/awwa/awwac5152015" class="text-brand-blue font-semibold hover:underline" rel="noopener">C515</a>, for the design working pressures, the temperature window and the field-testing limitation.</li>
+				<li><strong class="text-gray-900">API and NFPA.</strong> <a href="https://www.apiwebstore.org/standards/598" class="text-brand-blue font-semibold hover:underline" rel="noopener">API Std 598</a> store page for edition status, with test requirements quoted from the eighth-edition text; NFPA 13 rules quoted from an <a href="https://docinfofiles.nfpa.org/files/AboutTheCodes/13/13_A2018_AUT_PRI_FRReport.pdf" class="text-brand-blue font-semibold hover:underline" rel="noopener">NFPA-hosted first-revision report</a>, which prints the standard's wording.</li>
+				<li><strong class="text-gray-900">Our own catalogue.</strong> The figures attributed to Wanlian - PN10 / PN16 on the Z41X, DN50 to DN300 and PN16 on the grooved butterfly, MPa device ratings on the deluge group - are transcribed from the linked product pages, read the same day.</li>
+			</ul>
+
+			<!-- FAQ -->
+			<h2 id="faq" class="text-2xl font-black text-gray-900 mt-12 mb-6 tracking-tight scroll-mt-24">Frequently Asked Questions</h2>
+			<div class="space-y-4">
+				{faq.map(item => (
+					<details class="group bg-gray-50 rounded-xl border border-gray-100 p-5 open:border-brand-red/30">
+						<summary class="flex justify-between items-center font-bold text-gray-800 cursor-pointer list-none">
+							<span>{item.question}</span>
+							<span class="text-brand-blue text-xl transition-transform group-open:rotate-45">+</span>
+						</summary>
+						<p class="mt-3 text-gray-600 leading-relaxed text-sm">{item.answer}</p>
+					</details>
+				))}
+			</div>
+
+			<!-- CTA -->
+			<div class="mt-12 rounded-2xl overflow-hidden">
+				<div class="bg-gradient-to-r from-brand-blue to-blue-800 px-6 sm:px-10 py-10 text-center">
+					<h2 class="text-2xl font-black text-white tracking-tight">Send Us the Pressure Requirement. We Will Answer With the Rating.</h2>
+					<p class="mt-3 text-blue-100 max-w-xl mx-auto text-sm leading-relaxed">Give us the standard you must satisfy, the system working pressure and the flange series on site, and we reply in writing with the listing file, the rated working pressure, the test records for your sizes and the material certificates - and we say plainly if we cannot meet one of them. We answer within 12 hours.</p>
+					<div class="mt-6 flex flex-col sm:flex-row justify-center gap-4">
+						<a href="/contact/?product=Pressure%20Rating%20Confirmation" class="px-8 py-4 bg-brand-red text-white font-bold rounded-lg hover:opacity-90 transition">Talk to Our Engineers</a>
+						<a href="https://wa.me/861868324501?text=Hi%2C%20I%20need%20pressure%20rating%20confirmation%20for%20fire%20valves" class="px-8 py-4 bg-white text-brand-blue font-bold rounded-lg hover:bg-blue-50 transition" target="_blank" rel="noopener">Chat on WhatsApp</a>
+					</div>
+				</div>
+			</div>
+		</article>
+	</main>
+</Layout>
